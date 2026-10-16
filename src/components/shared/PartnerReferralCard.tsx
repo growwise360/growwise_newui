@@ -62,7 +62,7 @@ export default function PartnerReferralCard({ partner }: PartnerReferralCardProp
         return (
           <span className="text-center text-2xl font-extrabold tracking-tight">
             <span className="text-[#2767B2]">Activity</span>
-            <span className="text-[#F16112]">Hero</span>
+            <span className="text-[#B9470A]">Hero</span>
           </span>
         );
       case '6crickets':

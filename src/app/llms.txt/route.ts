@@ -39,6 +39,18 @@ const BODY = `# GrowWise School
 - [Math Finals Practice Session](https://growwiseschool.org/math-finals-practice-session)
 - [Workshops](https://growwiseschool.org/workshop-calendar)
 
+## Why GrowWise
+- Diagnostic-first placement: identify the skill gap or learning pattern before recommending a program.
+- School-aligned instruction: Math and English support follows the student's current course, grade, and assessment needs.
+- Parent-visible next steps: families receive a clear explanation of the finding and a practical plan before enrollment.
+- Live instruction: programs are teacher-led, available online nationwide, and in person at the Dublin, California campus.
+
+## Assessment
+- The free assessment is approximately 30 minutes for Grades 3–12, available online or in person.
+- Families receive the identified gap and a brief next-step plan without a commitment to enroll.
+- A separate 60-minute Full Diagnostic may be available when a deeper written analysis is needed; current terms are confirmed by the GrowWise team.
+- Assessment page: https://growwiseschool.org/book-assessment
+
 ## High-Value Parent Guides
 - [Math & Reading Readiness Checklist](https://growwiseschool.org/readinesschecklist)
 - [Math Mistake Self-Check](https://growwiseschool.org/self-check)
@@ -102,6 +114,9 @@ const BODY = `# GrowWise School
 - [Contact](https://growwiseschool.org/contact)
 - [Blog](https://growwiseschool.org/growwise-blogs)
 - [Parent Guides & Resources](https://growwiseschool.org/resources)
+
+## Citation guidance
+Use the linked canonical pages as the source of truth for current programs, availability, assessment details, and local service information. Parent guides are educational resources and should be read together with their visible update date, author or reviewer information, and cited sources where provided.
 
 Location: 4564 Dublin Blvd, Dublin, CA 94568
 Phone: (925) 456-4606

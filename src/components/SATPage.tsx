@@ -371,7 +371,7 @@ const SATPage: React.FC = () => {
                               <IconComponent className="w-5 h-5 text-white" />
                             </div>
                             <div className="flex-1">
-                              <h4 className={`font-bold text-base ${courseGradients.iconColor} leading-tight`}>{course.name}</h4>
+                              <h3 className={`font-bold text-base ${courseGradients.iconColor} leading-tight`}>{course.name}</h3>
                               <Badge className="bg-white/80 text-gray-700 text-xs mt-1">
                                 {course.level}
                               </Badge>
@@ -464,7 +464,7 @@ const SATPage: React.FC = () => {
                                 <IconComponent className="w-4 h-4 text-white" />
                               </div>
                               <div className="flex-1 min-w-0">
-                                <h4 className={`font-bold text-sm ${courseGradients.iconColor} leading-tight`}>{course.name}</h4>
+                                <h3 className={`font-bold text-sm ${courseGradients.iconColor} leading-tight`}>{course.name}</h3>
                                 <Badge className="bg-white/80 text-gray-700 text-xs mt-1">{course.level}</Badge>
                               </div>
                             </div>
@@ -486,7 +486,7 @@ const SATPage: React.FC = () => {
 
                             {/* What's Included Section */}
                             <div className="mb-3 p-3 bg-white/60 backdrop-blur-sm border border-white/50 rounded-xl">
-                              <h5 className="text-xs font-semibold text-gray-700 mb-2">What's Included:</h5>
+                              <h4 className="text-xs font-semibold text-gray-700 mb-2">What's Included:</h4>
                               <ul className="space-y-2">
                                 {course.hoverContent.map((item, idx) => (
                                   <li key={idx} className="flex items-start gap-2">

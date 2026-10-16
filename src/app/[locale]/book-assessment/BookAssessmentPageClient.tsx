@@ -652,11 +652,11 @@ export default function BookAssessmentPageClient() {
 
       <section id="assessment-form" className="bg-white">
         <div
-          className="sticky top-0 z-40 flex min-h-10 items-center justify-center bg-[#F16112] px-4 py-2 text-center text-sm font-black text-white shadow-md"
+          className="sticky top-0 z-40 flex min-h-10 items-center justify-center bg-[#C44B0A] px-4 py-2 text-center text-sm font-black text-white shadow-md"
           role="status"
           aria-label="Assessment availability"
         >
-          Free Assessments Available Until July 31
+          Free 30-Minute Assessments · Grades 3–12 · In Person or Online
         </div>
         <div className="relative isolate min-h-[24rem] overflow-hidden bg-[#1F396D] md:min-h-[26rem]" aria-labelledby="book-assessment-hero-h1">
           <div className="absolute inset-0">
@@ -924,6 +924,8 @@ export default function BookAssessmentPageClient() {
                           required
                         >
                           <SelectTrigger
+                            id="grade"
+                            aria-label="Child's current grade"
                             data-testid="assessment-grade-trigger"
                             className="bg-white border border-gray-300 rounded-lg hover:border-gray-400 transition-all h-11 text-sm"
                           >

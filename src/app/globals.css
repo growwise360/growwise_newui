@@ -553,6 +553,10 @@ body {
   position: relative;
 }
 
+.hero-headline-wrap-static {
+  min-height: 0;
+}
+
 .hero-headline-slide,
 .hero-sub-slide,
 .hero-cta-slide {
@@ -727,6 +731,18 @@ body {
   margin-bottom: 20px;
 }
 
+.hero-sub-wrap-static {
+  min-height: 0;
+}
+
+.hero-cta-wrap-static {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
 .hero-ticker-wrap {
   overflow: hidden;
   margin: 0 -48px 24px;
@@ -792,6 +808,11 @@ body {
 .hero-sub {
   font-family: var(--font-plus-jakarta), sans-serif;
   font-weight: 400;
+  font-size: 17px;
+  line-height: 1.65;
+  color: #3f4b5c;
+  max-width: 620px;
+  margin: 0 auto;
 }
 
 .hero-sub-slide {
@@ -827,7 +848,7 @@ body {
 }
 
 .hero-btn-orange {
-  background: #c45a1a;
+  background: #c44b0a;
   color: #fff;
   border: none;
   padding: 16px 40px;
@@ -1057,7 +1078,7 @@ body {
 
 /* Homepage sections 2 & 3 (below hero) */
 .home-camps-strip {
-  background: #c45a1a;
+  background: #b9470a;
   padding: 12px 48px;
   display: flex;
   align-items: center;
@@ -1092,14 +1113,14 @@ body:has(.home-camps-strip-top) .header-root {
 }
 
 .home-camps-badge {
-  background: rgba(255, 255, 255, 0.2);
+  background: #ffffff;
   border-radius: 20px;
   padding: 3px 10px;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: #fff;
+  color: #9f3500;
 }
 
 .home-camps-strip-right {
@@ -1128,7 +1149,7 @@ body:has(.home-camps-strip-top) .header-root {
 
 .home-camp-btn {
   background: #fff;
-  color: #c45a1a;
+  color: #9f3500;
   border: none;
   padding: 8px 18px;
   font-weight: 600;
@@ -2223,4 +2244,24 @@ body:has(.home-camps-strip-top) .header-root {
   .home-standards-badge-row {
     line-height: 1.45;
   }
+}
+
+/* Accessible brand-color fallbacks for small text and white-on-orange CTAs.
+   These override legacy arbitrary-color utilities across revenue pages. */
+.text-\[\#F16112\],
+.text-\[\#C45A1A\] {
+  color: #b9470a !important;
+}
+
+.bg-\[\#F16112\],
+.bg-\[\#C45A1A\] {
+  background-color: #c44b0a !important;
+}
+
+.text-\[\#1D9E75\] {
+  color: #0f7654 !important;
+}
+
+.text-slate-400 {
+  color: #64748b !important;
 }

@@ -23,7 +23,7 @@ export function ChatbotTrigger({ onClick, variant = 'header' }: ChatbotTriggerPr
       <button
         type="button"
         onClick={onClick}
-        aria-label={t('chatbot.openChat')}
+        aria-label={`${t('chatbot.triggerLabel')}: ${t('chatbot.openChat')}`}
         className={cn(
           'inline-flex items-center gap-1.5 rounded-full bg-white font-bold text-[#1F396D] transition-colors hover:bg-[#F8FAFC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F396D] focus-visible:ring-offset-2',
           isCompact

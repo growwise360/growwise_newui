@@ -30,9 +30,9 @@ export const MATH_FINALS_PRACTICE_SESSION_DESCRIPTION =
 export const metadataConfig: Record<string, PageMetadataConfig> = {
   // Home page
   '/': {
-    title: 'Grades 3–12 Tutoring, Coding & SAT Prep Dublin CA | GrowWise',
+    title: 'Math & English Tutoring Dublin CA | Grades 3–12',
     description:
-      'Dublin, CA tutoring for Grades 3–12: math, English, coding, STEAM, SAT prep, and summer programs. Book a free assessment.',
+      'Find the exact Math or English gap with a free assessment, then get a personalized learning plan. Dublin, CA and live online for Grades 3–12.',
     keywords:
       'tutoring Dublin CA, Grades 3–12 education, STEAM programs, math tutor, English tutor, coding classes, SAT prep Dublin, personalized learning',
     path: '',
@@ -132,18 +132,18 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   },
 
   '/dublin-ca': {
-    title: 'Grades 3–12 Tutoring & Coding Classes in Dublin, CA | GrowWise',
+    title: 'Tutoring in Dublin CA | Math & English Grades 3–12',
     description:
-      'In-person math, English, coding, SAT prep, and summer camps at 4564 Dublin Blvd. Serving Tri-Valley families. Book a free assessment.',
+      'Find the right Math or English starting point with a free assessment at 4564 Dublin Blvd. Small groups, clear plans, and progress reports.',
     keywords:
       'tutoring Dublin CA, coding classes Dublin, SAT prep Dublin, Tri-Valley tutoring, Grades 3–12 tutoring Pleasanton, San Ramon tutoring, GrowWise Dublin, math tutor Dublin California, coding for kids Dublin California, robotics Dublin California, after school programs Dublin California, kids spring break camps Dublin California, learning center Dublin California, writing classes Dublin California, tutoring Dublin California',
     path: '/dublin-ca',
   },
 
   '/middle-school-tutoring-dublin-ca': {
-    title: 'Middle School Tutoring Dublin CA | Math & English | GrowWise',
+    title: 'Middle School Tutoring Dublin CA | Math & English',
     description:
-      'Grades 6-8 math and English tutoring in Dublin, CA. DUSD-aligned, diagnostic-first. Small groups, parent progress reports. Free assessment.',
+      'Find the exact Grades 6–8 Math or English gap, then build it with DUSD-aligned small groups and parent progress reports. Free assessment.',
     keywords:
       'middle school tutoring Dublin CA, middle school tutoring near me, Grades 6-8 tutoring Dublin, middle school math tutoring Dublin, middle school English tutoring Dublin, IM1 tutoring Dublin, Tri-Valley middle school tutoring, DUSD middle school programs, 6th grade tutoring Dublin, 7th grade tutoring Dublin, 8th grade tutoring Dublin',
     path: '/middle-school-tutoring-dublin-ca',
@@ -169,18 +169,18 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
 
   // Academic pages
   '/academic': {
-    title: 'Grades 3–12 Academic Programs | Dublin CA | GrowWise',
+    title: 'Math & English Tutoring Dublin CA | Grades 3–12',
     description:
-      'Grades 3–12 Math and English tutoring in Dublin, CA, aligned with DUSD & PUSD. Small groups, personalized paths. Book a free assessment today.',
+      'Find the exact Math or English gap, then follow a personalized plan with small-group teaching and progress reports. Book a free assessment.',
     keywords:
       'academic programs, math tutoring Dublin CA, English tutoring, DUSD aligned curriculum, PUSD aligned, grade-level math, accelerated math, English Language Arts',
     path: '/academic',
   },
 
   '/academic/math': {
-    title: 'Math Classes & Enrichment Dublin CA | Grades 3–12',
+    title: 'Math Tutoring Dublin CA | Find the Gap First',
     description:
-      'Math classes and enrichment for Grades 3–12 in Dublin, CA. Elementary, middle school, high school, and advanced math programs. Book a free assessment.',
+      'Find the concept holding your child back, then build mastery with a personalized Grades 3–12 Math plan. Book a free Dublin assessment.',
     keywords:
       'math tutoring Dublin CA, math tutor near me, back to school math tutoring, elementary math tutoring, middle school math tutoring, high school math tutoring, IM1 tutoring, Algebra 1 tutor, Algebra 2 tutor, geometry tutoring, Pleasanton math tutor, San Ramon math tutor, Tri-Valley math tutoring, math small group tutoring, math assessment',
     path: '/academic/math',
@@ -204,9 +204,9 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   },
 
   '/academic/english': {
-    title: 'English Reading & Writing Classes in Dublin CA | GrowWise',
+    title: 'English Tutoring Dublin CA | Reading & Writing',
     description:
-      'Small-group reading and writing classes for Grades 1-8 in Dublin, CA. Comprehension, writing, grammar, vocabulary, and essays. Book a free assessment.',
+      'Find whether comprehension, grammar, vocabulary, or writing needs attention first. Get a personalized plan after a free Dublin assessment.',
     keywords:
       'English tutoring Dublin CA, English tutor near me, reading tutor near me, writing tutor near me, back to school English tutoring, reading comprehension tutoring, essay writing help, grammar tutoring, vocabulary development, English Language Arts, ELA tutoring, English classes Dublin CA, Pleasanton English tutor, San Ramon English tutor, Tri-Valley reading and writing tutoring, Grades 1-8 English programs',
     path: '/academic/english',
@@ -222,9 +222,9 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   },
 
   '/courses/sat-prep': {
-    title: 'SAT Prep Dublin CA | Classes & Tutoring | GrowWise',
+    title: 'SAT Prep Dublin CA | Small Groups & Practice Tests',
     description:
-      'SAT prep for Dublin, Pleasanton, San Ramon, and Tri-Valley families. Small groups, practice tests, math and reading/writing strategy, expert tutors.',
+      'Build an SAT plan from diagnostic results, then improve with small groups, full practice tests, and Math and Reading/Writing strategy in Dublin.',
     keywords:
       'SAT prep Dublin CA, SAT preparation, SAT course, SAT tutoring Dublin, SAT test prep, SAT strategies, SAT practice tests, SAT classes Dublin CA, SAT help, SAT tutor near me, SAT prep course, SAT score improvement, college entrance exam prep',
     path: '/courses/sat-prep',
@@ -284,9 +284,9 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   },
 
   '/future-skills': {
-    title: 'Coding & Certification Pathways | GrowWise',
+    title: 'Coding & AI Classes for Kids Dublin CA | GrowWise',
     description:
-      'Certification-based pathways for Grades 6-12: design, Python, AI and data, and AI entrepreneurship. Project-first readiness with optional exams.',
+      'Grades 6–12 students build real Python, AI, data, and design projects through guided pathways with portfolio and certification options.',
     keywords:
       'future skills classes for students, certification pathways for kids, creative media certification, Python certification for students, AI and data classes students, AI entrepreneurship for teens, Adobe Certified Professional prep, Certiport Python readiness, PCEP OpenEDG pathway in progress, Certiport Authorized Testing Center Dublin, optional external certification prep, online future skills classes',
     path: '/future-skills',
@@ -365,9 +365,9 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   },
 
   '/enroll': {
-    title: 'Enroll at GrowWise School | Dublin, CA',
+    title: 'Enroll in GrowWise Tutoring | Dublin CA',
     description:
-      'Enroll your child at GrowWise — grades 3–12 tutoring and STEAM programs in Dublin, CA. Fill out the form and we\'ll respond within 24 hours.',
+      'Request a Grades 3–12 Math, English, SAT, coding, or STEAM program in Dublin, CA. Tell us your child\'s needs and get a reply within 24 hours.',
     keywords:
       'enroll GrowWise, tutoring enrollment, Grades 3–12 enrollment Dublin CA, STEAM program enrollment, sign up for tutoring',
     path: '/enroll',
@@ -411,11 +411,11 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   },
 
   '/book-assessment': {
-    title: 'Free Back-to-School Assessment Dublin CA | GrowWise',
+    title: 'Free Math & English Assessment Dublin CA | GrowWise',
     description:
-      'Book a free 30-minute Grades 1-4 assessment in Dublin, CA. Find math or English gaps before August classes and choose the right next step.',
+      'Find the exact Math or English gap in 30 minutes and leave with a written next-step plan. Free for Grades 3–12 in Dublin, CA or live online.',
     keywords:
-      'free academic assessment Dublin CA, back to school assessment, elementary math assessment, Grades 1-4 assessment, math English evaluation, diagnostic learning plan',
+      'free academic assessment Dublin CA, math assessment, English assessment, Grades 3-12 assessment, math English evaluation, diagnostic learning plan',
     path: '/book-assessment',
     image: `${canonicalSiteUrl}/images/resources/growwise-back-to-school-math-assessment.webp`,
   },

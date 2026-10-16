@@ -3,7 +3,7 @@ import { CONTACT_INFO, OFFICE_HOURS } from '@/lib/constants'
 export const DUBLIN_CA_PATH = '/dublin-ca' as const
 
 export const DUBLIN_CA_DESCRIPTION =
-  'In-person Grades 3–12 tutoring and coding classes at GrowWise in Dublin, CA. Math, English, SAT prep, and summer camps. Serving Tri-Valley families. Book a free assessment.'
+  'Find the right Math or English starting point with a free assessment at 4564 Dublin Blvd. Small groups, clear plans, and progress reports.'
 
 export type DublinCaProgramCard = {
   title: string

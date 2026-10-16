@@ -61,7 +61,7 @@ describe('editorial blog collection', () => {
     }
   })
 
-  test('renders all ten submitted article URLs in sitemap-blogs XML', () => {
+  test('renders all editorial and supporting article URLs in sitemap-blogs XML', () => {
     const submittedSlugs = [
       ...EDITORIAL_BLOG_POSTS.map((post) => post.slug),
       'tutoring-vs-teaching-what-parents-should-pay-for',
@@ -74,6 +74,15 @@ describe('editorial blog collection', () => {
     for (const slug of submittedSlugs) {
       const loc = `<loc>https://growwiseschool.org/growwise-blogs/${slug}</loc>`
       expect(xml.match(new RegExp(loc.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'))).toHaveLength(1)
+    }
+  })
+
+  test('linked supporting articles have route implementations', () => {
+    for (const slug of [
+      'tutoring-vs-teaching-what-parents-should-pay-for',
+      'how-to-tell-if-tutoring-is-working',
+    ]) {
+      expect(fs.existsSync(path.join(ROOT, 'src/app/[locale]/growwise-blogs', slug, 'page.tsx'))).toBe(true)
     }
   })
 

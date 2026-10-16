@@ -166,36 +166,32 @@ describe('HomeSteamSection redirect links (OASC STEAM)', () => {
   });
 });
 
-describe('HomeHero redirect links (OASC carousel)', () => {
+describe('HomeHero conversion links', () => {
   const locale = 'en';
 
   it('assessment and self-check CTAs use the correct routes', () => {
     render(<HomeHero />);
     expect(
-      screen.getByRole('link', { name: /Book a Free Assessment/i }),
+      screen.getByRole('link', { name: /Book My Child's Free Assessment/i }),
     ).toHaveAttribute('href', publicPath('/book-assessment', locale));
     expect(
-      screen.getByRole('link', { name: /Get My Child's Free Diagnostic Report/i }),
+      screen.getByRole('link', { name: /Take the 5-Minute Academic Self-Check/i }),
     ).toHaveAttribute('href', publicPath('/self-check', locale));
   });
 
-  it('STEAM CTAs use workshop calendar and STEAM hub', () => {
+  it('uses one stable, assessment-led hero message', () => {
     render(<HomeHero />);
-    expect(
-      screen.getByRole('link', { name: /Book a Free Trial Class/i }),
-    ).toHaveAttribute('href', publicPath('/workshop-calendar', locale));
-    expect(
-      screen.getByRole('link', { name: /View Coding Programs/i }),
-    ).toHaveAttribute('href', publicPath('/steam', locale));
+    expect(screen.getByRole('heading', { name: /Find the learning gap/i })).toBeInTheDocument();
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
   });
 });
 
 describe('HomeCampsStrip redirect links', () => {
   const locale = 'en';
 
-  it('back-to-school CTAs point at assessment booking and readiness self-check', () => {
+  it('evergreen CTAs point at assessment booking and readiness self-check', () => {
     render(<HomeCampsStrip />);
-    expect(screen.getByRole('link', { name: /Book Assessment/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /Book Free Assessment/i })).toHaveAttribute(
       'href',
       publicPath('/book-assessment', locale),
     );

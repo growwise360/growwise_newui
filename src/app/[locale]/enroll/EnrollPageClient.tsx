@@ -173,7 +173,7 @@ function EnrollPageInner() {
             <div className="flex items-center gap-3 pb-4 border-b-2 border-[#1F396D]/20">
               <div className="p-3 bg-gradient-to-br from-[#1F396D] to-[#29335C] rounded-xl"><User className="w-5 h-5 text-white" /></div>
               <div>
-                <h3 className="text-gray-900">Applicant Information</h3>
+                <h2 className="text-gray-900">Applicant Information</h2>
                 <p className="text-sm text-gray-500">Tell us how we can reach you</p>
               </div>
             </div>
@@ -202,7 +202,7 @@ function EnrollPageInner() {
             <div className="flex items-center gap-3 pb-4 border-b-2 border-[#F16112]/20">
               <div className="p-3 bg-gradient-to-br from-[#F16112] to-[#F1894F] rounded-xl"><GraduationCap className="w-5 h-5 text-white" /></div>
               <div>
-                <h3 className="text-gray-900">Program Preferences</h3>
+                <h2 className="text-gray-900">Program Preferences</h2>
                 <p className="text-sm text-gray-500">Choose the area and level you are interested in</p>
               </div>
             </div>

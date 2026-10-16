@@ -19,6 +19,10 @@ function assertDesc(path: string, description: string) {
 describe('Metadata length limits — TC-05 / TC-06', () => {
   describe('metadataConfig static paths', () => {
     it.each([
+      ['/'],
+      ['/dublin-ca'],
+      ['/middle-school-tutoring-dublin-ca'],
+      ['/academic'],
       ['/camps/summer'],
       ['/camps/academic-summer-programs-dublin-ca'],
       ['/camps/summer-reading-writing-dublin-ca'],
@@ -30,12 +34,14 @@ describe('Metadata length limits — TC-05 / TC-06', () => {
       ['/camps/summer-im2-get-ready-dublin-ca'],
       ['/courses/integrated-math-1-dublin-ca'],
       ['/academic/math'],
+      ['/academic/english'],
       ['/academic/math/elementary'],
       ['/academic/math/middle-school'],
       ['/academic/math/high-school'],
       ['/academic/math/high-school'],
       ['/book-assessment'],
       ['/enroll'],
+      ['/courses/sat-prep'],
       ['/future-skills'],
       ['/future-skills/design-creative-media'],
       ['/future-skills/python-certification'],

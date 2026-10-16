@@ -56,7 +56,10 @@ function redirectToHttps(request: NextRequest): NextResponse | null {
 }
 
 /** Retired URL prefixes — English-only site; none of these should return 200 HTML. */
-const LEGACY_LOCALE_PREFIXES = ['en', 'hi', 'zh', 'es'] as const;
+// next-intl uses `/en` as its internal rewrite target when localePrefix is
+// `never`. Let next-intl normalize an externally requested `/en`; treating it
+// as a legacy prefix here also redirects the internal rewrite and loops `/`.
+const LEGACY_LOCALE_PREFIXES = ['hi', 'zh', 'es'] as const;
 
 /**
  * With `localePrefix: 'never'`, public URLs must not use `/en/` (or retired `/hi|zh|es/`).
@@ -213,6 +216,18 @@ export default function middleware(request: NextRequest) {
   if (wwwRedirect) return wwwRedirect;
 
   const pathname = request.nextUrl.pathname;
+  // In local Next 16 dev, next-intl's clean-URL rewrite from `/` to `/en`
+  // re-enters middleware. Bypass locale normalization for that internal route
+  // so localhost serves the page instead of bouncing back to `/` forever.
+  const host = request.headers.get('host') || '';
+  if (
+    process.env.NODE_ENV !== 'production' &&
+    pathname === `/${DEFAULT_LOCALE}` &&
+    /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host)
+  ) {
+    return NextResponse.next();
+  }
+
   // Non-localized App Router segments (`app/camp/...` at repo root). Running next-intl on these
   // can fight with `[locale]/camp/[slug]` and caused redirect loops to the same URL.
   if (pathname === '/camp' || pathname.startsWith('/camp/')) {
