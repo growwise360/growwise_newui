@@ -1,3 +1,5 @@
+import decemberBlogs from '@/data/december-blog-manifest.json';
+
 import { ONLINE_SCIENCE_COURSES } from '@/data/online-science-courses';
 
 const CORE_PAGE_PATHS = [
@@ -177,6 +179,7 @@ const RESOURCE_PAGE_PATHS = [
 ] as const;
 
 export const PUBLIC_SITEMAP_PATHS = [
+  ...decemberBlogs.map((post) => `/growwise-blogs/${post.slug}`),
   ...CORE_PAGE_PATHS,
   ...BLOG_PAGE_PATHS,
   ...RESOURCE_PAGE_PATHS,

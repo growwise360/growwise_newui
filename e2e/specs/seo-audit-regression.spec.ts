@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import lastmodByPath from '../../src/lib/seo/sitemap-lastmod.json';
 
 test.describe('SEO audit regressions @nightly', () => {
   test('missing dotted files are hard 404s while real assets remain available', async ({ request }) => {
@@ -39,7 +40,7 @@ test.describe('SEO audit regressions @nightly', () => {
     );
   });
 
-  test('utility, completion, and expired winter pages are noindex', async ({ page }) => {
+  test('utility, completion, and expired winter pages are noindex', async ({ page, request }) => {
     for (const path of [
       '/checkout',
       '/checkout/success',
@@ -49,21 +50,43 @@ test.describe('SEO audit regressions @nightly', () => {
       '/camps/winter',
       '/camps/winter/calendar',
     ]) {
-      await page.goto(path);
-      await expect(page.locator('meta[name="robots"]'), path).toHaveAttribute(
-        'content',
-        /noindex/i,
-      );
+      // Inspect the crawlable response without running checkout/session redirects.
+      const response = await request.get(path);
+      expect(response.status(), path).toBe(200);
+      const robots = await page.evaluate((html) => {
+        const document = new DOMParser().parseFromString(html, 'text/html');
+        return [...document.querySelectorAll('meta[name="robots"]')]
+          .map((meta) => meta.getAttribute('content'));
+      }, await response.text());
+      expect(robots, path).toHaveLength(1);
+      expect(robots[0], path).toMatch(/noindex/i);
     }
   });
 
-  test('sitemaps omit expired winter URLs and fabricated request-time lastmod values', async ({ request }) => {
+  test('sitemaps omit expired winter URLs and retain persisted content modification dates', async ({ request }) => {
     const pages = await (await request.get('/sitemap-pages.xml')).text();
     const blogs = await (await request.get('/sitemap-blogs.xml')).text();
 
     expect(pages).not.toContain('/camps/winter');
-    expect(pages).not.toContain('<lastmod>');
-    expect(blogs).not.toContain('<lastmod>');
+    for (const [xml, paths] of [
+      [pages, ['/', '/academic/math', '/academic/english']],
+      [blogs, ['/growwise-blogs/high-school-essay-writing-format', '/growwise-blogs/integrated-math-1-practice-test-pdf']],
+    ] as const) {
+      const entries = new Map([...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)]
+        .map(([, loc, date]) => [new URL(loc).pathname, date]));
+      expect(entries.size).toBeGreaterThan(0);
+      expect(entries.size).toBe([...xml.matchAll(/<url>/g)].length);
+      for (const date of entries.values()) {
+        expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(new Date(date).toISOString().slice(0, 10)).toBe(date);
+      }
+      // Historical pages must retain their own dates, rather than receiving today's date.
+      for (const path of paths) {
+        const expectedDate = (lastmodByPath as Record<string, string>)[path];
+        expect(expectedDate, path).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(entries.get(path), path).toBe(expectedDate);
+      }
+    }
   });
 
   test('homepage renders without loading-shell or hydration errors', async ({ page, request }) => {

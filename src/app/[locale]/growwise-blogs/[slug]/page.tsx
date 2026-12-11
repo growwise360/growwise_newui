@@ -98,6 +98,11 @@ export default async function ParentPainBlogRoute({ params }: Props) {
         ctaSubtext={editorial.ctaSubtext}
         relatedPosts={editorial.relatedPosts}
         sources={editorial.sources}
+        resource={editorial.resource}
+        assessmentHref={editorial.assessmentHref}
+        assessmentLabel={editorial.assessmentLabel}
+        showEnrollment={editorial.showEnrollment}
+        tracking={editorial.resource ? { slug: editorial.slug, topic: editorial.articleSection || 'Learning guides' } : undefined}
       >
         {editorial.body}
       </EditorialBlogPage>

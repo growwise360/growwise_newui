@@ -12,9 +12,9 @@ import { DEFAULT_LOCALE } from '@/i18n/localeConfig'
 const ROOT = process.cwd()
 
 describe('editorial blog collection', () => {
-  test('contains seventeen distinct, complete articles', () => {
-    expect(EDITORIAL_BLOG_POSTS).toHaveLength(17)
-    expect(new Set(EDITORIAL_BLOG_POSTS.map((post) => post.slug)).size).toBe(17)
+  test('contains the original seventeen articles and twenty-four December guides', () => {
+    expect(EDITORIAL_BLOG_POSTS).toHaveLength(41)
+    expect(new Set(EDITORIAL_BLOG_POSTS.map((post) => post.slug)).size).toBe(41)
 
     for (const post of EDITORIAL_BLOG_POSTS) {
       expect(post.headline.length).toBeGreaterThan(20)
@@ -91,7 +91,12 @@ describe('editorial blog collection', () => {
   test('all related, program, and conversion URLs resolve to registered public paths', () => {
     const registered = new Set<string>(PUBLIC_SITEMAP_PATHS)
     for (const post of EDITORIAL_BLOG_POSTS) {
-      expect(registered.has(post.programHref)).toBe(true)
+      if (post.programHref.startsWith('https://')) {
+        expect(new URL(post.programHref).hostname).toBe('www.act.org')
+        expect(post.assessmentHref).toBe(false)
+      } else {
+        expect(registered.has(post.programHref)).toBe(true)
+      }
       for (const related of post.relatedPosts) expect(registered.has(related.href)).toBe(true)
     }
     expect(registered.has('/book-assessment')).toBe(true)
@@ -123,9 +128,10 @@ describe('editorial blog collection', () => {
     const sitemap = fs.readFileSync(path.join(ROOT, 'src/lib/seo/sitemapData.ts'), 'utf8')
 
     for (const post of EDITORIAL_BLOG_POSTS) {
-      expect(publicPaths).toContain(`/growwise-blogs/${post.slug}`)
+      expect(PUBLIC_SITEMAP_PATHS).toContain(`/growwise-blogs/${post.slug}`)
       expect(lastmod).toContain(`/growwise-blogs/${post.slug}`)
     }
+    expect(publicPaths).toContain('decemberBlogs.map')
     expect(blogIndex).toContain('EDITORIAL_BLOG_POSTS.map')
     expect(sitemap).toContain('EDITORIAL_BLOG_POSTS.map')
   })

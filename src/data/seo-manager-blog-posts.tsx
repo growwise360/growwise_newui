@@ -73,9 +73,9 @@ const CONFIG: readonly DraftConfig[] = [
   {
     filename: '10-is-uc-bringing-back-the-sat.md',
     image: '/images/blogs/understand-child-psat-score-report.webp', imageAlt: 'Parent and high school student reviewing a PSAT score report and SAT plan',
-    dek: 'UC is reviewing standardized testing, while other colleges have changed policies. A diagnostic helps families prepare for the schools and deadlines that actually matter.',
-    quickAnswer: 'UC has not reinstated an SAT or ACT requirement. Its faculty-led review is underway, with recommendations scheduled for the 2026–27 academic year. SAT prep can still make sense when a student is applying to test-required or test-recommended colleges, seeking some scholarships, or showing fixable gaps on a diagnostic.',
-    modifiedDate: DATE, articleSection: 'SAT and college admissions', keywords: ['is UC bringing back the SAT', 'is SAT prep worth it', 'UC SAT 2027', 'when to start SAT prep'],
+    dek: 'Use UC’s current admissions policy and each target college’s own requirements to decide whether a test score serves your application plan.',
+    quickAnswer: 'UC currently does not consider SAT or ACT scores for admission decisions or scholarships. A policy review is not an adopted requirement. Other colleges and programs have their own admission-year rules, so check their official pages before deciding whether to prepare, register, or send scores.',
+    modifiedDate: '2026-12-11', articleSection: 'SAT and college admissions', keywords: ['is UC bringing back the SAT', 'is SAT prep worth it', 'UC SAT 2027', 'when to start SAT prep'],
     relatedPosts: [
       { title: 'When Should My Child Start SAT Prep?', href: '/resources/when-to-start-sat-prep', description: 'Use grade, foundations, and testing goals to choose a timeline.' },
       { title: 'Algebra 1 in 8th Grade', href: '/growwise-blogs/algebra-1-8th-grade-math-placement-tri-valley', description: 'Strengthen the math foundations behind future testing.' },

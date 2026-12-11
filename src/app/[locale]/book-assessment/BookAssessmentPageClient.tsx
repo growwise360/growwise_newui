@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import Image from 'next/image';
-import { useTranslations } from 'next-intl';
 import { useLocale } from 'next-intl';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -146,7 +145,6 @@ const CALENDLY_NEIGHBORHOOD_PARAM =
   process.env.NEXT_PUBLIC_CALENDLY_NEIGHBORHOOD_PARAM || 'a1';
 
 export default function BookAssessmentPageClient() {
-  const t = useTranslations();
   const locale = useLocale();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -186,8 +184,8 @@ export default function BookAssessmentPageClient() {
   const hasLoggedAssessmentPageView = useRef(false);
   const hasTrackedGrowyPromptView = useRef(false);
 
-  // Default consent to true so users (and automated tests) are not blocked if they miss this single checkbox.
-  const [agreeToCommunications, setAgreeToCommunications] = useState(true);
+  // SMS opt-in is optional and starts unchecked.
+  const [agreeToCommunications, setAgreeToCommunications] = useState(false);
   const initialFormData = useMemo<FormData>(
     () => ({
       parentName: '',
@@ -372,16 +370,11 @@ export default function BookAssessmentPageClient() {
       errors.subjectInterest = 'Subject interest is required';
     }
 
-    // Validate communication consent
-    if (!agreeToCommunications) {
-      errors.agreeToCommunications = t('commonForm.privacy.agreeError');
-    }
-
     setFormErrors(errors);
     setPhoneError(errors.phone || null);
 
     return { isValid: Object.keys(errors).length === 0, errors };
-  }, [formData, agreeToCommunications, t]);
+  }, [formData]);
 
   const handleSubmit = useCallback(async (e: React.FormEvent) => {
     e.preventDefault();
@@ -505,7 +498,7 @@ export default function BookAssessmentPageClient() {
           assessment_type: assessmentData.assessmentType,
           subject_interest: formData.subjectInterest,
           grade: assessmentData.grade,
-          value: 49,
+          assessment_price: assessmentData.assessmentType === FULL_DIAGNOSTIC_TYPE ? 49 : 0,
           currency: 'USD',
         });
         router.replace(publicPath('/book-assessment/thank-you', locale));
@@ -551,7 +544,10 @@ export default function BookAssessmentPageClient() {
 
   const scrollToForm = () => {
     const formSection = document.getElementById('assessment-booking-form');
-    if (formSection) formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (formSection) {
+      formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('parentName')?.focus({ preventScroll: true });
+    }
   };
 
   const selectFreeAssessmentAndScroll = () => {
@@ -835,7 +831,8 @@ export default function BookAssessmentPageClient() {
           <div id="assessment-booking-form" suppressHydrationWarning>
             <Card className="bg-white/95 backdrop-blur-xl border-2 border-white/60 shadow-2xl rounded-xl md:rounded-3xl overflow-hidden" suppressHydrationWarning>
               <CardContent className="p-4 sm:p-6 md:p-8" suppressHydrationWarning>
-                  <form id="parent-enrollment-form" onSubmit={handleSubmit} className="space-y-5 md:space-y-6" suppressHydrationWarning noValidate>
+                  <form id="parent-enrollment-form" onSubmit={handleSubmit} aria-busy={!hasMounted} suppressHydrationWarning noValidate>
+                    <fieldset disabled={!hasMounted} aria-label="Assessment request details" className="min-w-0 space-y-5 border-0 p-0 md:space-y-6">
                     <div className="rounded-2xl border border-[#F16112]/20 bg-[#FFF7ED] px-4 py-3">
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <div>
@@ -923,10 +920,13 @@ export default function BookAssessmentPageClient() {
                         <Label htmlFor="grade" className="text-gray-700 font-medium text-sm flex items-center gap-2"><BookOpen className="w-4 h-4 text-[#1F396D]" />Child&apos;s Current Grade <span className="text-red-500">*</span></Label>
                         <Select
                           onValueChange={(value) => handleInputChange('grade', value)}
-                          value={formData.grade || undefined}
+                          value={formData.grade}
                           required
                         >
                           <SelectTrigger
+                            id="grade"
+                            aria-label="Child's current grade"
+                            aria-required="true"
                             data-testid="assessment-grade-trigger"
                             className="bg-white border border-gray-300 rounded-lg hover:border-gray-400 transition-all h-11 text-sm"
                           >
@@ -943,7 +943,7 @@ export default function BookAssessmentPageClient() {
                         <Label htmlFor="subjectInterest" className="text-gray-700 font-medium text-sm flex items-center gap-2"><Calculator className="w-4 h-4 text-[#F16112]" />Subject Interest <span className="text-red-500">*</span></Label>
                         <Select
                           onValueChange={(value) => handleInputChange('subjectInterest', value)}
-                          value={formData.subjectInterest || undefined}
+                          value={formData.subjectInterest}
                           required
                         >
                           <SelectTrigger
@@ -1016,21 +1016,13 @@ export default function BookAssessmentPageClient() {
                       checked={agreeToCommunications}
                       onCheckedChange={(checked) => {
                         setAgreeToCommunications(checked);
-                        if (checked && formErrors.agreeToCommunications) {
-                          setFormErrors((prev) => {
-                            const next = { ...prev };
-                            delete next.agreeToCommunications;
-                            return next;
-                          });
-                        }
                       }}
-                      error={formErrors.agreeToCommunications}
-                      required
+                      required={false}
                       showSubmitDisclaimer
                       variant="compact"
                       alignPrivacyWithConsent
                       className="[&_h3]:!text-sm [&_label]:!text-xs [&_p]:!text-xs"
-                      agreeLabel="I agree to receive SMS messages from GrowWise School about my inquiry, assessment, enrollment, class scheduling, reminders, and related program updates. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out and HELP for help. Consent is not a condition of purchase."
+                      agreeLabel="Optional: I agree to receive SMS messages from GrowWise School about my inquiry, assessment, enrollment, class scheduling, reminders, and related program updates. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out and HELP for help. Consent is not a condition of purchase."
                     />
 
                     {/* Form Validation Errors Summary */}
@@ -1079,12 +1071,6 @@ export default function BookAssessmentPageClient() {
                                   <span><strong>Assessment Type:</strong> {formErrors.assessmentType}</span>
                                 </li>
                               )}
-                              {formErrors.agreeToCommunications && (
-                                <li className="flex items-center gap-2">
-                                  <X className="w-4 h-4" />
-                                  <span><strong>Consent:</strong> {formErrors.agreeToCommunications}</span>
-                                </li>
-                              )}
                             </ul>
                           </div>
                         </div>
@@ -1107,9 +1093,7 @@ export default function BookAssessmentPageClient() {
                         data-testid="assessment-submit"
                         disabled={
                           isSubmitting ||
-                          !agreeToCommunications ||
-                          // Only block on non-consent errors; consent itself is derived from agreeToCommunications
-                          Object.keys(formErrors).some((key) => key !== 'agreeToCommunications')
+                          Object.keys(formErrors).length > 0
                         }
                         className="w-full bg-gradient-to-r from-[#F16112] via-[#F1894F] to-[#F16112] bg-size-200 bg-pos-0 hover:bg-pos-100 text-white h-14 md:h-16 rounded-xl md:rounded-2xl shadow-lg md:shadow-2xl hover:shadow-xl transition-all duration-500 disabled:opacity-50 text-base md:text-lg font-semibold group relative overflow-hidden"
                       >
@@ -1143,6 +1127,7 @@ export default function BookAssessmentPageClient() {
                         </div>
                       )}
                     </div>
+                    </fieldset>
                   </form>
               </CardContent>
             </Card>

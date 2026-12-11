@@ -35,18 +35,18 @@ test.describe('SEO — headings & landmarks (TC-01 / TC-04 / TC-08)', { tag: '@n
     await page.goto(localePath('/academic/math'));
     await expect(page.locator('main h1')).toHaveCount(1);
     await expect(page.locator('main h1')).toHaveText(
-      "Find the right math program for your child's grade and goal.",
+      'Math Classes & Enrichment for Grades 3–12 in Dublin, CA',
     );
 
     await page.goto(localePath('/academic/english'));
     await expect(page.locator('main h1')).toHaveCount(1);
     await expect(page.locator('main h1')).toHaveText(
-      'English & Reading Classes in Dublin, CA — Grades 1–12',
+      'English Reading & Writing Classes for Grades 3–12 in Dublin, CA',
     );
 
     await page.goto(localePath('/enroll'));
     await expect(page.locator('main h1')).toHaveCount(1);
-    await expect(page.locator('main h1')).toHaveText('Enroll at GrowWise School — Dublin, CA');
+    await expect(page.locator('main h1')).toHaveText('Enroll at GrowWise School in Dublin, CA');
   });
 
   test('TC-08: SAT prep hero h1 reads as one line with correct spacing', async ({ page }) => {

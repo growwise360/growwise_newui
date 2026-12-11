@@ -1,0 +1,5 @@
+reportlab>=4,<6
+pillow>=10.1,<14
+pypdf>=5,<8
+pypdfium2>=4.30,<6
+sympy>=1.13,<2

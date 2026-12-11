@@ -20,10 +20,15 @@ export type EditorialBlogPost = {
   programLabel: string
   ctaHeadline: string
   ctaSubtext: string
+  resource?: { href: string; label: string; description: string; answerHref?: string }
+  assessmentHref?: string | false
+  assessmentLabel?: string
+  showEnrollment?: boolean
   body: ReactNode
 }
 
 import { SEO_MANAGER_BLOG_POSTS } from './seo-manager-blog-posts'
+import { DECEMBER_BLOG_POSTS } from './december-blog-posts'
 
 const AI_RELATED = [
   { title: 'Should Kids Use ChatGPT for Homework?', href: '/growwise-blogs/should-kids-use-chatgpt-for-homework', description: 'A practical framework for family AI rules.' },
@@ -246,6 +251,7 @@ const CORE_EDITORIAL_BLOG_POSTS: readonly EditorialBlogPost[] = [
 ] as const
 
 export const EDITORIAL_BLOG_POSTS: readonly EditorialBlogPost[] = [
+  ...DECEMBER_BLOG_POSTS,
   ...CORE_EDITORIAL_BLOG_POSTS,
   ...SEO_MANAGER_BLOG_POSTS,
 ]

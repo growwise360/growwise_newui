@@ -7,13 +7,14 @@ import { WHATSAPP_CHAT } from '@/lib/whatsapp';
 export function WhatsAppFloatingButton() {
   const pathname = usePathname() ?? '/';
   const { isOpen } = useChatbot();
+  const readingArticle = pathname.includes('/growwise-blogs/');
 
   if (isOpen) {
     return null;
   }
 
   return (
-    <div className="group fixed bottom-6 right-6 z-[105]">
+    <div className={`group fixed bottom-6 right-6 z-[105] ${readingArticle ? 'hidden lg:block' : ''}`}>
       <span
         className="pointer-events-none absolute right-full top-1/2 mr-2 -translate-y-1/2 whitespace-nowrap rounded-full bg-gray-900 px-3 py-1.5 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
         role="tooltip"

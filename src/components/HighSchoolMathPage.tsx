@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { CONTACT_INFO } from '@/lib/constants';
@@ -86,7 +88,7 @@ const augustHighSchoolReadiness = [
   },
 ] as const;
 
-const HighSchoolMathPage: React.FC = () => {
+const HighSchoolMathPage: React.FC<{ learningGuides?: React.ReactNode }> = ({ learningGuides }) => {
   const locale = useLocale();
   const { openChatbot } = useChatbot();
   const [isAssessmentModalOpen, setIsAssessmentModalOpen] = useState(false);
@@ -1163,6 +1165,7 @@ const HighSchoolMathPage: React.FC = () => {
       </section>
 
       {/* Related Content Section */}
+      {learningGuides}
       <MathParentGuidesSection locale={locale} pageId="high-school-math" />
       <RelatedContent locale={locale} currentPage="high-school-math" />
 

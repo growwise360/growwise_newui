@@ -136,7 +136,7 @@ export default function Dropdown({
                 pathname,
                 locale,
               );
-              const hasSubmenu = dropdownItem.hasSubmenu && dropdownItem.submenuItems;
+              const hasSubmenu = Boolean(dropdownItem.hasSubmenu && dropdownItem.submenuItems);
               const isSubmenuOpen = openSubmenus[dropdownItem.key];
               
               return (

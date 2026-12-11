@@ -3,11 +3,11 @@ import type { Page } from '@playwright/test';
 import { localePath } from '../localePath';
 import { stubRecaptcha } from '../helpers';
 
-/** Click a Radix SelectTrigger reliably — scroll it into view first to avoid sticky-header interception. */
+/** Let Playwright wait for scrolling, layout stability and an unobstructed pointer target. */
 async function clickTrigger(page: Page, testId: string) {
-  const trigger = page.getByTestId(testId);
-  await trigger.scrollIntoViewIfNeeded();
-  await trigger.click({ force: true });
+  const trigger = page.locator('#parent-enrollment-form[aria-busy="false"]').getByTestId(testId);
+  await trigger.click();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'true');
 }
 
 /** Select a Radix option and confirm the trigger reflects the chosen label. */
@@ -19,15 +19,49 @@ async function selectOption(
 ) {
   await clickTrigger(page, triggerTestId);
   await page.getByRole('option', { name: optionName }).click();
-  await expect(page.getByTestId(triggerTestId)).toContainText(expectedTriggerText, { timeout: 8000 });
+  await expect(page.locator('#parent-enrollment-form[aria-busy="false"]').getByTestId(triggerTestId)).toContainText(expectedTriggerText, { timeout: 8000 });
 }
 
 test.describe('Book assessment form', { tag: '@critical' }, () => {
+  test('protects form input until the streamed page is interactive', async ({ page }) => {
+    let releaseScripts!: () => void;
+    const scriptsReady = new Promise<void>((resolve) => { releaseScripts = resolve; });
+    let delayedChunks = 0;
+    await page.route('**/_next/static/chunks/*.js', async (route) => {
+      delayedChunks += 1;
+      await scriptsReady;
+      await route.continue();
+    });
+
+    const parentName = page.getByLabel(/Parent Name/i);
+    const grade = page.getByTestId('assessment-grade-trigger');
+    try {
+      await page.goto(localePath('/book-assessment'), { waitUntil: 'commit' });
+      await expect(parentName).toBeDisabled();
+      await expect(grade).toBeDisabled();
+      expect(delayedChunks).toBeGreaterThan(0);
+    } finally {
+      releaseScripts();
+    }
+    const readyForm = page.locator('#parent-enrollment-form[aria-busy="false"]');
+    const readyName = readyForm.getByLabel(/Parent Name/i);
+    await expect(readyName).toBeEnabled();
+    await expect(readyForm.getByTestId('assessment-grade-trigger')).toBeEnabled();
+    await readyName.fill('Ready Parent');
+    await selectOption(page, 'assessment-grade-trigger', 'Grade 5', 'Grade 5');
+    await expect(readyName).toHaveValue('Ready Parent');
+  });
+
   test('submits free assessment booking with mocked backend', async ({ page }) => {
     await stubRecaptcha(page);
 
     await page.route('**/api/assessment', async (route) => {
       if (route.request().method() === 'POST') {
+        const body = route.request().postDataJSON();
+        expect(body.parentName).toBe('Parent Name');
+        expect(body.grade).toBe('Grade 5');
+        expect(body.subjects).toEqual(['Math']);
+        expect(body.sms_consent).toBe(false);
         await route.fulfill({
           status: 200,
           contentType: 'application/json',
@@ -40,9 +74,10 @@ test.describe('Book assessment form', { tag: '@critical' }, () => {
 
     await page.goto(localePath('/book-assessment'));
 
-    await page.getByLabel(/Parent Name/i).fill('Parent Name');
-    await page.getByLabel(/Email Address/i).fill('parent@example.com');
-    await page.getByLabel(/Phone Number/i).fill('5551234567');
+    const form = page.locator('#parent-enrollment-form[aria-busy="false"]');
+    await form.getByLabel(/Parent Name/i).fill('Parent Name');
+    await form.getByLabel(/Email Address/i).fill('parent@example.com');
+    await form.getByLabel(/Phone Number/i).fill('5551234567');
 
     await selectOption(page, 'assessment-grade-trigger', /^Grade 5$/i, /Grade 5/i);
     await selectOption(page, 'assessment-subject-interest-trigger', /^Math$/i, /Math/i);
@@ -68,7 +103,7 @@ test.describe('Book assessment form', { tag: '@critical' }, () => {
     ]);
     await expect(page).toHaveURL(thankYouPattern);
     await expect(page.getByTestId('form-thank-you')).toBeVisible({ timeout: 20000 });
-    await expect(page.getByRole('heading', { level: 1, name: /you.*re booked|thank you/i })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /request received|thank you/i })).toBeVisible();
   });
 
   test('shows updated assessment positioning and Growy intake helper', async ({ page }) => {
@@ -85,6 +120,9 @@ test.describe('Book assessment form', { tag: '@critical' }, () => {
 
     await expect(page.getByRole('heading', { name: /Why families choose GrowWise after comparing options/i })).toBeVisible();
 
+    // The streamed Suspense segment may briefly coexist with its replacement.
+    // Assert one live form before interacting, rather than choosing a duplicate.
+    await expect(page.locator('#assessment-booking-form')).toHaveCount(1);
     await page.locator('#assessment-booking-form').scrollIntoViewIfNeeded();
     await expect(page.getByText(/Want Growy to help/i)).toBeVisible({ timeout: 8000 });
 

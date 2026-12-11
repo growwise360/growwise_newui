@@ -292,7 +292,7 @@ export async function POST(request: Request) {
       const payload: Record<string, unknown> = {
         success: true,
         message:
-          'Assessment booking received successfully. We will contact you within 24 hours to confirm your appointment.',
+          'Assessment request received. We will contact you within 24 hours to confirm a time.',
         emailIds: emailResult.emailIds,
       };
       if (process.env.NODE_ENV === 'development') {
@@ -311,7 +311,7 @@ export async function POST(request: Request) {
       {
         success: false,
         error: 'Server error',
-        message: 'Failed to process your assessment booking. Please try again or contact us directly.'
+        message: 'We could not send your assessment request. Please try again or contact us directly.'
       },
       { status: 500 }
     );
@@ -394,7 +394,7 @@ async function sendAssessmentEmails(assessmentData: AssessmentPayload) {
 async function sendBusinessAssessmentEmail(
   assessmentData: AssessmentPayload
 ): Promise<{ success: boolean; emailId?: string; error?: string }> {
-  const subject = `New Assessment Booking from ${assessmentData.parentName.replace(/\s+/g, ' ').slice(0, 200)}`;
+  const subject = `New Assessment Request from ${assessmentData.parentName.replace(/\s+/g, ' ').slice(0, 200)}`;
   const result = await deliverAssessmentEmail({
     to: CONTACT_INFO.businessEmail,
     subject,
@@ -414,7 +414,7 @@ async function sendUserAssessmentConfirmationEmail(
 ): Promise<{ success: boolean; emailId?: string; error?: string }> {
   const result = await deliverAssessmentEmail({
     to: assessmentData.email,
-    subject: 'Thank you for booking an assessment with GrowWise!',
+    subject: 'Thank you for requesting an assessment with GrowWise!',
     html: generateUserAssessmentConfirmationEmailHTML(assessmentData),
     text: generateUserAssessmentConfirmationEmailText(assessmentData),
   });
@@ -435,7 +435,7 @@ function generateBusinessAssessmentEmailHTML(data: AssessmentPayload) {
     : '';
   return `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-      <h2 style="color: #1F396D;">New Assessment Booking</h2>
+      <h2 style="color: #1F396D;">New Assessment Request</h2>
       
       <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
         <h3 style="color: #F16112; margin-top: 0;">Parent/Guardian Information</h3>
@@ -473,7 +473,7 @@ function generateBusinessAssessmentEmailHTML(data: AssessmentPayload) {
 
       <hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">
       <p style="color: #666; font-size: 12px;">
-        This email was generated from the GrowWise assessment booking form.
+        This email was generated from the GrowWise assessment request form.
       </p>
     </div>
   `;
@@ -481,7 +481,7 @@ function generateBusinessAssessmentEmailHTML(data: AssessmentPayload) {
 
 function generateBusinessAssessmentEmailText(data: AssessmentPayload) {
   return `
-New Assessment Booking
+New Assessment Request
 
 Parent/Guardian Information:
 Name: ${data.parentName}
@@ -513,12 +513,12 @@ function generateUserAssessmentConfirmationEmailHTML(data: AssessmentPayload) {
   return `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
       <div style="text-align: center; margin-bottom: 30px;">
-        <h1 style="color: #1F396D; margin: 0;">Thank You for Booking!</h1>
+        <h1 style="color: #1F396D; margin: 0;">Thanks for Your Request!</h1>
         <p style="color: #F16112; font-size: 18px; margin: 10px 0;">Your assessment request has been received</p>
       </div>
       
       <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
-        <h3 style="color: #1F396D; margin-top: 0;">Booking Details</h3>
+        <h3 style="color: #1F396D; margin-top: 0;">Request Details</h3>
         <p><strong>Student Name:</strong> ${escapeHtml(data.studentName)}</p>
         <p><strong>Grade:</strong> ${escapeHtml(data.grade)}</p>
         <p><strong>Assessment Type:</strong> ${escapeHtml(data.assessmentType)}</p>
@@ -555,11 +555,11 @@ function generateUserAssessmentConfirmationEmailHTML(data: AssessmentPayload) {
 
 function generateUserAssessmentConfirmationEmailText(data: AssessmentPayload) {
   return `
-Thank You for Booking!
+Thanks for Your Request!
 
 Your assessment request has been received.
 
-Booking Details:
+Request Details:
 Student Name: ${data.studentName}
 Grade: ${data.grade}
 Assessment Type: ${data.assessmentType}
