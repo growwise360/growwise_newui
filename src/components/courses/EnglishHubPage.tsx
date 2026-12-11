@@ -23,13 +23,14 @@ import { ENGLISH_COURSE_VISIBLE_FAQS } from '@/lib/schema/course-hub-jsonld-faqs
 import { CONTACT_INFO } from '@/lib/constants'
 import { absoluteSiteUrl, publicPath } from '@/lib/publicPath'
 import ProgramRecommendationButton from '@/components/ProgramRecommendationButton'
+import { DecemberLearningGuides } from '@/components/blogs/DecemberLearningGuides'
 
 type EnglishHubPageProps = {
   locale: string
 }
 
 const heroStats = [
-  'Grades 1-8',
+  'Grades 3–12',
   'Small groups of 6-10',
   'In-person in Dublin or live online',
   'Free first assessment',
@@ -38,7 +39,7 @@ const heroStats = [
 const programCards = [
   {
     title: 'English Mastery',
-    grade: 'Grades 1-8',
+    grade: 'Grades 3–12',
     href: '#programs',
     description:
       'Reading comprehension, writing structure, grammar, vocabulary, and essay skills taught together through a grade-aware curriculum.',
@@ -140,6 +141,40 @@ const augustEnglishSearchCards = [
   },
 ] as const
 
+const highSchoolEnglishSkills = [
+  {
+    icon: FileText,
+    title: 'Essay structure',
+    body:
+      'Clear thesis statements, focused body paragraphs, and conclusions that answer the prompt instead of restating it.',
+  },
+  {
+    icon: Quote,
+    title: 'Evidence',
+    body:
+      'Choosing strong quotations and details, then explaining how the evidence supports the claim.',
+  },
+  {
+    icon: BookOpen,
+    title: 'Reading analysis',
+    body:
+      'Close reading of literary and informational texts: theme, author choices, tone, and argument.',
+  },
+  {
+    icon: PenLine,
+    title: 'Revision',
+    body:
+      'Using feedback to strengthen organization, sentence clarity, and precision across drafts.',
+  },
+] as const
+
+const HIGH_SCHOOL_ASSESSMENT_GRADES = ['Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'] as const
+
+function highSchoolEnglishAssessmentHref(grade: string, locale: string): string {
+  const query = new URLSearchParams({ subject: 'English', grade }).toString()
+  return `${publicPath('/book-assessment', locale)}?${query}`
+}
+
 const steps = [
   {
     eyebrow: 'Free',
@@ -193,7 +228,7 @@ const pricingOptions = [
   {
     id: 'english-mastery',
     name: 'English Mastery',
-    grade: 'Grades 1-8',
+    grade: 'Grades 3–12',
     track: 'Reading - Writing - Grammar - Vocabulary - Essay Writing',
     schedule: '120 min/week - 3-month program',
     note: 'Best for students who need a complete English foundation or consistent ELA support.',
@@ -333,10 +368,10 @@ export function EnglishHubPage({ locale }: EnglishHubPageProps) {
           </div>
           <div className="relative z-10 mx-auto max-w-6xl px-5 py-16 md:px-12 md:py-20 lg:py-24">
             <p className="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#FED7AA]">
-              English Programs - Grades 1-8
+              English Programs - Grades 3–12
             </p>
             <h1 className="font-heading mt-6 max-w-3xl text-3xl font-black leading-tight text-white md:text-5xl">
-              English Reading &amp; Writing Classes for Grades 1-8 in Dublin, CA
+              English Reading &amp; Writing Classes for Grades 3–12 in Dublin, CA
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/90 md:text-lg">
               Reading comprehension, writing structure, grammar, vocabulary, and essay skills
@@ -417,7 +452,7 @@ export function EnglishHubPage({ locale }: EnglishHubPageProps) {
             <SectionIntro
               eyebrow="Programs"
               title="Two separate English programs."
-              body="English Mastery is the core grades 1-8 program. Young Authors is a separate creative writing cohort for grades 3-5."
+              body="English Mastery is the core grades 3–12 program. Young Authors is a separate creative writing cohort for grades 3-5."
             />
             <div className="grid gap-5 md:grid-cols-2">
               {programCards.map((program) => (
@@ -461,6 +496,60 @@ export function EnglishHubPage({ locale }: EnglishHubPageProps) {
               </Link>
               .
             </p>
+          </div>
+        </section>
+
+        <section
+          id="high-school-english"
+          className="bg-slate-50 px-5 py-14 md:px-12 md:py-20"
+          aria-labelledby="high-school-english-heading"
+        >
+          <div className="mx-auto max-w-6xl">
+            <div className="mx-auto mb-8 max-w-3xl text-center">
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-[#F16112]">High school English - Grades 9-12</p>
+              <h2
+                id="high-school-english-heading"
+                className="font-heading mt-3 text-2xl font-black leading-tight text-[#1F396D] md:text-3xl"
+              >
+                High school English: analytical writing and close reading
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600 md:text-base">
+                High school English asks students to build arguments from texts, not just summarize them.
+                The assessment shows which of these four skills needs attention first.
+              </p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {highSchoolEnglishSkills.map(({ icon: Icon, title, body }) => (
+                <article key={title} className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#FFF7ED] text-[#F16112]">
+                    <Icon className="h-5 w-5" aria-hidden />
+                  </div>
+                  <h3 className="mt-4 text-base font-black text-[#1F396D]">{title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">{body}</p>
+                </article>
+              ))}
+            </div>
+            <div className="mt-8 rounded-lg border border-[#FED7AA] bg-[#FFF7ED] p-5 text-center md:p-6">
+              <p className="font-heading text-lg font-black text-[#1F396D]">
+                Book a free high school English assessment
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                Choose your student&apos;s grade to start the request with English already selected.
+              </p>
+              <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="High school English assessment by grade">
+                {HIGH_SCHOOL_ASSESSMENT_GRADES.map((grade) => (
+                  <li key={grade}>
+                    <Link
+                      href={highSchoolEnglishAssessmentHref(grade, locale)}
+                      className="inline-flex min-h-12 w-full items-center justify-center gap-1 rounded-full bg-[#1F396D] px-4 py-3 text-sm font-black text-white transition-colors hover:bg-[#142b45]"
+                    >
+                      {grade}
+                      <ArrowRight className="h-4 w-4" aria-hidden />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
@@ -616,6 +705,8 @@ export function EnglishHubPage({ locale }: EnglishHubPageProps) {
           </div>
         </section>
 
+        <DecemberLearningGuides locale={locale} group="english" />
+
         <section className="bg-[#1F396D] px-5 py-16 text-white md:px-12 md:py-20" aria-labelledby="english-final-cta-heading">
           <div className="mx-auto max-w-3xl text-center">
             <h2 id="english-final-cta-heading" className="font-heading text-3xl font-black md:text-4xl">
@@ -627,7 +718,7 @@ export function EnglishHubPage({ locale }: EnglishHubPageProps) {
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
               <Link href={publicPath('/book-assessment', locale)} className="inline-flex min-h-12 min-w-[210px] items-center justify-center rounded-full bg-[#F16112] px-6 py-3 text-sm font-black text-white transition-colors hover:bg-[#d64f0d]">
-                Book free assessment
+                Request free assessment
               </Link>
               <Link
                 href={publicPath('/readinesschecklist', locale)}

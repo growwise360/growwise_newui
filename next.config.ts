@@ -311,8 +311,8 @@ const nextConfig: NextConfig = {
       { source: '/camp/:slug', destination: '/camps/:slug', permanent: true },
       { source: '/en/camp', destination: '/camps/summer', permanent: true },
       { source: '/en/camp/:slug', destination: '/camps/:slug', permanent: true },
-      { source: '/en', destination: '/', permanent: true },
-      { source: '/en/:path*', destination: '/:path*', permanent: true },
+      // next-intl owns public `/en` cleanup. Config redirects also match its
+      // internal English rewrite and loop clean URLs back to themselves.
       { source: `/:locale(${retiredLocale})`, destination: '/', permanent: true },
       { source: `/:locale(${retiredLocale})/:path*`, destination: '/:path*', permanent: true },
       {

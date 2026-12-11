@@ -1,0 +1,1 @@
+TypeScript: existing repository-wide failure. Base dev f438c03aa: 2713 error lines. PR: 2700 error lines. No introduced error signatures after normalizing checkout roots and source line numbers. See typecheck-baseline-comparison.json.

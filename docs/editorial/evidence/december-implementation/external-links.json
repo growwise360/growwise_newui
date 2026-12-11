@@ -1,0 +1,101 @@
+{
+  "scope": "16 distinct official source URLs from new articles; network reachability only, not editorial endorsement",
+  "results": [
+    {
+      "url": "https://www.cde.ca.gov/BE/ST/SS/documents/finalelaccssstandards.pdf",
+      "status": 200,
+      "finalUrl": "https://www.cde.ca.gov/BE/ST/SS/documents/finalelaccssstandards.pdf",
+      "contentType": "application/pdf"
+    },
+    {
+      "url": "https://sites.google.com/pleasantonusd.net/hpmscounseling/student-scheduling-info",
+      "status": 200,
+      "finalUrl": "https://sites.google.com/pleasantonusd.net/hpmscounseling/student-scheduling-info",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://www.dublinusd.org/apps/pages/index.jsp?pREC_ID=984840&type=d&uREC_ID=443957",
+      "status": 200,
+      "finalUrl": "https://www.dublinusd.org/apps/pages/index.jsp?pREC_ID=984840&type=d&uREC_ID=443957",
+      "contentType": "text/html;charset=utf-8"
+    },
+    {
+      "url": "https://www2.cde.ca.gov/cacs/math",
+      "status": 200,
+      "finalUrl": "https://www2.cde.ca.gov/cacs/math",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://style.mla.org/in-text-citations-overview/",
+      "status": 200,
+      "finalUrl": "https://style.mla.org/in-text-citations-overview/",
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://apcentral.collegeboard.org/courses/ap-precalculus",
+      "status": 200,
+      "finalUrl": "https://apcentral.collegeboard.org/courses/ap-precalculus",
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://style.mla.org/citing-unpaginated-works/",
+      "status": 200,
+      "finalUrl": "https://style.mla.org/citing-unpaginated-works/",
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://www.act.org/content/act/en/products-and-services/the-act/test-preparation/free-act-test-prep.html",
+      "status": 200,
+      "finalUrl": "https://www.act.org/content/act/en/products-and-services/the-act/test-preparation/free-act-test-prep.html",
+      "contentType": "text/html;charset=utf-8"
+    },
+    {
+      "url": "https://www.act.org/content/act/en/products-and-services/the-act-educator/the-act-test/enhancements-k12/faqs.html",
+      "status": 200,
+      "finalUrl": "https://www.act.org/content/act/en/products-and-services/the-act-educator/the-act-test/enhancements-k12/faqs.html",
+      "contentType": "text/html;charset=utf-8"
+    },
+    {
+      "url": "https://satsuite.collegeboard.org/sat/dates-deadlines",
+      "status": 200,
+      "finalUrl": "https://satsuite.collegeboard.org/sat/dates-deadlines",
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://satsuite.collegeboard.org/practice/practice-tests/bluebook",
+      "status": 200,
+      "finalUrl": "https://satsuite.collegeboard.org/practice/practice-tests/bluebook",
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://satsuite.collegeboard.org/in-school-assessments/calculator-policy",
+      "status": 200,
+      "finalUrl": "https://satsuite.collegeboard.org/in-school-assessments/calculator-policy",
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-first-year/filling-out-the-application.html",
+      "status": 200,
+      "finalUrl": "https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-first-year/filling-out-the-application.html",
+      "contentType": "text/html"
+    },
+    {
+      "url": "https://satsuite.collegeboard.org/sat/whats-on-the-test/reading-writing",
+      "status": 200,
+      "finalUrl": "https://satsuite.collegeboard.org/sat/whats-on-the-test/reading-writing",
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://satsuite.collegeboard.org/in-school-assessments/sat-school-day/structure",
+      "status": 200,
+      "finalUrl": "https://satsuite.collegeboard.org/in-school-assessments/sat-school-day/structure",
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://www.act.org/content/act/en/products-and-services/state-and-district-solutions/act-info-for-examinees.html",
+      "status": 200,
+      "finalUrl": "https://www.act.org/content/act/en/products-and-services/state-and-district-solutions/act-info-for-examinees.html",
+      "contentType": "text/html;charset=utf-8"
+    }
+  ]
+}

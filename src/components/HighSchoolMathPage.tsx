@@ -35,6 +35,7 @@ import { RelatedContent } from './seo/RelatedContent';
 import { MathParentGuidesSection } from '@/components/courses/MathParentGuidesSection';
 import { useLocale } from 'next-intl';
 import { publicPath } from '@/lib/publicPath';
+import { DecemberLearningGuides } from '@/components/blogs/DecemberLearningGuides';
 import { siteGoogleTrustReviewCards } from '@/lib/siteGoogleTrustReviews';
 
 const hsMonthlyProgram = MATH_HUB_COPY.programOptions.cards.find((c) => c.id === 'high-school');
@@ -1163,6 +1164,7 @@ const HighSchoolMathPage: React.FC = () => {
       </section>
 
       {/* Related Content Section */}
+      <DecemberLearningGuides locale={locale} group="math" />
       <MathParentGuidesSection locale={locale} pageId="high-school-math" />
       <RelatedContent locale={locale} currentPage="high-school-math" />
 

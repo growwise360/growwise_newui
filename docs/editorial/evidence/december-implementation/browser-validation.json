@@ -1,0 +1,1134 @@
+{
+  "base": "http://127.0.0.1:3027",
+  "mode": "production build; actual article content; all POST requests intercepted and external browser requests blocked",
+  "results": [
+    {
+      "device": "desktop",
+      "slug": "high-school-essay-writing-format",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "slug": "how-to-write-thesis-statement-examples",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "slug": "high-school-reading-comprehension-practice",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "slug": "9th-grade-english-curriculum",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "slug": "how-to-cite-textual-evidence-mla",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "slug": "how-to-write-literary-analysis-essay",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "slug": "argumentative-essay-outline",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "slug": "high-school-essay-writing-prompts",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "slug": "high-school-english-tutor-vs-writing-tutor",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "slug": "high-school-essay-revision-checklist",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "slug": "integrated-math-1-practice-test-pdf",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "slug": "integrated-math-2-practice-test-pdf",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "slug": "integrated-math-2-topics-honors",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "slug": "integrated-math-3-vs-algebra-2",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "slug": "algebra-2-help",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "slug": "precalculus-readiness-test",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "slug": "ap-precalculus-units-frq-practice",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "slug": "sat-vs-act-which-one-to-take",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "slug": "when-to-take-sat-junior-year",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "slug": "sat-study-plan-pdf",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "slug": "sat-reading-writing-practice",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "slug": "can-you-use-desmos-on-sat",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "slug": "is-act-science-optional",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "slug": "how-to-start-act-prep",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "slug": "high-school-essay-writing-format",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "slug": "how-to-write-thesis-statement-examples",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "slug": "high-school-reading-comprehension-practice",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "slug": "9th-grade-english-curriculum",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "slug": "how-to-cite-textual-evidence-mla",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "slug": "how-to-write-literary-analysis-essay",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "slug": "argumentative-essay-outline",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "slug": "high-school-essay-writing-prompts",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "slug": "high-school-english-tutor-vs-writing-tutor",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "slug": "high-school-essay-revision-checklist",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "slug": "integrated-math-1-practice-test-pdf",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "slug": "integrated-math-2-practice-test-pdf",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "slug": "integrated-math-2-topics-honors",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "slug": "integrated-math-3-vs-algebra-2",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "slug": "algebra-2-help",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "slug": "precalculus-readiness-test",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "slug": "ap-precalculus-units-frq-practice",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "slug": "sat-vs-act-which-one-to-take",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "slug": "when-to-take-sat-junior-year",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "slug": "sat-study-plan-pdf",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "slug": "sat-reading-writing-practice",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "slug": "can-you-use-desmos-on-sat",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "slug": "is-act-science-optional",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "slug": "how-to-start-act-prep",
+      "status": 200,
+      "metadata": true,
+      "schema": true,
+      "resource": true,
+      "conversion": true,
+      "noOverflow": true,
+      "pageErrors": [],
+      "hydrationWarnings": [],
+      "passed": true
+    }
+  ],
+  "http": [
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "contentType": "text/plain"
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "contentType": "application/xml; charset=utf-8"
+    },
+    {
+      "path": "/sitemap-pages.xml",
+      "status": 200,
+      "contentType": "application/xml; charset=utf-8"
+    },
+    {
+      "path": "/og-image.jpg",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "path": "/downloads/blogs-dec/high-school-essay-writing-format.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/images/blogs/december-high-school-essay-writing-format.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/academic/english",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/growwise-blogs/how-to-write-thesis-statement-examples",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/growwise-blogs/how-to-cite-textual-evidence-mla",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/growwise-blogs/high-school-essay-revision-checklist",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/growwise-blogs/argumentative-essay-outline",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/downloads/blogs-dec/how-to-write-thesis-statement-examples.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/downloads/blogs-dec/how-to-write-thesis-statement-examples-answer-key.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/images/blogs/december-how-to-write-thesis-statement-examples.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/growwise-blogs/high-school-essay-writing-format",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/growwise-blogs/how-to-write-literary-analysis-essay",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/downloads/blogs-dec/high-school-reading-comprehension-practice.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/downloads/blogs-dec/high-school-reading-comprehension-practice-answer-key.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/images/blogs/december-high-school-reading-comprehension-practice.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/growwise-blogs/9th-grade-english-curriculum",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/growwise-blogs/high-school-english-tutor-vs-writing-tutor",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/growwise-blogs/tell-tale-heart-reading-comprehension-cite-evidence",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/downloads/blogs-dec/9th-grade-english-curriculum.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/images/blogs/december-9th-grade-english-curriculum.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/growwise-blogs/high-school-reading-comprehension-practice",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/downloads/blogs-dec/how-to-cite-textual-evidence-mla.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/downloads/blogs-dec/how-to-cite-textual-evidence-mla-answer-key.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/images/blogs/december-how-to-cite-textual-evidence-mla.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/downloads/blogs-dec/how-to-write-literary-analysis-essay.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/downloads/blogs-dec/how-to-write-literary-analysis-essay-answer-key.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/images/blogs/december-how-to-write-literary-analysis-essay.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/downloads/blogs-dec/argumentative-essay-outline.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/images/blogs/december-argumentative-essay-outline.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/growwise-blogs/high-school-essay-writing-prompts",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/downloads/blogs-dec/high-school-essay-writing-prompts.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/images/blogs/december-high-school-essay-writing-prompts.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/downloads/blogs-dec/high-school-english-tutor-vs-writing-tutor.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/images/blogs/december-high-school-english-tutor-vs-writing-tutor.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/resources/english-tutor-vs-reading-tutor-vs-writing-class",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/downloads/blogs-dec/high-school-essay-revision-checklist.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/images/blogs/december-high-school-essay-revision-checklist.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/downloads/blogs-dec/integrated-math-1-practice-test-pdf.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/downloads/blogs-dec/integrated-math-1-practice-test-pdf-answer-key.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/images/blogs/december-integrated-math-1-practice-test-pdf.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/academic/math/high-school",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/growwise-blogs/integrated-math-2-topics-honors",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/growwise-blogs/integrated-math-2-practice-test-pdf",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/growwise-blogs/integrated-math-1-vs-algebra-1-difference",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/courses/integrated-math-1-dublin-ca",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/downloads/blogs-dec/integrated-math-2-practice-test-pdf.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/downloads/blogs-dec/integrated-math-2-practice-test-pdf-answer-key.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/images/blogs/december-integrated-math-2-practice-test-pdf.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/growwise-blogs/algebra-2-help",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/growwise-blogs/integrated-math-1-practice-test-pdf",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/downloads/blogs-dec/integrated-math-2-topics-honors.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/images/blogs/december-integrated-math-2-topics-honors.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/growwise-blogs/integrated-math-3-vs-algebra-2",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/downloads/blogs-dec/integrated-math-3-vs-algebra-2.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/images/blogs/december-integrated-math-3-vs-algebra-2.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/growwise-blogs/precalculus-readiness-test",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/downloads/blogs-dec/algebra-2-help.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/downloads/blogs-dec/algebra-2-help-answer-key.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/images/blogs/december-algebra-2-help.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/growwise-blogs/high-school-math-finals-prep-dublin-tri-valley",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/downloads/blogs-dec/precalculus-readiness-test.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/downloads/blogs-dec/precalculus-readiness-test-answer-key.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/images/blogs/december-precalculus-readiness-test.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/growwise-blogs/ap-precalculus-units-frq-practice",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/downloads/blogs-dec/ap-precalculus-units-frq-practice.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/downloads/blogs-dec/ap-precalculus-units-frq-practice-answer-key.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/images/blogs/december-ap-precalculus-units-frq-practice.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/growwise-blogs/can-you-use-desmos-on-sat",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/downloads/blogs-dec/sat-vs-act-which-one-to-take.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/images/blogs/december-sat-vs-act-which-one-to-take.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/courses/sat-prep",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/growwise-blogs/when-to-take-sat-junior-year",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/growwise-blogs/is-act-science-optional",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/growwise-blogs/how-to-start-act-prep",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/growwise-blogs/is-uc-bringing-back-the-sat-tri-valley",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/growwise-blogs/sat-study-plan-pdf",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/downloads/blogs-dec/when-to-take-sat-junior-year.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/images/blogs/december-when-to-take-sat-junior-year.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/growwise-blogs/sat-vs-act-which-one-to-take",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/resources/when-to-start-sat-prep",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/downloads/blogs-dec/sat-study-plan-pdf.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/images/blogs/december-sat-study-plan-pdf.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/growwise-blogs/sat-reading-writing-practice",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/downloads/blogs-dec/sat-reading-writing-practice.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/downloads/blogs-dec/sat-reading-writing-practice-answer-key.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/images/blogs/december-sat-reading-writing-practice.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/downloads/blogs-dec/can-you-use-desmos-on-sat.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/downloads/blogs-dec/can-you-use-desmos-on-sat-answer-key.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/images/blogs/december-can-you-use-desmos-on-sat.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/downloads/blogs-dec/is-act-science-optional.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/images/blogs/december-is-act-science-optional.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/downloads/blogs-dec/how-to-start-act-prep.pdf",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "path": "/images/blogs/december-how-to-start-act-prep.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "/random-test-url",
+      "status": 404
+    },
+    {
+      "path": "/abc123",
+      "status": 404
+    },
+    {
+      "path": "/academic/not-real-page",
+      "status": 404
+    },
+    {
+      "path": "/growwise-blogs/not-a-real-december-post",
+      "status": 404
+    }
+  ],
+  "failures": []
+}

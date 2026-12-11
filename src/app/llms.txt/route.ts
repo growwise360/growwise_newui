@@ -1,5 +1,7 @@
 /** Plain-text crawl hints for LLMs — fixed host URLs per product spec. */
 
+import decemberBlogs from '@/data/december-blog-manifest.json'
+
 const BODY = `# GrowWise School
 
 > Grades 3–12 tutoring and STEAM enrichment in Dublin, CA. Math, English, coding, AI, robotics, SAT prep, and summer camps for Grades 3–12 in the Tri-Valley.
@@ -99,6 +101,11 @@ const BODY = `# GrowWise School
 - [Online vs In-Person Tutoring](https://growwiseschool.org/growwise-blogs/online-vs-in-person-tutoring)
 - [Questions to Ask a Tutor Before Hiring](https://growwiseschool.org/growwise-blogs/questions-to-ask-a-tutor-before-hiring)
 - [Math Olympiad by Grade](https://growwiseschool.org/growwise-blogs/math-olympiad-by-grade)
+
+## High-school English, mathematics, and test preparation guides
+${decemberBlogs.map((post) => `- [${post.headline}](https://growwiseschool.org/growwise-blogs/${post.slug}) — ${post.dek}`).join('\n')}
+
+These guides include original examples and directly accessible printable resources. Practice checks are unofficial and do not establish diagnoses, school placement, or predicted scores. ACT articles provide educational guidance and official ACT links; GrowWise currently offers SAT/PSAT preparation, not ACT-specific courses.
 
 ## Info
 - [Grades 3–12 Tutoring in Dublin, CA](https://growwiseschool.org/dublin-ca)

@@ -1,0 +1,1250 @@
+
+> newgrowwise@0.1.0 test:ci
+> jest --ci --coverage --watchAll=false --runInBand
+
+Browserslist: browsers data (caniuse-lite) is 10 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+--------------------------------------------------------------------------------------------------------------|---------|----------|---------|---------|---------------------------------------------------------------
+File                                                                                                          | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+--------------------------------------------------------------------------------------------------------------|---------|----------|---------|---------|---------------------------------------------------------------
+All files                                                                                                     |   14.78 |    12.85 |   12.88 |   14.62 |
+ src                                                                                                          |   11.18 |     3.52 |      16 |   12.68 |
+  middleware.ts                                                                                               |       0 |        0 |       0 |       0 | 1-266
+  test-utils.tsx                                                                                              |   47.22 |      100 |   28.57 |   56.66 | 103,107-113,117-123
+ src/app                                                                                                      |      40 |      100 |      50 |   42.85 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 2-25
+  robots.ts                                                                                                   |     100 |      100 |     100 |     100 |
+ src/app/[...catchAll]                                                                                        |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-7
+ src/app/[locale]                                                                                             |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-84
+  not-found.tsx                                                                                               |       0 |      100 |       0 |       0 | 3-8
+ src/app/[locale]/(home)                                                                                      |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 3-24
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-12
+ src/app/[locale]/[...catchAll]                                                                               |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-7
+ src/app/[locale]/about                                                                                       |       0 |        0 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 1-25
+ src/app/[locale]/academic                                                                                    |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-26
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 3-915
+ src/app/[locale]/academic/english                                                                            |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-26
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-8
+ src/app/[locale]/academic/english/elementary                                                                 |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-41
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-6
+ src/app/[locale]/academic/math                                                                               |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-11
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-12
+ src/app/[locale]/academic/math/elementary                                                                    |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-50
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-6
+ src/app/[locale]/academic/math/high-school                                                                   |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-47
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-6
+ src/app/[locale]/academic/math/middle-school                                                                 |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-50
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-6
+ src/app/[locale]/academic/science/[slug]                                                                     |       0 |        0 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 2-66
+ src/app/[locale]/book-assessment                                                                             |       0 |        0 |       0 |       0 |
+  BookAssessmentPageClient.tsx                                                                                |       0 |        0 |       0 |       0 | 3-1306
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-77
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-40
+ src/app/[locale]/book-assessment/thank-you                                                                   |       0 |      100 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 3-22
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-11
+ src/app/[locale]/bulletin                                                                                    |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-32
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/camps                                                                                       |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 2-90
+ src/app/[locale]/camps/[slug]                                                                                |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 1-13
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 2-34
+ src/app/[locale]/camps/academic-summer-programs-dublin-ca                                                    |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-57
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-5
+ src/app/[locale]/camps/academic-summer-sprint-dublin-ca                                                      |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-44
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-11
+ src/app/[locale]/camps/high-school-summer-intensive-dublin-ca                                                |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-56
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/camps/summer                                                                                |       0 |        0 |       0 |       0 |
+  SummerCampGuideLeadDialog.tsx                                                                               |       0 |        0 |       0 |       0 | 3-164
+  SummerCampPageFaq.tsx                                                                                       |       0 |        0 |       0 |       0 | 3-61
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 6-99
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 3-1046
+ src/app/[locale]/camps/summer-algebra-dublin-ca                                                              |       0 |      100 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 4-15
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-8
+ src/app/[locale]/camps/summer-geometry-precalculus-dublin-ca                                                 |       0 |      100 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 4-15
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-8
+ src/app/[locale]/camps/summer-im-get-ready-dublin-ca                                                         |       0 |      100 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 4-15
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-8
+ src/app/[locale]/camps/summer-im1-get-ready-dublin-ca                                                        |       0 |      100 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 4-15
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-9
+ src/app/[locale]/camps/summer-im2-get-ready-dublin-ca                                                        |       0 |      100 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 4-15
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-9
+ src/app/[locale]/camps/summer-math-foundations-dublin-ca                                                     |       0 |      100 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 4-15
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-8
+ src/app/[locale]/camps/summer-reading-writing-dublin-ca                                                      |       0 |      100 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 4-15
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-8
+ src/app/[locale]/camps/summer/guide-success                                                                  |       0 |      100 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 3-20
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-13
+ src/app/[locale]/camps/summer/lottery-success                                                                |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 3-27
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 3-80
+ src/app/[locale]/camps/summer/summercamp-success                                                             |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 3-27
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 3-80
+ src/app/[locale]/camps/winter                                                                                |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-39
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-3
+ src/app/[locale]/camps/winter/calendar                                                                       |       0 |        0 |       0 |       0 |
+  WinterCampCalendarClient.tsx                                                                                |       0 |        0 |       0 |       0 | 3-387
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-26
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-3
+ src/app/[locale]/cart                                                                                        |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 2-30
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 3-286
+ src/app/[locale]/checkout                                                                                    |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 3-20
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 3-209
+ src/app/[locale]/checkout/success                                                                            |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 3-20
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 3-290
+ src/app/[locale]/coding                                                                                      |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-48
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 2-17
+ src/app/[locale]/coding/app-development                                                                      |       0 |        0 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 2-57
+ src/app/[locale]/coding/ml-ai                                                                                |       0 |        0 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 2-54
+ src/app/[locale]/coding/python                                                                               |       0 |        0 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 2-20
+ src/app/[locale]/contact                                                                                     |       0 |        0 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 1-24
+ src/app/[locale]/contact/thank-you                                                                           |       0 |      100 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 3-22
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-6
+ src/app/[locale]/courses/english                                                                             |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-27
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-8
+ src/app/[locale]/courses/high-school-math                                                                    |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-51
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-8
+ src/app/[locale]/courses/integrated-math-1-dublin-ca                                                         |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-64
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/courses/math                                                                                |       0 |      100 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 1-2
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-8
+ src/app/[locale]/courses/math/elementary                                                                     |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-8
+ src/app/[locale]/courses/math/high-school                                                                    |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-8
+ src/app/[locale]/courses/math/middle-school                                                                  |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-8
+ src/app/[locale]/courses/sat-prep                                                                            |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-26
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-6
+ src/app/[locale]/dashboard                                                                                   |       0 |        0 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 1-166
+ src/app/[locale]/detective                                                                                   |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-13
+ src/app/[locale]/dublin-ca                                                                                   |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-31
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/enroll                                                                                      |       0 |        0 |       0 |       0 |
+  EnrollPageClient.tsx                                                                                        |       0 |        0 |       0 |       0 | 3-357
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-40
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-6
+ src/app/[locale]/enroll-academic                                                                             |       0 |        0 |       0 |       0 |
+  EnrollAcademicPageClient.tsx                                                                                |       0 |        0 |       0 |       0 | 3-368
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-15
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/enroll-academic/thank-you                                                                   |       0 |      100 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 3-22
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-10
+ src/app/[locale]/enroll/thank-you                                                                            |       0 |      100 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 3-22
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-6
+ src/app/[locale]/from-nextdoor                                                                               |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-32
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/future-skills                                                                               |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 3-43
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-7
+ src/app/[locale]/future-skills/[slug]                                                                        |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 1-43
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 2-43
+ src/app/[locale]/game-dev                                                                                    |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-48
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 2-18
+ src/app/[locale]/growwise-blogs                                                                              |       0 |        0 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 2-496
+ src/app/[locale]/growwise-blogs/[slug]                                                                       |       0 |        0 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 2-111
+ src/app/[locale]/growwise-blogs/can-chatgpt-replace-a-tutor-ai-homework-help                                 |       0 |        0 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 2-282
+ src/app/[locale]/growwise-blogs/child-reads-but-doesnt-understand-passage                                    |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 2-121
+ src/app/[locale]/growwise-blogs/common-core-math-strategies-parents                                          |       0 |        0 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 2-218
+ src/app/[locale]/growwise-blogs/does-my-child-need-reading-help-checklist                                    |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 2-162
+ src/app/[locale]/growwise-blogs/education-cannot-be-outsourced                                               |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 2-132
+ src/app/[locale]/growwise-blogs/embrace-the-future-of-technology-advance-your-coding-expertise-with-growwise |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-43
+ src/app/[locale]/growwise-blogs/first-30-days-of-school-matter                                               |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 2-132
+ src/app/[locale]/growwise-blogs/harnessing-the-power-of-code-a-skill-for-the-modern-era                      |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-43
+ src/app/[locale]/growwise-blogs/high-school-math-finals-prep-dublin-tri-valley                               |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 2-109
+ src/app/[locale]/growwise-blogs/how-coding-skills-empower-you-to-shape-tomorrows-ai-innovations              |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-43
+ src/app/[locale]/growwise-blogs/how-programming-skills-on-a-resume-will-open-more-career-opportunities       |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-39
+ src/app/[locale]/growwise-blogs/how-to-choose-the-right-summer-camp-for-your-child-a-parents-guide           |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-47
+ src/app/[locale]/growwise-blogs/how-to-go-from-roblox-player-to-game-developer-and-earn-real-robux           |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-43
+ src/app/[locale]/growwise-blogs/how-to-identify-learning-gaps-in-your-childs-education-at-home-parent-guide  |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-44
+ src/app/[locale]/growwise-blogs/how-to-read-line-by-line-cite-evidence                                       |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/growwise-blogs/how-to-tell-if-tutoring-is-working                                           |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 2-59
+ src/app/[locale]/growwise-blogs/improve-child-focus-feel-valued                                              |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-44
+ src/app/[locale]/growwise-blogs/integrated-math-1-vs-algebra-1-difference                                    |       0 |        0 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 2-111
+ src/app/[locale]/growwise-blogs/learning-triangle-teacher-student-parent                                     |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 2-133
+ src/app/[locale]/growwise-blogs/mentor-vs-teacher-critical-thinking                                          |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 2-133
+ src/app/[locale]/growwise-blogs/stop-measuring-learning-by-grades-roots-not-fruit                            |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 2-133
+ src/app/[locale]/growwise-blogs/stop-waiting-for-a-problem-proactive-academic-support                        |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 2-134
+ src/app/[locale]/growwise-blogs/technical-schools-in-2025-a-smart-investment-for-your-career                 |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-43
+ src/app/[locale]/growwise-blogs/tell-tale-heart-reading-comprehension-cite-evidence                          |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-255
+ src/app/[locale]/growwise-blogs/the-advantage-in-choosing-the-right-coding-class-for-your-child              |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-43
+ src/app/[locale]/growwise-blogs/the-importance-of-coding-for-kids-building-future-ready-skills               |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-43
+ src/app/[locale]/growwise-blogs/thinking-gap-your-kids-arent-distracted                                      |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 2-416
+ src/app/[locale]/growwise-blogs/tutoring-vs-teaching-what-parents-should-pay-for                             |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 2-42
+ src/app/[locale]/growwise-blogs/unlock-your-future-the-best-programming-languages-for-career-advancement     |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-43
+ src/app/[locale]/growwise-blogs/unlocking-confidence-independence-and-fun-through-summer-camp                |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-43
+ src/app/[locale]/growwise-blogs/us-kids-falling-behind-math-english-parent-assessments                       |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-44
+ src/app/[locale]/growwise-blogs/why-is-my-child-struggling-with-fractions                                    |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 2-121
+ src/app/[locale]/growwise-blogs/why-learning-java-coding-is-impressive-on-your-linkedin-profile              |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-43
+ src/app/[locale]/growwise-blogs/why-learning-python-is-your-fast-track-to-in-demand-job-offers               |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-43
+ src/app/[locale]/growwise-blogs/your-child-got-a-b-plus-doesnt-mean-they-understand-the-math                 |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 2-390
+ src/app/[locale]/login                                                                                       |       0 |        0 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 1-19
+ src/app/[locale]/math-finals-practice-session                                                                |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-29
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 1-31
+ src/app/[locale]/math-finals-practice-session/thank-you                                                      |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-32
+ src/app/[locale]/middle-school-tutoring-dublin-ca                                                            |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-62
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-8
+ src/app/[locale]/online-tutoring                                                                             |       0 |        0 |       0 |       0 |
+  OnlineCourseSelector.tsx                                                                                    |       0 |        0 |       0 |       0 | 3-63
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 2-54
+ src/app/[locale]/pricing                                                                                     |       0 |        0 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 2-96
+ src/app/[locale]/privacy-policy                                                                              |       0 |        0 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 2-21
+ src/app/[locale]/programs                                                                                    |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-20
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-85
+ src/app/[locale]/readinesschecklist                                                                          |       0 |      100 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 5-22
+  page.tsx                                                                                                    |       0 |      100 |     100 |       0 | 1
+ src/app/[locale]/referral                                                                                    |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 2-39
+ src/app/[locale]/resources                                                                                   |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-30
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/affordable-summer-academic-programs-dublin-ca                                     |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 5-34
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/back-to-school-math-assessment-dublin-ca                                          |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 6-30
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/back-to-school-night-parent-questions                                             |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 5-34
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/best-tutoring-dublin-ca                                                           |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-31
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/california-math-standards-by-grade                                                |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 6-30
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/careless-math-mistakes                                                            |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 6-35
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/child-struggles-with-writing-dublin-ca                                            |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 6-30
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/downloads                                                                         |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 3-25
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/english-tutor-vs-reading-tutor-vs-writing-class                                   |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 6-30
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/homework-independence                                                             |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-31
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/how-to-choose-coding-school-for-kids                                              |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 5-34
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/how-to-choose-summer-camp                                                         |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-31
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/im1-summer-prep-dublin-ca                                                         |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-31
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/khan-academy-summer-doesnt-work                                                   |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 5-34
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/kumon-alternative-dublin-ca                                                       |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 5-34
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/math-summer-program-dublin-ca-math-sprint-breakdown                               |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 6-25
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/math-tutoring-options-dublin-ca                                                   |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 6-30
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/mathnasium-alternative-dublin-pleasanton                                          |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 5-34
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/middle-school-math-readiness-checklist                                            |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 6-30
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/python-vs-scratch                                                                 |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-31
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/readiness-checklist                                                               |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-63
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-164
+ src/app/[locale]/resources/reading-fluency-vs-comprehension                                                  |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 5-34
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/reading-program-grades-1-2-dublin-ca                                              |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 6-30
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/rsm-alternative-dublin-ca                                                         |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 5-34
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/small-group-tutoring-vs-1-on-1                                                    |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 6-30
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/student-articles                                                                  |       0 |      100 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 3-25
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-57
+ src/app/[locale]/resources/student-articles/books-beyond-personality                                         |       0 |      100 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 3-25
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-36
+ src/app/[locale]/resources/student-articles/how-recycling-helps-the-environment                              |       0 |      100 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 3-25
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-50
+ src/app/[locale]/resources/student-corner                                                                    |       0 |      100 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 3-24
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-87
+ src/app/[locale]/resources/student-corner/submit                                                             |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 2-44
+ src/app/[locale]/resources/student-creative-writing                                                          |       0 |      100 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 3-25
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/student-projects                                                                  |      50 |       75 |   71.42 |      50 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 3-25
+  page.tsx                                                                                                    |     100 |       75 |     100 |     100 | 75,105
+ src/app/[locale]/resources/summer-academic-program-checklist                                                 |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 5-34
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/summer-slide-dublin-ca                                                            |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-31
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/summer-slide-prevention                                                           |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-31
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/summer-writing-program-dublin-ca                                                  |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 5-34
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/tutoring-dublin-ca                                                                |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-31
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/what-is-vibe-coding                                                               |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-31
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/when-to-start-sat-prep                                                            |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-31
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/resources/why-grades-hide-learning-gaps                                                     |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 6-35
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/results                                                                                     |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-13
+ src/app/[locale]/self-check                                                                                  |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 1-58
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 1-607
+ src/app/[locale]/self-check/done                                                                             |       0 |      100 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 3-20
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-8
+ src/app/[locale]/steam                                                                                       |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-18
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 3-833
+ src/app/[locale]/steam/game-development                                                                      |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-50
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 3-979
+ src/app/[locale]/steam/ml-ai-coding                                                                          |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-50
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 3-843
+ src/app/[locale]/student-login                                                                               |       0 |      100 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 2-30
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/terms-conditions                                                                            |       0 |        0 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 2-21
+ src/app/[locale]/testimonials-test                                                                           |       0 |      100 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 3-20
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 3-6
+ src/app/[locale]/why-growwise                                                                                |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 6-35
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/[locale]/workshop-calendar                                                                           |       0 |        0 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |        0 |       0 |       0 | 2-102
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-4
+ src/app/api/_debug/backend-url                                                                               |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-12
+ src/app/api/admin/visitor-event-summary                                                                      |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-80
+ src/app/api/assessment                                                                                       |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-557
+ src/app/api/auth/login                                                                                       |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-91
+ src/app/api/auth/logout                                                                                      |       0 |      100 |       0 |       0 |
+  route.ts                                                                                                    |       0 |      100 |       0 |       0 | 1-7
+ src/app/api/auth/logout-redirect                                                                             |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-7
+ src/app/api/bulletin/subscribe                                                                               |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-120
+ src/app/api/capi                                                                                             |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-78
+ src/app/api/chat                                                                                             |   82.85 |    84.21 |   66.66 |   82.85 |
+  route.ts                                                                                                    |   82.85 |    84.21 |   66.66 |   82.85 | 36,50,87-101
+ src/app/api/chat/email-lead                                                                                  |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-236
+ src/app/api/contact                                                                                          |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-324
+ src/app/api/debug/backend-url                                                                                |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-12
+ src/app/api/email/track/open                                                                                 |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-19
+ src/app/api/english-courses                                                                                  |       0 |      100 |       0 |       0 |
+  route.ts                                                                                                    |       0 |      100 |       0 |       0 | 1-14
+ src/app/api/enroll                                                                                           |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-521
+ src/app/api/enroll/preview                                                                                   |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-111
+ src/app/api/health                                                                                           |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-21
+ src/app/api/hubspot-submit                                                                                   |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-60
+ src/app/api/knowledge-base                                                                                   |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-210
+ src/app/api/leads/meta                                                                                       |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-275
+ src/app/api/math-courses                                                                                     |       0 |      100 |       0 |       0 |
+  route.ts                                                                                                    |       0 |      100 |       0 |       0 | 1-14
+ src/app/api/math-finals-practice                                                                             |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-463
+ src/app/api/mock                                                                                             |     100 |      100 |     100 |     100 |
+  parseMockApiPath.ts                                                                                         |     100 |      100 |     100 |     100 |
+ src/app/api/mock/[...path]                                                                                   |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-28
+ src/app/api/payment/create-checkout-session                                                                  |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-126
+ src/app/api/payment/send-receipt-email                                                                       |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-36
+ src/app/api/payment/session/[sessionId]                                                                      |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-66
+ src/app/api/pricing-config                                                                                   |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-91
+ src/app/api/program-recommendation                                                                           |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-123
+ src/app/api/readiness-report                                                                                 |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-932
+ src/app/api/readiness-report-activity                                                                        |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-121
+ src/app/api/referrals                                                                                        |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-224
+ src/app/api/referrals/enrollment                                                                             |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-49
+ src/app/api/results                                                                                          |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-126
+ src/app/api/save-prediction                                                                                  |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-70
+ src/app/api/self-check                                                                                       |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-335
+ src/app/api/student-article-ratings/[slug]                                                                   |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-119
+ src/app/api/student-submissions                                                                              |   48.14 |    45.33 |      50 |   49.52 |
+  route.ts                                                                                                    |   48.14 |    45.33 |      50 |   49.52 | 33-54,59,67,74,78,93,99,111,114,117,123,128,132,141-272
+ src/app/api/summer-camp-lottery                                                                              |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-385
+ src/app/api/summer-camp-summercamp                                                                           |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-402
+ src/app/api/summer-math-enroll                                                                               |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-169
+ src/app/api/testimonials                                                                                     |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-93
+ src/app/api/testimonials/refresh                                                                             |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-30
+ src/app/api/testimonials/stats                                                                               |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-29
+ src/app/api/visitor-events                                                                                   |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-60
+ src/app/api/webhooks/brevo                                                                                   |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-75
+ src/app/api/webinar-workshop                                                                                 |       0 |        0 |       0 |       0 |
+  route.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-206
+ src/app/camp                                                                                                 |       0 |      100 |       0 |       0 |
+  layout.tsx                                                                                                  |       0 |      100 |       0 |       0 | 2-23
+ src/app/coding                                                                                               |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 2-12
+ src/app/coding/app-development                                                                               |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 2-12
+ src/app/coding/ml-ai                                                                                         |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-6
+ src/app/coding/python                                                                                        |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 2-13
+ src/app/enroll                                                                                               |       0 |        0 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 3-127
+ src/app/enroll/confirmation                                                                                  |       0 |        0 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |        0 |       0 |       0 | 3-203
+ src/app/enroll/steps                                                                                         |       0 |        0 |       0 |       0 |
+  ChildStep.tsx                                                                                               |       0 |        0 |       0 |       0 | 3-268
+  PaymentStep.tsx                                                                                             |       0 |        0 |       0 |       0 | 3-255
+  ReviewStep.tsx                                                                                              |       0 |        0 |       0 |       0 | 3-230
+ src/app/future-skills                                                                                        |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-6
+ src/app/future-skills/[slug]                                                                                 |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 1-11
+ src/app/game-dev                                                                                             |       0 |      100 |       0 |       0 |
+  page.tsx                                                                                                    |       0 |      100 |       0 |       0 | 2-12
+ src/app/llms.txt                                                                                             |       0 |      100 |       0 |       0 |
+  route.ts                                                                                                    |       0 |      100 |       0 |       0 | 3-131
+ src/app/og-image.jpg                                                                                         |       0 |      100 |       0 |       0 |
+  route.ts                                                                                                    |       0 |      100 |       0 |       0 | 1-16
+ src/app/sitemap-blogs.xml                                                                                    |       0 |      100 |       0 |       0 |
+  route.ts                                                                                                    |       0 |      100 |       0 |       0 | 1-17
+ src/app/sitemap-index.xml                                                                                    |       0 |      100 |       0 |       0 |
+  route.ts                                                                                                    |       0 |      100 |       0 |       0 | 1-17
+ src/app/sitemap-pages.xml                                                                                    |       0 |      100 |       0 |       0 |
+  route.ts                                                                                                    |       0 |      100 |       0 |       0 | 1-17
+ src/components                                                                                               |    3.72 |     2.37 |    1.85 |    3.91 |
+  AcademicPage.tsx                                                                                            |       0 |        0 |       0 |       0 | 2-473
+  AwardBadge.tsx                                                                                              |       0 |      100 |       0 |       0 | 1-51
+  ComplianceDisclaimer.tsx                                                                                    |       0 |      100 |       0 |       0 | 2
+  CountryCodeSelector.tsx                                                                                     |       0 |        0 |       0 |       0 | 3-474
+  CourseCard.tsx                                                                                              |       0 |        0 |       0 |       0 | 3-198
+  CourseCustomizationModal.tsx                                                                                |       0 |        0 |       0 |       0 | 1-344
+  DynamicWrapper.tsx                                                                                          |       0 |        0 |       0 |       0 | 3-19
+  ElementaryEnglishPage.tsx                                                                                   |       0 |        0 |       0 |       0 | 3-372
+  ElementaryMathPage.tsx                                                                                      |       0 |        0 |       0 |       0 | 3-679
+  ErrorBanner.tsx                                                                                             |       0 |        0 |       0 |       0 | 3-14
+  FreeAssessmentModal.tsx                                                                                     |       0 |        0 |       0 |       0 | 3-566
+  HighSchoolMathPage.tsx                                                                                      |       0 |        0 |       0 |       0 | 1-1309
+  HydrationBoundary.tsx                                                                                       |       0 |        0 |       0 |       0 | 3-22
+  LiveCounterStrip.tsx                                                                                        |       0 |        0 |       0 |       0 | 3-60
+  LocaleSwitcher.tsx                                                                                          |       0 |        0 |       0 |       0 | 3-81
+  LoginForm.tsx                                                                                               |       0 |        0 |       0 |       0 | 3-112
+  LoginFormClient.tsx                                                                                         |       0 |      100 |       0 |       0 | 3-8
+  LogoutButton.tsx                                                                                            |       0 |        0 |       0 |       0 | 3-14
+  MathSymbolsBackground.tsx                                                                                   |       0 |        0 |       0 |       0 | 3-33
+  MiddleSchoolMathPage.tsx                                                                                    |       0 |        0 |       0 |       0 | 3-604
+  MiddleSchoolTutoringPage.tsx                                                                                |       0 |        0 |       0 |       0 | 3-232
+  PatternCard.tsx                                                                                             |       0 |        0 |       0 |       0 | 1-38
+  ProgramRecommendationButton.tsx                                                                             |       0 |        0 |       0 |       0 | 3-32
+  ProgramRecommendationModal.tsx                                                                              |       0 |        0 |       0 |       0 | 3-258
+  ReadinessChecklistClient.tsx                                                                                |       0 |        0 |       0 |       0 | 3-549
+  SATPage.tsx                                                                                                 |       0 |        0 |       0 |       0 | 1-648
+  SelfCheckForm.tsx                                                                                           |       0 |        0 |       0 |       0 | 3-445
+  SelfCheckFormClient.tsx                                                                                     |       0 |      100 |       0 |       0 | 3-10
+  SmokeCursor.tsx                                                                                             |   72.22 |    62.06 |      50 |   78.12 | 28,66-73,81,101-102,106-107,115-116,128
+  TestimonialsDebug.tsx                                                                                       |       0 |        0 |       0 |       0 | 3-115
+  WorkshopCTA.tsx                                                                                             |       0 |        0 |       0 |       0 | 1-47
+ src/components/analytics                                                                                     |   24.45 |    27.39 |   16.07 |   25.96 |
+  AnalyticsAfterConsent.tsx                                                                                   |       0 |        0 |       0 |       0 | 3-83
+  ConsentAndAnalytics.tsx                                                                                     |       0 |      100 |       0 |       0 | 3-10
+  CookieConsentBanner.tsx                                                                                     |       0 |        0 |       0 |       0 | 3-72
+  GTM.tsx                                                                                                     |       0 |        0 |       0 |       0 | 3-32
+  GoogleCustomerReviewsOptIn.tsx                                                                              |       0 |        0 |       0 |       0 | 3-152
+  HubSpotSpaTracker.tsx                                                                                       |       0 |        0 |       0 |       0 | 3-74
+  MetaPixel.tsx                                                                                               |       0 |        0 |       0 |       0 | 3-27
+  MicrosoftClarity.tsx                                                                                        |   97.36 |     90.9 |     100 |     100 | 40,57
+  NextdoorPixel.tsx                                                                                           |       0 |        0 |       0 |       0 | 3-69
+  PageTrackingWrapper.tsx                                                                                     |   69.49 |    63.23 |      80 |   72.54 | 89-109
+ src/components/blogs                                                                                         |   19.88 |     27.1 |   13.95 |   21.29 |
+  BlogEngagementTracker.tsx                                                                                   |     100 |    72.72 |     100 |     100 | 18,29-32
+  BlogFaqAccordion.tsx                                                                                        |       0 |        0 |       0 |       0 | 8-43
+  BlogImage.tsx                                                                                               |       0 |        0 |       0 |       0 | 3-40
+  BlogPostConversionSection.tsx                                                                               |     100 |    81.25 |     100 |     100 | 50,93-99
+  DecemberLearningGuides.tsx                                                                                  |       0 |      100 |       0 |       0 | 1-22
+  EditorialBlogPage.tsx                                                                                       |       0 |        0 |       0 |       0 | 1-115
+  LegacyBlogAeoBlock.tsx                                                                                      |       0 |      100 |       0 |       0 | 1-368
+  MarkdownBlogBody.tsx                                                                                        |    1.44 |        0 |       0 |    1.92 | 4-28,37-87
+  ParentPainGuidePage.tsx                                                                                     |       0 |        0 |       0 |       0 | 1-121
+  SelfCheckGapFaqBlock.tsx                                                                                    |       0 |        0 |       0 |       0 | 1-112
+ src/components/camps                                                                                         |   10.82 |     6.09 |   10.58 |   11.34 |
+  AcademicEnrollmentPanel.tsx                                                                                 |       0 |        0 |       0 |       0 | 3-96
+  AcademicEnrollmentPanelScroll.tsx                                                                           |       0 |        0 |       0 |       0 | 3-50
+  AcademicGetReadySlotsPanel.tsx                                                                              |       0 |        0 |       0 |       0 | 3-181
+  AcademicHowItWorksSection.tsx                                                                               |       0 |        0 |       0 |       0 | 1-104
+  AcademicInternalLinksSection.tsx                                                                            |       0 |      100 |       0 |       0 | 1-19
+  AcademicMobileProgramSwitcher.tsx                                                                           |       0 |        0 |       0 |       0 | 3-56
+  AcademicPricingSlotRowLayout.tsx                                                                            |       0 |        0 |       0 |       0 | 2-84
+  AcademicPricingSummary.tsx                                                                                  |       0 |        0 |       0 |       0 | 1-102
+  AcademicProblemSection.tsx                                                                                  |       0 |      100 |       0 |       0 | 3-47
+  AcademicProgramList.tsx                                                                                     |       0 |        0 |       0 |       0 | 3-333
+  AcademicProgramsHero.tsx                                                                                    |   77.77 |      100 |       0 |      75 | 14-55
+  AcademicSeoLandingLayout.tsx                                                                                |       0 |        0 |       0 |       0 | 2-88
+  AcademicSeoLandingPage.tsx                                                                                  |      98 |    80.76 |     100 |     100 | 188,291,333,373
+  AcademicSeoParentGuidesBlock.tsx                                                                            |   83.33 |       50 |     100 |   83.33 | 19
+  AcademicSprintCard.tsx                                                                                      |       0 |        0 |       0 |       0 | 1-124
+  AcademicSprintCohort2Upsell.tsx                                                                             |       0 |        0 |       0 |       0 | 3-80
+  AcademicSprintOverviewCard.tsx                                                                              |       0 |      100 |       0 |       0 | 1-10
+  AcademicSprintSlotsPanel.tsx                                                                                |       0 |        0 |       0 |       0 | 3-221
+  AcademicSummerInquiryModal.tsx                                                                              |       0 |        0 |       0 |       0 | 3-343
+  AcademicSummerProgramsPage.tsx                                                                              |       0 |        0 |       0 |       0 | 3-424
+  AcademicSummerProgramsTeaserBand.tsx                                                                        |    90.9 |       48 |      50 |    90.9 | 64
+  CampHero.tsx                                                                                                |       0 |        0 |       0 |       0 | 2-26
+  CampInquiryForm.tsx                                                                                         |       0 |        0 |       0 |       0 | 3-289
+  CampLandingTemplate.tsx                                                                                     |       0 |      100 |       0 |       0 | 3-16
+  EnrollmentPanelLayout.tsx                                                                                   |       0 |        0 |       0 |       0 | 2-149
+  FAQSection.tsx                                                                                              |       0 |      100 |       0 |       0 | 4-37
+  FeaturedCampGuidesSection.tsx                                                                               |       0 |      100 |       0 |       0 | 1-29
+  HighSchoolSummerIntensivePage.tsx                                                                           |   52.47 |    28.12 |   42.42 |   55.91 | 640-651,655-658,662-666,670-705,750,794,892-944,962,1004-1096
+  HighSchoolSummerIntensiveTeaserBand.tsx                                                                     |       0 |      100 |       0 |       0 | 1-37
+  ImGetReadySeoLandingPage.tsx                                                                                |       0 |        0 |       0 |       0 | 3-210
+  ImTrackGetReadySeoLandingPage.tsx                                                                           |       0 |        0 |       0 |       0 | 3-182
+  LocationSection.tsx                                                                                         |       0 |      100 |       0 |       0 | 2-76
+  ProgramCardsSection.tsx                                                                                     |       0 |        0 |       0 |       0 | 3-33
+  ScheduleSection.tsx                                                                                         |       0 |        0 |       0 |       0 | 3-42
+  SectionContainer.tsx                                                                                        |     100 |      100 |     100 |     100 |
+  ServiceAreaStrip.tsx                                                                                        |       0 |      100 |       0 |       0 | 3-17
+  StickyCTA.tsx                                                                                               |       0 |      100 |       0 |       0 | 9
+  SummerCampParentsKnowStrip.tsx                                                                              |       0 |        0 |       0 |       0 | 1-20
+  SummerCampProgramList.tsx                                                                                   |       0 |        0 |       0 |       0 | 3-268
+  SummerCampTrustBlock.tsx                                                                                    |       0 |        0 |       0 |       0 | 1-73
+  SummerCampUI.tsx                                                                                            |       0 |        0 |       0 |       0 | 3-835
+  SummerMobileProgramSwitcher.tsx                                                                             |       0 |        0 |       0 |       0 | 3-40
+  TrustBar.tsx                                                                                                |       0 |      100 |       0 |       0 | 2-20
+  page-theme.ts                                                                                               |       0 |        0 |       0 |       0 | 11-30
+ src/components/camps/im-get-ready                                                                            |     2.7 |    14.28 |    4.54 |    2.98 |
+  ImGetReadyComparisonTable.tsx                                                                               |       0 |      100 |       0 |       0 | 7-22
+  ImGetReadyDetailSection.tsx                                                                                 |       0 |        0 |       0 |       0 | 3-179
+  ImGetReadyIm1DetailSection.tsx                                                                              |       0 |      100 |       0 |       0 | 1-9
+  ImGetReadyIm2DetailSection.tsx                                                                              |       0 |      100 |       0 |       0 | 1-9
+  ImGetReadyLandingNav.tsx                                                                                    |       0 |        0 |       0 |       0 | 3-59
+  ImGetReadySectionContainer.tsx                                                                              |       0 |      100 |       0 |       0 | 3-10
+  ImGetReadyThankYouBenefitBanner.tsx                                                                         |     100 |       75 |     100 |     100 | 39
+  ImGetReadyTimelineSection.tsx                                                                               |       0 |        0 |       0 |       0 | 1-46
+  im-get-ready-layout.ts                                                                                      |       0 |      100 |     100 |       0 | 2-16
+ src/components/chatbot                                                                                       |       0 |        0 |       0 |       0 |
+  Chatbot.tsx                                                                                                 |       0 |        0 |       0 |       0 | 2-558
+  ChatbotAiSparkIcon.tsx                                                                                      |       0 |      100 |       0 |       0 | 2
+  ChatbotDemo.tsx                                                                                             |       0 |      100 |       0 |       0 | 2-69
+  ChatbotEmailGate.tsx                                                                                        |       0 |        0 |       0 |       0 | 3-69
+  ChatbotErrorBoundary.tsx                                                                                    |       0 |        0 |       0 |       0 | 3-27
+  ChatbotTrigger.tsx                                                                                          |       0 |        0 |       0 |       0 | 3-14
+  ContactForm.tsx                                                                                             |       0 |        0 |       0 |       0 | 3-246
+  GrowyAvatar.tsx                                                                                             |       0 |        0 |       0 |       0 | 1-20
+  HeaderChatbotTrigger.tsx                                                                                    |       0 |        0 |       0 |       0 | 3-15
+  LazyChatbot.tsx                                                                                             |       0 |        0 |       0 |       0 | 3-19
+  StartChatButton.tsx                                                                                         |       0 |        0 |       0 |       0 | 2-28
+  index.ts                                                                                                    |       0 |      100 |     100 |       0 | 1-3
+ src/components/chatbot/forms                                                                                 |       0 |        0 |       0 |       0 |
+  ChatAssessmentForm.tsx                                                                                      |       0 |        0 |       0 |       0 | 3-359
+  ChatAssessmentIntakeAgent.tsx                                                                               |       0 |        0 |       0 |       0 | 3-545
+  ChatCampForm.tsx                                                                                            |       0 |        0 |       0 |       0 | 3-317
+  ChatContactForm.tsx                                                                                         |       0 |        0 |       0 |       0 | 13-64
+  ChatEnrollForm.tsx                                                                                          |       0 |        0 |       0 |       0 | 3-338
+  ChatFormSlot.tsx                                                                                            |       0 |        0 |       0 |       0 | 13-79
+  ChatTrialForm.tsx                                                                                           |       0 |        0 |       0 |       0 | 3-307
+ src/components/coding                                                                                        |       0 |        0 |       0 |       0 |
+  CodingCertPathwayBanner.tsx                                                                                 |       0 |        0 |       0 |       0 | 3-22
+  CodingFutureSkillsCallout.tsx                                                                               |       0 |      100 |       0 |       0 | 3-10
+  CodingHero.tsx                                                                                              |       0 |      100 |     100 |       0 | 1
+  CodingJTBDSection.tsx                                                                                       |       0 |      100 |       0 |       0 | 3-34
+  CodingOverviewHero.tsx                                                                                      |       0 |      100 |       0 |       0 | 3-83
+  CodingPathCards.tsx                                                                                         |       0 |        0 |       0 |       0 | 3-47
+  CodingProgramDetailHero.tsx                                                                                 |       0 |      100 |       0 |       0 | 3-100
+  CodingPrograms.tsx                                                                                          |       0 |        0 |       0 |       0 | 3-76
+  PythonPathwaySection.tsx                                                                                    |       0 |      100 |       0 |       0 | 3-79
+  PythonWhySection.tsx                                                                                        |       0 |      100 |       0 |       0 | 3-34
+ src/components/courses                                                                                       |       0 |        0 |       0 |       0 |
+  EnglishHubPage.tsx                                                                                          |       0 |        0 |       0 |       0 | 1-696
+  IntegratedMath1TutoringPage.tsx                                                                             |       0 |        0 |       0 |       0 | 3-257
+  MathGradeBandStubPage.tsx                                                                                   |       0 |      100 |       0 |       0 | 1-48
+  MathHubPage.tsx                                                                                             |       0 |      100 |       0 |       0 | 1-74
+  MathParentGuidesSection.tsx                                                                                 |       0 |        0 |       0 |       0 | 1-92
+  MathProgramDetailsSection.tsx                                                                               |       0 |        0 |       0 |       0 | 3-56
+  MathTrialSection.tsx                                                                                        |       0 |        0 |       0 |       0 | 3-43
+  MiddleSchoolPlacementDiagram.tsx                                                                            |       0 |      100 |       0 |       0 | 3-46
+ src/components/courses/math-hub                                                                              |       0 |        0 |       0 |       0 |
+  GeoCallout.tsx                                                                                              |       0 |      100 |       0 |       0 | 1-11
+  GradeBandCards.tsx                                                                                          |       0 |        0 |       0 |       0 | 1-64
+  HowItWorksSteps.tsx                                                                                         |       0 |      100 |       0 |       0 | 1-15
+  MathHubCtaBlock.tsx                                                                                         |       0 |      100 |       0 |       0 | 1-14
+  MathHubFaq.tsx                                                                                              |       0 |      100 |       0 |       0 | 1-5
+  MathHubHero.tsx                                                                                             |       0 |      100 |       0 |       0 | 1-70
+  MathHubJtbdSelector.tsx                                                                                     |       0 |        0 |       0 |       0 | 3-35
+  MathHubSection.tsx                                                                                          |       0 |        0 |       0 |       0 | 1-12
+  ProgramOptionCards.tsx                                                                                      |       0 |        0 |       0 |       0 | 1-37
+  TrustMetrics.tsx                                                                                            |       0 |      100 |       0 |       0 | 1-14
+ src/components/enroll                                                                                        |   27.27 |    39.02 |      30 |    25.8 |
+  EnrollPhase3Page.tsx                                                                                        |       0 |        0 |       0 |       0 | 3-127
+  EnrollStepper.tsx                                                                                           |     100 |    94.11 |     100 |     100 | 19
+ src/components/form                                                                                          |       0 |        0 |       0 |       0 |
+  FormPrivacyConsent.tsx                                                                                      |       0 |        0 |       0 |       0 | 3-177
+ src/components/form-thank-you                                                                                |      40 |     62.5 |   28.57 |   41.37 |
+  FormThankYouJsonLd.tsx                                                                                      |       0 |      100 |       0 |       0 | 1-20
+  FormThankYouView.tsx                                                                                        |       0 |        0 |       0 |       0 | 1-50
+  ParentOrientationVideo.tsx                                                                                  |     100 |     90.9 |     100 |     100 | 110
+ src/components/future-skills                                                                                 |       0 |        0 |       0 |       0 |
+  FutureSkillsDetailPage.tsx                                                                                  |       0 |        0 |       0 |       0 | 3-76
+  FutureSkillsHubFaqSection.tsx                                                                               |       0 |      100 |       0 |       0 | 3-14
+  FutureSkillsHubPage.tsx                                                                                     |       0 |        0 |       0 |       0 | 3-257
+ src/components/future-skills/detail                                                                          |       0 |        0 |       0 |       0 |
+  FutureSkillsAdvisorCta.tsx                                                                                  |       0 |        0 |       0 |       0 | 1-14
+  FutureSkillsClosingCta.tsx                                                                                  |       0 |      100 |       0 |       0 | 1-11
+  FutureSkillsCourseFormat.tsx                                                                                |       0 |      100 |       0 |       0 | 7
+  FutureSkillsCredentialSection.tsx                                                                           |       0 |        0 |       0 |       0 | 1-34
+  FutureSkillsDetailHero.tsx                                                                                  |       0 |      100 |       0 |       0 | 3-63
+  FutureSkillsDetailSidebar.tsx                                                                               |       0 |      100 |       0 |       0 | 3-14
+  FutureSkillsDiscoveryLink.tsx                                                                               |       0 |      100 |       0 |       0 | 3-16
+  FutureSkillsFaqSection.tsx                                                                                  |       0 |      100 |       0 |       0 | 3-18
+  FutureSkillsLearningOutcomes.tsx                                                                            |       0 |      100 |       0 |       0 | 1-16
+  FutureSkillsLevelsSection.tsx                                                                               |       0 |      100 |       0 |       0 | 1-56
+  FutureSkillsProgramStory.tsx                                                                                |       0 |      100 |       0 |       0 | 7-15
+  FutureSkillsRelatedPathways.tsx                                                                             |       0 |        0 |       0 |       0 | 3-29
+  FutureSkillsSampleSchedule.tsx                                                                              |       0 |      100 |       0 |       0 | 3-25
+  FutureSkillsStickyCta.tsx                                                                                   |       0 |        0 |       0 |       0 | 3-41
+  FutureSkillsTrustSection.tsx                                                                                |       0 |      100 |       0 |       0 | 1-16
+ src/components/game-dev                                                                                      |       0 |        0 |       0 |       0 |
+  AgeRecommender.tsx                                                                                          |       0 |        0 |       0 |       0 | 3-78
+  GameDevHero.tsx                                                                                             |       0 |      100 |       0 |       0 | 3-13
+  GameDevPrograms.tsx                                                                                         |       0 |        0 |       0 |       0 | 3-61
+  ScratchBridgeBanner.tsx                                                                                     |       0 |      100 |       0 |       0 | 3-13
+ src/components/gw                                                                                            |       0 |        0 |       0 |       0 |
+  CartContext.tsx                                                                                             |       0 |        0 |       0 |       0 | 3-218
+  CourseCustomizationModal.tsx                                                                                |       0 |        0 |       0 |       0 | 1-301
+  ImageWithFallback.tsx                                                                                       |       0 |        0 |       0 |       0 | 1-13
+  OptimizedImage.tsx                                                                                          |       0 |        0 |       0 |       0 | 8-92
+ src/components/layout                                                                                        |       0 |        0 |       0 |       0 |
+  Header.tsx                                                                                                  |       0 |        0 |       0 |       0 | 3-698
+  ParentResourcesBar.tsx                                                                                      |       0 |      100 |       0 |       0 | 1-32
+  SelfCheckCampaignHeader.tsx                                                                                 |       0 |      100 |       0 |       0 | 1-8
+  WhatsAppFloatingButton.tsx                                                                                  |       0 |        0 |       0 |       0 | 3-12
+ src/components/layout/Footer                                                                                 |    11.2 |    12.32 |   13.04 |   11.21 |
+  ContactInfo.tsx                                                                                             |       0 |        0 |       0 |       0 | 1-10
+  Footer.tsx                                                                                                  |       0 |        0 |       0 |       0 | 3-94
+  FooterCopyright.tsx                                                                                         |       0 |        0 |       0 |       0 | 7
+  FooterFindUsOn.tsx                                                                                          |   66.66 |    64.28 |      50 |   66.66 | 17,27-39
+  FooterLogo.tsx                                                                                              |       0 |      100 |       0 |       0 | 8
+  FooterSbaBadge.tsx                                                                                          |       0 |      100 |       0 |       0 | 1-5
+  FooterSection.tsx                                                                                           |       0 |        0 |       0 |       0 | 1-26
+  FooterSocialBar.tsx                                                                                         |       0 |      100 |       0 |       0 | 1-7
+  index.ts                                                                                                    |       0 |      100 |     100 |       0 | 1-9
+  utils.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-27
+ src/components/layout/Header                                                                                 |   14.65 |    11.13 |    7.89 |   15.38 |
+  Dropdown.tsx                                                                                                |       0 |        0 |       0 |       0 | 1-142
+  DropdownItem.tsx                                                                                            |       0 |        0 |       0 |       0 | 1-541
+  Header.tsx                                                                                                  |       0 |        0 |       0 |       0 | 3-84
+  MenuItemRenderer.tsx                                                                                        |       0 |        0 |       0 |       0 | 2-84
+  MobileNavigation.tsx                                                                                        |   37.14 |    16.25 |   19.04 |   39.39 | 28-86,132,139,148-151,177-381
+  NavButton.tsx                                                                                               |       0 |        0 |       0 |       0 | 1-28
+  NavLink.tsx                                                                                                 |       0 |        0 |       0 |       0 | 1-17
+  Navigation.tsx                                                                                              |       0 |      100 |       0 |       0 | 2-57
+  SearchBar.tsx                                                                                               |       0 |        0 |       0 |       0 | 2-330
+  TopBar.tsx                                                                                                  |       0 |      100 |       0 |       0 | 1-19
+  UtilityIcons.tsx                                                                                            |       0 |        0 |       0 |       0 | 1-19
+  constants.ts                                                                                                |      75 |      100 |     100 |     100 |
+  hooks.ts                                                                                                    |    7.24 |       50 |    3.12 |    8.06 | 12-125
+  index.ts                                                                                                    |       0 |      100 |     100 |       0 | 1-10
+  utils.ts                                                                                                    |    41.3 |    39.28 |   30.43 |   48.05 | 15-17,30,35,47-48,62,86-99,106,122-134,147-175
+ src/components/locations                                                                                     |       0 |        0 |       0 |       0 |
+  DublinCaLocationPage.tsx                                                                                    |       0 |        0 |       0 |       0 | 3-308
+  FromNextdoorLandingPage.tsx                                                                                 |       0 |        0 |       0 |       0 | 3-225
+ src/components/marketing                                                                                     |   19.41 |    17.85 |   17.64 |   18.55 |
+  BookAssessmentLink.tsx                                                                                      |       0 |        0 |       0 |       0 | 3-35
+  BulletinLandingPage.tsx                                                                                     |       0 |        0 |       0 |       0 | 3-226
+  BulletinSubscribeForm.tsx                                                                                   |       0 |        0 |       0 |       0 | 3-128
+  CommercialValueProofSlot.tsx                                                                                |   95.23 |    83.33 |     100 |     100 | 16,32
+ src/components/math-finals-practice                                                                          |       0 |        0 |       0 |       0 |
+  MathFinalsPracticeLanding.tsx                                                                               |       0 |        0 |       0 |       0 | 3-637
+ src/components/pages                                                                                         |       0 |        0 |       0 |       0 |
+  HomeClient.tsx                                                                                              |       0 |        0 |       0 |       0 | 3-88
+ src/components/pricing                                                                                       |     100 |      100 |     100 |     100 |
+  OnlinePricingTabs.tsx                                                                                       |     100 |      100 |     100 |     100 |
+ src/components/providers                                                                                     |       0 |        0 |       0 |       0 |
+  AnalyticsProvider.tsx                                                                                       |       0 |        0 |       0 |       0 | 8-59
+  ClientAnalyticsProvider.tsx                                                                                 |       0 |        0 |       0 |       0 | 8-64
+  ClientOnly.tsx                                                                                              |       0 |        0 |       0 |       0 | 3-17
+  ContentProvider.tsx                                                                                         |       0 |      100 |       0 |       0 | 3-11
+ src/components/referrals                                                                                     |      84 |       75 |   66.66 |      84 |
+  ReferralForm.tsx                                                                                            |      84 |       75 |   66.66 |      84 | 36-37,48,73
+ src/components/resources                                                                                     |    8.33 |    23.35 |    9.02 |    8.05 |
+  AdditionalSummerGuidesPages.tsx                                                                             |       0 |      100 |       0 |       0 | 3-305
+  AffordableSummerAcademicProgramsDublinCaPage.tsx                                                            |       0 |      100 |       0 |       0 | 3-26
+  AugustMathEnglishGuidesPages.tsx                                                                            |       0 |      100 |       0 |       0 | 3-391
+  BackToSchoolNightParentQuestionsPage.tsx                                                                    |       0 |      100 |       0 |       0 | 3-16
+  BestTutoringDublinCaPage.tsx                                                                                |       0 |      100 |       0 |       0 | 3-17
+  CarelessMathMistakesPage.tsx                                                                                |       0 |        0 |       0 |       0 | 3-383
+  HomeworkIndependencePage.tsx                                                                                |       0 |        0 |       0 |       0 | 3-127
+  HowToChooseCodingSchoolForKidsPage.tsx                                                                      |       0 |      100 |       0 |       0 | 3-17
+  HowToChooseSummerCampPage.tsx                                                                               |       0 |        0 |       0 |       0 | 3-608
+  IM1SummerPrepDublinCAPage.tsx                                                                               |       0 |      100 |       0 |       0 | 3-17
+  KhanAcademySummerDoesntWorkPage.tsx                                                                         |       0 |      100 |       0 |       0 | 3-17
+  KumonAlternativeDublinCaPage.tsx                                                                            |       0 |      100 |       0 |       0 | 3-16
+  MathnasiumAlternativeDublinPleasantonPage.tsx                                                               |       0 |      100 |       0 |       0 | 3-16
+  PythonVsScratchPage.tsx                                                                                     |       0 |      100 |       0 |       0 | 3-18
+  ReadingFluencyVsComprehensionPage.tsx                                                                       |       0 |      100 |       0 |       0 | 3-17
+  ResourceArticlePage.tsx                                                                                     |       0 |        0 |       0 |       0 | 3-239
+  ResourceBulletinCta.tsx                                                                                     |       0 |      100 |       0 |       0 | 3-17
+  ResourcesHubPage.tsx                                                                                        |       0 |        0 |       0 |       0 | 3-278
+  RsmAlternativeDublinCaPage.tsx                                                                              |       0 |      100 |       0 |       0 | 3-16
+  StudentArticleRating.tsx                                                                                    |   80.95 |    65.85 |   69.23 |   86.11 | 51,73-76
+  StudentWorkSubmissionForm.tsx                                                                               |   32.43 |    17.24 |      50 |   32.43 | 23-59,76,127
+  StudyPlansDownloadPage.tsx                                                                                  |       0 |        0 |       0 |       0 | 3-299
+  SummerAcademicProgramChecklistPage.tsx                                                                      |       0 |      100 |       0 |       0 | 3-17
+  SummerSlideDublinCaArticlePage.tsx                                                                          |       0 |      100 |       0 |       0 | 3-18
+  SummerSlidePreventionPage.tsx                                                                               |       0 |      100 |       0 |       0 | 3-18
+  SummerWritingProgramDublinCAPage.tsx                                                                        |       0 |      100 |       0 |       0 | 3-17
+  TutoringDublinCaArticlePage.tsx                                                                             |       0 |      100 |       0 |       0 | 3-20
+  WhatIsVibeCodingPage.tsx                                                                                    |       0 |      100 |       0 |       0 | 3-19
+  WhenToStartSatPrepPage.tsx                                                                                  |       0 |      100 |       0 |       0 | 3-21
+  WhyGradesHideLearningGapsPage.tsx                                                                           |       0 |      100 |       0 |       0 | 3-327
+  WhyGrowWisePage.tsx                                                                                         |       0 |        0 |       0 |       0 | 3-133
+ src/components/schema                                                                                        |       0 |        0 |       0 |       0 |
+  BreadcrumbSchema.tsx                                                                                        |       0 |      100 |       0 |       0 | 1-16
+  EventSchema.tsx                                                                                             |       0 |        0 |       0 |       0 | 1-33
+  FAQSchema.tsx                                                                                               |       0 |      100 |       0 |       0 | 1-15
+ src/components/sections                                                                                      |       0 |        0 |       0 |       0 |
+  About.tsx                                                                                                   |       0 |        0 |       0 |       0 | 3-363
+  Contact.tsx                                                                                                 |       0 |        0 |       0 |       0 | 3-708
+  Features.tsx                                                                                                |       0 |        0 |       0 |       0 | 3-349
+  Hero.tsx                                                                                                    |       0 |        0 |       0 |       0 | 3-274
+  Testimonials.tsx                                                                                            |       0 |        0 |       0 |       0 | 3-181
+  TestimonialsWithBackend.tsx                                                                                 |       0 |        0 |       0 |       0 | 3-327
+  TrustedByFamilies.tsx                                                                                       |       0 |      100 |       0 |       0 | 1-16
+  WhyChooseGrowWise.tsx                                                                                       |       0 |      100 |       0 |       0 | 3-45
+ src/components/sections/about                                                                                |       0 |        0 |       0 |       0 |
+  FounderSection.tsx                                                                                          |       0 |        0 |       0 |       0 | 3-79
+  ParentTestimonialsSection.tsx                                                                               |       0 |        0 |       0 |       0 | 3-29
+  TeamSection.tsx                                                                                             |       0 |        0 |       0 |       0 | 3-87
+ src/components/sections/home                                                                                 |   53.29 |    51.63 |   32.63 |   55.59 |
+  CtaSection.tsx                                                                                              |       0 |      100 |       0 |       0 | 2-5
+  HeroSection.tsx                                                                                             |       0 |        0 |       0 |       0 | 2-184
+  HeroWrapper.tsx                                                                                             |       0 |      100 |       0 |       0 | 1-3
+  HomeAcademicSection.tsx                                                                                     |   83.33 |      100 |      50 |   83.33 | 83-113
+  HomeAssessmentOfferSection.tsx                                                                              |   91.66 |      100 |   66.66 |   91.66 | 43
+  HomeCampsStrip.tsx                                                                                          |   77.77 |      100 |   33.33 |   77.77 | 22-30
+  HomeCampsStripSlot.tsx                                                                                      |       0 |        0 |       0 |       0 | 3-17
+  HomeDeeperLearningSection.tsx                                                                               |   94.73 |      100 |      75 |   94.73 | 61
+  HomeDiagnosticSection.tsx                                                                                   |   84.61 |      100 |      50 |   84.61 | 49-57
+  HomeFaqSection.tsx                                                                                          |     100 |      100 |     100 |     100 |
+  HomeFinalAssessmentCta.tsx                                                                                  |   88.88 |      100 |      50 |   88.88 | 23
+  HomeHero.tsx                                                                                                |   71.42 |       65 |      30 |   74.07 | 35-36,40,63,141-162
+  HomeSocialProofSection.tsx                                                                                  |       0 |      100 |       0 |       0 | 3-6
+  HomeSteamSection.tsx                                                                                        |      75 |      100 |   33.33 |      75 | 68-75,88-105
+  PopularCoursesSection.tsx                                                                                   |   94.44 |    66.66 |     100 |   94.44 | 42
+  ProgramsSection.tsx                                                                                         |   96.66 |     87.7 |      75 |   96.66 | 170
+  RisingSymbols.tsx                                                                                           |   72.41 |     62.5 |   58.33 |   83.33 | 53-58
+  StatisticsSection.tsx                                                                                       |       0 |        0 |       0 |       0 | 2-36
+  TestimonialsSection.tsx                                                                                     |       0 |        0 |       0 |       0 | 2-282
+  WhyChooseSection.tsx                                                                                        |       0 |        0 |       0 |       0 | 2-34
+ src/components/seo                                                                                           |       0 |        0 |       0 |       0 |
+  Breadcrumbs.tsx                                                                                             |       0 |        0 |       0 |       0 | 8-84
+  CourseFAQ.tsx                                                                                               |       0 |        0 |       0 |       0 | 8-63
+  EnrollAcademicPageJsonLd.tsx                                                                                |       0 |      100 |       0 |       0 | 1-8
+  EnrollPageJsonLd.tsx                                                                                        |       0 |      100 |       0 |       0 | 1-8
+  FounderSchema.tsx                                                                                           |       0 |      100 |       0 |       0 | 1-8
+  HomeGraphSchema.tsx                                                                                         |       0 |      100 |       0 |       0 | 1-7
+  LocalBusinessSchema.tsx                                                                                     |       0 |      100 |       0 |       0 | 1-8
+  RelatedContent.tsx                                                                                          |       0 |        0 |       0 |       0 | 8-150
+  SeoPageFallback.tsx                                                                                         |       0 |        0 |       0 |       0 | 20-38
+  StructuredDataScript.tsx                                                                                    |       0 |        0 |       0 |       0 | 8-39
+  VisibleCourseFAQ.tsx                                                                                        |       0 |        0 |       0 |       0 | 3-31
+ src/components/shared                                                                                        |    1.72 |        0 |    1.92 |    1.91 |
+  AddOnSelector.tsx                                                                                           |       0 |        0 |       0 |       0 | 3-83
+  DeliveryModeToggle.tsx                                                                                      |       0 |        0 |       0 |       0 | 4-65
+  JourneyVisual.tsx                                                                                           |       0 |        0 |       0 |       0 | 3-132
+  PartnerReferralCard.tsx                                                                                     |       0 |        0 |       0 |       0 | 3-45
+  PartnerTrustStrip.tsx                                                                                       |     100 |      100 |     100 |     100 |
+  ProgramJourneyCard.tsx                                                                                      |       0 |        0 |       0 |       0 | 3-230
+  TierCards.tsx                                                                                               |       0 |        0 |       0 |       0 | 1-74
+ src/components/steam                                                                                         |       0 |      100 |       0 |       0 |
+  SteamMlAiSurfacesSection.tsx                                                                                |       0 |      100 |       0 |       0 | 3-97
+ src/components/ui                                                                                            |   15.49 |    12.23 |    9.55 |   14.44 |
+  BookTrialModal.tsx                                                                                          |       0 |        0 |       0 |       0 | 3-534
+  ItemError.tsx                                                                                               |      50 |        0 |       0 |      50 | 4
+  STEAMTrialModal.tsx                                                                                         |       0 |        0 |       0 |       0 | 3-464
+  SectionError.tsx                                                                                            |      50 |        0 |       0 |      50 | 4
+  accordion.tsx                                                                                               |     100 |      100 |     100 |     100 |
+  alert-dialog.tsx                                                                                            |       0 |      100 |       0 |       0 | 3-156
+  alert.tsx                                                                                                   |       0 |      100 |       0 |       0 | 1-66
+  aspect-ratio.tsx                                                                                            |       0 |      100 |       0 |       0 | 3-11
+  avatar.tsx                                                                                                  |       0 |      100 |       0 |       0 | 3-53
+  badge.tsx                                                                                                   |   94.44 |     92.3 |     100 |     100 | 33
+  breadcrumb.tsx                                                                                              |       0 |        0 |       0 |       0 | 1-108
+  button.tsx                                                                                                  |    90.9 |      100 |     100 |     100 |
+  calendar.tsx                                                                                                |       0 |        0 |       0 |       0 | 3-75
+  card.tsx                                                                                                    |    92.3 |      100 |      80 |     100 |
+  carousel.tsx                                                                                                |       0 |        0 |       0 |       0 | 3-240
+  checkbox.tsx                                                                                                |       0 |        0 |       0 |       0 | 3-37
+  collapsible.tsx                                                                                             |       0 |      100 |       0 |       0 | 3-33
+  command.tsx                                                                                                 |       0 |        0 |       0 |       0 | 3-176
+  dialog.tsx                                                                                                  |   79.16 |      100 |     100 |   79.16 | 107,110,112-113,115
+  input.tsx                                                                                                   |       0 |        0 |       0 |       0 | 1-31
+  label.tsx                                                                                                   |       0 |      100 |     100 |       0 | 3-26
+  loading-skeletons.tsx                                                                                       |       0 |      100 |       0 |       0 | 3-260
+  radio-group.tsx                                                                                             |       0 |      100 |       0 |       0 | 3-44
+  select.tsx                                                                                                  |       0 |        0 |     100 |       0 | 3-163
+  sheet.tsx                                                                                                   |       0 |        0 |     100 |       0 | 3-139
+  skeleton.tsx                                                                                                |       0 |      100 |       0 |       0 | 1-15
+  textarea.tsx                                                                                                |       0 |      100 |       0 |       0 | 1-18
+  utils.ts                                                                                                    |     100 |      100 |     100 |     100 |
+ src/components/workshop                                                                                      |       0 |        0 |       0 |       0 |
+  WorkshopCalendar.tsx                                                                                        |       0 |        0 |       0 |       0 | 3-551
+  WorkshopPageSections.tsx                                                                                    |       0 |        0 |       0 |       0 | 1-85
+  workshopEvents.ts                                                                                           |       0 |      100 |       0 |       0 | 10-53
+ src/config                                                                                                   |   42.85 |        0 |   33.33 |   45.45 |
+  online-pricing.ts                                                                                           |   42.85 |        0 |   33.33 |   45.45 | 126-133
+ src/contexts                                                                                                 |   86.07 |    45.45 |   81.81 |   87.87 |
+  ChatbotContext.tsx                                                                                          |   91.66 |    81.25 |      80 |    90.9 | 28,59
+  EnrollContext.tsx                                                                                           |   83.63 |    30.76 |   82.35 |   86.36 | 57,73-91
+ src/data                                                                                                     |   54.05 |    33.33 |   52.38 |   60.58 |
+  about-faqs.ts                                                                                               |       0 |      100 |     100 |       0 | 3
+  bulletin-copy.ts                                                                                            |     100 |      100 |     100 |     100 |
+  contact-faqs.ts                                                                                             |       0 |      100 |     100 |       0 | 3
+  december-blog-posts.tsx                                                                                     |     100 |      100 |     100 |     100 |
+  dublin-ca-copy.ts                                                                                           |   85.71 |      100 |     100 |      80 | 5
+  dublin-ca-faqs.ts                                                                                           |     100 |      100 |     100 |     100 |
+  dublin-ca-local-testimonials.ts                                                                             |       0 |      100 |     100 |       0 | 10
+  editorial-blog-posts.tsx                                                                                    |   72.72 |      100 |       0 |   77.77 | 259-260
+  englishCourses.ts                                                                                           |       0 |      100 |     100 |       0 | 1
+  footerFallback.ts                                                                                           |     100 |      100 |     100 |     100 |
+  footerTrustBadges.ts                                                                                        |      20 |        0 |       0 |   33.33 | 36-37
+  founder-copy.ts                                                                                             |     100 |      100 |     100 |     100 |
+  from-nextdoor-copy.ts                                                                                       |    87.5 |      100 |     100 |   83.33 | 6
+  from-nextdoor-faqs.ts                                                                                       |     100 |      100 |     100 |     100 |
+  from-nextdoor-testimonials.ts                                                                               |       0 |      100 |     100 |       0 | 12
+  future-skills-hub-faqs.ts                                                                                   |       0 |      100 |     100 |       0 | 2-5
+  integrated-math-1-dublin-ca-copy.ts                                                                         |       0 |      100 |     100 |       0 | 1-184
+  integrated-math-1-dublin-ca-faqs.ts                                                                         |       0 |      100 |     100 |       0 | 4-7
+  math-finals-practice-courses.ts                                                                             |       0 |      100 |     100 |       0 | 4
+  math-finals-practice-faqs.ts                                                                                |       0 |      100 |     100 |       0 | 1-10
+  math-finals-practice-interest.ts                                                                            |       0 |      100 |       0 |       0 | 1-11
+  math-finals-practice-subjects.ts                                                                            |       0 |      100 |     100 |       0 | 1
+  math-finals-problem-solution.ts                                                                             |       0 |      100 |     100 |       0 | 3-20
+  mathCourses.ts                                                                                              |       0 |      100 |     100 |       0 | 17
+  online-science-courses.ts                                                                                   |      40 |      100 |       0 |   33.33 | 74-75
+  programs-faqs.ts                                                                                            |       0 |      100 |     100 |       0 | 2-5
+  resource-bulletin-cta.ts                                                                                    |       0 |      100 |     100 |       0 | 1-3
+  resources-hub.ts                                                                                            |   63.63 |       40 |     100 |    64.7 | 29,37-43
+  seo-manager-blog-posts.tsx                                                                                  |   91.17 |    46.66 |     100 |     100 | 155-189
+  team-instructors.ts                                                                                         |       0 |        0 |       0 |       0 | 4-47
+ src/data/form-thank-you                                                                                      |       0 |        0 |       0 |       0 |
+  getFormThankYouContent.ts                                                                                   |       0 |        0 |       0 |       0 | 1-44
+  types.ts                                                                                                    |       0 |      100 |     100 |       0 | 5
+ src/data/parent-pain-guides                                                                                  |   83.33 |       50 |      75 |   84.61 |
+  index.ts                                                                                                    |   83.33 |       50 |      75 |   84.61 | 853-854
+ src/data/resources                                                                                           |   68.76 |      100 |     100 |   89.15 |
+  additional-summer-guides.ts                                                                                 |    87.5 |      100 |     100 |     100 |
+  affordable-summer-academic-programs-dublin-ca.ts                                                            |   83.33 |      100 |     100 |     100 |
+  august-math-english-guides.ts                                                                               |    62.5 |      100 |     100 |     100 |
+  back-to-school-night-parent-questions.ts                                                                    |      60 |      100 |     100 |   85.71 | 45
+  best-tutoring-dublin-ca.ts                                                                                  |      60 |      100 |     100 |   83.33 | 49
+  careless-math-mistakes-copy.ts                                                                              |      75 |      100 |     100 |   92.85 | 6
+  homework-independence-copy.ts                                                                               |      80 |      100 |     100 |     100 |
+  how-to-choose-coding-school-for-kids.ts                                                                     |      60 |      100 |     100 |   85.71 | 45
+  how-to-choose-summer-camp.ts                                                                                |    62.5 |      100 |     100 |     100 |
+  im1-summer-prep-dublin-ca.ts                                                                                |      60 |      100 |     100 |     100 |
+  index.ts                                                                                                    |     100 |      100 |     100 |     100 |
+  khan-academy-summer-doesnt-work.ts                                                                          |      60 |      100 |     100 |     100 |
+  kumon-alternative-dublin-ca.ts                                                                              |    62.5 |      100 |     100 |     100 |
+  mathnasium-alternative-dublin-pleasanton.ts                                                                 |    62.5 |      100 |     100 |     100 |
+  python-vs-scratch-copy.ts                                                                                   |    87.5 |      100 |     100 |     100 |
+  readiness-checklist-faq.ts                                                                                  |       0 |      100 |     100 |       0 | 1
+  readiness-checklist.ts                                                                                      |     100 |      100 |     100 |     100 |
+  reading-fluency-vs-comprehension-copy.ts                                                                    |      75 |      100 |     100 |     100 |
+  rsm-alternative-dublin-ca.ts                                                                                |    62.5 |      100 |     100 |     100 |
+  summer-academic-program-checklist.ts                                                                        |      60 |      100 |     100 |     100 |
+  summer-slide-dublin-ca.ts                                                                                   |    87.5 |      100 |     100 |     100 |
+  summer-slide-prevention.ts                                                                                  |      60 |      100 |     100 |     100 |
+  summer-writing-program-dublin-ca.ts                                                                         |      60 |      100 |     100 |     100 |
+  tutoring-dublin-ca.ts                                                                                       |    87.5 |      100 |     100 |     100 |
+  what-is-vibe-coding-copy.ts                                                                                 |    87.5 |      100 |     100 |     100 |
+  when-to-start-sat-prep.ts                                                                                   |      80 |      100 |     100 |     100 |
+  why-grades-hide-learning-gaps-copy.ts                                                                       |   55.55 |      100 |     100 |   69.23 | 3,6,9,12
+  why-growwise-copy.ts                                                                                        |       0 |      100 |     100 |       0 | 1-166
+ src/hooks                                                                                                    |       0 |        0 |       0 |       0 |
+  useClientOnly.ts                                                                                            |       0 |      100 |       0 |       0 | 1-10
+  useHydration.ts                                                                                             |       0 |        0 |       0 |       0 | 1-49
+  useIsomorphicLayoutEffect.ts                                                                                |       0 |        0 |     100 |       0 | 1-4
+  usePricingConfig.ts                                                                                         |       0 |        0 |       0 |       0 | 1-115
+  useTestimonials.ts                                                                                          |       0 |        0 |       0 |       0 | 1-200
+  useWebsiteSearch.ts                                                                                         |       0 |        0 |       0 |       0 | 1-184
+ src/i18n                                                                                                     |   46.66 |     12.5 |   33.33 |   43.58 |
+  config.ts                                                                                                   |   55.55 |      100 |       0 |   57.14 | 10-14
+  localeConfig.ts                                                                                             |   44.44 |     12.5 |   42.85 |   40.62 | 24-46,59-71,101-105
+ src/lib                                                                                                      |    36.8 |    29.97 |    42.2 |   37.98 |
+  academic-cart-utils.ts                                                                                      |       0 |      100 |       0 |       0 | 4-5
+  academic-redirect-page.tsx                                                                                  |       0 |      100 |       0 |       0 | 1-13
+  academic-seo-landing-config.ts                                                                              |      50 |      100 |       0 |   44.44 | 122-132
+  academic-seo-landing-copy.ts                                                                                |     100 |       90 |     100 |     100 | 147
+  academic-seo-landing-program-cards.ts                                                                       |   83.87 |    76.66 |     100 |      92 | 45,93
+  academic-seo-parent-guides.ts                                                                               |    90.9 |      100 |     100 |     100 |
+  academic-sprint-cohort2-upsell.ts                                                                           |       0 |        0 |       0 |       0 | 3-70
+  academic-summer-program-filters.ts                                                                          |   84.21 |      100 |      80 |   85.71 | 52-53
+  academic-summer-program-groups.ts                                                                           |       0 |        0 |       0 |       0 | 7-40
+  academic-summer-programs-hub-data.ts                                                                        |   82.65 |    58.82 |   79.54 |   88.81 | 232-237,312-317,366,515,578-580,721,734-742
+  academic-summer-seo-links.ts                                                                                |   66.66 |       50 |      50 |   66.66 | 58-61
+  adv-math-week-sessions.ts                                                                                   |   78.04 |    72.72 |   83.33 |   81.08 | 57,64-65,87-93
+  api.ts                                                                                                      |       0 |        0 |       0 |       0 | 1-24
+  award.ts                                                                                                    |       0 |        0 |       0 |       0 | 14-58
+  brevo.ts                                                                                                    |    1.91 |        0 |       0 |    2.08 | 21-376,385-477
+  brevoReferral.ts                                                                                            |   56.19 |    31.57 |   66.66 |   65.16 | 59-62,66,120,133,162,187-192,202,222-288
+  bulletin-welcome-email.ts                                                                                   |    91.3 |      100 |     100 |   95.45 | 20
+  capi.ts                                                                                                     |       0 |        0 |       0 |       0 | 1-147
+  capiClient.ts                                                                                               |       0 |        0 |       0 |       0 | 1-29
+  chatRateLimit.ts                                                                                            |   75.92 |    55.55 |     100 |    85.1 | 31,55-56,79-80,90-91
+  chatbotEmailLead.ts                                                                                         |       0 |        0 |       0 |       0 | 1-71
+  chatbotPageContext.ts                                                                                       |     100 |    96.22 |     100 |     100 | 62-64
+  chatbotScope.ts                                                                                             |   73.17 |    84.48 |   61.11 |   75.43 | 39-61,128-129
+  chatbotSession.ts                                                                                           |   80.95 |       70 |     100 |   94.44 | 11
+  codingProgramSurfaces.ts                                                                                    |       0 |        0 |       0 |       0 | 37-282
+  config.ts                                                                                                   |       0 |        0 |       0 |       0 | 6-33
+  consent.ts                                                                                                  |       0 |        0 |       0 |       0 | 3-39
+  constants.ts                                                                                                |      44 |       50 |       0 |   52.94 | 33,43-52
+  contactService.ts                                                                                           |       0 |        0 |       0 |       0 | 2-200
+  elementary-english-copy.ts                                                                                  |      75 |      100 |     100 |     100 |
+  email.ts                                                                                                    |     3.7 |        0 |       0 |     3.7 | 32-90
+  english-pricing-display.ts                                                                                  |    60.6 |       45 |      80 |   66.66 | 6,19-22,31-33,39
+  english-program-trial-copy.ts                                                                               |       0 |      100 |     100 |       0 | 1-6
+  enrollCheckout.ts                                                                                           |       0 |        0 |       0 |       0 | 35-89
+  enrollPreviewLocal.ts                                                                                       |       0 |        0 |       0 |       0 | 1-95
+  faq-accordion.ts                                                                                            |      75 |       50 |     100 |     100 | 6-7
+  fonts.ts                                                                                                    |       0 |      100 |     100 |       0 | 6-11
+  futureSkillsPathways.ts                                                                                     |       0 |        0 |       0 |       0 | 2-782
+  googleCustomerReviews.ts                                                                                    |    92.3 |    72.72 |     100 |     100 | 20-36
+  growvyGuardrails.ts                                                                                         |   93.12 |     89.1 |   92.68 |   93.87 | 260,281,349-353,364
+  high-school-math-jtbd.ts                                                                                    |       0 |      100 |     100 |       0 | 13-18
+  high-school-math-program-copy.ts                                                                            |       0 |      100 |     100 |       0 | 1-14
+  homeDataServer.ts                                                                                           |       0 |      100 |       0 |       0 | 2-22
+  homeGoogleReviews.ts                                                                                        |       0 |      100 |     100 |       0 | 7
+  iconMap.ts                                                                                                  |     100 |      100 |     100 |     100 |
+  im-get-ready-seo-landing-copy.ts                                                                            |   94.11 |    71.42 |     100 |   94.11 | 226
+  inputLimits.ts                                                                                              |   86.53 |    92.85 |   83.33 |   91.42 | 13-15
+  llm.ts                                                                                                      |       0 |        0 |       0 |       0 | 11-170
+  locale.ts                                                                                                   |       0 |        0 |       0 |       0 | 1-33
+  map-math-program-tiers.ts                                                                                   |       0 |      100 |       0 |       0 | 4-7
+  math-course-paths.ts                                                                                        |     100 |      100 |     100 |     100 |
+  math-hub-copy.ts                                                                                            |   76.92 |      100 |     100 |     100 |
+  math-parent-guides.ts                                                                                       |   52.77 |        0 |       0 |   80.95 | 191-197
+  math-pricing-display.ts                                                                                     |   73.33 |       50 |   70.58 |    75.6 | 17,21-22,31,36-41,57-58
+  math-program-trial-copy.ts                                                                                  |     100 |      100 |     100 |     100 |
+  meta-lead.ts                                                                                                |       0 |        0 |       0 |       0 | 6-277
+  meta-pixel.ts                                                                                               |       0 |        0 |       0 |       0 | 1-111
+  metaPixelEnv.ts                                                                                             |       0 |        0 |       0 |       0 | 5-7
+  middle-school-math-courses.ts                                                                               |      60 |      100 |     100 |     100 |
+  middle-school-math-program-copy.ts                                                                          |       0 |      100 |     100 |       0 | 1-32
+  patterns.ts                                                                                                 |       0 |        0 |       0 |       0 | 13-209
+  paymentService.ts                                                                                           |       0 |        0 |       0 |       0 | 1-220
+  phoneValidation.example.tsx                                                                                 |       0 |        0 |       0 |       0 | 11-340
+  phoneValidation.ts                                                                                          |   71.08 |    70.14 |      80 |   72.83 | 129,175,237,251,335,360-392
+  pricing-config-server.ts                                                                                    |       0 |      100 |       0 |       0 | 1-11
+  pricingConfigLadder.ts                                                                                      |       0 |        0 |       0 |       0 | 8-65
+  programThemeRegistry.ts                                                                                     |       0 |        0 |       0 |       0 | 6-38
+  programs.ts                                                                                                 |       0 |        0 |       0 |       0 | 36-239
+  publicPath.ts                                                                                               |   80.55 |    70.96 |     100 |   89.65 | 28,37-38
+  readiness-checklist-data.ts                                                                                 |       0 |        0 |       0 |       0 | 1-108
+  recaptcha.ts                                                                                                |       0 |        0 |       0 |       0 | 1-60
+  referrals.ts                                                                                                |     100 |    66.66 |     100 |     100 | 7
+  requestGuard.ts                                                                                             |      90 |    71.42 |     100 |     100 | 15-41
+  resultsEmail.ts                                                                                             |       0 |        0 |       0 |       0 | 1-119
+  selfCheckGapFaqs.ts                                                                                         |       0 |      100 |       0 |       0 | 2-139
+  selfCheckStats.ts                                                                                           |       0 |        0 |       0 |       0 | 1-53
+  siteGoogleTrustReviews.ts                                                                                   |   61.11 |       25 |      60 |    64.7 | 17,26,43-46
+  siteProof.ts                                                                                                |     100 |      100 |     100 |     100 |
+  studentArticleRatings.ts                                                                                    |   69.23 |    58.82 |   85.71 |   77.27 | 22-27
+  studentSubmissions.ts                                                                                       |   86.48 |       75 |     100 |   93.75 | 46,68
+  summer-camp-data.ts                                                                                         |   82.55 |    58.69 |   93.75 |   83.09 | 234,338,344-357
+  summer-camp-guide-email.ts                                                                                  |       0 |        0 |       0 |       0 | 6-82
+  summer-camp-pick-card-meta.ts                                                                               |       0 |        0 |       0 |       0 | 1-29
+  summer-camp-program-groups.ts                                                                               |   79.16 |       50 |   83.33 |   84.21 | 29-30,43
+  summer-camp-seo-links.ts                                                                                    |      40 |      100 |      25 |      50 | 40-41,70-77
+  summer-camp-week-calendar.ts                                                                                |   95.55 |       75 |     100 |     100 | 77-92
+  summer-lottery-keys.ts                                                                                      |       0 |      100 |       0 |       0 | 6-41
+  summercamp-keys.ts                                                                                          |       0 |      100 |       0 |       0 | 2-37
+  testCheckoutProduct.ts                                                                                      |       0 |      100 |     100 |       0 | 7
+  testimonialsApi.ts                                                                                          |       0 |        0 |       0 |       0 | 5-297
+  twilioSms.ts                                                                                                |       0 |        0 |       0 |       0 | 1-60
+  utils.ts                                                                                                    |     100 |      100 |     100 |     100 |
+  websiteSearchService.ts                                                                                     |       0 |        0 |       0 |       0 | 1-314
+  whatsapp.ts                                                                                                 |       0 |        0 |       0 |       0 | 1-27
+ src/lib/analytics                                                                                            |   13.55 |    12.16 |     9.8 |   14.73 |
+  clarityDebug.ts                                                                                             |   65.71 |    43.33 |      50 |   68.75 | 54,67-85
+  clarityPaths.ts                                                                                             |   93.33 |       80 |     100 |     100 | 17-19
+  components.tsx                                                                                              |       0 |        0 |       0 |       0 | 6-189
+  config.ts                                                                                                   |       0 |      100 |     100 |       0 | 25-60
+  firebase.ts                                                                                                 |       0 |        0 |       0 |       0 | 20-250
+  gtmEvents.ts                                                                                                |   26.92 |    13.88 |   18.18 |      28 | 20-106
+  hooks.ts                                                                                                    |       0 |        0 |       0 |       0 | 6-141
+  index.ts                                                                                                    |       0 |      100 |     100 |       0 | 7-31
+  init.ts                                                                                                     |       0 |        0 |       0 |       0 | 11-49
+  tracker.ts                                                                                                  |       0 |        0 |       0 |       0 | 6-229
+  utm.ts                                                                                                      |   40.42 |    31.91 |      50 |   52.77 | 25-37,72-84
+  visitorEventLogger.ts                                                                                       |       0 |        0 |       0 |       0 | 1-176
+  visitorEventsClient.ts                                                                                      |    9.09 |        0 |       0 |   10.71 | 19-89
+ src/lib/camps                                                                                                |   81.25 |    76.47 |      76 |   85.07 |
+  camp-data.ts                                                                                                |     100 |      100 |     100 |     100 |
+  camp-pages-registry.ts                                                                                      |   92.68 |      100 |   85.71 |   94.28 | 150-151
+  camp-routes.ts                                                                                              |     100 |      100 |     100 |     100 |
+  camp-seo-landing-slugs.ts                                                                                   |    9.09 |        0 |       0 |   14.28 | 11-18
+  get-camp-page.ts                                                                                            |      80 |      100 |      80 |   77.77 | 12-13
+ src/lib/effects                                                                                              |     2.3 |     4.13 |    5.97 |    2.41 |
+  smokey-cursor-fluid.ts                                                                                      |       0 |        0 |       0 |       0 | 5-1334
+  smokey-cursor-safe.ts                                                                                       |   68.42 |    71.42 |      80 |   76.47 | 80-84,101
+ src/lib/home                                                                                                 |     100 |      100 |     100 |     100 |
+  homeFaqCopy.ts                                                                                              |     100 |      100 |     100 |     100 |
+ src/lib/hubspot                                                                                              |   84.26 |    78.37 |     100 |   89.87 |
+  formsSubmit.ts                                                                                              |   80.76 |    76.92 |     100 |   90.69 | 45,48,60,68
+  submitForm.ts                                                                                               |   89.18 |    81.81 |     100 |   88.88 | 67-68,100-105
+ src/lib/schema                                                                                               |   67.01 |    67.04 |   80.95 |   68.51 |
+  academic-seo-landing-jsonld.ts                                                                              |    87.5 |       90 |      80 |    87.5 | 189-196
+  academic-summer-programs-hub-jsonld-faqs.ts                                                                 |     100 |      100 |     100 |     100 |
+  academic-summer-programs-hub-jsonld.ts                                                                      |     100 |      100 |     100 |     100 |
+  affordable-summer-academic-programs-dublin-ca-jsonld.ts                                                     |     100 |      100 |     100 |     100 |
+  back-to-school-night-parent-questions-jsonld.ts                                                             |       0 |      100 |       0 |       0 | 5-51
+  best-tutoring-dublin-ca-jsonld.ts                                                                           |       0 |      100 |       0 |       0 | 5-51
+  bulletin-jsonld.ts                                                                                          |     100 |      100 |     100 |     100 |
+  camp-landing-jsonld.ts                                                                                      |   88.61 |    61.42 |     100 |   95.14 | 98,119-122
+  camp-summer-week-events.ts                                                                                  |       0 |      100 |     100 |       0 | 5-8
+  careless-math-mistakes-jsonld.ts                                                                            |     100 |      100 |     100 |     100 |
+  course-hub-jsonld-faqs.ts                                                                                   |      64 |      100 |     100 |     100 |
+  dublin-ca-local-business-jsonld.ts                                                                          |     100 |      100 |     100 |     100 |
+  elementary-english-faqs.ts                                                                                  |     100 |      100 |     100 |     100 |
+  elementary-math-faqs.ts                                                                                     |       0 |      100 |     100 |       0 | 4
+  from-nextdoor-jsonld.ts                                                                                     |   94.44 |       50 |     100 |   94.44 | 9
+  high-school-math-faqs.ts                                                                                    |   66.66 |      100 |     100 |     100 |
+  high-school-summer-intensive-jsonld-faqs.ts                                                                 |     100 |      100 |     100 |     100 |
+  high-school-summer-intensive-jsonld.ts                                                                      |   84.61 |      100 |      80 |   84.61 | 69-70
+  homework-independence-jsonld.ts                                                                             |     100 |      100 |     100 |     100 |
+  how-to-choose-coding-school-for-kids-jsonld.ts                                                              |       0 |      100 |       0 |       0 | 5-51
+  how-to-choose-summer-camp-jsonld.ts                                                                         |       0 |      100 |       0 |       0 | 5-44
+  im1-summer-prep-dublin-ca-jsonld.ts                                                                         |       0 |      100 |       0 |       0 | 5-44
+  khan-academy-summer-doesnt-work-jsonld.ts                                                                   |       0 |      100 |       0 |       0 | 5-44
+  kumon-alternative-dublin-ca-jsonld.ts                                                                       |       0 |      100 |       0 |       0 | 5-50
+  math-hub-jsonld.ts                                                                                          |     100 |      100 |     100 |     100 |
+  mathnasium-alternative-dublin-pleasanton-jsonld.ts                                                          |       0 |      100 |       0 |       0 | 5-50
+  middle-school-math-faqs.ts                                                                                  |     100 |      100 |     100 |     100 |
+  middle-school-tutoring-faqs.ts                                                                              |       0 |      100 |     100 |       0 | 4
+  python-vs-scratch-jsonld.ts                                                                                 |     100 |      100 |     100 |     100 |
+  reading-fluency-vs-comprehension-jsonld.ts                                                                  |     100 |      100 |     100 |     100 |
+  resource-article-jsonld.ts                                                                                  |     100 |      100 |     100 |     100 |
+  resources-hub-jsonld.ts                                                                                     |     100 |      100 |     100 |     100 |
+  rsm-alternative-dublin-ca-jsonld.ts                                                                         |       0 |      100 |       0 |       0 | 5-50
+  summer-academic-program-checklist-jsonld.ts                                                                 |       0 |      100 |       0 |       0 | 5-44
+  summer-hub-jsonld-faqs.ts                                                                                   |     100 |      100 |     100 |     100 |
+  summer-slide-dublin-ca-jsonld.ts                                                                            |     100 |      100 |     100 |     100 |
+  summer-slide-prevention-jsonld.ts                                                                           |       0 |      100 |       0 |       0 | 5-44
+  summer-writing-program-dublin-ca-jsonld.ts                                                                  |       0 |      100 |       0 |       0 | 5-44
+  tutoring-dublin-ca-jsonld.ts                                                                                |     100 |      100 |     100 |     100 |
+  what-is-vibe-coding-jsonld.ts                                                                               |     100 |      100 |     100 |     100 |
+  when-to-start-sat-prep-jsonld.ts                                                                            |     100 |      100 |     100 |     100 |
+  why-grades-hide-learning-gaps-jsonld.ts                                                                     |       0 |      100 |       0 |       0 | 7-49
+  why-growwise-jsonld.ts                                                                                      |       0 |      100 |       0 |       0 | 6-33
+  workshop-calendar-faqs.ts                                                                                   |       0 |      100 |     100 |       0 | 7
+ src/lib/seo                                                                                                  |   60.82 |    61.17 |   65.57 |   62.09 |
+  camp-metadata.ts                                                                                            |       0 |        0 |       0 |       0 | 3-47
+  canonical-path-aliases.ts                                                                                   |    90.9 |    85.71 |     100 |      95 | 42
+  countJsonLdTypes.ts                                                                                         |   92.85 |       90 |     100 |     100 | 5
+  educationalOrganizationSchema.ts                                                                            |     100 |      100 |     100 |     100 |
+  formThankYouMetadata.ts                                                                                     |       0 |      100 |       0 |       0 | 2-17
+  homeGraphJsonLd.ts                                                                                          |     100 |      100 |     100 |     100 |
+  legacy-path-redirects.ts                                                                                    |     100 |      100 |     100 |     100 |
+  metadata.ts                                                                                                 |       0 |        0 |       0 |       0 | 7-148
+  metadataConfig.ts                                                                                           |   70.58 |       50 |      50 |      75 | 27,975,985-986
+  noIndexMetadata.ts                                                                                          |       0 |        0 |       0 |       0 | 3-20
+  public-paths.ts                                                                                             |     100 |      100 |     100 |     100 |
+  siteUrl.ts                                                                                                  |    90.9 |      100 |     100 |    90.9 | 25
+  sitemapData.ts                                                                                              |   69.51 |       55 |   62.06 |   71.25 | 35,40-42,302-319,348-358
+  socialProof.ts                                                                                              |      75 |      100 |     100 |     100 |
+  structuredData.ts                                                                                           |      60 |    68.08 |      75 |   63.63 | 214-237,301-312,428-478
+ src/store                                                                                                    |       0 |        0 |       0 |       0 |
+  hooks.ts                                                                                                    |       0 |      100 |       0 |       0 | 1-5
+  index.ts                                                                                                    |       0 |        0 |       0 |       0 | 1-38
+ src/store/sagas                                                                                              |       0 |        0 |       0 |       0 |
+  aboutSaga.ts                                                                                                |       0 |        0 |       0 |       0 | 1-19
+  academicSaga.ts                                                                                             |       0 |        0 |       0 |       0 | 1-19
+  contactSaga.ts                                                                                              |       0 |        0 |       0 |       0 | 1-19
+  englishCoursesSaga.ts                                                                                       |       0 |        0 |       0 |       0 | 1-18
+  footerSaga.ts                                                                                               |       0 |        0 |       0 |       0 | 1-22
+  headerSaga.ts                                                                                               |       0 |        0 |       0 |       0 | 1-20
+  homeSaga.ts                                                                                                 |       0 |        0 |       0 |       0 | 1-19
+  index.ts                                                                                                    |       0 |      100 |       0 |       0 | 1-13
+  mathCoursesSaga.ts                                                                                          |       0 |        0 |       0 |       0 | 1-18
+  steamSaga.ts                                                                                                |       0 |        0 |       0 |       0 | 1-18
+ src/store/slices                                                                                             |       0 |      100 |       0 |       0 |
+  aboutSlice.ts                                                                                               |       0 |      100 |       0 |       0 | 1-35
+  academicSlice.ts                                                                                            |       0 |      100 |       0 |       0 | 1-57
+  contactSlice.ts                                                                                             |       0 |      100 |       0 |       0 | 1-69
+  englishCoursesSlice.ts                                                                                      |       0 |      100 |       0 |       0 | 1-103
+  footerSlice.ts                                                                                              |       0 |      100 |       0 |       0 | 1-37
+  headerSlice.ts                                                                                              |       0 |      100 |       0 |       0 | 1-103
+  homeSlice.ts                                                                                                |       0 |      100 |       0 |       0 | 1-120
+  mathCoursesSlice.ts                                                                                         |       0 |      100 |       0 |       0 | 1-100
+  steamSlice.ts                                                                                               |       0 |      100 |       0 |       0 | 1-113
+ src/utils                                                                                                    |       0 |        0 |       0 |       0 |
+  randomUtils.ts                                                                                              |       0 |        0 |       0 |       0 | 2-32
+--------------------------------------------------------------------------------------------------------------|---------|----------|---------|---------|---------------------------------------------------------------
+
+Test Suites: 131 passed, 131 total
+Tests:       925 passed, 925 total
+Snapshots:   0 total
+Time:        12.627 s
+Ran all test suites.

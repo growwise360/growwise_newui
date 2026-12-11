@@ -1,3 +1,4 @@
+import { describe, it, expect } from '@jest/globals'
 import {
   ENGLISH_COURSE_MERGED_FAQ_JSONLD,
   ENGLISH_COURSE_VISIBLE_FAQS,
@@ -13,7 +14,9 @@ describe('english course FAQs', () => {
     expect(visibleText).toContain('English Mastery')
     expect(visibleText).toContain('separate creative writing program')
     expect(visibleText).not.toContain('$349')
-    expect(visibleText).not.toContain('grades 3–12')
+    expect(visibleText).toContain('grades 3–12')
+    expect(visibleText).toMatch(/grades 9[-–]12/i)
+    expect(visibleText).not.toMatch(/grades 1[-–]8/)
   })
 
   it('includes English FAQs in JSON-LD source', () => {

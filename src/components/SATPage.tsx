@@ -12,6 +12,7 @@ import { AcademicSeoParentGuidesBlock } from '@/components/camps/AcademicSeoPare
 import { getParentGuidesForSatPrepPage } from '@/lib/academic-seo-parent-guides';
 import { useLocale } from 'next-intl';
 import { publicPath } from '@/lib/publicPath';
+import { DecemberLearningGuides } from '@/components/blogs/DecemberLearningGuides';
 
 const SAT_FLOATING_SYMBOLS = [
   { symbol: 'SAT', left: 8, top: 12, duration: 8 },
@@ -580,7 +581,7 @@ const SATPage: React.FC = () => {
               },
               {
                 q: 'Does GrowWise offer ACT prep as well?',
-                a: 'Our primary focus is SAT and PSAT preparation, which aligns with the current testing landscape in the Tri-Valley. If your student is specifically preparing for the ACT, contact us to discuss options — many of the core skills and strategies overlap significantly between the two tests.',
+                a: 'No. GrowWise offers SAT and PSAT preparation only, which aligns with the current testing landscape in the Tri-Valley. Many core math and reading skills overlap between the tests, but we do not run ACT-specific prep.',
               },
             ].map((faq, i) => (
               <AccordionItem key={i} value={`faq-${i}`} className="bg-white border border-gray-200 rounded-xl shadow-sm">
@@ -629,6 +630,7 @@ const SATPage: React.FC = () => {
         </div>
       </section>
 
+      <DecemberLearningGuides locale={locale} group="tests" />
       <RelatedContent locale={locale} currentPage="sat-prep" />
 
       {/* Free Assessment Modal */}

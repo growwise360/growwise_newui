@@ -2,11 +2,11 @@
   "book-assessment": {
     "version": 2,
     "metaTitle": "Assessment request received | GrowWise",
-    "metaDescription": "Thank you — we received your free assessment booking. Our team will contact you within 24 hours to confirm your appointment.",
-    "title": "You're booked. We'll be in touch within 1 business day.",
+    "metaDescription": "Thank you — we received your free assessment request. This is not a confirmed appointment yet; our team will contact you within 24 hours to confirm a time.",
+    "title": "Request received. We'll contact you to confirm a time.",
     "kicker": "Submission completed successfully.",
     "body": [
-      "We've received your free assessment booking request. Our team will contact you within 24 hours to confirm your appointment.",
+      "We've received your free assessment request. This is not a confirmed appointment yet — our team will contact you within 24 hours to confirm a time that works for your family.",
       "In the meantime, explore what your child will be working toward:"
     ],
     "highlights": [

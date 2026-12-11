@@ -186,8 +186,8 @@ export default function BookAssessmentPageClient() {
   const hasLoggedAssessmentPageView = useRef(false);
   const hasTrackedGrowyPromptView = useRef(false);
 
-  // Default consent to true so users (and automated tests) are not blocked if they miss this single checkbox.
-  const [agreeToCommunications, setAgreeToCommunications] = useState(true);
+  // SMS opt-in is optional and starts unchecked.
+  const [agreeToCommunications, setAgreeToCommunications] = useState(false);
   const initialFormData = useMemo<FormData>(
     () => ({
       parentName: '',
@@ -372,16 +372,11 @@ export default function BookAssessmentPageClient() {
       errors.subjectInterest = 'Subject interest is required';
     }
 
-    // Validate communication consent
-    if (!agreeToCommunications) {
-      errors.agreeToCommunications = t('commonForm.privacy.agreeError');
-    }
-
     setFormErrors(errors);
     setPhoneError(errors.phone || null);
 
     return { isValid: Object.keys(errors).length === 0, errors };
-  }, [formData, agreeToCommunications, t]);
+  }, [formData]);
 
   const handleSubmit = useCallback(async (e: React.FormEvent) => {
     e.preventDefault();
@@ -505,7 +500,7 @@ export default function BookAssessmentPageClient() {
           assessment_type: assessmentData.assessmentType,
           subject_interest: formData.subjectInterest,
           grade: assessmentData.grade,
-          value: 49,
+          assessment_price: assessmentData.assessmentType === FULL_DIAGNOSTIC_TYPE ? 49 : 0,
           currency: 'USD',
         });
         router.replace(publicPath('/book-assessment/thank-you', locale));
@@ -551,7 +546,10 @@ export default function BookAssessmentPageClient() {
 
   const scrollToForm = () => {
     const formSection = document.getElementById('assessment-booking-form');
-    if (formSection) formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (formSection) {
+      formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('parentName')?.focus({ preventScroll: true });
+    }
   };
 
   const selectFreeAssessmentAndScroll = () => {
@@ -927,6 +925,9 @@ export default function BookAssessmentPageClient() {
                           required
                         >
                           <SelectTrigger
+                            id="grade"
+                            aria-label="Child's current grade"
+                            aria-required="true"
                             data-testid="assessment-grade-trigger"
                             className="bg-white border border-gray-300 rounded-lg hover:border-gray-400 transition-all h-11 text-sm"
                           >
@@ -1016,21 +1017,13 @@ export default function BookAssessmentPageClient() {
                       checked={agreeToCommunications}
                       onCheckedChange={(checked) => {
                         setAgreeToCommunications(checked);
-                        if (checked && formErrors.agreeToCommunications) {
-                          setFormErrors((prev) => {
-                            const next = { ...prev };
-                            delete next.agreeToCommunications;
-                            return next;
-                          });
-                        }
                       }}
-                      error={formErrors.agreeToCommunications}
-                      required
+                      required={false}
                       showSubmitDisclaimer
                       variant="compact"
                       alignPrivacyWithConsent
                       className="[&_h3]:!text-sm [&_label]:!text-xs [&_p]:!text-xs"
-                      agreeLabel="I agree to receive SMS messages from GrowWise School about my inquiry, assessment, enrollment, class scheduling, reminders, and related program updates. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out and HELP for help. Consent is not a condition of purchase."
+                      agreeLabel="Optional: I agree to receive SMS messages from GrowWise School about my inquiry, assessment, enrollment, class scheduling, reminders, and related program updates. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out and HELP for help. Consent is not a condition of purchase."
                     />
 
                     {/* Form Validation Errors Summary */}
@@ -1079,12 +1072,6 @@ export default function BookAssessmentPageClient() {
                                   <span><strong>Assessment Type:</strong> {formErrors.assessmentType}</span>
                                 </li>
                               )}
-                              {formErrors.agreeToCommunications && (
-                                <li className="flex items-center gap-2">
-                                  <X className="w-4 h-4" />
-                                  <span><strong>Consent:</strong> {formErrors.agreeToCommunications}</span>
-                                </li>
-                              )}
                             </ul>
                           </div>
                         </div>
@@ -1107,9 +1094,7 @@ export default function BookAssessmentPageClient() {
                         data-testid="assessment-submit"
                         disabled={
                           isSubmitting ||
-                          !agreeToCommunications ||
-                          // Only block on non-consent errors; consent itself is derived from agreeToCommunications
-                          Object.keys(formErrors).some((key) => key !== 'agreeToCommunications')
+                          Object.keys(formErrors).length > 0
                         }
                         className="w-full bg-gradient-to-r from-[#F16112] via-[#F1894F] to-[#F16112] bg-size-200 bg-pos-0 hover:bg-pos-100 text-white h-14 md:h-16 rounded-xl md:rounded-2xl shadow-lg md:shadow-2xl hover:shadow-xl transition-all duration-500 disabled:opacity-50 text-base md:text-lg font-semibold group relative overflow-hidden"
                       >

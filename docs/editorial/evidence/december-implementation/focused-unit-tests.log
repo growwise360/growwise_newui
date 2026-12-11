@@ -1,0 +1,6 @@
+
+Test Suites: 7 passed, 7 total
+Tests:       36 passed, 36 total
+Snapshots:   0 total
+Time:        0.842 s, estimated 1 s
+Ran all test suites within paths "src/lib/__tests__/december-blog-posts.test.tsx", "src/lib/__tests__/editorial-blog-posts.test.ts", "src/lib/__tests__/seo-manager-blog-posts.test.ts", "src/lib/seo/__tests__/sitemapData.test.ts", "src/lib/__tests__/integrated-math-1-vs-algebra-1-blog.test.ts", "src/components/layout/Header/__tests__/active-route-hydration.test.ts", "src/components/blogs/__tests__/BlogEngagementTracker.test.tsx".

@@ -476,7 +476,7 @@ export default async function GrowWiseBlogsPage({ params, searchParams }: PagePr
 
             {/* Pagination */}
             {totalPages > 1 && (
-              <div className="mt-12 flex justify-center items-center gap-4">
+              <nav aria-label="Blog pagination" className="mt-12 flex flex-wrap justify-center items-center gap-4">
                 {currentPage > 1 ? (
                   <Link
                     href={publicPath(`/growwise-blogs${currentPage > 2 ? `?page=${currentPage - 1}` : ''}`, locale)}
@@ -491,7 +491,7 @@ export default async function GrowWiseBlogsPage({ params, searchParams }: PagePr
                     <span>Previous Page</span>
                   </div>
                 )}
-                <div className="flex items-center gap-2">
+                <div className="order-last flex w-full flex-wrap justify-center items-center gap-2 sm:order-none sm:w-auto">
                   {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
                     <Link
                       key={pageNum}
@@ -520,7 +520,7 @@ export default async function GrowWiseBlogsPage({ params, searchParams }: PagePr
                     <ArrowRight className="w-4 h-4" />
                   </div>
                 )}
-              </div>
+              </nav>
             )}
           </div>
         </section>
