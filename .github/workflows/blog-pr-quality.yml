@@ -33,6 +33,8 @@ jobs:
     env:
       E2E_BASE_URL: http://127.0.0.1:3017
       BLOG_AUDIT_OUTPUT: /tmp/growwise-blog-audit
+      PLAYWRIGHT_HTML_OUTPUT_DIR: /tmp/growwise-blog-audit/playwright-report
+      PLAYWRIGHT_JSON_OUTPUT_FILE: /tmp/growwise-blog-audit/playwright-results.json
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -71,7 +73,7 @@ jobs:
           BLOG_BROWSER: webkit
           BLOG_AUDIT_OUTPUT: /tmp/growwise-blog-audit/webkit
       - run: node scripts/validate-december-blog-conversion.cjs
-      - run: npx playwright test e2e/specs/about-and-blogs.spec.ts e2e/specs/book-assessment.spec.ts e2e/specs/seo-audit-regression.spec.ts e2e/specs/seo-layout-headings.spec.ts --workers=1
+      - run: npx playwright test e2e/specs/about-and-blogs.spec.ts e2e/specs/book-assessment.spec.ts e2e/specs/seo-audit-regression.spec.ts e2e/specs/seo-layout-headings.spec.ts --workers=1 --retries=0 --reporter=list,html,json --output=/tmp/growwise-blog-audit/playwright-results
       - uses: actions/upload-artifact@v4
         if: always()
         with:

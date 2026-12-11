@@ -40,7 +40,7 @@ test.describe('SEO audit regressions @nightly', () => {
     );
   });
 
-  test('utility, completion, and expired winter pages are noindex', async ({ page }) => {
+  test('utility, completion, and expired winter pages are noindex', async ({ page, request }) => {
     for (const path of [
       '/checkout',
       '/checkout/success',
@@ -50,11 +50,16 @@ test.describe('SEO audit regressions @nightly', () => {
       '/camps/winter',
       '/camps/winter/calendar',
     ]) {
-      await page.goto(path);
-      await expect(page.locator('meta[name="robots"]'), path).toHaveAttribute(
-        'content',
-        /noindex/i,
-      );
+      // Inspect the crawlable response without running checkout/session redirects.
+      const response = await request.get(path);
+      expect(response.status(), path).toBe(200);
+      const robots = await page.evaluate((html) => {
+        const document = new DOMParser().parseFromString(html, 'text/html');
+        return [...document.querySelectorAll('meta[name="robots"]')]
+          .map((meta) => meta.getAttribute('content'));
+      }, await response.text());
+      expect(robots, path).toHaveLength(1);
+      expect(robots[0], path).toMatch(/noindex/i);
     }
   });
 
