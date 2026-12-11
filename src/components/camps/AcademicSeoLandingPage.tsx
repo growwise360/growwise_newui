@@ -25,6 +25,8 @@ import { getDefaultOpenFaqValues } from '@/lib/faq-accordion';
 import { getParentGuidesForLandingPage } from '@/lib/academic-seo-parent-guides';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
+import { SHOW_CAMP_PRICES } from '@/lib/camps/camp-price-visibility';
+import { SUMMER_EARLY_BIRD_WAITLIST_PATH, isSummerCamp2026Past } from '@/lib/camps/cohort-status';
 
 type AcademicSeoLandingPageProps = {
   pageId: AcademicSeoLandingPageId;
@@ -68,17 +70,19 @@ function AcademicSeoStaticProgramCard({
             ))}
           </ul>
         </div>
-        <div className="mt-4 border-t border-slate-100 pt-4">
-          <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500">Pricing</p>
-          <ul className="mt-2 space-y-1" role="list">
-            {card.pricingRows.map((row) => (
-              <li key={row.label} className="flex items-baseline justify-between gap-3 text-sm text-slate-800">
-                <span>{row.label}</span>
-                <span className="font-semibold text-[#1F396D]">{row.amount}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {SHOW_CAMP_PRICES ? (
+          <div className="mt-4 border-t border-slate-100 pt-4">
+            <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500">Pricing</p>
+            <ul className="mt-2 space-y-1" role="list">
+              {card.pricingRows.map((row) => (
+                <li key={row.label} className="flex items-baseline justify-between gap-3 text-sm text-slate-800">
+                  <span>{row.label}</span>
+                  <span className="font-semibold text-[#1F396D]">{row.amount}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
       </div>
     </article>
   );
@@ -170,7 +174,9 @@ export function AcademicSeoBodySectionsBlock({ sections }: { sections: AcademicS
 export function AcademicSeoLandingPage({ pageId, locale }: AcademicSeoLandingPageProps) {
   const config = ACADEMIC_SEO_LANDING_PAGES[pageId];
   const copy = getAcademicSeoLandingCopy(pageId);
-  const hubCtaHref = hubUrlWithFilter(locale, config.hubFilter);
+  const hubCtaHref = isSummerCamp2026Past()
+    ? createLocaleUrl(SUMMER_EARLY_BIRD_WAITLIST_PATH, locale)
+    : hubUrlWithFilter(locale, config.hubFilter);
   const hubAllHref = createLocaleUrl(ACADEMIC_SEO_HUB_PATH, locale);
   const contactHref = createLocaleUrl('/contact', locale);
 
@@ -185,7 +191,7 @@ export function AcademicSeoLandingPage({ pageId, locale }: AcademicSeoLandingPag
   const parentGuides = getParentGuidesForLandingPage(pageId);
 
   const valueAnchorText =
-    copy.valueAnchorPrefix && pageId === 'geometry'
+    SHOW_CAMP_PRICES && copy.valueAnchorPrefix && pageId === 'geometry'
       ? `${copy.valueAnchorPrefix} ${formatAcademicSprintUsd(getAcademicSummerProgramsHubData().getReadyPricing.geometry.twoWeek)}.`
       : null;
 

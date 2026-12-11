@@ -124,6 +124,13 @@ export const FALLBACK_MENU_ITEMS: MenuItem[] = [
     variant: 'blue',
   },
   {
+    key: 'online-tutoring',
+    label: 'Online Tutoring',
+    href: '/online-tutoring',
+    type: 'simple',
+    variant: 'orange',
+  },
+  {
     key: 'academic',
     label: 'Academic',
     href: '/academic',
@@ -169,7 +176,7 @@ export const FALLBACK_MENU_ITEMS: MenuItem[] = [
         },
         {
           key: 'bookAssessment',
-          title: 'Book Assessment',
+          title: 'Request Assessment',
           description: 'Schedule academic evaluation and get insights',
           icon: 'BookMarked',
           href: '/book-assessment',

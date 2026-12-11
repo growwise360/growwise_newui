@@ -13,7 +13,10 @@ describe('english course FAQs', () => {
     expect(visibleText).toContain('English Mastery')
     expect(visibleText).toContain('separate creative writing program')
     expect(visibleText).not.toContain('$349')
-    expect(visibleText).not.toContain('grades 3–12')
+    // Owner-confirmed overall English coverage is Grades 3–12; the old overall 1–8 claim must not return.
+    expect(visibleText).toContain('English Mastery for Grades 3–12')
+    expect(visibleText).not.toMatch(/grades 1\s*[-–]\s*8/i)
+    expect(visibleText).toContain('Do you offer high school English?')
   })
 
   it('includes English FAQs in JSON-LD source', () => {

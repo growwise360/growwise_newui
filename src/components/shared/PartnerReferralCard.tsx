@@ -141,7 +141,7 @@ export default function PartnerReferralCard({ partner }: PartnerReferralCardProp
 
           {/* Reassurance Line */}
           <p className="text-center text-xs sm:text-sm text-gray-600 leading-relaxed">
-            Book your free assessment first. Your partner benefit will be applied after enrollment confirmation.
+            Request your free assessment first. Your partner benefit will be applied after enrollment confirmation.
           </p>
         </CardContent>
       </Card>

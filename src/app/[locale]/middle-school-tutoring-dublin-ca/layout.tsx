@@ -18,7 +18,7 @@ export async function generateMetadata({
     generateMetadataFromPath(PAGE_PATH, locale) ?? {
       title: 'Middle School Tutoring Dublin CA | Math & English | GrowWise',
       description:
-        'Small-group math and English tutoring for Grades 6-8 in Dublin, CA. DUSD-aligned, gap-finding diagnostics, and parent progress reports. Book a free assessment.',
+        'Small-group math and English tutoring for Grades 6-8 in Dublin, CA. DUSD-aligned, gap-finding diagnostics, and parent progress reports. Request a free assessment.',
     }
   )
 }

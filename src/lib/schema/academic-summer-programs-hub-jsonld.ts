@@ -1,4 +1,6 @@
 import { CONTACT_INFO } from '@/lib/constants';
+import { publicOfferPriceFields } from '@/lib/seo/structuredData';
+import { isSummerCamp2026Past } from '@/lib/camps/cohort-status';
 
 const ORG_NAME = 'GrowWise School';
 const SCHEMA_PHONE = '+19254564606';
@@ -8,12 +10,6 @@ const WEEKDAY_SCHEDULE = {
   endDate: '2026-07-11',
   repeatFrequency: 'P1D',
   byDay: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'] as const,
-};
-
-const MWF_SCHEDULE_JUNE = {
-  startDate: '2026-06-15',
-  endDate: '2026-07-11',
-  byDay: ['Monday', 'Wednesday', 'Friday'] as const,
 };
 
 const MWF_SCHEDULE_JULY = {
@@ -30,11 +26,6 @@ const SPRINT_OFFERS = [
 const STANDARD_GET_READY_OFFERS = [
   { price: '249', priceCurrency: 'USD', name: '2-week sprint' },
   { price: '449', priceCurrency: 'USD', name: 'Both cohorts' },
-];
-
-const GEOMETRY_GET_READY_OFFERS = [
-  { price: '279', priceCurrency: 'USD', name: '2-week sprint' },
-  { price: '499', priceCurrency: 'USD', name: 'Both cohorts' },
 ];
 
 /** @id reference to the sitewide org JSON-LD (root layout) — no NAP duplication. */
@@ -60,8 +51,7 @@ function courseSchedule(schedule: {
 function courseOffer(offer: { price: string; priceCurrency: string; name: string }) {
   return {
     '@type': 'Offer' as const,
-    price: offer.price,
-    priceCurrency: offer.priceCurrency,
+    ...publicOfferPriceFields(offer.price, offer.priceCurrency),
     name: offer.name,
   };
 }
@@ -73,6 +63,7 @@ type CourseEntry = {
   offers: ReturnType<typeof courseOffer>[];
 };
 
+/** Algebra 1 / Geometry Get Ready are retired (now regular high school tutoring). */
 const ACADEMIC_SUMMER_COURSES: CourseEntry[] = [
   {
     name: 'Read to Prove',
@@ -108,20 +99,6 @@ const ACADEMIC_SUMMER_COURSES: CourseEntry[] = [
       'Grade 8 Integrated Math 2 readiness. 100% DUSD aligned. Mon/Wed/Fri evenings. Dublin, CA.',
     schedule: courseSchedule(MWF_SCHEDULE_JULY),
     offers: STANDARD_GET_READY_OFFERS.map(courseOffer),
-  },
-  {
-    name: 'Algebra 1 Get Ready Sprint',
-    description:
-      'Algebra 1 foundations before school starts. DUSD aligned. Mon/Wed/Fri evenings. Dublin, CA.',
-    schedule: courseSchedule(MWF_SCHEDULE_JUNE),
-    offers: STANDARD_GET_READY_OFFERS.map(courseOffer),
-  },
-  {
-    name: 'Geometry Get Ready Sprint',
-    description:
-      'Geometry prep — proofs, reasoning, and spatial thinking. DUSD aligned. Mon/Wed/Fri evenings. Dublin, CA.',
-    schedule: courseSchedule(MWF_SCHEDULE_JUNE),
-    offers: GEOMETRY_GET_READY_OFFERS.map(courseOffer),
   },
 ];
 
@@ -165,7 +142,8 @@ export function buildAcademicSummerProgramsCourseItemListSchema() {
         name: course.name,
         description: course.description,
         provider: courseProvider(),
-        courseSchedule: course.schedule,
+        // Summer 2026 dates are dropped once the season ends; 2027 dates are not set yet.
+        ...(isSummerCamp2026Past() ? {} : { courseSchedule: course.schedule }),
         offers: course.offers,
       },
     })),

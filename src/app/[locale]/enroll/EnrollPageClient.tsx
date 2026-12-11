@@ -18,6 +18,10 @@ import Phase3EnrollPage from '@/components/enroll/EnrollPhase3Page';
 import { useSearchParams } from 'next/navigation';
 import { getRecaptchaToken } from '@/lib/recaptcha';
 import PartnerTrustStrip from '@/components/shared/PartnerTrustStrip';
+import {
+  ENROLL_INQUIRY_CONTACT_CONSENT_LABEL,
+  ENROLL_INQUIRY_MARKETING_LABEL,
+} from '@/lib/enrollInquiry';
 
 function EnrollPageInner() {
   const router = useRouter();
@@ -25,6 +29,7 @@ function EnrollPageInner() {
   const t = useTranslations('enrollnow');
   const locale = useLocale();
   const [agree, setAgree] = useState(false);
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const [programType, setProgramType] = useState<'academic' | 'steam' | undefined>(undefined);
   const [bootcamp, setBootcamp] = useState<string | undefined>(undefined);
   const [course, setCourse] = useState<string | undefined>(undefined);
@@ -60,12 +65,12 @@ function EnrollPageInner() {
         fullName: formData.get('fullName') as string,
         email: formData.get('email') as string,
         mobile: formData.get('mobile') as string,
-        city: formData.get('city') as string,
-        postal: formData.get('postal') as string,
+        city: ((formData.get('city') as string | null) ?? '').trim(),
         bootcamp: programType === 'steam' ? (bootcamp || 'None') : 'None',
         course: programType === 'academic' ? (course || 'None') : 'None',
         level: level as string,
         agree: agree,
+        marketing_consent: marketingConsent,
       };
 
       const recaptchaToken = await getRecaptchaToken('enroll_submit');
@@ -118,7 +123,7 @@ function EnrollPageInner() {
         return;
       } else {
         setSubmitStatus('error');
-        setErrorMessage(result.error || 'Failed to submit enrollment');
+        setErrorMessage(result.error || 'Failed to send your inquiry');
         // Track failed form submission
         trackFormSubmit('enrollment_form', false, result.error);
       }
@@ -144,7 +149,7 @@ function EnrollPageInner() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="text-center">
             <p className="text-white text-4xl md:text-5xl font-bold mb-3">{t('h1')}</p>
-            <p className="text-white/90 max-w-2xl mx-auto">Choose from academic and STEM programs. Fill out the form and our advisors will guide you within 24 hours.</p>
+            <p className="text-white/90 max-w-2xl mx-auto">Tell us what you&apos;re interested in. This is a request, not a completed enrollment: an advisor will call you within 24 hours to discuss options before anything is confirmed.</p>
           </div>
         </div>
       </section>
@@ -156,7 +161,7 @@ function EnrollPageInner() {
           <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg flex items-center gap-3">
             <AlertCircle className="w-5 h-5 text-red-600" />
             <div>
-              <h3 className="text-red-800 font-semibold">Enrollment Failed</h3>
+              <h3 className="text-red-800 font-semibold">We couldn&apos;t send your inquiry</h3>
               <p className="text-red-700 text-sm">{errorMessage}</p>
             </div>
           </div>
@@ -173,7 +178,7 @@ function EnrollPageInner() {
             <div className="flex items-center gap-3 pb-4 border-b-2 border-[#1F396D]/20">
               <div className="p-3 bg-gradient-to-br from-[#1F396D] to-[#29335C] rounded-xl"><User className="w-5 h-5 text-white" /></div>
               <div>
-                <h2 className="text-gray-900">Applicant Information</h2>
+                <h2 className="text-gray-900">Your Contact Information</h2>
                 <p className="text-sm text-gray-500">Tell us how we can reach you</p>
               </div>
             </div>
@@ -191,8 +196,8 @@ function EnrollPageInner() {
                 <Input id="mobile" name="mobile" type="tel" placeholder="Mobile phone number" required />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="city" className="flex items-center gap-2"><MapPin className="w-4 h-4 text-[#1F396D]" />City <span className="text-red-500">*</span></Label>
-                <Input id="city" name="city" placeholder="City" required />
+                <Label htmlFor="city" className="flex items-center gap-2"><MapPin className="w-4 h-4 text-[#1F396D]" />City <span className="text-sm font-normal text-gray-500">(optional)</span></Label>
+                <Input id="city" name="city" placeholder="Helps us suggest in-person or online" />
               </div>
             </div>
           </div>
@@ -225,7 +230,7 @@ function EnrollPageInner() {
                   </div>
                   <div>
                     <span className="font-semibold text-gray-900">Academic</span>
-                    <p className="text-sm text-gray-500">Math, ELA, Writing Lab, SAT/ACT Prep</p>
+                    <p className="text-sm text-gray-500">Math, ELA, Writing Lab, SAT/PSAT Prep</p>
                   </div>
                 </button>
                 <button
@@ -261,7 +266,7 @@ function EnrollPageInner() {
                       <SelectItem value="math">Math Courses</SelectItem>
                       <SelectItem value="english">ELA / English Courses</SelectItem>
                       <SelectItem value="writing">Writing Lab</SelectItem>
-                      <SelectItem value="sat-act">SAT / ACT Prep</SelectItem>
+                      <SelectItem value="sat-act">SAT / PSAT Prep</SelectItem>
                     </SelectContent>
                   </Select>
                   <input type="hidden" name="course" value={course ?? ''} />
@@ -300,10 +305,6 @@ function EnrollPageInner() {
                 </Select>
                 <input type="hidden" name="level" value={level ?? ''} />
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="postal" className="flex items-center gap-2"><MapPin className="w-4 h-4 text-[#1F396D]" />Postal code</Label>
-                <Input id="postal" name="postal" placeholder="Postal code" />
-              </div>
             </div>
           </div>
 
@@ -313,8 +314,21 @@ function EnrollPageInner() {
             onCheckedChange={handleAgreeChange}
             required
             showSubmitDisclaimer
+            agreeLabel={ENROLL_INQUIRY_CONTACT_CONSENT_LABEL}
             className="mt-6"
           />
+
+          <div className="mt-4 flex items-start gap-3 rounded-xl border border-gray-200 bg-white p-4">
+            <Checkbox
+              id="enroll-marketing"
+              checked={marketingConsent}
+              onCheckedChange={(checked) => setMarketingConsent(checked === true)}
+              className="mt-0.5"
+            />
+            <Label htmlFor="enroll-marketing" className="text-sm font-normal leading-relaxed text-gray-700">
+              {ENROLL_INQUIRY_MARKETING_LABEL}
+            </Label>
+          </div>
 
           <div className="mt-8 flex justify-center">
             <Button 
@@ -332,10 +346,10 @@ function EnrollPageInner() {
               {isSubmitting ? (
                 <>
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  Processing Enrollment...
+                  Sending your inquiry...
                 </>
               ) : (
-                'Register for Assessment'
+                'Send Enrollment Inquiry'
               )}
             </Button>
           </div>

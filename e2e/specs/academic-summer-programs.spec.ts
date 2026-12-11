@@ -15,8 +15,8 @@ test.describe('Academic summer programs hub', { tag: '@nightly' }, () => {
       page.getByRole('heading', { name: 'Looking for something else this summer?' }),
     ).toBeVisible();
 
-    await expect(page.getByRole('link', { name: 'Summer STEAM Camps 2026' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Book a free assessment' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Summer STEAM Camps' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Request a free assessment' })).toBeVisible();
   });
 
   test('program cards link to related SEO landing pages', async ({ page }) => {
@@ -37,16 +37,6 @@ test.describe('Academic summer programs hub', { tag: '@nightly' }, () => {
         name: 'Bridge the Gap Math program details →',
       }).first(),
     ).toHaveAttribute('href', /\/camps\/summer-math-foundations-dublin-ca/);
-    await expect(
-      page.locator('#program-grid').getByRole('link', {
-        name: 'Algebra Get Ready program details →',
-      }).first(),
-    ).toHaveAttribute('href', /\/camps\/summer-algebra-dublin-ca/);
-    await expect(
-      page.locator('#program-grid').getByRole('link', {
-        name: 'Geometry Get Ready program details →',
-      }).first(),
-    ).toHaveAttribute('href', /\/camps\/summer-geometry-precalculus-dublin-ca/);
     await expect(
       page.locator('#program-grid').getByRole('link', {
         name: 'IM1 Get Ready program details →',
@@ -144,14 +134,13 @@ test.describe('IM Get Ready SEO landing', { tag: '@nightly' }, () => {
       /\/camps\/summer-im2-get-ready-dublin-ca/,
     );
     await expect(page.getByRole('heading', { name: 'Frequently Asked Questions' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Reserve IM1 Spot' })).toHaveAttribute(
-      'href',
-      /#track-im1/,
-    );
-    await expect(page.getByRole('link', { name: 'Reserve IM2 Spot' })).toHaveAttribute(
-      'href',
-      /#track-im2/,
-    );
+    // Summer 2026 has ended: the Reserve CTAs became the Summer 2027 early-bird waitlist.
+    await expect(page.getByText('Summer 2027 · Coming soon', { exact: false }).first()).toBeVisible();
+    await expect(page.getByText(/Starts July 20/)).toHaveCount(0);
+    await expect(page.getByRole('link', { name: /Reserve (a|IM1|IM2) Spot/ })).toHaveCount(0);
+    await expect(
+      page.getByRole('link', { name: 'Join Early-Bird Waitlist' }).first(),
+    ).toHaveAttribute('href', /subject=summer-early-bird-waitlist/);
   });
 
   test('IM1 track page shows dedicated curriculum and FAQ', async ({ page }) => {

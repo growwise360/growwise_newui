@@ -172,6 +172,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
               <p>Integrated Math 1 and Algebra 1 are different course structures leading through comparable secondary mathematics. IM1 combines algebra, geometry, and statistics; Algebra 1 concentrates the first course on algebra. The useful question is not which title sounds stronger, but whether the student understands the prerequisite skills needed for the next course.</p>
             </div>
 
+            <section className="my-8 rounded-xl border border-slate-200 bg-slate-50 p-6" aria-label="Integrated Math practice">
+              <h2 className="text-xl font-bold text-[#1F396D]">Turn the pathway question into useful practice</h2>
+              <p className="mt-3 leading-7 text-slate-700">Try the <Link className="font-semibold underline" href={publicPath('/growwise-blogs/integrated-math-1-practice-test-pdf', locale)}>original IM1 practice check and worked key</Link>, then use the <Link className="font-semibold underline" href={publicPath('/growwise-blogs/integrated-math-2-topics-honors', locale)}>IM2 topic and honors guide</Link> to prepare questions for the school. Practice results do not determine placement.</p>
+            </section>
             <FaqBlock />
             <section className="not-prose mt-12 rounded-2xl bg-gradient-to-r from-[#1F396D] to-[#29335C] p-7 text-center text-white md:p-10"><h2 className="text-2xl font-bold md:text-3xl">Not sure whether a specific math gap is developing?</h2><p className="mx-auto mt-3 max-w-2xl leading-7 text-white/85">A GrowWise math assessment can identify where your child stands in an Integrated or traditional sequence before the next course builds on the missing skill.</p><Link href={publicPath('/book-assessment', locale)} className="mt-6 inline-flex min-h-12 items-center justify-center rounded-xl bg-[#F16112] px-7 py-3 font-bold text-white hover:bg-[#d9540d]">Book a Math Assessment</Link></section>
           </div></div>

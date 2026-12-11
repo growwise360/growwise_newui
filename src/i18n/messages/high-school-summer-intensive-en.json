@@ -9,30 +9,47 @@
   "jtbd": {
     "eyebrow": "Which sounds like your child?",
     "situations": [
-      { "label": "Entering a harder course", "desc": "Needs to build confidence before fall" },
-      { "label": "Passed, but not confident", "desc": "Strong grade, weaker understanding" },
-      { "label": "Honors / AP track", "desc": "Staying ahead of accelerated pace" },
-      { "label": "Close gaps before fall", "desc": "Firm up weak spots now" }
+      {
+        "label": "Entering a harder course",
+        "desc": "Needs to build confidence before fall"
+      },
+      {
+        "label": "Passed, but not confident",
+        "desc": "Strong grade, weaker understanding"
+      },
+      {
+        "label": "Honors / AP track",
+        "desc": "Staying ahead of accelerated pace"
+      },
+      {
+        "label": "Close gaps before fall",
+        "desc": "Firm up weak spots now"
+      }
     ]
   },
   "trustBar": {
-    "rating": "4.9★",
-    "ratingLabel": "Google Reviews",
-    "reviews": "40+ parent reviews",
-    "enrolled": "387+ students enrolled",
     "classSize": "Max 8 per class"
   },
   "howItWorks": {
     "title": "How It Works",
     "steps": [
-      { "title": "Choose Your Course", "desc": "Pick Algebra 1, Precalc, AP Calc, or another course" },
-      { "title": "Select a Schedule", "desc": "10am–Noon or 3:30–5:30pm, Monday–Friday" },
-      { "title": "Start June 15", "desc": "60 hours of expert instruction over 6 weeks" }
+      {
+        "title": "Choose Your Course",
+        "desc": "Pick Algebra 1, Precalc, AP Calc, or another course"
+      },
+      {
+        "title": "Select a Schedule",
+        "desc": "10am–Noon or 3:30–5:30pm, Monday–Friday"
+      },
+      {
+        "title": "Start June 15",
+        "desc": "60 hours of expert instruction over 6 weeks"
+      }
     ]
   },
   "socialProof": {
     "title": "Real Results Parents Trust",
-    "subtitle": "Rated 4.9⭐ on Google · 40+ reviews",
+    "subtitle": "",
     "reviewAttribution": "· Google review"
   },
   "courses": {
@@ -76,6 +93,12 @@
     "headline": "Enroll by June 1",
     "subline": "~2 spots left in most schedules",
     "cta": "Choose a Course"
+  },
+  "seasonEnded": {
+    "courseNote": "2027 dates are not set yet. Join the early-bird waitlist and we'll contact you first.",
+    "courseCta": "Join Early-Bird Waitlist →",
+    "stickySubline": "2027 dates coming soon — join the early-bird waitlist.",
+    "stickyCta": "Join Early-Bird Waitlist"
   },
   "enrollment": {
     "requiredFields": "Please complete all fields.",

@@ -6,7 +6,7 @@ const DISPLAY_DATE = 'August 26, 2026'
 const assessmentCta = {
   headline: 'Not sure what the grades are missing?',
   text: 'A free GrowWise assessment can show which skills are secure, which need support, and what a sensible next step looks like for your child.',
-  label: 'Book a Free Assessment',
+  label: 'Request a Free Assessment',
   href: '/book-assessment',
 } as const
 
@@ -497,6 +497,7 @@ const GUIDES: readonly ParentPainGuide[] = [
       { label: 'Test anxiety vs. not knowing the material', href: '/growwise-blogs/test-anxiety-vs-content-gap' },
       { label: 'Why careless math mistakes happen', href: '/resources/careless-math-mistakes' },
       { label: 'Why children struggle with fractions', href: '/growwise-blogs/why-is-my-child-struggling-with-fractions' },
+      { label: 'Why pre-algebra can suddenly feel difficult', href: '/growwise-blogs/middle-school-math-cliff-pre-algebra' },
     ],
     cta: assessmentCta,
   },

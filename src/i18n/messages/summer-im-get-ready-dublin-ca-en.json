@@ -220,7 +220,7 @@
       },
       {
         "question": "What happens after the cohort?",
-        "answer": "Students may continue into regular tutoring for Quarter 2 and beyond. Summer cohort families who continue into a 6-month regular tutoring plan may be eligible for up to $120 total savings."
+        "answer": "Students may continue into regular tutoring for Quarter 2 and beyond."
       }
     ],
     "finalCta": {
@@ -431,7 +431,7 @@
       },
       {
         "question": "What happens after the cohort?",
-        "answer": "Students may continue into regular tutoring for Quarter 2 and beyond. Summer cohort families who continue into a 6-month regular tutoring plan may be eligible for up to $120 total savings."
+        "answer": "Students may continue into regular tutoring for Quarter 2 and beyond."
       }
     ],
     "finalCta": {
@@ -639,12 +639,8 @@
       "answer": "The small-group format is designed to be supportive. We focus on clear steps, reasoning, and correcting misconceptions without making students feel judged."
     },
     {
-      "question": "Who is eligible for the $120 savings?",
-      "answer": "The thank-you benefit is available only to Summer Get Ready Cohort families who continue into a 6-month regular tutoring plan. Eligible families may receive up to $120 total savings."
-    },
-    {
       "question": "Can my child join regular tutoring without joining the cohort?",
-      "answer": "Yes. Regular tutoring is available separately. The summer cohort thank-you benefit, however, is reserved for cohort families."
+      "answer": "Yes. Regular tutoring is available separately."
     }
   ]
 }

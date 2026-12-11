@@ -50,7 +50,7 @@ export default function UtilityIcons({ cartItemCount, createLocaleUrl, showCart 
           onClick={handleAssessmentClick}
           className="inline-flex whitespace-nowrap rounded-full bg-[#F16112] px-3 py-2 text-sm font-medium text-white shadow-lg transition-all duration-300 hover:bg-[#F1894F] hover:shadow-xl xl:px-4"
         >
-          Book Assessment
+          Request Assessment
         </Link>
         <div className="hidden xl:block">
           <HeaderChatbotTrigger />

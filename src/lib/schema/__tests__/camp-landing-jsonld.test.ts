@@ -6,6 +6,8 @@ import {
 
 const LOCALE = 'en';
 const BASE_URL = 'https://growwiseschool.org';
+/** Pin the clock before Summer 2026 so Offer availability assertions are date-independent. */
+const PRE_SEASON_NOW = new Date('2026-05-01T19:00:00Z');
 
 describe('camp-landing-jsonld', () => {
   describe('buildSummerHubCampItemListSchema', () => {
@@ -32,7 +34,7 @@ describe('camp-landing-jsonld', () => {
     it('math olympiad page has 1 Course and 12 Events', () => {
       const page = getCampPage('math-olympiad-camp-dublin-ca');
       expect(page).toBeDefined();
-      const graph = buildCampLandingJsonLdGraph(page!, LOCALE) as Record<string, unknown>;
+      const graph = buildCampLandingJsonLdGraph(page!, LOCALE, PRE_SEASON_NOW) as Record<string, unknown>;
       const nodes = graph['@graph'] as Array<Record<string, unknown>>;
       const courses = nodes.filter((n) => n['@type'] === 'Course');
       const events = nodes.filter((n) => n['@type'] === 'Event');
@@ -43,16 +45,16 @@ describe('camp-landing-jsonld', () => {
     it('robotics-full-day page reuses robotics-camp weekly slots (8 Events)', () => {
       const page = getCampPage('robotics-full-day-dublin-ca');
       expect(page).toBeDefined();
-      const graph = buildCampLandingJsonLdGraph(page!, LOCALE) as Record<string, unknown>;
+      const graph = buildCampLandingJsonLdGraph(page!, LOCALE, PRE_SEASON_NOW) as Record<string, unknown>;
       const nodes = graph['@graph'] as Array<Record<string, unknown>>;
       const events = nodes.filter((n) => n['@type'] === 'Event');
       expect(events).toHaveLength(8);
     });
 
-    it('Course includes provider, location, price, grade range, and url', () => {
+    it('Course includes provider, location, paid offer, grade range, and url', () => {
       const page = getCampPage('ai-studio-dublin-ca');
       expect(page).toBeDefined();
-      const graph = buildCampLandingJsonLdGraph(page!, LOCALE) as Record<string, unknown>;
+      const graph = buildCampLandingJsonLdGraph(page!, LOCALE, PRE_SEASON_NOW) as Record<string, unknown>;
       const nodes = graph['@graph'] as Array<Record<string, unknown>>;
       const course = nodes.find((n) => n['@type'] === 'Course')!;
       expect(course.name).toBe(page!.h1);
@@ -68,16 +70,16 @@ describe('camp-landing-jsonld', () => {
       expect(course.educationalLevel).toBe('Grades 8-12');
       expect(course.offers).toMatchObject({
         '@type': 'Offer',
-        priceCurrency: 'USD',
+        category: 'Paid',
         availability: 'https://schema.org/InStock',
       });
-      expect(Number((course.offers as Record<string, unknown>).price)).toBeGreaterThan(0);
+      expect((course.offers as Record<string, unknown>).price).toBeUndefined();
     });
 
     it('Event nodes include image, dates, price, availability, and location', () => {
       const page = getCampPage('young-authors-camp-dublin-ca');
       expect(page).toBeDefined();
-      const graph = buildCampLandingJsonLdGraph(page!, LOCALE) as Record<string, unknown>;
+      const graph = buildCampLandingJsonLdGraph(page!, LOCALE, PRE_SEASON_NOW) as Record<string, unknown>;
       const nodes = graph['@graph'] as Array<Record<string, unknown>>;
       const event = nodes.find((n) => n['@type'] === 'Event')!;
       expect(event.startDate).toMatch(/^2026-/);
@@ -89,8 +91,9 @@ describe('camp-landing-jsonld', () => {
       expect(event.offers).toMatchObject({
         '@type': 'Offer',
         availability: 'https://schema.org/SoldOut',
-        priceCurrency: 'USD',
+        category: 'Paid',
       });
+      expect((event.offers as Record<string, unknown>).price).toBeUndefined();
       expect(event.performer).toMatchObject({
         '@type': 'Organization',
         name: 'GrowWise School',
@@ -106,7 +109,7 @@ describe('camp-landing-jsonld', () => {
       ] as const) {
         const page = getCampPage(slug);
         expect(page).toBeDefined();
-        const graph = buildCampLandingJsonLdGraph(page!, LOCALE) as Record<string, unknown>;
+        const graph = buildCampLandingJsonLdGraph(page!, LOCALE, PRE_SEASON_NOW) as Record<string, unknown>;
         const nodes = graph['@graph'] as Array<Record<string, unknown>>;
         const course = nodes.find((n) => n['@type'] === 'Course');
         const event = nodes.find((n) => n['@type'] === 'Event');
@@ -122,7 +125,7 @@ describe('camp-landing-jsonld', () => {
     it('open camp landing pages keep InStock availability', () => {
       const page = getCampPage('ai-studio-dublin-ca');
       expect(page).toBeDefined();
-      const graph = buildCampLandingJsonLdGraph(page!, LOCALE) as Record<string, unknown>;
+      const graph = buildCampLandingJsonLdGraph(page!, LOCALE, PRE_SEASON_NOW) as Record<string, unknown>;
       const nodes = graph['@graph'] as Array<Record<string, unknown>>;
       const course = nodes.find((n) => n['@type'] === 'Course')!;
       const event = nodes.find((n) => n['@type'] === 'Event')!;
@@ -137,7 +140,7 @@ describe('camp-landing-jsonld', () => {
     it('includes BreadcrumbList, WebPage, and FAQPage in graph', () => {
       const page = getCampPage('robotics-camp-dublin-ca');
       expect(page).toBeDefined();
-      const graph = buildCampLandingJsonLdGraph(page!, LOCALE) as Record<string, unknown>;
+      const graph = buildCampLandingJsonLdGraph(page!, LOCALE, PRE_SEASON_NOW) as Record<string, unknown>;
       const types = (graph['@graph'] as Array<Record<string, unknown>>).map((n) => n['@type']);
       expect(types).toContain('BreadcrumbList');
       expect(types).toContain('WebPage');

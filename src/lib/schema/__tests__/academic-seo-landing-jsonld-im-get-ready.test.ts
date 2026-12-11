@@ -27,7 +27,8 @@ describe('academic-seo-landing-jsonld imGetReady', () => {
     expect(schema.name).toBe('IM2 Get Ready — Integrated Math 2 Summer Prep Dublin CA');
   });
 
-  it('uses July M/W/F schedule for IM1 and IM2 courses', () => {
+  it('uses July M/W/F schedule for IM1 and IM2 courses while Summer 2026 is current', () => {
+    jest.useFakeTimers().setSystemTime(new Date('2026-06-01T12:00:00-07:00'));
     for (const pageId of ['im1GetReady', 'im2GetReady'] as const) {
       const schema = buildAcademicSeoLandingCourseSchema(pageId) as Record<string, unknown>;
       const schedule = schema.courseSchedule as Record<string, unknown>;
@@ -35,5 +36,6 @@ describe('academic-seo-landing-jsonld imGetReady', () => {
       expect(schedule.endDate).toBe('2026-08-15');
       expect(schedule.byDay).toEqual(['Monday', 'Wednesday', 'Friday']);
     }
+    jest.useRealTimers();
   });
 });

@@ -6,12 +6,12 @@ import summerCampFaqData from '../../../public/api/mock/en/summer-camp-faq.json'
 export const SUMMER_HUB_PRIORITY_FAQS: FAQItem[] = [
   {
     question: 'Does GrowWise offer summer camps in Dublin CA?',
-    answer: `Yes. GrowWise runs summer camps from June through August at ${CONTACT_INFO.street}, Dublin, CA ${CONTACT_INFO.zipCode}. Programs have included Math Olympiad (AMC8/MOEMS prep), Advanced Math, AI Entrepreneur Studio, Scratch coding, Roblox game development, Robotics, and Young Authors creative writing — availability varies by season, so check the booking grid on this page. Camps run in small groups of about 8 students, and every student leaves with a tangible output: a published game, a working project, a completed story, or a competition-ready math skill set.`,
+    answer: `Yes. GrowWise runs summer camps from June through August at ${CONTACT_INFO.street}, Dublin, CA ${CONTACT_INFO.zipCode}. Programs have included Math Olympiad (AMC8/MOEMS prep), Advanced Math, AI Entrepreneur Studio, Scratch coding, Roblox game development, Robotics, and Young Authors creative writing — availability varies by season, and Summer 2027 programs and dates will be announced on this page. Camps run in small groups of about 8 students, and every student leaves with a tangible output: a published game, a working project, a completed story, or a competition-ready math skill set.`,
   },
   {
     question: 'What grades are GrowWise summer STEAM camps for?',
     answer:
-      'The summer booking grid on this page serves Grades 3–6 for Robotics, Young Authors, Scratch, Roblox, and AI Entrepreneur Studio. AI Entrepreneur may accept older students by placement. Robotics, Roblox game development, and Young Authors are not currently accepting applications for Summer 2026. Scratch and AI Entrepreneur Studio remain open for self-serve enrollment. For academic sprints (Grades 1–10) or high school math intensives (Grades 8–12), see the links on this page.',
+      'The summer booking grid on this page serves Grades 3–6 for Robotics, Young Authors, Scratch, Roblox, and AI Entrepreneur Studio. AI Entrepreneur may accept older students by placement. Summer 2027 programs and dates will be announced soon — join the early-bird waitlist on this page to hear first. For academic sprints (Grades 1–10) or high school math intensives (Grades 8–12), see the links on this page.',
   },
   {
     question: 'Where are GrowWise summer camps held?',
@@ -20,11 +20,11 @@ export const SUMMER_HUB_PRIORITY_FAQS: FAQItem[] = [
   {
     question: 'What summer camps can I book on this page?',
     answer:
-      'On this hub you can reserve weeks for Scratch coding and AI Entrepreneur Studio. Robotics, Roblox game development, and Young Authors are visible but not accepting applications for Summer 2026. Math Olympiad and Advanced Math have dedicated camp pages linked from our site—not this booking grid.',
+      'Summer 2027 camps are not open for booking yet. Dates, programs, and early-bird details will be announced soon — join the early-bird waitlist on this page and we will email you when they are confirmed. Math Olympiad and Advanced Math have dedicated camp pages linked from our site.',
   },
   {
     question: 'How do I enroll my child in a GrowWise summer camp?',
-    answer: `Choose a program and week on this page, then complete checkout. You can also book a free assessment at growwiseschool.org/book-assessment or call ${CONTACT_INFO.phone}. Spots are limited to about 8 students per class.`,
+    answer: `Summer 2027 enrollment is not open yet. Join the early-bird waitlist on this page and we will email you when dates and early-bird details are confirmed. You can also request a free assessment at growwiseschool.org/book-assessment or call ${CONTACT_INFO.phone}. Classes are limited to about 8 students.`,
   },
   {
     question: 'Are GrowWise summer camps worth it?',

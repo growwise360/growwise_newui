@@ -1,3 +1,5 @@
+import decemberBlogs from '@/data/december-blog-manifest.json';
+
 const CORE_PAGE_PATHS = [
   '/',
   '/about',
@@ -32,6 +34,15 @@ const CORE_PAGE_PATHS = [
   '/academic/math/high-school',
   '/academic/english',
   '/academic/english/elementary',
+  '/academic/science/chemistry',
+  '/academic/science/physics',
+  '/academic/science/ap-chemistry',
+  '/academic/science/ap-physics-1',
+  '/academic/science/ap-physics-2',
+  '/academic/science/ap-physics-c-mechanics',
+  '/academic/science/ap-physics-c-electricity-and-magnetism',
+  '/online-tutoring',
+  '/pricing',
   '/courses/sat-prep',
   '/courses/integrated-math-1-dublin-ca',
   '/steam',
@@ -55,8 +66,6 @@ const CORE_PAGE_PATHS = [
   '/camps/high-school-summer-intensive-dublin-ca',
   '/camps/summer-reading-writing-dublin-ca',
   '/camps/summer-math-foundations-dublin-ca',
-  '/camps/summer-algebra-dublin-ca',
-  '/camps/summer-geometry-precalculus-dublin-ca',
   '/camps/summer-im-get-ready-dublin-ca',
   '/camps/summer-im1-get-ready-dublin-ca',
   '/camps/summer-im2-get-ready-dublin-ca',
@@ -172,6 +181,7 @@ const RESOURCE_PAGE_PATHS = [
 ] as const;
 
 export const PUBLIC_SITEMAP_PATHS = [
+  ...decemberBlogs.map((post) => `/growwise-blogs/${post.slug}`),
   ...CORE_PAGE_PATHS,
   ...BLOG_PAGE_PATHS,
   ...RESOURCE_PAGE_PATHS,

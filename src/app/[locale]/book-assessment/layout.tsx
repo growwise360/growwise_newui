@@ -10,7 +10,7 @@ import { CONTACT_INFO } from '@/lib/constants'
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   const metadata = generateMetadataFromPath('/book-assessment', locale)
-  return metadata || { title: 'Book Readiness Assessment | GrowWise', description: 'Book your GrowWise readiness assessment' }
+  return metadata || { title: 'Request Readiness Assessment | GrowWise', description: 'Request your free 30-minute GrowWise readiness assessment' }
 }
 
 export default async function BookAssessmentLayout({
@@ -30,7 +30,7 @@ export default async function BookAssessmentLayout({
     '@id': absoluteSiteUrl('/book-assessment#service', locale, baseUrl),
     name: 'GrowWise Readiness Assessment',
     description:
-      "Book a free 30-minute GrowWise readiness assessment in Dublin, CA. We identify your child's skill gap and provide a brief written next-step plan with no enrollment pressure.",
+      "Request a free 30-minute GrowWise readiness assessment in Dublin, CA. We identify your child's skill gap and provide a brief written next-step plan with no enrollment pressure.",
     serviceType: 'Academic Readiness Assessment',
     provider: {
       '@type': 'EducationalOrganization',
@@ -65,6 +65,7 @@ export default async function BookAssessmentLayout({
       {
         '@type': 'Offer',
         name: 'Full Diagnostic',
+        // The $49 diagnostic price stays public (only camp prices are hidden).
         price: '49',
         priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
@@ -76,7 +77,7 @@ export default async function BookAssessmentLayout({
   }
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: 'Home', url: absoluteSiteUrl('/', locale, baseUrl) },
-    { name: 'Book Assessment', url: pageUrl },
+    { name: 'Request Assessment', url: pageUrl },
   ])
 
   return (

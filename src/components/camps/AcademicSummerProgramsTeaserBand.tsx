@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import copy from '@/i18n/messages/summer-camp-canonical-en.json';
 import { createLocaleUrl } from '@/components/layout/Header/utils';
+import { isSummerCamp2026Past } from '@/lib/camps/cohort-status';
 
 const TEASER = copy.conversion;
+const ENDED = copy.seasonEnded;
 
 const HOMEPAGE_HEADING = 'New · Academic Summer Programs';
 const HOMEPAGE_SUBTEXT =
-  'Daily reading, writing & math sprints · Grades 1–10 · From $249 · Starts June 15';
+  'Daily reading, writing & math sprints · Grades 1–10 · Summer 2027 dates coming soon';
 
 type AcademicSummerProgramsTeaserBandProps = {
   locale: string;
@@ -20,6 +22,8 @@ export function AcademicSummerProgramsTeaserBand({
   const isHomepage = variant === 'homepage';
   const headingId = isHomepage ? 'homepage-academic-teaser-heading' : 'summer-academic-teaser-heading';
   const href = createLocaleUrl(TEASER.academicTeaserHref, locale);
+  /** Summer 2026 is over: no 2026 start date or price on the summer camp page. */
+  const seasonEnded = !isHomepage && isSummerCamp2026Past();
 
   return (
     <aside
@@ -32,7 +36,7 @@ export function AcademicSummerProgramsTeaserBand({
         {!isHomepage ? (
           <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
             <span className="inline-flex items-center rounded-full bg-[#F16112] px-1.5 py-0.5 text-[9px] font-semibold leading-none text-white">
-              {TEASER.academicTeaserBadge}
+              {seasonEnded ? ENDED.teaserBadge : TEASER.academicTeaserBadge}
             </span>
             <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#1F396D]">
               {TEASER.academicTeaserEyebrow}
@@ -77,7 +81,7 @@ export function AcademicSummerProgramsTeaserBand({
         }`}
       >
         {!isHomepage ? (
-          <p className="text-[11px] text-slate-600">{TEASER.academicTeaserFooter}</p>
+          <p className="text-[11px] text-slate-600">{seasonEnded ? ENDED.academicTeaserFooter : TEASER.academicTeaserFooter}</p>
         ) : null}
         <Link
           href={href}

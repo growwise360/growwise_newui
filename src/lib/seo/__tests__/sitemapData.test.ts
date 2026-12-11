@@ -23,8 +23,9 @@ describe('sitemapData', () => {
     expect(locs).toContain(
       'https://growwiseschool.org/camps/summer-math-foundations-dublin-ca',
     );
-    expect(locs).toContain('https://growwiseschool.org/camps/summer-algebra-dublin-ca');
-    expect(locs).toContain(
+    // Algebra 1 and Geometry are regular tutoring; their old summer pages 301 to high school math.
+    expect(locs).not.toContain('https://growwiseschool.org/camps/summer-algebra-dublin-ca');
+    expect(locs).not.toContain(
       'https://growwiseschool.org/camps/summer-geometry-precalculus-dublin-ca',
     );
     expect(locs).toContain(

@@ -9,10 +9,17 @@ import { PUBLIC_SITEMAP_PATHS } from '@/lib/seo/public-paths'
 
 const ROOT = process.cwd()
 
+/**
+ * Editorial posts kept in data but retired from discovery: hidden from the blog
+ * index and sitemap and 301-redirected (see legacy-path-redirects.ts).
+ */
+const RETIRED_EDITORIAL_SLUGS = new Set(['reading-fluency-vs-reading-comprehension'])
+const LIVE_EDITORIAL_POSTS = EDITORIAL_BLOG_POSTS.filter((post) => !RETIRED_EDITORIAL_SLUGS.has(post.slug))
+
 describe('editorial blog collection', () => {
-  test('contains seventeen distinct, complete articles', () => {
-    expect(EDITORIAL_BLOG_POSTS).toHaveLength(17)
-    expect(new Set(EDITORIAL_BLOG_POSTS.map((post) => post.slug)).size).toBe(17)
+  test('contains the original seventeen articles and twenty-four December guides', () => {
+    expect(EDITORIAL_BLOG_POSTS).toHaveLength(41)
+    expect(new Set(EDITORIAL_BLOG_POSTS.map((post) => post.slug)).size).toBe(41)
 
     for (const post of EDITORIAL_BLOG_POSTS) {
       expect(post.headline.length).toBeGreaterThan(20)
@@ -63,7 +70,7 @@ describe('editorial blog collection', () => {
 
   test('renders all editorial and supporting article URLs in sitemap-blogs XML', () => {
     const submittedSlugs = [
-      ...EDITORIAL_BLOG_POSTS.map((post) => post.slug),
+      ...LIVE_EDITORIAL_POSTS.map((post) => post.slug),
       'tutoring-vs-teaching-what-parents-should-pay-for',
       'how-to-tell-if-tutoring-is-working',
       'thinking-gap-your-kids-arent-distracted',
@@ -74,6 +81,9 @@ describe('editorial blog collection', () => {
     for (const slug of submittedSlugs) {
       const loc = `<loc>https://growwiseschool.org/growwise-blogs/${slug}</loc>`
       expect(xml.match(new RegExp(loc.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'))).toHaveLength(1)
+    }
+    for (const slug of RETIRED_EDITORIAL_SLUGS) {
+      expect(xml).not.toContain(`<loc>https://growwiseschool.org/growwise-blogs/${slug}</loc>`)
     }
   })
 
@@ -89,7 +99,12 @@ describe('editorial blog collection', () => {
   test('all related, program, and conversion URLs resolve to registered public paths', () => {
     const registered = new Set<string>(PUBLIC_SITEMAP_PATHS)
     for (const post of EDITORIAL_BLOG_POSTS) {
-      expect(registered.has(post.programHref)).toBe(true)
+      if (post.programHref.startsWith('https://')) {
+        expect(new URL(post.programHref).hostname).toBe('www.act.org')
+        expect(post.assessmentHref).toBe(false)
+      } else {
+        expect(registered.has(post.programHref)).toBe(true)
+      }
       for (const related of post.relatedPosts) expect(registered.has(related.href)).toBe(true)
     }
     expect(registered.has('/book-assessment')).toBe(true)
@@ -103,7 +118,7 @@ describe('editorial blog collection', () => {
       'thinking-gap-your-kids-arent-distracted': ['should-kids-use-chatgpt-for-homework', 'tutoring-vs-teaching-what-parents-should-pay-for', 'how-to-tell-if-tutoring-is-working'],
     }
     const graph = new Map<string, Set<string>>()
-    for (const post of EDITORIAL_BLOG_POSTS) {
+    for (const post of LIVE_EDITORIAL_POSTS) {
       graph.set(post.slug, new Set(post.relatedPosts.filter((link) => link.href.startsWith('/growwise-blogs/')).map((link) => link.href.replace('/growwise-blogs/', ''))))
     }
     for (const [slug, links] of Object.entries(explicitLinks)) graph.set(slug, new Set(links))
@@ -121,10 +136,13 @@ describe('editorial blog collection', () => {
     const sitemap = fs.readFileSync(path.join(ROOT, 'src/lib/seo/sitemapData.ts'), 'utf8')
 
     for (const post of EDITORIAL_BLOG_POSTS) {
-      expect(publicPaths).toContain(`/growwise-blogs/${post.slug}`)
+      expect(PUBLIC_SITEMAP_PATHS).toContain(`/growwise-blogs/${post.slug}`)
       expect(lastmod).toContain(`/growwise-blogs/${post.slug}`)
     }
-    expect(blogIndex).toContain('EDITORIAL_BLOG_POSTS.map')
-    expect(sitemap).toContain('EDITORIAL_BLOG_POSTS.map')
+    expect(publicPaths).toContain('decemberBlogs.map')
+    for (const source of [blogIndex, sitemap]) {
+      expect(source).toMatch(/EDITORIAL_BLOG_POSTS\.(filter\(.*\)\.)?map\(/)
+      for (const slug of RETIRED_EDITORIAL_SLUGS) expect(source).toContain(`post.slug !== '${slug}'`)
+    }
   })
 })

@@ -334,7 +334,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                   Ready for Professional Support?
                 </p>
                 <p className="mb-6">
-                  Contact GrowWise Tutoring for expert math tutoring, English tutoring, or SAT/ACT test prep in Dublin, Pleasanton, and San Ramon. Our personalized programs align with Tri-Valley school standards to help your child excel.
+                  Contact GrowWise Tutoring for expert math tutoring, English tutoring, or SAT/PSAT test prep in Dublin, Pleasanton, and San Ramon. Our personalized programs align with Tri-Valley school standards to help your child excel.
                 </p>
                 <Link href="/book-assessment">
                   <Button className="bg-white text-[#1F396D] hover:bg-gray-100 text-lg px-8 py-6">
@@ -496,7 +496,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                 </Link>{' '}
                 — personalized, small-group sessions at GrowWise in Dublin, CA.{' '}
                 <Link href={publicPath('/book-assessment', locale)} className="text-[#F16112] font-semibold underline hover:text-[#F1894F]">
-                  Book a free diagnostic assessment &rarr;
+                  Request a free diagnostic assessment &rarr;
                 </Link>
               </p>
             </div>

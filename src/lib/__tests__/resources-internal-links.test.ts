@@ -23,8 +23,6 @@ describe('resources internal links', () => {
   const academicCampHrefs = [
     '/camps/academic-summer-programs-dublin-ca',
     '/camps/summer-math-foundations-dublin-ca',
-    '/camps/summer-algebra-dublin-ca',
-    '/camps/summer-geometry-precalculus-dublin-ca',
     '/camps/summer-im-get-ready-dublin-ca',
     '/camps/summer-im1-get-ready-dublin-ca',
     '/camps/summer-im2-get-ready-dublin-ca',
@@ -45,7 +43,7 @@ describe('resources internal links', () => {
       '/camps/summer-math-foundations-dublin-ca',
       '/camps/summer-im1-get-ready-dublin-ca',
       '/camps/summer-im2-get-ready-dublin-ca',
-      '/camps/summer-algebra-dublin-ca',
+      '/academic/math/high-school',
       '/camps/academic-summer-programs-dublin-ca',
     ]);
   });
@@ -54,7 +52,6 @@ describe('resources internal links', () => {
     const source = readComponent('components/resources/WhenToStartSatPrepPage.tsx');
     expectContainsHrefs(source, [
       '/camps/summer-math-foundations-dublin-ca',
-      '/camps/summer-algebra-dublin-ca',
       '/academic/math/high-school',
     ]);
   });

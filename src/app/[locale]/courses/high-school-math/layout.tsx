@@ -24,7 +24,7 @@ export default async function HighSchoolMathLayout({
   const courseSchema = generateCourseSchema({
     name: "High School Math Courses - Algebra Through Calculus",
     description:
-      "High school math in Dublin, CA: algebra through calculus. DUSD aligned, small groups. Book a free assessment.",
+      "High school math in Dublin, CA: algebra through calculus. DUSD aligned, small groups. Request a free assessment.",
     provider: "GrowWise",
     educationalLevel: "High School",
     teaches: [
@@ -41,8 +41,6 @@ export default async function HighSchoolMathLayout({
     url: absoluteSiteUrl(MATH_COURSE_PATHS.highSchool, locale, baseUrl),
     image: `${baseUrl}/assets/growwise-logo.png`,
     offers: {
-      price: "35",
-      priceCurrency: "USD",
       availability: "https://schema.org/InStock",
       url: absoluteSiteUrl('/enroll', locale, baseUrl),
     }

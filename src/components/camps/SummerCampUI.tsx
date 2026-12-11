@@ -58,6 +58,16 @@ import {
   SUMMER_CAMP_JULY4_NOTE,
   SUMMER_CAMP_SEASON_RANGE_TEXT,
 } from '@/lib/summer-camp-week-calendar';
+import {
+  SUMMER_CAMP_2026_COHORT,
+  formatPastCohortLabel,
+} from '@/lib/camps/cohort-status';
+import canonicalSummerCampEn from '@/i18n/messages/summer-camp-canonical-en.json';
+import { SHOW_CAMP_PRICES } from '@/lib/camps/camp-price-visibility';
+import { SUMMER_2027_DATES_COMING_SOON } from '@/lib/camps/cohort-status';
+
+const SC_ENDED = canonicalSummerCampEn.seasonEnded;
+const SUMMER_2026_ENDED_LABEL = formatPastCohortLabel(SUMMER_CAMP_2026_COHORT);
 
 const AI_PROFILE_BUILDING_ADDON_ID = 'ai-profile-building';
 
@@ -68,9 +78,12 @@ function summerCampAddOnCartItemId(slotId: string, addOnId: string): string {
 function InfoModal({
   program,
   onClose,
+  seasonEnded = false,
 }: {
   program: Program;
   onClose: () => void;
+  /** Summer 2026 has ended: show Summer 2027 "coming soon" instead of 2026 dates. */
+  seasonEnded?: boolean;
 }) {
   const t = useTranslations('summerCamp');
   const [mounted, setMounted] = useState(false);
@@ -159,17 +172,23 @@ function InfoModal({
                 <CalendarDays className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-600">{t('infoModal.campDatesLabel')}</p>
-                  <p className="text-xs font-bold text-slate-900">{SUMMER_CAMP_SEASON_RANGE_TEXT}</p>
+                  <p className="text-xs font-bold text-slate-900">
+                    {seasonEnded ? SUMMER_2027_DATES_COMING_SOON : SUMMER_CAMP_SEASON_RANGE_TEXT}
+                  </p>
                 </div>
               </div>
-              <div className="w-px h-8 bg-slate-200 max-[360px]:hidden" aria-hidden="true" />
-              <div className="flex items-center gap-2 text-[#1F396D]">
-                <CalendarDays className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-600">{t('infoModal.seasonNoteLabel')}</p>
-                  <p className="text-xs font-bold text-slate-900">{SUMMER_CAMP_JULY4_NOTE}</p>
-                </div>
-              </div>
+              {seasonEnded ? null : (
+                <>
+                  <div className="w-px h-8 bg-slate-200 max-[360px]:hidden" aria-hidden="true" />
+                  <div className="flex items-center gap-2 text-[#1F396D]">
+                    <CalendarDays className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-600">{t('infoModal.seasonNoteLabel')}</p>
+                      <p className="text-xs font-bold text-slate-900">{SUMMER_CAMP_JULY4_NOTE}</p>
+                    </div>
+                  </div>
+                </>
+              )}
               {details.deliverySummary ? (
                 <>
                   <div className="w-px h-8 bg-slate-200 max-[360px]:hidden" aria-hidden="true" />
@@ -229,6 +248,7 @@ export function SlotRow({
   onAdd,
   onRemove,
   applicationsClosed = false,
+  seasonEnded = false,
 }: {
   slot: Slot;
   level: Level;
@@ -237,11 +257,18 @@ export function SlotRow({
   onAdd: (level: Level, slot: Slot) => void;
   onRemove: (slotId: string) => void;
   applicationsClosed?: boolean;
+  /** Whole Summer 2026 season is past — every slot is read-only. */
+  seasonEnded?: boolean;
 }) {
   const t = useTranslations('summerCamp');
   const inCart = cartItemIds.has(slot.id);
   const registrationClosed =
-    applicationsClosed || isJune8SummerCampRegistrationClosed(slot.label);
+    seasonEnded || applicationsClosed || isJune8SummerCampRegistrationClosed(slot.label);
+  const closedStatus = seasonEnded
+    ? SUMMER_2026_ENDED_LABEL
+    : applicationsClosed
+      ? 'Applications closed'
+      : 'Registration closed';
 
   return (
     <div
@@ -267,18 +294,18 @@ export function SlotRow({
           </span>
           <span className="text-slate-700">{slot.time}</span>
           {registrationClosed ? (
-            <span className="font-bold text-slate-500">
-              {applicationsClosed ? 'Applications closed' : 'Registration closed'}
-            </span>
+            <span className="font-bold text-slate-500">{closedStatus}</span>
           ) : null}
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-2.5 max-[768px]:w-full max-[768px]:justify-between max-[768px]:border-t max-[768px]:border-slate-100 max-[768px]:pt-2">
-        <span className="text-[13px] font-black tabular-nums text-slate-900">${slot.price}</span>
+        {SHOW_CAMP_PRICES ? (
+          <span className="text-[13px] font-black tabular-nums text-slate-900">${slot.price}</span>
+        ) : null}
         {registrationClosed ? (
           <EnrollmentCompactAddButton
-            label="Closed"
-            ariaLabel={`Registration closed for ${slot.label}`}
+            label={seasonEnded ? SC_ENDED.slotStatus : 'Closed'}
+            ariaLabel={`${closedStatus}: ${slot.label}`}
             onClick={() => undefined}
             disabled
           />
@@ -301,7 +328,7 @@ export function SlotRow({
   );
 }
 
-function toGlobalCartItem(program: Program, level: Level, slot: Slot) {
+function toGlobalCartItem(program: Program, level: Level, slot: Slot): CartItem {
   return {
     id: slot.id,
     name: `${program.title} — ${level.name} — ${slot.label}`,
@@ -311,6 +338,7 @@ function toGlobalCartItem(program: Program, level: Level, slot: Slot) {
     category: program.category,
     type: 'summer-camp' as const,
     level: level.name,
+    cohortEndDate: SUMMER_CAMP_2026_COHORT.endDate,
   };
 }
 
@@ -328,6 +356,7 @@ function toSummerCampAddOnCartItem(
     category: `${program.category} Add-on`,
     type: 'summer-camp',
     level: 'Add-on',
+    cohortEndDate: SUMMER_CAMP_2026_COHORT.endDate,
   };
 }
 
@@ -350,12 +379,18 @@ export function SlotsPanel({
   selectedProgramId,
   onSelectProgram,
   olympiadTierConfigs,
+  seasonEnded = false,
+  nextDatesHref,
 }: {
   program: Program;
   programs: readonly Program[];
   selectedProgramId: string;
   onSelectProgram: (program: Program) => void;
   olympiadTierConfigs: OlympiadTierConfig[];
+  /** Summer 2026 has ended: no slot can be added to the cart. */
+  seasonEnded?: boolean;
+  /** Existing contact page for "Get next summer's dates" (required to show the banner link). */
+  nextDatesHref?: string;
 }) {
   const t = useTranslations('summerCamp');
   const locale = useLocale();
@@ -417,6 +452,7 @@ export function SlotsPanel({
   );
 
   const handleAdd = (level: Level, slot: Slot) => {
+    if (seasonEnded) return;
     if (applicationsClosed) return;
     if (summerCampItemIds.has(slot.id)) return;
     if (isJune8SummerCampRegistrationClosed(slot.label)) return;
@@ -590,6 +626,7 @@ export function SlotsPanel({
           onAdd={handleAdd}
           onRemove={handleRemove}
           applicationsClosed={applicationsClosed}
+          seasonEnded={seasonEnded}
         />
       ))}
     </EnrollmentPanelSlotList>
@@ -619,7 +656,7 @@ export function SlotsPanel({
 
   return (
     <EnrollmentPanelShell ariaLabel={panelTitle}>
-      {showInfo ? <InfoModal program={program} onClose={() => setShowInfo(false)} /> : null}
+      {showInfo ? <InfoModal program={program} onClose={() => setShowInfo(false)} seasonEnded={seasonEnded} /> : null}
 
       <SummerMobileProgramSwitcher
         programs={programs}
@@ -645,12 +682,27 @@ export function SlotsPanel({
         footer={seoFooter}
       />
 
-      {applicationsClosed ? (
+      {seasonEnded ? (
+        <div className="border-b border-slate-200 bg-slate-50 px-4 py-3 text-center text-[13px] font-semibold leading-snug text-slate-600">
+          <p>{SC_ENDED.panelBanner}</p>
+          {nextDatesHref ? (
+            <Link
+              href={nextDatesHref}
+              className="mt-1 inline-block rounded-sm font-semibold text-[#1F396D] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F396D] focus-visible:ring-offset-2"
+            >
+              {SC_ENDED.panelBannerLink}
+            </Link>
+          ) : null}
+        </div>
+      ) : applicationsClosed ? (
         <div className="border-b border-slate-200 bg-slate-50 px-4 py-3 text-center text-[13px] font-semibold leading-snug text-slate-600">
           {t('slots.applicationsClosedBanner')}
         </div>
       ) : null}
 
+      {/* Season over: 2026 weeks, prices and add-ons are hidden until 2027 dates are confirmed. */}
+      {seasonEnded ? null : (
+      <>
       {isScratch && program.levels[0] ? (
         <>
           <EnrollmentPanelControls>
@@ -767,7 +819,9 @@ export function SlotsPanel({
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center justify-between gap-2 text-[12px] font-black text-slate-900">
                     <span>{aiProfileBuildingAddOn.name}</span>
-                    <span className="tabular-nums">+${aiProfileBuildingAddOn.price}</span>
+                    {SHOW_CAMP_PRICES ? (
+                      <span className="tabular-nums">+${aiProfileBuildingAddOn.price}</span>
+                    ) : null}
                   </span>
                   <span className="mt-0.5 block text-[11px] leading-snug text-slate-600">
                     {aiProfileBuildingAddOn.description}
@@ -844,6 +898,8 @@ export function SlotsPanel({
             </div>
           ))
         : null}
+      </>
+      )}
     </EnrollmentPanelShell>
   );
 }

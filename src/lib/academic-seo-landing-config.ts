@@ -46,7 +46,7 @@ export const ACADEMIC_SEO_LANDING_PAGES: Record<
     trackIds: ['read-to-prove', 'write-to-explain'],
     hubFilter: 'readingWriting',
     breadcrumbLabel: 'Summer Reading & Writing',
-    relatedPageOrder: ['mathFoundations', 'algebra', 'geometry'],
+    relatedPageOrder: ['mathFoundations', 'im1GetReady', 'im2GetReady'],
     showHeroBanner: false,
   },
   mathFoundations: {
@@ -57,7 +57,7 @@ export const ACADEMIC_SEO_LANDING_PAGES: Record<
     trackIds: ['bridge-the-gap-math'],
     hubFilter: 'bridgeTheGap',
     breadcrumbLabel: 'Summer Math Foundations',
-    relatedPageOrder: ['readingWriting', 'algebra', 'geometry'],
+    relatedPageOrder: ['readingWriting', 'im1GetReady', 'im2GetReady'],
   },
   algebra: {
     id: 'algebra',
@@ -88,7 +88,7 @@ export const ACADEMIC_SEO_LANDING_PAGES: Record<
     trackIds: ['im1', 'im2'],
     hubFilter: 'getReadyMath',
     breadcrumbLabel: 'IM Get Ready Programs',
-    relatedPageOrder: ['im1GetReady', 'im2GetReady', 'algebra', 'geometry'],
+    relatedPageOrder: ['im1GetReady', 'im2GetReady', 'mathFoundations'],
     showHeroBanner: false,
   },
   im1GetReady: {
@@ -99,7 +99,7 @@ export const ACADEMIC_SEO_LANDING_PAGES: Record<
     trackIds: ['im1'],
     hubFilter: 'getReadyMath',
     breadcrumbLabel: 'IM1 Get Ready',
-    relatedPageOrder: ['im2GetReady', 'algebra', 'geometry'],
+    relatedPageOrder: ['im2GetReady', 'mathFoundations', 'readingWriting'],
     showHeroBanner: false,
   },
   im2GetReady: {
@@ -110,7 +110,7 @@ export const ACADEMIC_SEO_LANDING_PAGES: Record<
     trackIds: ['im2'],
     hubFilter: 'getReadyMath',
     breadcrumbLabel: 'IM2 Get Ready',
-    relatedPageOrder: ['im1GetReady', 'algebra', 'geometry'],
+    relatedPageOrder: ['im1GetReady', 'mathFoundations', 'readingWriting'],
     showHeroBanner: false,
   },
 };
@@ -118,6 +118,20 @@ export const ACADEMIC_SEO_LANDING_PAGES: Record<
 export const ACADEMIC_SEO_LANDING_PAGE_IDS = Object.keys(
   ACADEMIC_SEO_LANDING_PAGES,
 ) as AcademicSeoLandingPageId[];
+
+/**
+ * Algebra 1 and Geometry are regular high school math tutoring, not summer programs.
+ * Their old summer pages 301 to `/academic/math/high-school` (see legacy-path-redirects.ts);
+ * config and copy are kept so the change is easy to reverse.
+ */
+export const RETIRED_ACADEMIC_SEO_LANDING_PAGE_IDS: ReadonlySet<AcademicSeoLandingPageId> = new Set<
+  AcademicSeoLandingPageId
+>(['algebra', 'geometry']);
+
+/** Summer landing pages that are live and linked. */
+export const PUBLISHED_ACADEMIC_SEO_LANDING_PAGE_IDS = ACADEMIC_SEO_LANDING_PAGE_IDS.filter(
+  (id) => !RETIRED_ACADEMIC_SEO_LANDING_PAGE_IDS.has(id),
+);
 
 export function getAcademicSeoLandingPageConfig(
   pageId: AcademicSeoLandingPageId,

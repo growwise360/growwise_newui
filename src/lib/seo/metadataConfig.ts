@@ -51,7 +51,7 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   '/from-nextdoor': {
     title: 'GrowWise in Dublin, CA — Trusted by Neighbors',
     description:
-      'Dublin parents choose GrowWise for math, English, coding, and STEAM tutoring. See local reviews and book a free assessment.',
+      'Dublin parents choose GrowWise for math, English, coding, and STEAM tutoring. See local reviews and request a free assessment.',
     keywords:
       'tutoring Dublin CA, GrowWise Dublin, Nextdoor tutoring Dublin, coding classes Dublin, Tri-Valley tutoring, learning center Dublin California, tutoring Dublin California',
     path: '/from-nextdoor',
@@ -171,7 +171,7 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   '/academic': {
     title: 'Math & English Tutoring Dublin CA | Grades 3–12',
     description:
-      'Find the exact Math or English gap, then follow a personalized plan with small-group teaching and progress reports. Book a free assessment.',
+      'Find the exact Math or English gap, then follow a personalized plan with small-group teaching and progress reports. Request a free assessment.',
     keywords:
       'academic programs, math tutoring Dublin CA, English tutoring, DUSD aligned curriculum, PUSD aligned, grade-level math, accelerated math, English Language Arts',
     path: '/academic',
@@ -180,18 +180,18 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   '/academic/math': {
     title: 'Math Tutoring Dublin CA | Find the Gap First',
     description:
-      'Find the concept holding your child back, then build mastery with a personalized Grades 3–12 Math plan. Book a free Dublin assessment.',
+      'Find the concept holding your child back, then build mastery with a personalized Grades 3–12 Math plan. Request a free Dublin assessment.',
     keywords:
       'math tutoring Dublin CA, math tutor near me, back to school math tutoring, elementary math tutoring, middle school math tutoring, high school math tutoring, IM1 tutoring, Algebra 1 tutor, Algebra 2 tutor, geometry tutoring, Pleasanton math tutor, San Ramon math tutor, Tri-Valley math tutoring, math small group tutoring, math assessment',
     path: '/academic/math',
   },
 
   '/academic/math/elementary': {
-    title: 'Elementary Math Tutoring Dublin CA | Grades 1-5',
+    title: 'Elementary Math Tutoring Dublin CA | Grades 3-5',
     description:
-      'Elementary math tutoring in Dublin, CA for Grades 1-5. Number sense, fractions, word problems, and August readiness assessment.',
+      'Elementary math tutoring in Dublin, CA for Grades 3-5. Number sense, fractions, word problems, and diagnostic-first placement.',
     keywords:
-      'elementary math tutoring Dublin CA, elementary math tutor near me, grade 1-5 math help, fractions tutoring grade 4, math word problem help elementary, common core math help, place value tutoring, August math readiness',
+      'elementary math tutoring Dublin CA, elementary math tutor near me, grade 3-5 math help, fractions tutoring grade 4, math word problem help elementary, common core math help, place value tutoring',
     path: '/academic/math/elementary',
   },
 
@@ -208,16 +208,16 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
     description:
       'Find whether comprehension, grammar, vocabulary, or writing needs attention first. Get a personalized plan after a free Dublin assessment.',
     keywords:
-      'English tutoring Dublin CA, English tutor near me, reading tutor near me, writing tutor near me, back to school English tutoring, reading comprehension tutoring, essay writing help, grammar tutoring, vocabulary development, English Language Arts, ELA tutoring, English classes Dublin CA, Pleasanton English tutor, San Ramon English tutor, Tri-Valley reading and writing tutoring, Grades 1-8 English programs',
+      'English tutoring Dublin CA, English tutor near me, reading tutor near me, writing tutor near me, back to school English tutoring, reading comprehension tutoring, essay writing help, grammar tutoring, vocabulary development, English Language Arts, ELA tutoring, English classes Dublin CA, Pleasanton English tutor, San Ramon English tutor, Tri-Valley reading and writing tutoring, Grades 3-12 English programs, high school English tutoring',
     path: '/academic/english',
   },
 
   '/academic/english/elementary': {
-    title: 'Elementary English Tutoring Dublin CA | Grades 1-5',
+    title: 'Elementary English Tutoring Dublin CA | Grades 3-5',
     description:
-      'Elementary English tutoring in Dublin, CA for Grades 1-5. Reading fluency, comprehension, grammar, writing, and August readiness.',
+      'Elementary English tutoring in Dublin, CA for Grades 3-5. Reading fluency, comprehension, grammar, and writing support.',
     keywords:
-      'elementary English tutoring Dublin CA, English tutor near me, reading tutor near me, writing tutor near me, reading below grade level grades 1-5, child reads but does not understand, grammar tutoring, English writing classes near me',
+      'elementary English tutoring Dublin CA, English tutor near me, reading tutor near me, writing tutor near me, reading below grade level grades 3-5, child reads but does not understand, grammar tutoring, English writing classes near me',
     path: '/academic/english/elementary',
   },
 
@@ -241,7 +241,7 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   '/courses/integrated-math-1-dublin-ca': {
     title: 'Integrated Math 1 Tutoring Dublin CA | GrowWise',
     description:
-      'Integrated Math 1 tutoring in Dublin, CA. Algebra, functions, systems, and word problems. Small groups. Book a free assessment.',
+      'Integrated Math 1 tutoring in Dublin, CA. Algebra, functions, systems, and word problems. Small groups. Request a free assessment.',
     keywords:
       'integrated math 1 tutoring Dublin CA, IM1 tutor Dublin, integrated math tutor Tri-Valley, DUSD math tutoring, algebra functions graphs tutoring, systems of equations help Dublin CA',
     path: '/courses/integrated-math-1-dublin-ca',
@@ -340,7 +340,7 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   '/steam': {
     title: 'STEAM Programs | Dublin CA | GrowWise',
     description:
-      'STEAM programs in Dublin, CA: coding, ML/AI, and game dev for Grades 3–12. Project-based, hands-on learning. Book a free assessment today.',
+      'STEAM programs in Dublin, CA: coding, ML/AI, and game dev for Grades 3–12. Project-based, hands-on learning. Request a free assessment today.',
     keywords:
       'STEAM programs Dublin CA, ML AI coding, game development, coding classes for kids, programming courses, STEM education, technology courses, coding classes Dublin CA, programming for kids, STEAM education, robotics, computer science for kids',
     path: '/steam',
@@ -365,7 +365,7 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   },
 
   '/enroll': {
-    title: 'Enroll in GrowWise Tutoring | Dublin CA',
+    title: 'Enrollment Inquiry | GrowWise Tutoring Dublin CA',
     description:
       'Request a Grades 3–12 Math, English, SAT, coding, or STEAM program in Dublin, CA. Tell us your child\'s needs and get a reply within 24 hours.',
     keywords:
@@ -374,9 +374,9 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   },
 
   '/enroll-academic': {
-    title: 'Enroll in Tutoring Programs | GrowWise Dublin, CA',
+    title: 'Academic Enrollment Inquiry | GrowWise Dublin, CA',
     description:
-      'Enroll your child in Math, English, SAT prep or STEAM programs at GrowWise Dublin, CA. Personalized lessons for Grades 3–12. Get started today.',
+      'Ask about Math, English, or SAT prep for Grades 3–12 at GrowWise in Dublin, CA. Send an inquiry and an advisor will call you within 24 hours.',
     keywords:
       'enroll academic programs, math enrollment, English enrollment, academic tutoring enrollment Dublin CA, Grades 3–12 enrollment, SAT prep enrollment',
     path: '/enroll-academic',
@@ -432,7 +432,7 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   '/book-assessment/thank-you': {
     title: 'Assessment request received | GrowWise',
     description:
-      'Thank you — we received your free assessment booking. Our team will contact you within 24 hours to confirm your appointment.',
+      'Thank you — we received your free assessment request. This is not a confirmed appointment yet; our team will contact you within 24 hours to confirm a time.',
     keywords: 'GrowWise, assessment, thank you, confirmation',
     path: '/book-assessment/thank-you',
   },
@@ -461,7 +461,7 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   '/camps': {
     title: 'Kids Camps Dublin CA | STEAM & Academic | GrowWise',
     description:
-      'STEAM & academic summer camps in Dublin, CA. Coding, AI, robotics, math, and writing for Grades 3–12. Book a free assessment today.',
+      'STEAM & academic summer camps in Dublin, CA. Coding, AI, robotics, math, and writing for Grades 3–12. Request a free assessment today.',
     keywords:
       'kids camps Dublin CA, summer camp Dublin, STEAM camp Tri-Valley, coding camp kids, winter camp Dublin, academic camp Dublin CA, kids spring break camps Dublin California',
     path: '/camps',
@@ -488,9 +488,9 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   '/camps/summer': {
     title: 'Summer Camps Dublin CA | Math, Robotics, Coding & AI',
     description:
-      '2026 summer camps in Dublin, CA for Grades 3–12: math, robotics, coding, AI, game development, and writing. Reserve a weekly spot.',
+      'Summer 2027 camps in Dublin, CA for Grades 3–12: math, robotics, coding, AI, and game development. Dates coming soon — join the early-bird waitlist.',
     keywords:
-      'summer camp Dublin CA, summer camps Dublin CA 2026, STEAM summer camp Dublin, coding summer camp Dublin CA, math summer camp Dublin CA, summer camp Tri-Valley, summer programs for kids Dublin CA, summer coding camp Dublin CA, summer STEAM camp Dublin CA 2026, coding camp kids Tri-Valley, summer math camp Dublin CA, AI camp for kids Dublin CA, robotics camp kids Dublin CA, game development camp kids, young authors camp summer 2026, summer camp 2026 Dublin CA, STEM camp Pleasanton, STEM camp San Ramon',
+      'summer camp Dublin CA, summer camps Dublin CA 2027, STEAM summer camp Dublin, coding summer camp Dublin CA, math summer camp Dublin CA, summer camp Tri-Valley, summer programs for kids Dublin CA, summer coding camp Dublin CA, summer STEAM camp Dublin CA 2027, coding camp kids Tri-Valley, summer math camp Dublin CA, AI camp for kids Dublin CA, robotics camp kids Dublin CA, game development camp kids, summer camp 2027 Dublin CA, STEM camp Pleasanton, STEM camp San Ramon',
     path: '/camps/summer',
     image: CAMP_SUMMER_BANNER_IMAGE,
   },
@@ -530,7 +530,7 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
     description:
       'Affordable small-group reading, writing, and math summer programs in Dublin, CA. Daily focused instruction plus guided practice. Grades 1–10.',
     keywords:
-      'academic summer programs Dublin CA, summer reading program Dublin, summer math program Dublin CA, DUSD PUSD IM1 summer prep, affordable summer academic support, algebra summer prep, geometry summer prep Dublin',
+      'academic summer programs Dublin CA, summer reading program Dublin, summer math program Dublin CA, DUSD PUSD IM1 summer prep, affordable summer academic support, IM2 summer prep Dublin',
     path: '/camps/academic-summer-programs-dublin-ca',
     image: CAMP_ACADEMIC_BANNER_IMAGE,
   },
@@ -548,7 +548,7 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   '/camps/summer-reading-writing-dublin-ca': {
     title: 'Summer Reading & Writing Programs Dublin CA | GrowWise',
     description:
-      'Small-group summer reading comprehension and writing programs in Dublin, CA. Grades 1–8. 90 min/day. Starts June 15. Max 8 students. DUSD aligned.',
+      'Small-group summer reading comprehension and writing programs in Dublin, CA. Grades 1–8. 90 min/day. Max 8 students. DUSD aligned. Summer 2027 coming soon.',
     keywords:
       'summer reading program Dublin CA, summer writing program Dublin, Read to Prove Dublin, Write to Explain summer, DUSD reading writing summer',
     path: '/camps/summer-reading-writing-dublin-ca',
@@ -558,7 +558,7 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   '/camps/summer-math-foundations-dublin-ca': {
     title: 'Summer Math Program Dublin CA | GrowWise',
     description:
-      'Small-group summer math program in Dublin, CA. Fractions, word problems, grade readiness. Grades 1–8. 90 min/day. Starts June 15. Max 8 students.',
+      'Small-group summer math program in Dublin, CA. Fractions, word problems, grade readiness. Grades 1–8. 90 min/day. Max 8 students. Summer 2027 coming soon.',
     keywords:
       'summer math program Dublin CA, Bridge the Gap Math, math foundations summer Dublin, DUSD math summer program',
     path: '/camps/summer-math-foundations-dublin-ca',
@@ -568,7 +568,7 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   '/camps/summer-algebra-dublin-ca': {
     title: 'Algebra 1 Get Ready Dublin CA | GrowWise School',
     description:
-      'Algebra 1 Get Ready summer program in Dublin, CA. DUSD & PUSD aligned. Grades 7–8. Mon/Wed/Fri 5–6:30 PM. From $249. Max 8 students.',
+      'Algebra 1 Get Ready summer program in Dublin, CA. DUSD & PUSD aligned. Grades 7–8. Mon/Wed/Fri 5–6:30 PM. Max 8 students.',
     keywords:
       'summer algebra program Dublin CA, Algebra 1 Get Ready Dublin, DUSD algebra summer prep, algebra summer camp Tri-Valley',
     path: '/camps/summer-algebra-dublin-ca',
@@ -578,7 +578,7 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   '/camps/summer-geometry-precalculus-dublin-ca': {
     title: 'Geometry Get Ready Dublin CA | GrowWise School',
     description:
-      'Geometry Get Ready summer program in Dublin, CA. Proofs & reasoning. DUSD & PUSD aligned. Grades 9–10. Mon/Wed/Fri 5–6:30 PM. From $279.',
+      'Geometry Get Ready summer program in Dublin, CA. Proofs & reasoning. DUSD & PUSD aligned. Grades 9–10. Mon/Wed/Fri 5–6:30 PM. Max 8 students.',
     keywords:
       'summer geometry program Dublin CA, Geometry Get Ready Dublin, DUSD geometry summer prep, geometry summer Dublin CA',
     path: '/camps/summer-geometry-precalculus-dublin-ca',
@@ -588,7 +588,7 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   '/camps/summer-im-get-ready-dublin-ca': {
     title: 'IM1 & IM2 Get Ready Cohorts Dublin CA | GrowWise School',
     description:
-      'Choose IM1 or IM2 Get Ready summer cohorts for first-quarter readiness. DUSD & PUSD aligned. Mon/Wed/Fri evenings. Starts July 20. From $249. Dublin, CA.',
+      'Choose IM1 or IM2 Get Ready summer cohorts for first-quarter readiness. DUSD & PUSD aligned. Mon/Wed/Fri evenings. Summer 2027 coming soon. Dublin, CA.',
     keywords:
       'IM1 IM2 Get Ready Dublin CA, Integrated Math summer prep Tri-Valley, DUSD PUSD math cohort Dublin',
     path: '/camps/summer-im-get-ready-dublin-ca',
@@ -597,7 +597,7 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   '/camps/summer-im1-get-ready-dublin-ca': {
     title: 'IM1 Get Ready Summer Cohort Dublin CA | GrowWise School',
     description:
-      'IM1 Get Ready: first-quarter algebra readiness for Integrated Math 1. DUSD & PUSD aligned. Mon/Wed/Fri 5–6:30 PM. Starts July 20. From $249. Dublin, CA.',
+      'IM1 Get Ready: first-quarter algebra readiness for Integrated Math 1. DUSD & PUSD aligned. Mon/Wed/Fri 5–6:30 PM. Summer 2027 coming soon. Dublin, CA.',
     keywords:
       'IM1 prep Dublin CA, Integrated Math 1 summer cohort, DUSD IM1 readiness, Grade 7 accelerated math Dublin',
     path: '/camps/summer-im1-get-ready-dublin-ca',
@@ -606,7 +606,7 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   '/camps/summer-im2-get-ready-dublin-ca': {
     title: 'IM2 Get Ready Summer Cohort Dublin CA | GrowWise School',
     description:
-      'IM2 Get Ready: geometry, proof, and similarity readiness for Integrated Math 2. DUSD & PUSD aligned. Mon/Wed/Fri 5–6:30 PM. From $249. Dublin, CA.',
+      'IM2 Get Ready: geometry, proof, and similarity readiness for Integrated Math 2. DUSD & PUSD aligned. Mon/Wed/Fri 5–6:30 PM. Dublin, CA.',
     keywords:
       'IM2 prep Dublin CA, Integrated Math 2 summer cohort, geometry proof readiness Dublin, PUSD IM2 prep',
     path: '/camps/summer-im2-get-ready-dublin-ca',

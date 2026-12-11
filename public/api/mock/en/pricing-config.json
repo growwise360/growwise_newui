@@ -906,7 +906,7 @@
       "tagline": "From first build to competition team",
       "age_min": 8,
       "age_max": 16,
-      "studio_only": true,
+      "studio_only": false,
       "active": true,
       "sort_order": 4,
       "journey_levels": [
@@ -1094,7 +1094,7 @@
           "fee_type": "diagnostic",
           "name": "Placement assessment",
           "amount": 0,
-          "description": "Free 45-minute diagnostic"
+          "description": "Free 30-minute assessment"
         },
         {
           "id": "elem-eng-fee-trial",

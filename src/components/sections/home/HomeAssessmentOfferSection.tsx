@@ -42,7 +42,7 @@ export function HomeAssessmentOfferSection() {
             className="home-btn-section-academic home-btn-offer"
             onClick={() => trackCTAClick('assessment_offer_cta_click', 'homepage_assessment_offer')}
           >
-            Book a Free Assessment →
+            Request a Free Assessment →
           </Link>
           <p className="home-section-cta-note home-offer-cta-note">
             No commitment · In-person in Dublin or online

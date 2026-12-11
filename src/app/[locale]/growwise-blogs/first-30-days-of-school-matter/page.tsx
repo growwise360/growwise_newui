@@ -314,7 +314,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                     asChild
                     className="bg-white text-[#1F396D] hover:bg-gray-100 text-base font-semibold px-6 py-3 h-auto w-full sm:w-auto shadow-sm"
                   >
-                    <Link href={publicPath('/book-assessment', locale)}>Book a Free Assessment</Link>
+                    <Link href={publicPath('/book-assessment', locale)}>Request a Free Assessment</Link>
                   </Button>
                   <Button
                     asChild

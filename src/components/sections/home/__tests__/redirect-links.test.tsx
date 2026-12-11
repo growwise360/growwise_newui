@@ -126,7 +126,7 @@ describe('HomeAcademicSection redirect links (OASC pillars)', () => {
 
   it('assessment CTA links to book-assessment', () => {
     render(<HomeAcademicSection />);
-    const cta = screen.getByRole('link', { name: /Book a Free Assessment/i });
+    const cta = screen.getByRole('link', { name: /Request a Free Assessment/i });
     expect(cta).toHaveAttribute('href', publicPath('/book-assessment', locale));
   });
 });
@@ -172,7 +172,7 @@ describe('HomeHero conversion links', () => {
   it('assessment and self-check CTAs use the correct routes', () => {
     render(<HomeHero />);
     expect(
-      screen.getByRole('link', { name: /Book My Child's Free Assessment/i }),
+      screen.getByRole('link', { name: /Request a free 30-minute assessment/i }),
     ).toHaveAttribute('href', publicPath('/book-assessment', locale));
     expect(
       screen.getByRole('link', { name: /Take the 5-Minute Academic Self-Check/i }),
@@ -181,8 +181,30 @@ describe('HomeHero conversion links', () => {
 
   it('uses one stable, assessment-led hero message', () => {
     render(<HomeHero />);
-    expect(screen.getByRole('heading', { name: /Find the learning gap/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
     expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
+  });
+
+  // P1-05: service, grades and location/format first; free assessment + written next step
+  // directly under it; outcome copy after; one prominent academic CTA.
+  it('names the service before outcome copy, with the free assessment directly under it', () => {
+    const { container } = render(<HomeHero />);
+    const h1 = screen.getByRole('heading', { level: 1 });
+    expect(h1).toHaveTextContent('Math & English tutoring for grades 3–12 in Dublin, CA and online');
+
+    const text = container.textContent ?? '';
+    const service = text.indexOf('Math & English tutoring for grades 3–12');
+    const assessment = text.indexOf('Start with a free 30-minute assessment and a written next-step plan.');
+    const outcome = text.indexOf('Find the learning gap.');
+    expect(service).toBeGreaterThanOrEqual(0);
+    expect(assessment).toBeGreaterThan(service);
+    expect(outcome).toBeGreaterThan(assessment);
+  });
+
+  it('has one prominent academic CTA and keeps SAT/Coding out of the hero', () => {
+    const { container } = render(<HomeHero />);
+    expect(container.querySelectorAll('.hero-btn-primary')).toHaveLength(1);
+    expect(container.textContent).not.toMatch(/SAT|ACT|Coding|\bAI\b/);
   });
 });
 
@@ -191,7 +213,7 @@ describe('HomeCampsStrip redirect links', () => {
 
   it('evergreen CTAs point at assessment booking and readiness self-check', () => {
     render(<HomeCampsStrip />);
-    expect(screen.getByRole('link', { name: /Book Free Assessment/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /Request Free Assessment/i })).toHaveAttribute(
       'href',
       publicPath('/book-assessment', locale),
     );
@@ -211,7 +233,7 @@ describe('HomeDiagnosticSection redirect links', () => {
       screen.getByRole('link', { name: /Get My Child's Free Diagnostic Report/i }),
     ).toHaveAttribute('href', publicPath('/self-check', locale));
     expect(
-      screen.getByRole('link', { name: /Book a Free Assessment instead/i }),
+      screen.getByRole('link', { name: /Request a Free Assessment instead/i }),
     ).toHaveAttribute('href', publicPath('/book-assessment', locale));
   });
 });
@@ -222,7 +244,7 @@ describe('HomeAssessmentOfferSection redirect links', () => {
   it('assessment CTA links to book-assessment', () => {
     render(<HomeAssessmentOfferSection />);
     expect(
-      screen.getByRole('link', { name: /Book a Free Assessment/i }),
+      screen.getByRole('link', { name: /Request a Free Assessment/i }),
     ).toHaveAttribute('href', publicPath('/book-assessment', locale));
   });
 });
@@ -233,7 +255,7 @@ describe('HomeFinalAssessmentCta redirect links', () => {
   it('final assessment CTA links to book-assessment', () => {
     render(<HomeFinalAssessmentCta />);
     expect(
-      screen.getByRole('link', { name: /Book a Free Assessment/i }),
+      screen.getByRole('link', { name: /Request a Free Assessment/i }),
     ).toHaveAttribute('href', publicPath('/book-assessment', locale));
   });
 });

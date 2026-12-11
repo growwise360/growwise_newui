@@ -1,19 +1,22 @@
 import { CONTACT_INFO } from '@/lib/constants';
+import {
+  HIGH_SCHOOL_SUMMER_INTENSIVE_2026_COHORT,
+  isCohortPast,
+} from '@/lib/camps/cohort-status';
 
 const ORG_NAME = 'GrowWise School';
 const SCHEMA_PHONE = '+19254564606';
 
 const INTENSIVE_SCHEDULE = {
-  startDate: '2026-06-15',
-  endDate: '2026-07-24',
+  startDate: HIGH_SCHOOL_SUMMER_INTENSIVE_2026_COHORT.startDate,
+  endDate: HIGH_SCHOOL_SUMMER_INTENSIVE_2026_COHORT.endDate,
   repeatFrequency: 'P1D',
   byDay: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'] as const,
 };
 
 const COURSE_OFFER = {
   '@type': 'Offer' as const,
-  price: '1649',
-  priceCurrency: 'USD',
+  category: 'Paid',
   name: '6-week summer intensive',
 };
 
@@ -89,8 +92,13 @@ export function buildHighSchoolSummerIntensiveOrgSchema(baseUrl: string) {
   };
 }
 
-/** ItemList of Course JSON-LD for GrowWise high school summer intensives. */
-export function buildHighSchoolSummerIntensiveCourseItemListSchema() {
+/**
+ * ItemList of Course JSON-LD for GrowWise high school summer intensives.
+ * The Summer 2026 schedule dates stay explicit; once that cohort has ended (America/Los_Angeles)
+ * the Offer is dropped so no past session is presented as purchasable.
+ */
+export function buildHighSchoolSummerIntensiveCourseItemListSchema(now: Date = new Date()) {
+  const cohortEnded = isCohortPast(INTENSIVE_SCHEDULE.endDate, now);
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -106,7 +114,7 @@ export function buildHighSchoolSummerIntensiveCourseItemListSchema() {
         description: course.description,
         provider: courseProvider(),
         courseSchedule: courseSchedule(),
-        offers: [COURSE_OFFER],
+        ...(cohortEnded ? {} : { offers: [COURSE_OFFER] }),
       },
     })),
   };

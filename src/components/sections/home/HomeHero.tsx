@@ -6,19 +6,14 @@ import { useLocale } from 'next-intl';
 import { publicPath } from '@/lib/publicPath';
 import { useButtonTracking } from '@/lib/analytics/hooks';
 
+// Academic-only ticker: SAT and Coding & AI have their own homepage pathways
+// (HomeAcademicSection, HomeSteamSection), so the hero stays on one academic offer.
 const PROGRAM_TICKER_ITEMS = [
   'Math · Grades 3–12',
   'English & Writing',
-  'SAT Prep',
   '1:1 & Small Groups',
   'Live Online',
   'In-person · Dublin, CA',
-] as const;
-
-const META_ITEMS = [
-  '387+ Students',
-  '4.9★ Google',
-  '98% Parent Satisfaction',
 ] as const;
 
 export function HomeHero() {
@@ -30,24 +25,21 @@ export function HomeHero() {
   return (
     <div className="hero-carousel-inner">
       <div className="hero-carousel-content">
-        <p className="pre-tag hero-trust-line hero-trust-line-top">
-          Grades 3–12 · Dublin, CA + Live Online
-        </p>
-
+        {/* P1-05: name the service (subject, grades, location/format) before outcome copy,
+            then the free assessment + written next step directly under it. */}
         <div className="hero-headline-wrap hero-headline-wrap-static">
-          <h1 className="hero-h1">
-            Find the learning gap.
-            <br />
-            <span className="hero-highlight-box hero-hl-orange">Build the skill.</span>
-            <br />
-            See measurable progress.
+          <h1 className="hero-h1 hero-h1-service">
+            Math &amp; English tutoring for grades 3–12 in{' '}
+            <span className="hero-highlight-box hero-hl-orange">Dublin, CA and online</span>
           </h1>
         </div>
 
         <div className="hero-sub-wrap hero-sub-wrap-static">
-          <p className="hero-sub">
-            Assessment-led Math and English teaching that helps students improve grades,
-            confidence, and independence.
+          <p className="hero-sub hero-assessment-line">
+            Start with a free 30-minute assessment and a written next-step plan.
+          </p>
+          <p className="hero-outcome-line">
+            Find the learning gap. Build the skill. See measurable progress.
           </p>
         </div>
 
@@ -68,7 +60,7 @@ export function HomeHero() {
             className="hero-btn-orange hero-btn-primary"
             onClick={() => trackCTAClick('hero_cta_assessment_click', 'homepage_hero')}
           >
-            Book My Child&apos;s Free Assessment
+            Request a free 30-minute assessment
           </Link>
           <div className="hero-secondary-block">
             <Link
@@ -84,16 +76,6 @@ export function HomeHero() {
           </div>
         </div>
 
-        <div className="hero-proof-row">
-          <div className="hero-meta-row" role="group" aria-label="GrowWise family results">
-            {META_ITEMS.map((item, index) => (
-              <React.Fragment key={item}>
-                {index > 0 ? <span className="hero-meta-sep" aria-hidden /> : null}
-                <span className="hero-meta-item hero-meta-stat">{item}</span>
-              </React.Fragment>
-            ))}
-          </div>
-        </div>
       </div>
     </div>
   );

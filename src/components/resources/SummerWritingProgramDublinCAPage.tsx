@@ -35,7 +35,7 @@ export function SummerWritingProgramDublinCAPage() {
       ctas={[
         { href: writingSprintHref, label: 'See Reading & Writing Sprint' },
         { href: selfCheckHref, label: 'Self-Check' },
-        { href: bookAssessmentHref, label: 'Book Assessment' },
+        { href: bookAssessmentHref, label: 'Request Assessment' },
       ]}
     >
       <p>

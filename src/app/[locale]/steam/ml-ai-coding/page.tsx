@@ -318,7 +318,7 @@ const MLAICoursesPage: React.FC = () => {
               <Button asChild className="bg-gradient-to-r from-[#F16112] to-[#F1894F] hover:from-[#F1894F] hover:to-[#F16112] text-white px-8 py-4 rounded-full font-bold shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
                 <Link href={publicPath('/book-assessment', locale)} className="inline-flex items-center justify-center">
                   <Zap className="w-5 h-5 mr-2" />
-                  Book a Free Assessment
+                  Request a Free Assessment
                 </Link>
               </Button>
               <Button asChild variant="outline" className="border-2 border-[#1F396D] text-[#1F396D] hover:bg-[#1F396D] hover:text-white px-8 py-4 rounded-full font-bold transition-all duration-300 transform hover:scale-105">
@@ -586,16 +586,12 @@ const MLAICoursesPage: React.FC = () => {
                               </div>
                             </div>
 
-                            {/* Pricing & Rating */}
+                            {/* Pricing */}
                             <div className="mb-3 p-3 bg-white/70 backdrop-blur-sm border border-white/50 rounded-xl">
                               <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-2">
                                   <span className="text-sm text-gray-600">💰</span>
                                   <span className="font-bold text-lg text-[#1F396D]">{course.priceRange}</span>
-                                </div>
-                                <div className="flex items-center gap-1">
-                                  <Star className="w-4 h-4 fill-[#F1894F] text-[#F1894F]" />
-                                  <span className="text-sm font-semibold text-gray-700">{course.rating}</span>
                                 </div>
                               </div>
                               <div className="flex items-center mt-2 text-xs text-gray-600">

@@ -35,7 +35,7 @@ export function SummerSlidePreventionPage() {
       ctaSubtext="Summer slide is preventable. The key is starting with a clear picture of where your child actually is."
       ctas={[
         { href: selfCheckHref, label: 'Take the Self-Check' },
-        { href: '/book-assessment', label: 'Book Free Assessment' },
+        { href: '/book-assessment', label: 'Request Free Assessment' },
         { href: contactHref, label: 'Contact Us' },
       ]}
     >
@@ -198,6 +198,9 @@ export function SummerSlidePreventionPage() {
       <p>
         The goal isn't a transformational summer. It's a maintenance summer — keeping the skills sharp so your
         child doesn't have to re-learn them in September.
+      </p>
+      <p>
+        Families in Dublin and the Tri-Valley can also read our <Link href={publicPath('/resources/summer-slide-dublin-ca', locale)}>local summer learning guide</Link>, which focuses on area school transitions and local program options.
       </p>
     </ResourceArticlePage>
   )

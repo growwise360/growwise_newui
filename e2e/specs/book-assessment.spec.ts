@@ -68,14 +68,14 @@ test.describe('Book assessment form', { tag: '@critical' }, () => {
     ]);
     await expect(page).toHaveURL(thankYouPattern);
     await expect(page.getByTestId('form-thank-you')).toBeVisible({ timeout: 20000 });
-    await expect(page.getByRole('heading', { level: 1, name: /you.*re booked|thank you/i })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /request received|thank you/i })).toBeVisible();
   });
 
   test('shows updated assessment positioning and Growy intake helper', async ({ page }) => {
     await page.goto(localePath('/book-assessment'));
 
     await expect(page.getByRole('heading', { level: 1, name: /Free 30-Minute Assessment/i })).toBeVisible();
-    await expect(page.getByText(/Find the exact gap\. Leave with a written plan\. No cost, no pressure\./i).first()).toBeVisible();
+    await expect(page.getByText(/Find the exact gap\. Leave with a brief written next-step plan\. No cost, no pressure\./i).first()).toBeVisible();
     await expect(page.getByText(/Leave knowing the exact skill gap\. If we cannot identify it, we.ll run a second session free\./i).first()).toBeVisible();
     await expect(page.getByText(/60-Minute Full Diagnostic · \$49/i).first()).toBeVisible();
 
@@ -85,6 +85,9 @@ test.describe('Book assessment form', { tag: '@critical' }, () => {
 
     await expect(page.getByRole('heading', { name: /Why families choose GrowWise after comparing options/i })).toBeVisible();
 
+    // The streamed Suspense segment may briefly coexist with its replacement.
+    // Assert one live form before interacting, rather than choosing a duplicate.
+    await expect(page.locator('#assessment-booking-form')).toHaveCount(1);
     await page.locator('#assessment-booking-form').scrollIntoViewIfNeeded();
     await expect(page.getByText(/Want Growy to help/i)).toBeVisible({ timeout: 8000 });
 

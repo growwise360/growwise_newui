@@ -59,7 +59,7 @@ export function CarelessMathMistakesPage() {
   const mathFoundationsHref = publicPath('/camps/summer-math-foundations-dublin-ca', locale)
   const im1GetReadyHref = publicPath('/camps/summer-im1-get-ready-dublin-ca', locale)
   const im2GetReadyHref = publicPath('/camps/summer-im2-get-ready-dublin-ca', locale)
-  const algebraGetReadyHref = publicPath('/camps/summer-algebra-dublin-ca', locale)
+  const algebraTutoringHref = publicPath('/academic/math/high-school', locale)
   const academicHubHref = publicPath('/camps/academic-summer-programs-dublin-ca', locale)
   const defaultOpenFaqs = getDefaultOpenFaqValues(CARELESS_MATH_MISTAKES_FAQS.length, (idx) => `careless-faq-${idx}`)
 
@@ -228,12 +228,12 @@ export function CarelessMathMistakesPage() {
             <p className={bodyClass}>
               For students entering Algebra 1 with execution gaps, a focused{' '}
               <Link
-                href={algebraGetReadyHref}
+                href={algebraTutoringHref}
                 className="font-semibold text-[#1F396D] underline-offset-2 hover:underline"
               >
-                Algebra 1 Get Ready
+                Algebra 1 tutoring
               </Link>{' '}
-              summer cohort targets sign and distribution errors before they become habits.
+              plan targets sign and distribution errors before they become habits.
             </p>
           </div>
 

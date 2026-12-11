@@ -56,6 +56,11 @@ const BLOG_FAQS = [
 
 const RELATED_READING_GUIDES = [
   {
+    title: 'When a Child Avoids Reading',
+    href: '/growwise-blogs/child-hates-reading-motivation-help',
+    description: 'Separate a motivation slump from persistent reading difficulty and choose a useful next step.',
+  },
+  {
     title: 'Reading Fluency vs. Comprehension',
     href: '/resources/reading-fluency-vs-comprehension',
     description: 'A parent guide for telling whether the gap is accuracy, pace, or understanding.',
@@ -279,7 +284,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                 <p>
                   For next steps, explore our{' '}
                   <Link href={publicPath('/academic/english', locale)}>English and reading programs</Link>, or{' '}
-                  <Link href={publicPath('/book-assessment', locale)}>book an academic assessment</Link> at our
+                  <Link href={publicPath('/book-assessment', locale)}>request an academic assessment</Link> at our
                   Dublin center. Parents comparing reading symptoms can also use our guide to{' '}
                   <Link href={publicPath('/resources/reading-fluency-vs-comprehension', locale)}>
                     reading fluency versus comprehension

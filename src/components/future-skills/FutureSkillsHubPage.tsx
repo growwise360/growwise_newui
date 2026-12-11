@@ -54,7 +54,7 @@ export function FutureSkillsHubPage() {
                 href={assessmentHref}
                 className="inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-white/25 bg-white/10 px-6 py-3 font-bold text-white transition hover:bg-white/15 sm:w-auto"
               >
-                Book a Free Assessment
+                Request a Free Assessment
               </Link>
             </div>
           </div>
@@ -70,20 +70,12 @@ export function FutureSkillsHubPage() {
         </div>
       </section>
 
-      <section className="border-b border-[#1F396D]/10 bg-white px-4 py-4" aria-label="GrowWise trust signals">
+      <section className="border-b border-[#1F396D]/10 bg-white px-4 py-4" aria-label="Pathway details">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center text-sm font-semibold text-[#1F396D]">
-          <span>387+ students enrolled</span>
-          <span className="hidden text-gray-300 sm:inline" aria-hidden>
-            ·
-          </span>
-          <span>4.9★ Google reviews</span>
-          <span className="hidden text-gray-300 sm:inline" aria-hidden>
-            ·
-          </span>
-          <span>98% parent satisfaction</span>
-          <span className="hidden text-gray-300 sm:inline" aria-hidden>
-            ·
-          </span>
+          <span>Project-based pathways</span>
+          <span className="hidden text-gray-300 sm:inline" aria-hidden>·</span>
+          <span>Assessment-informed placement</span>
+          <span className="hidden text-gray-300 sm:inline" aria-hidden>·</span>
           <span>{CERTIPORT_ATC_DISPLAY}</span>
         </div>
       </section>
@@ -218,7 +210,7 @@ export function FutureSkillsHubPage() {
               href={assessmentHref}
               className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#F16112] px-6 py-3 font-bold text-white transition hover:bg-[#d9550f] sm:w-auto"
             >
-              Book a Free Assessment
+              Request a Free Assessment
               <ArrowRight className="h-5 w-5" aria-hidden />
             </Link>
           </div>

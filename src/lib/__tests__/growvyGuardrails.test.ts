@@ -46,7 +46,7 @@ const allowedCases: Case[] = [
   { input: 'Tell me about GrowWise writing classes', disposition: 'answer', contains: /essay writing/i },
   { input: 'Do you have reading support?', disposition: 'answer', contains: /reading/i },
   { input: 'Does GrowWise provide SAT prep?', disposition: 'answer', contains: /SAT-/i },
-  { input: 'What ACT support do you offer?', disposition: 'answer', contains: /verbal support/i },
+  { input: 'What ACT support do you offer?', disposition: 'answer', contains: /does not offer ACT prep/i },
   { input: 'Do you offer camps?', disposition: 'answer', contains: /seasonal camps/i },
   { input: 'Tell me about summer camp', disposition: 'answer', contains: /current track/i },
   { input: 'What winter camps are available?', disposition: 'answer', contains: /can change/i },

@@ -718,6 +718,32 @@ body {
   color: #c45a1a;
 }
 
+/* Homepage service H1 (P1-05): a full sentence, so smaller than the old 3-word headline. */
+.hero-h1-service {
+  font-size: 56px;
+  letter-spacing: -1.8px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.hero-sub.hero-assessment-line {
+  font-weight: 600;
+  color: #1e3a5f;
+}
+
+.hero-outcome-line {
+  margin: 10px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #5b7da8;
+}
+
+.hero-btn-orange:focus-visible,
+.hero-link-secondary:focus-visible {
+  outline: 3px solid #1e3a5f;
+  outline-offset: 3px;
+}
+
 .hero-hl-navy {
   background: none;
   border-radius: 0;
@@ -917,6 +943,14 @@ body {
     font-size: clamp(2rem, 9vw, 2.5rem);
     letter-spacing: -1px;
     line-height: 1.08;
+  }
+
+  .hero-h1-service {
+    font-size: clamp(1.75rem, 7.5vw, 2.25rem);
+  }
+
+  .hero-outcome-line {
+    font-size: 13px;
   }
 
   .hero-sub-wrap {

@@ -34,6 +34,6 @@ export const ELEMENTARY_ENGLISH_VISIBLE_FAQS: FAQItem[] = [
   {
     question: 'Do you offer in-person elementary English tutoring in Dublin CA?',
     answer:
-      'Yes. GrowWise is at 4564 Dublin Blvd, Dublin, CA 94568, serving Dublin, Pleasanton, San Ramon, Livermore, and the Tri-Valley. The same program is available live online nationwide. Call (925) 456-4606 to book the free assessment.',
+      'Yes. GrowWise is at 4564 Dublin Blvd, Dublin, CA 94568, serving Dublin, Pleasanton, San Ramon, Livermore, and the Tri-Valley. The same program is available live online nationwide. Call (925) 456-4606 to request the free assessment.',
   },
 ]

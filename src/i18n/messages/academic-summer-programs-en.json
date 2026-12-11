@@ -3,7 +3,7 @@
     "bannerAlt": "Students in reading, writing, and math academic summer programs at GrowWise, Dublin, California",
     "h1": "Daily 90-Minute Academic Summer Programs in Dublin, CA",
     "subhead": "Small-group reading, writing, and math · 90 min/day · Dublin, CA",
-    "detailLine": "From $249 · Grades 1–10 · Starts June 15",
+    "detailLine": "Grades 1–10 · Starts June 15",
     "primaryCta": "View Programs",
     "secondaryCta": "Ask About Schedule",
     "trustPills": [
@@ -69,7 +69,7 @@
       },
       "julyPrograms": {
         "heading": "Math Get Ready programs",
-        "subtext": "IM1, IM2, Algebra, and Geometry prep · Mon/Wed/Fri evenings · Starts July 20 · From $249"
+        "subtext": "IM1 and IM2 prep · Mon/Wed/Fri evenings · Starts July 20"
       }
     },
     "seoLinks": {
@@ -117,7 +117,7 @@
     "highlights": [
       {
         "label": "Grades 1–10",
-        "detail": "Reading, writing & math foundations plus IM1, IM2, Algebra & Geometry prep"
+        "detail": "Reading, writing & math foundations plus IM1 & IM2 prep"
       },
       {
         "label": "Max 8 students",
@@ -128,8 +128,8 @@
         "detail": "In-person sessions for Dublin, Pleasanton & Tri-Valley families"
       },
       {
-        "label": "From $249",
-        "detail": "Focused academic support without full-day camp pricing"
+        "label": "90 min/day",
+        "detail": "Focused academic support, not a full-day camp"
       }
     ]
   },
@@ -148,8 +148,8 @@
       },
       {
         "href": "/camps/summer",
-        "label": "Summer STEAM Camps 2026",
-        "description": "Coding, robotics, AI, and math camps — June through August"
+        "label": "Summer STEAM Camps",
+        "description": "Coding, robotics, AI, and math camps — Summer 2027 coming soon"
       },
       {
         "href": "/academic/math",
@@ -170,7 +170,7 @@
     "footerPrefix": "",
     "footerLink": {
       "href": "/book-assessment",
-      "label": "Book a free assessment"
+      "label": "Request a free assessment"
     },
     "footerSuffix": "to find the right program for your child."
   },
@@ -188,8 +188,8 @@
   },
   "trust": {
     "heading": "Real Results Parents Trust",
-    "googleRatingLine": "Rated 4.9⭐ on Google · 40+ reviews",
-    "proofStrip": "387+ students enrolled · 98% parent satisfaction · Reading, writing & math families across the Tri-Valley",
+    "googleRatingLine": "",
+    "proofStrip": "Reading, writing, and math programs for Tri-Valley families",
     "bullets": [
       "60 minutes instruction + 30 minutes guided practice every session",
       "Subject-trained instructors in reading, writing, and math",
@@ -252,5 +252,14 @@
     "submittingCta": "Sending…",
     "successMessage": "Thank you. Our team will review your child's grade, subject, and schedule preference, then contact you with the best-fit option.",
     "errorMessage": "We could not send your inquiry. Please try again or call (925) 456-4606."
+  },
+  "seasonEnded": {
+    "heroDetailLine": "Grades 1–10 · Summer 2027 · Coming soon",
+    "bookingSectionSub": "Tap a program to see what it covers. Summer 2027 dates are coming soon — join the early-bird waitlist to hear first.",
+    "footerNote": "Questions about grade level, subject fit, or Summer 2027? We're happy to help.",
+    "panelTitle": "Summer 2027 — coming soon",
+    "panelBody": "2027 cohorts and schedules are not set yet. Join the early-bird waitlist and we'll contact you as soon as dates are confirmed.",
+    "panelWaitlistCta": "Join Early-Bird Waitlist",
+    "panelAskCta": "Ask a Question"
   }
 }

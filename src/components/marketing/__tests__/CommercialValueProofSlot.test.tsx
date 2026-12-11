@@ -13,7 +13,7 @@ describe('CommercialValueProofSlot', () => {
     render(<CommercialValueProofSlot />);
 
     expect(screen.getByTestId('commercial-value-proof')).toHaveTextContent(
-      '387+ Students · 4.9★ Google · 98% Parent Satisfaction',
+      'Diagnostic-led placement · Parent-visible next steps',
     );
     expect(screen.getByText('No pressure to enroll')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Find the Math Gap' })).toHaveAttribute(
@@ -33,6 +33,22 @@ describe('CommercialValueProofSlot', () => {
     expect(screen.getByRole('link', { name: 'View Reading and Writing' })).toHaveAttribute(
       'href',
       '/camps/academic-summer-programs-dublin-ca?filter=academic-sprints',
+    );
+  });
+
+  it('promotes the summer early-bird waitlist on the homepage without inventing an offer', () => {
+    mockUsePathname.mockReturnValue('/');
+    render(<CommercialValueProofSlot />);
+
+    const slot = screen.getByTestId('commercial-value-proof');
+    expect(slot).toHaveTextContent('Summer camp early-bird waitlist: be first to hear Summer 2027 dates.');
+    expect(slot).toHaveTextContent('Math, robotics, coding & AI camps · Dublin, CA');
+    expect(slot).toHaveTextContent('No commitment to enroll');
+    // No discount, deadline, or code until the owner confirms the 2027 early-bird offer.
+    expect(slot.textContent).not.toMatch(/%|\$|GWSUMMER|April|deadline|off\b/i);
+    expect(screen.getByRole('link', { name: 'Join Waitlist' })).toHaveAttribute(
+      'href',
+      '/contact?program=summer-programs&subject=summer-early-bird-waitlist#contact-form',
     );
   });
 

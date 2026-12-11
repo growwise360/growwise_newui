@@ -10,10 +10,9 @@ test.describe('Academic landing page', { tag: '@nightly' }, () => {
       page.getByRole('heading', { name: 'Our Academic Programs', exact: true }),
     ).toBeVisible();
 
-    // Two CTAs match (hero + bottom); assert at least one is visible
-    await expect(page.getByRole('button', { name: /Book.*Assessment/i }).first()).toBeVisible();
-
-    // Hero primary enrollment CTA
-    await expect(page.getByRole('button', { name: /Enroll Now/i }).first()).toBeVisible();
+    // Primary conversion CTA: request a free assessment (a link to /book-assessment).
+    const assessmentCta = page.getByRole('link', { name: /Request a Free Assessment/i }).first();
+    await expect(assessmentCta).toBeVisible();
+    await expect(assessmentCta).toHaveAttribute('href', /\/book-assessment/);
   });
 });

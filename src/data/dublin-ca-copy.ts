@@ -26,7 +26,7 @@ export const DUBLIN_CA_COPY = {
     hours: OFFICE_HOURS.summary,
     servedAreas: 'Serving Dublin, Pleasanton, San Ramon, and the Tri-Valley community',
     parkingNote: 'Free on-site parking for all visitors',
-    assessmentCta: 'Book a Free In-Person Assessment',
+    assessmentCta: 'Request a Free In-Person Assessment',
   },
   programs: {
     heading: 'In-person programs at our Dublin center',
@@ -77,16 +77,16 @@ export const DUBLIN_CA_COPY = {
   },
   testimonials: {
     heading: 'What parents say about GrowWise Dublin',
-    googleRatingLine: '4.9★ average on Google · Verified reviews from families at our Dublin campus',
+    googleRatingLine: '',
   },
   faq: {
     heading: 'Frequently Asked',
     headingHighlight: 'Questions',
   },
   cta: {
-    heading: 'Book a Free In-Person Assessment at our Dublin center',
+    heading: 'Request a Free In-Person Assessment at our Dublin center',
     subtext:
       'Schedule a visit to meet our team, tour the center, and get a personalized program recommendation for your child.',
-    assessmentCta: 'Book a Free In-Person Assessment',
+    assessmentCta: 'Request a Free In-Person Assessment',
   },
 } as const

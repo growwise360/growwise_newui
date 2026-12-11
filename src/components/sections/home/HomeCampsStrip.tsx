@@ -21,7 +21,7 @@ export function HomeCampsStrip() {
           className="home-camp-btn"
           onClick={() => trackCTAClick('evergreen_assessment_click', 'homepage_top_strip')}
         >
-          <span className="home-camp-btn-label">Book Free Assessment →</span>
+          <span className="home-camp-btn-label">Request Free Assessment →</span>
         </Link>
         <Link
           href={publicPath('/readinesschecklist', locale)}
