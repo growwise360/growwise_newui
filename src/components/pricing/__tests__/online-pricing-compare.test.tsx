@@ -5,7 +5,6 @@ import {
   LANE_PACKAGE_LABELS,
   TRIAL_PACKAGE_LABEL,
   getRecurringPlans,
-  gradeForBand,
   pricingInquiryHref,
 } from '@/components/pricing/onlinePricingDisplay'
 import PricingPage from '@/app/[locale]/pricing/page'
@@ -16,9 +15,9 @@ jest.mock('next-intl', () => ({ useLocale: () => 'en' }))
 const RECURRING_MARKERS = /\/\s*mo\b|\/\s*month|per month|monthly/i
 
 function expectedHref(bandId: (typeof ONLINE_CATALOG_CONFIG.bands)[number]['id'], packageLabel: string): string {
+  const band = ONLINE_CATALOG_CONFIG.bands.find(({ id }) => id === bandId)!
   const params = new URLSearchParams({
-    grade: gradeForBand(bandId),
-    package: packageLabel,
+    package: `${band.label} · ${packageLabel}`,
     utm_source: 'pricing',
     utm_medium: 'website',
     utm_campaign: 'online_catalog',

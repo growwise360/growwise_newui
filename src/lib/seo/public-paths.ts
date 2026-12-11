@@ -1,4 +1,5 @@
 import decemberBlogs from '@/data/december-blog-manifest.json';
+import { ONLINE_SCIENCE_COURSES } from '@/data/online-science-courses';
 
 const CORE_PAGE_PATHS = [
   '/',
@@ -14,6 +15,8 @@ const CORE_PAGE_PATHS = [
   '/enroll',
   '/enroll-academic',
   '/book-assessment',
+  '/online-tutoring',
+  '/pricing',
   '/readinesschecklist',
   '/self-check',
   '/math-finals-practice-session',
@@ -34,15 +37,7 @@ const CORE_PAGE_PATHS = [
   '/academic/math/high-school',
   '/academic/english',
   '/academic/english/elementary',
-  '/academic/science/chemistry',
-  '/academic/science/physics',
-  '/academic/science/ap-chemistry',
-  '/academic/science/ap-physics-1',
-  '/academic/science/ap-physics-2',
-  '/academic/science/ap-physics-c-mechanics',
-  '/academic/science/ap-physics-c-electricity-and-magnetism',
-  '/online-tutoring',
-  '/pricing',
+  ...ONLINE_SCIENCE_COURSES.map(({ slug }) => `/academic/science/${slug}`),
   '/courses/sat-prep',
   '/courses/integrated-math-1-dublin-ca',
   '/steam',

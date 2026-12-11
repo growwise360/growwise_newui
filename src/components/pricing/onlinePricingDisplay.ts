@@ -33,18 +33,14 @@ export function getRecurringPlans(): RecurringPlan[] {
   })
 }
 
-/** Representative grade sent to the assessment form for each band (existing contract). */
-export function gradeForBand(bandId: GradeBandId): string {
-  if (bandId === 'elementary') return 'Grade 3'
-  if (bandId === 'middle') return 'Grade 6'
-  return 'Grade 9'
-}
-
-/** Inquiry URL for a grade band + package CTA. */
+/**
+ * Inquiry URL for a grade band + package CTA. The package names the band (e.g. "Middle school · Core")
+ * and no `grade` is sent: a band spans several grades, so the parent picks the real grade on the form.
+ */
 export function pricingInquiryHref(locale: string, bandId: GradeBandId, packageLabel: string): string {
+  const band = ONLINE_CATALOG_CONFIG.bands.find(({ id }) => id === bandId)
   const params = new URLSearchParams({
-    grade: gradeForBand(bandId),
-    package: packageLabel,
+    package: band ? `${band.label} · ${packageLabel}` : packageLabel,
     utm_source: 'pricing',
     utm_medium: 'website',
     utm_campaign: 'online_catalog',

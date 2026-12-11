@@ -819,13 +819,10 @@ export function HighSchoolSummerIntensivePage() {
         </div>
       </section>
 
-      {/* 2. Trust Bar */}
-      <section className="bg-gray-50 py-6 border-b border-gray-200">
-        <div className="max-w-6xl mx-auto px-4 lg:px-8">
-          {/* Unverified rating / review / enrollment counts were removed; only the verified class size remains. */}
-          <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-gray-700">
-            <div>{PAGE.trustBar.classSize}</div>
-          </div>
+      {/* 2. Program details */}
+      <section aria-label="Program details" className="bg-gray-50 py-6 border-b border-gray-200">
+        <div className="max-w-6xl mx-auto px-4 lg:px-8 text-center text-sm text-gray-700">
+          {PAGE.trustBar.classSize}
         </div>
       </section>
 

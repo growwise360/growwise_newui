@@ -216,8 +216,7 @@ export default function middleware(request: NextRequest) {
   if (wwwRedirect) return wwwRedirect;
 
   const pathname = request.nextUrl.pathname;
-  // In local Next 16 previews, next-intl's clean-URL rewrites re-enter middleware
-  // in both `next dev` and `next start`.
+  // In local Next 16 dev, next-intl's clean-URL rewrites re-enter middleware.
   // Let known internal locale routes through so nested pages such as
   // `/student-login` do not redirect back to their public URL indefinitely.
   const host = request.headers.get('host') || '';
@@ -228,6 +227,7 @@ export default function middleware(request: NextRequest) {
       ? pathname.slice(localePrefix.length)
       : null;
   if (
+    process.env.NODE_ENV !== 'production' &&
     /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host) &&
     localPublicPath !== null &&
     (localPublicPath === '/' || KNOWN_PUBLIC_PATHS.has(localPublicPath))
