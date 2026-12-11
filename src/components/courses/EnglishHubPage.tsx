@@ -531,7 +531,7 @@ export function EnglishHubPage({ locale }: EnglishHubPageProps) {
             </div>
             <div className="mt-8 rounded-lg border border-[#FED7AA] bg-[#FFF7ED] p-5 text-center md:p-6">
               <p className="font-heading text-lg font-black text-[#1F396D]">
-                Book a free high school English assessment
+                Request a free high-school English assessment
               </p>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
                 Choose your student&apos;s grade to start the request with English already selected.
@@ -541,7 +541,7 @@ export function EnglishHubPage({ locale }: EnglishHubPageProps) {
                   <li key={grade}>
                     <Link
                       href={highSchoolEnglishAssessmentHref(grade, locale)}
-                      className="inline-flex min-h-12 w-full items-center justify-center gap-1 rounded-full bg-[#1F396D] px-4 py-3 text-sm font-black text-white transition-colors hover:bg-[#142b45]"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-1 rounded-full bg-[#1F396D] px-4 py-3 text-sm font-black text-white transition-colors hover:bg-[#142b45]"
                     >
                       {grade}
                       <ArrowRight className="h-4 w-4" aria-hidden />

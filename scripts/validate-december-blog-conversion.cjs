@@ -3,8 +3,9 @@ const fs=require('node:fs/promises');
 const path=require('node:path');
 const base=process.env.E2E_BASE_URL || 'http://127.0.0.1:3017';
 if (!/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(base)) throw new Error('This fixture audit is local-only.');
-const out=path.resolve(__dirname,'../docs/editorial/evidence/december-implementation');
+const out=path.resolve(process.env.BLOG_AUDIT_OUTPUT || path.join(require('node:os').tmpdir(), 'growwise-blog-audit'));
 (async()=>{
+ await fs.mkdir(out,{recursive:true});
  const browser=await chromium.launch();
  let payload;
  try{
@@ -19,6 +20,18 @@ const out=path.resolve(__dirname,'../docs/editorial/evidence/december-implementa
    if(url.protocol.startsWith('http')&&url.origin!==base)return route.abort();
    return route.continue();
   });
+  for(const subject of ['English','Math']){
+   await page.goto(base+'/book-assessment?subject='+subject,{waitUntil:'networkidle'});
+   await expect(page.getByTestId('assessment-subject-interest-trigger')).toHaveCount(1);
+   await expect(page.getByTestId('assessment-subject-interest-trigger')).toContainText(subject);
+   await expect(page.getByTestId('assessment-grade-trigger')).toContainText(/select grade/i);
+   await expect(page.getByRole('checkbox')).not.toBeChecked();
+  }
+  await page.getByTestId('assessment-submit').click();
+  expect(await page.getByLabel(/Parent Name/i).evaluate(input=>input.validity.valueMissing)).toBe(true);
+  expect(await page.getByLabel(/Email Address/i).evaluate(input=>input.validity.valueMissing)).toBe(true);
+  await expect(page.getByLabel(/Parent Name/i)).toBeFocused();
+  expect(payload).toBeUndefined();
   await page.goto(base+'/growwise-blogs/high-school-essay-writing-format');
   const program=page.getByRole('link',{name:'Explore high-school English',exact:true});
   await program.scrollIntoViewIfNeeded();await program.click();
@@ -42,6 +55,30 @@ const out=path.resolve(__dirname,'../docs/editorial/evidence/december-implementa
   await page.screenshot({path:out+'/mobile-conversion-confirmation.png',fullPage:true});
   const result={passed:true,viewport:390,journey:'New essay-writing article -> English hub -> selected Grade 10 -> English assessment -> mocked submit -> request confirmation',subject:payload.subjects,grade:payload.grade,assessmentType:payload.assessmentType,consentFields:Object.fromEntries(Object.entries(payload).filter(([k])=>/consent|sms|communication/i.test(k))),allPostsMocked:true,externalBrowserRequestsBlocked:true};
   result.analytics={blogCtaEvents:blogCta.length,ctaType:blogCta[0].cta_type,freeAssessmentPrice:lead.assessment_price,noFixed49LeadValue:lead.value===undefined};
+  await page.goto(base+'/book-assessment?subject=Math&grade=Grade+11',{waitUntil:'networkidle'});
+  await expect(page.getByTestId('assessment-submit')).toHaveCount(1);
+  await page.getByText(/60-Minute Full Diagnostic · \$49/i).first().click();
+  await page.getByRole('button',{name:/Choose Full Diagnostic/i}).click();
+  await page.getByLabel(/Parent Name/i).fill('Local QA Parent');
+  await page.getByLabel(/Email Address/i).fill('local-qa@example.com');
+  await page.getByLabel(/Phone Number/i).fill('2025550123');
+  let rejectOnce=true;
+  await page.route('**/api/assessment',async route=>{
+   payload=route.request().postDataJSON();
+   const rejected=rejectOnce;rejectOnce=false;
+   await route.fulfill({status:rejected?500:200,contentType:'application/json',body:JSON.stringify(rejected?{success:false,error:'Local QA unavailable'}:{success:true})});
+  });
+  await page.getByTestId('assessment-submit').click();
+  await expect(page.getByText('Local QA unavailable',{exact:true}).first()).toBeVisible();
+  await expect(page.getByLabel(/Parent Name/i)).toHaveValue('Local QA Parent');
+  await expect(page.getByTestId('assessment-submit')).toBeEnabled();
+  await page.getByTestId('assessment-submit').click();
+  await expect(page).toHaveURL(/\/book-assessment\/thank-you(?:\?.*)?$/);
+  const diagnostic=await page.evaluate(()=>(window.dataLayer||[]).find(event=>event.event==='generate_lead'&&event.lead_source==='book_assessment'));
+  expect(diagnostic.assessment_price).toBe(49);expect(diagnostic.value).toBeUndefined();
+  expect(payload.grade).toBe('Grade 11');expect(payload.subjects).toEqual(['Math']);expect(payload.sms_consent).toBe(false);
+  result.requiredFieldValidation=true;result.subjectPrefillWithoutInventedGrade=true;
+  result.diagnosticRequest={subject:payload.subjects,grade:payload.grade,advertisedPrice:diagnostic.assessment_price,serverErrorRecovery:true,allPostsMocked:true,noPaymentCollected:true};
   await fs.writeFile(out+'/conversion-check.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

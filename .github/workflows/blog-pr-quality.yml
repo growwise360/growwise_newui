@@ -1,0 +1,80 @@
+name: Blog PR quality
+
+on:
+  pull_request:
+    branches: [dev, main]
+    paths:
+      - 'content/blogs-dec/**'
+      - 'content/seo-manager/**'
+      - 'public/downloads/blogs-dec/**'
+      - 'public/images/blogs/december-*'
+      - 'src/**'
+      - 'e2e/**'
+      - 'scripts/*december*'
+      - 'scripts/validate-blog-deployment.cjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'next.config.ts'
+      - '.vercelignore'
+      - '.github/workflows/blog-pr-quality.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blog-pr-quality-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  inspect:
+    name: Blog build, tests, browser and packaging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      E2E_BASE_URL: http://127.0.0.1:3017
+      BLOG_AUDIT_OUTPUT: /tmp/growwise-blog-audit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/requirements-december-resources.txt
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:ci -- --runInBand
+      - run: node scripts/validate-blog-deployment.cjs
+      - run: python -m pip install -r scripts/requirements-december-resources.txt
+      - run: python scripts/validate-december-blog-resources.py
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Start local production preview
+        run: |
+          npm run start -- --port 3017 --hostname 127.0.0.1 > "$BLOG_AUDIT_OUTPUT/server.log" 2>&1 &
+          node - <<'JS'
+          (async () => {
+            for (let i = 0; i < 120; i++) {
+              try { const response = await fetch(process.env.E2E_BASE_URL, { signal: AbortSignal.timeout(5000) }); await response.body?.cancel(); if (response.ok) return; } catch {}
+              await new Promise(resolve => setTimeout(resolve, 1000));
+            }
+            throw new Error('Production preview did not become ready.');
+          })().catch(error => { console.error(error); process.exitCode = 1; });
+          JS
+      - run: node scripts/validate-december-blog-browser.cjs
+        env:
+          BLOG_AUDIT_OUTPUT: /tmp/growwise-blog-audit/chromium
+      - run: node scripts/validate-december-blog-browser.cjs
+        env:
+          BLOG_BROWSER: webkit
+          BLOG_AUDIT_OUTPUT: /tmp/growwise-blog-audit/webkit
+      - run: node scripts/validate-december-blog-conversion.cjs
+      - run: npx playwright test e2e/specs/about-and-blogs.spec.ts e2e/specs/book-assessment.spec.ts --project=chromium --workers=1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blog-pr-${{ github.event.pull_request.number }}-inspection
+          path: ${{ env.BLOG_AUDIT_OUTPUT }}
+          retention-days: 14

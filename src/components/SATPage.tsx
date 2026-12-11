@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Card, CardContent } from "./ui/card";
@@ -12,7 +14,6 @@ import { AcademicSeoParentGuidesBlock } from '@/components/camps/AcademicSeoPare
 import { getParentGuidesForSatPrepPage } from '@/lib/academic-seo-parent-guides';
 import { useLocale } from 'next-intl';
 import { publicPath } from '@/lib/publicPath';
-import { DecemberLearningGuides } from '@/components/blogs/DecemberLearningGuides';
 
 const SAT_FLOATING_SYMBOLS = [
   { symbol: 'SAT', left: 8, top: 12, duration: 8 },
@@ -29,7 +30,7 @@ const SAT_FLOATING_SYMBOLS = [
   { symbol: 'Growth', left: 92, top: 82, duration: 12 },
 ] as const;
 
-const SATPage: React.FC = () => {
+const SATPage: React.FC<{ learningGuides?: React.ReactNode }> = ({ learningGuides }) => {
   const locale = useLocale();
   const [isAssessmentModalOpen, setIsAssessmentModalOpen] = useState(false);
   const [scrollY, setScrollY] = useState(0);
@@ -244,10 +245,10 @@ const SATPage: React.FC = () => {
                 <Target className="mr-2 w-5 h-5" />
                 Get More Information
               </Button>
-              <Button variant="outline" className="border-2 border-gray-400 text-gray-700 bg-white/60 hover:bg-white hover:text-[#1F396D] rounded-full px-8 py-4 text-lg backdrop-blur-sm transition-all duration-300 shadow-lg">
+              <a href="#sat-programs" className="inline-flex min-h-[44px] items-center border-2 border-gray-400 text-gray-700 bg-white/60 hover:bg-white hover:text-[#1F396D] rounded-full px-8 py-4 text-lg backdrop-blur-sm transition-all duration-300 shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F396D]">
                 <Eye className="mr-2 w-5 h-5" />
                 View Programs
-              </Button>
+              </a>
             </div>
           </div>
 
@@ -307,7 +308,7 @@ const SATPage: React.FC = () => {
       </div>
 
       {/* SAT Courses Section - Matching English Courses Style */}
-      <section className="py-16 px-4 lg:px-8" style={{
+      <section id="sat-programs" className="scroll-mt-[180px] py-16 px-4 lg:px-8" style={{
         background: `
           radial-gradient(circle at 20% 25%, rgba(31, 57, 109, 0.08) 0%, transparent 15%),
           radial-gradient(circle at 80% 35%, rgba(241, 137, 79, 0.1) 0%, transparent 20%),
@@ -614,11 +615,12 @@ const SATPage: React.FC = () => {
               Free Assessment
               <ChevronRight className="ml-2 w-5 h-5" />
             </Link>
-            <Button
+            <Link
+              href={publicPath('/contact', locale)}
               className="bg-white/10 backdrop-blur-sm border-2 border-white text-white hover:bg-white hover:text-[#1F396D] px-10 py-4 rounded-full transition-all duration-300 transform hover:scale-105"
             >
               Contact Us
-            </Button>
+            </Link>
           </div>
         </div>
       </section>
@@ -630,7 +632,7 @@ const SATPage: React.FC = () => {
         </div>
       </section>
 
-      <DecemberLearningGuides locale={locale} group="tests" />
+      {learningGuides}
       <RelatedContent locale={locale} currentPage="sat-prep" />
 
       {/* Free Assessment Modal */}

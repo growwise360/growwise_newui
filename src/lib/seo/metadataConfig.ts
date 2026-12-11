@@ -206,7 +206,7 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   '/academic/english': {
     title: 'English Reading & Writing Classes in Dublin CA | GrowWise',
     description:
-      'Small-group reading and writing classes for Grades 3-12 in Dublin, CA. Comprehension, writing, grammar, vocabulary, and essays. Book a free assessment.',
+      'Small-group reading and writing classes for Grades 3-12 in Dublin, CA. Comprehension, writing, grammar, vocabulary, and essays. Request a free assessment.',
     keywords:
       'English tutoring Dublin CA, English tutor near me, reading tutor near me, writing tutor near me, back to school English tutoring, reading comprehension tutoring, essay writing help, grammar tutoring, vocabulary development, English Language Arts, ELA tutoring, English classes Dublin CA, Pleasanton English tutor, San Ramon English tutor, Tri-Valley reading and writing tutoring, Grades 3-12 English programs',
     path: '/academic/english',

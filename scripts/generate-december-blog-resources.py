@@ -6,6 +6,8 @@ The website itself needs no new runtime dependency.
 """
 import html
 import json
+import os
+import tempfile
 import re
 from pathlib import Path
 
@@ -168,7 +170,7 @@ def main():
             pdfs.append(make_pdf(post, resources[slug], True))
     MANIFEST.write_text(json.dumps(posts, ensure_ascii=False, indent=2) + '\n')
     (ROOT / 'src/data/december-blog-bodies.json').write_text(json.dumps(body, ensure_ascii=False, indent=2) + '\n')
-    evidence = ROOT / 'docs/editorial/evidence/december-implementation'
+    evidence = Path(os.environ.get('BLOG_AUDIT_OUTPUT', str(Path(tempfile.gettempdir()) / 'growwise-blog-audit')))
     evidence.mkdir(parents=True, exist_ok=True)
     (evidence / 'pdf-inventory.json').write_text(json.dumps(pdfs, indent=2) + '\n')
     print(json.dumps({'articles': len(posts), 'pdfs': len(pdfs), 'pages': sum(p['pages'] for p in pdfs), 'images': len(posts)}))

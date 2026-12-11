@@ -76,7 +76,7 @@ export function EditorialBlogPage({
           <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-white/80">
             <span className="flex items-center gap-2"><User className="h-4 w-4" aria-hidden />GrowWise Education Team</span>
             <span className="flex items-center gap-2"><Calendar className="h-4 w-4" aria-hidden /><time dateTime={publishedDate}>{publishedLabel}</time></span>
-            {modifiedDate ? <span>Updated {modifiedDate}</span> : null}
+            {modifiedDate && modifiedDate !== publishedDate ? <span>Updated <time dateTime={modifiedDate}>{new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${modifiedDate}T00:00:00Z`))}</time></span> : null}
           </div>
         </div>
       </section>
@@ -85,24 +85,24 @@ export function EditorialBlogPage({
         <div className="mx-auto max-w-4xl rounded-xl bg-white p-6 shadow-xl ring-1 ring-slate-200 md:p-10">
           <div className="llm-answer-block rounded-xl border-l-4 border-[#F16112] bg-orange-50 p-6 text-slate-900">
             <h2 className="text-xl font-bold">Quick answer</h2>
-            <p className="mt-3 leading-7">{quickAnswer}</p>
+            <p className="mt-3 text-[length:max(1rem,16px)] leading-[1.75]">{quickAnswer}</p>
           </div>
           {resource ? (
             <aside className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-5" aria-label="Free printable resource">
               <h2 className="text-lg font-bold text-[#1F396D]">Use the free printable resource</h2>
               <p className="mt-2 text-sm leading-6 text-slate-700">{resource.description}</p>
               <div className="mt-4 flex flex-wrap items-center gap-4">
-                <a href={resource.href} download data-testid="blog-resource-download" className="inline-flex rounded-lg bg-[#A83E05] px-5 py-3 text-sm font-bold text-white hover:bg-[#863104]">
+                <a href={resource.href} download data-testid="blog-resource-download" className="inline-flex min-h-[44px] items-center rounded-lg bg-[#A83E05] px-5 py-3 text-sm font-bold text-white hover:bg-[#863104] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F396D]">
                   {resource.label}
                 </a>
-                {resource.answerHref ? <a href={resource.answerHref} download data-testid="blog-answer-download" className="text-sm font-semibold text-[#1F396D] underline underline-offset-2">Download the worked answer key</a> : null}
+                {resource.answerHref ? <a href={resource.answerHref} download data-testid="blog-answer-download" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#1F396D] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F396D]">Download the worked answer key</a> : null}
               </div>
               {resource.answerHref ? <p className="mt-3 text-xs text-slate-600">Try the student questions independently before checking the explanations.</p> : null}
             </aside>
           ) : null}
-          <figure className="my-8 overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+          {!resource ? <figure className="my-8 overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
             <Image src={image} alt={imageAlt} width={1600} height={900} priority sizes="(max-width: 768px) 100vw, 900px" className="h-auto w-full" />
-          </figure>
+          </figure> : null}
           <div className="prose prose-lg max-w-none prose-headings:text-slate-950 prose-p:text-slate-700 prose-a:font-semibold prose-a:text-[#1F396D] prose-li:text-slate-700">
             {children}
           </div>

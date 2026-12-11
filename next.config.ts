@@ -19,6 +19,15 @@ const LEGACY_ACADEMIC_REDIRECTS = [
 const nextConfig: NextConfig = {
   /* config options here */
   outputFileTracingRoot: projectRoot,
+  outputFileTracingExcludes: {
+    '/*': [
+      './docs/**/*', './scripts/**/*', './e2e/**/*', './performance-testing/**/*',
+      './coverage/**/*', './playwright-report/**/*', './test-results/**/*',
+      './growwise_newui/**/*', './content/blogs-dec/**/*',
+      './src/**/__tests__/**/*', './src/**/*.test.*', './src/**/*.spec.*',
+      './.agents/**/*', './.codex/**/*',
+    ],
+  },
   turbopack: {
     root: projectRoot,
   },
