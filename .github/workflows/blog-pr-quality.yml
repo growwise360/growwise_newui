@@ -50,7 +50,7 @@ jobs:
       - run: node scripts/validate-blog-deployment.cjs
       - run: python -m pip install -r scripts/requirements-december-resources.txt
       - run: python scripts/validate-december-blog-resources.py
-      - run: npx playwright install --with-deps chromium webkit
+      - run: npx playwright install --with-deps chromium firefox webkit
       - name: Start local production preview
         run: |
           npm run start -- --port 3017 --hostname 127.0.0.1 > "$BLOG_AUDIT_OUTPUT/server.log" 2>&1 &
@@ -71,7 +71,7 @@ jobs:
           BLOG_BROWSER: webkit
           BLOG_AUDIT_OUTPUT: /tmp/growwise-blog-audit/webkit
       - run: node scripts/validate-december-blog-conversion.cjs
-      - run: npx playwright test e2e/specs/about-and-blogs.spec.ts e2e/specs/book-assessment.spec.ts --project=chromium --workers=1
+      - run: npx playwright test e2e/specs/about-and-blogs.spec.ts e2e/specs/book-assessment.spec.ts e2e/specs/seo-audit-regression.spec.ts e2e/specs/seo-layout-headings.spec.ts --workers=1
       - uses: actions/upload-artifact@v4
         if: always()
         with:

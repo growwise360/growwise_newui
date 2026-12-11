@@ -831,7 +831,8 @@ export default function BookAssessmentPageClient() {
           <div id="assessment-booking-form" suppressHydrationWarning>
             <Card className="bg-white/95 backdrop-blur-xl border-2 border-white/60 shadow-2xl rounded-xl md:rounded-3xl overflow-hidden" suppressHydrationWarning>
               <CardContent className="p-4 sm:p-6 md:p-8" suppressHydrationWarning>
-                  <form id="parent-enrollment-form" onSubmit={handleSubmit} className="space-y-5 md:space-y-6" suppressHydrationWarning noValidate>
+                  <form id="parent-enrollment-form" onSubmit={handleSubmit} aria-busy={!hasMounted} suppressHydrationWarning noValidate>
+                    <fieldset disabled={!hasMounted} aria-label="Assessment request details" className="min-w-0 space-y-5 border-0 p-0 md:space-y-6">
                     <div className="rounded-2xl border border-[#F16112]/20 bg-[#FFF7ED] px-4 py-3">
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <div>
@@ -919,7 +920,7 @@ export default function BookAssessmentPageClient() {
                         <Label htmlFor="grade" className="text-gray-700 font-medium text-sm flex items-center gap-2"><BookOpen className="w-4 h-4 text-[#1F396D]" />Child&apos;s Current Grade <span className="text-red-500">*</span></Label>
                         <Select
                           onValueChange={(value) => handleInputChange('grade', value)}
-                          value={formData.grade || undefined}
+                          value={formData.grade}
                           required
                         >
                           <SelectTrigger
@@ -942,7 +943,7 @@ export default function BookAssessmentPageClient() {
                         <Label htmlFor="subjectInterest" className="text-gray-700 font-medium text-sm flex items-center gap-2"><Calculator className="w-4 h-4 text-[#F16112]" />Subject Interest <span className="text-red-500">*</span></Label>
                         <Select
                           onValueChange={(value) => handleInputChange('subjectInterest', value)}
-                          value={formData.subjectInterest || undefined}
+                          value={formData.subjectInterest}
                           required
                         >
                           <SelectTrigger
@@ -1126,6 +1127,7 @@ export default function BookAssessmentPageClient() {
                         </div>
                       )}
                     </div>
+                    </fieldset>
                   </form>
               </CardContent>
             </Card>
