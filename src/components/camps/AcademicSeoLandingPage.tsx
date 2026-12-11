@@ -410,7 +410,7 @@ export function AcademicSeoLandingPage({ pageId, locale }: AcademicSeoLandingPag
                 href={createLocaleUrl('/self-check', locale)}
                 className="font-semibold text-[#1F396D] underline hover:text-[#F16112]"
               >
-                Start with a free assessment
+                Start with the 5-minute self-check
               </Link>
               .
             </p>

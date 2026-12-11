@@ -773,16 +773,18 @@ export default function Contact() {
             Don't wait - transform your child's learning journey today. Our expert team is ready to help you find the perfect program.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button className="bg-[#F16112] hover:bg-[#d54f0a] text-white px-8 py-3 text-lg">
-              <Phone className="w-5 h-5 mr-2" />
-              Call {CONTACT_INFO.phone}
+            <Button asChild className="bg-[#F16112] hover:bg-[#d54f0a] text-white px-8 py-3 text-lg">
+              <a href={`tel:${CONTACT_INFO.phone.replace(/[\s()-]/g, '')}`}>
+                <Phone className="w-5 h-5 mr-2" />
+                Call {CONTACT_INFO.phone}
+              </a>
             </Button>
             <Button 
               onClick={openChatbot}
               className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-[#1F396D] px-8 py-3 text-lg"
             >
               <MessageCircle className="w-5 h-5 mr-2" />
-              Schedule Free Assessment
+              Request Free Assessment
             </Button>
         </div>
       </div>

@@ -299,6 +299,19 @@ const nextConfig: NextConfig = {
         destination: '/camps/academic-summer-programs-dublin-ca',
         permanent: true,
       },
+      // Fixed redirects live here (not in page `redirect()` calls): `[locale]/loading.tsx` makes pages
+      // stream, which turns an in-page redirect into a 200 + client redirect. Config redirects also run
+      // before the middleware 404 guard.
+      {
+        source: '/student-login',
+        destination: 'https://thegrowwise.com/tutor-login-5/?utm_source=gwstudents',
+        permanent: false,
+      },
+      {
+        source: '/growwise-blogs/how-to-read-line-by-line-cite-evidence',
+        destination: '/growwise-blogs/tell-tale-heart-reading-comprehension-cite-evidence',
+        permanent: true,
+      },
       { source: '/detective', destination: '/self-check', permanent: true },
       { source: '/results', destination: '/self-check', permanent: true },
       { source: '/en/detective', destination: '/self-check', permanent: true },

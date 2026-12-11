@@ -338,7 +338,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                 </p>
                 <Link href="/book-assessment">
                   <Button className="bg-white text-[#1F396D] hover:bg-gray-100 text-lg px-8 py-6">
-                    Schedule a Free Assessment Today!
+                    Request a Free Assessment Today!
                   </Button>
                 </Link>
               </div>
@@ -443,7 +443,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                     <li><strong>Flexible options:</strong> Offering <strong>one-on-one online</strong> and in-person sessions.</li>
                   </ul>
                   <p className="text-gray-700 mt-3 font-semibold">
-                    <strong>Schedule a Free Assessment</strong> with GrowWise to help your child excel!
+                    <strong>Request a Free Assessment</strong> with GrowWise to help your child excel!
                   </p>
                 </div>
 
@@ -468,7 +468,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                 </p>
                 <Link href="/book-assessment">
                   <Button className="bg-white text-[#1F396D] hover:bg-gray-100 text-lg px-8 py-6">
-                    Schedule a Free Assessment
+                    Request a Free Assessment
                   </Button>
                 </Link>
               </div>

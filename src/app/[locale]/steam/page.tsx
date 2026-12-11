@@ -466,14 +466,17 @@ export default function SteamPage() {
                       ))}
                     </div>
 
-                    <Link href={createLocaleUrl('/steam/game-development')}>
-                      <Button className={`w-full bg-gradient-to-r ${program.gradient} hover:shadow-2xl text-white rounded-xl py-4 transition-all duration-500 transform ${
+                    <Button
+                      asChild
+                      className={`w-full bg-gradient-to-r ${program.gradient} hover:shadow-2xl text-white rounded-xl py-4 transition-all duration-500 transform ${
                         isHovered ? 'scale-105 shadow-xl' : ''
-                      }`}>
+                      }`}
+                    >
+                      <Link href={createLocaleUrl(`/book-assessment?interest=steam-${program.id}`)}>
                         Request a Free Assessment
                         <ChevronRight className="ml-2 w-5 h-5" />
-                      </Button>
-                    </Link>
+                      </Link>
+                    </Button>
                   </CardContent>
                 </Card>
               );
