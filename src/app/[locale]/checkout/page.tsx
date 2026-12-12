@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useCart } from '@/components/gw/CartContext';
 import { createCheckoutSession } from '@/lib/paymentService';
 import { useLocale } from 'next-intl';
@@ -12,6 +12,10 @@ import Link from 'next/link';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { publicPath } from '@/lib/publicPath';
 import { AcademicSprintCohort2Upsell } from '@/components/camps/AcademicSprintCohort2Upsell';
+import { isPastSummerCartItem } from '@/lib/camps/cohort-status';
+
+const PAST_COHORT_CHECKOUT_ERROR =
+  'Your cart includes a summer session that has already ended. Please remove it from your cart before checking out.';
 
 const CheckoutPage: React.FC = () => {
   const { state } = useCart();
@@ -21,6 +25,13 @@ const CheckoutPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
 
   const createLocaleUrl = (path: string) => publicPath(path, locale);
+
+  /** Saved carts can still hold Summer 2026 sessions — those must never reach Stripe. */
+  const pastCohortItemIds = useMemo(
+    () => new Set(state.items.filter((item) => isPastSummerCartItem(item)).map((item) => item.id)),
+    [state.items],
+  );
+  const hasPastCohortItems = pastCohortItemIds.size > 0;
 
   useEffect(() => {
     // Redirect to cart if cart is empty
@@ -37,6 +48,11 @@ const CheckoutPage: React.FC = () => {
 
     // Prevent multiple clicks/submissions
     if (loading) {
+      return;
+    }
+
+    if (hasPastCohortItems) {
+      setError(PAST_COHORT_CHECKOUT_ERROR);
       return;
     }
 
@@ -100,6 +116,13 @@ const CheckoutPage: React.FC = () => {
           <p className="text-gray-600 mt-2">Review your order and proceed to secure payment</p>
         </div>
 
+        {hasPastCohortItems && !error ? (
+          <Alert variant="destructive" className="mb-6">
+            <AlertCircle className="h-4 w-4" />
+            <AlertDescription>{PAST_COHORT_CHECKOUT_ERROR}</AlertDescription>
+          </Alert>
+        ) : null}
+
         {/* Error Alert */}
         {error && (
           <Alert variant="destructive" className="mb-6">
@@ -120,6 +143,9 @@ const CheckoutPage: React.FC = () => {
                     <div key={item.id} className="flex items-start justify-between pb-4 border-b last:border-b-0">
                       <div className="flex-1">
                         <h3 className="font-semibold text-gray-900">{item.name}</h3>
+                        {pastCohortItemIds.has(item.id) ? (
+                          <p className="text-sm font-semibold text-red-700 mt-1">Session ended — remove from cart</p>
+                        ) : null}
                         <p className="text-sm text-gray-600 mt-1">
                           {item.category && <span>{item.category}</span>}
                           {item.level && <span> • {item.level}</span>}
@@ -160,7 +186,7 @@ const CheckoutPage: React.FC = () => {
 
           {/* Payment Section */}
           <div className="lg:col-span-1">
-            <AcademicSprintCohort2Upsell />
+            {hasPastCohortItems ? null : <AcademicSprintCohort2Upsell />}
             <Card className="sticky top-8">
               <CardContent className="p-6">
                 <h2 className="text-xl font-bold text-gray-900 mb-6">Payment</h2>
@@ -177,7 +203,7 @@ const CheckoutPage: React.FC = () => {
 
                 <Button
                   onClick={handleCheckout}
-                  disabled={loading || state.items.length === 0}
+                  disabled={loading || state.items.length === 0 || hasPastCohortItems}
                   className="w-full bg-[#F16112] hover:bg-[#d54f0a] text-white py-3 mb-4"
                 >
                   {loading ? (

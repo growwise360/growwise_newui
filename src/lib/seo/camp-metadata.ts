@@ -40,9 +40,9 @@ export function buildCampMetadata(page: CampLandingPage): Metadata {
 /** Hub page at `/camps` — lists all data-driven SEO camp landings. */
 export function buildCampIndexMetadata(): Metadata {
   const url = `${base}/camps`;
-  const title = "STEAM & Academic Summer Camps in Dublin, CA | GrowWise School";
+  const title = "Summer Camps Dublin CA | Academic, Coding & AI";
   const description =
-    "STEAM & academic summer camps in Dublin, CA. Coding, AI, robotics, math, and writing for Grades 3–12. Book a free assessment today.";
+    "Compare Dublin summer camps by your child's goal: Math, writing, coding, AI, robotics, or game development for Grades 3–12. See current options.";
 
   return {
     title,

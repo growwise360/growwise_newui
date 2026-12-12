@@ -5,7 +5,7 @@
       "title": "Elite Grades 3–12 Academic Training\nin Dublin, CA",
       "subtitle": "Readiness Assessment. Personalized Mastery Plan. Math, English, coding, and SAT prep for ambitious Tri-Valley students.",
       "description": "",
-      "cta": "Book Readiness Assessment",
+      "cta": "Request Readiness Assessment",
       "secondaryCta": "Explore Academic Programs",
       "secondaryCtaUrl": "/academic",
       "ctaUrl": "/book-assessment",
@@ -70,10 +70,10 @@
       { "name": "Essay Writing", "icon": "📝", "description": "Academic and persuasive writing" },
       { "name": "Foundations of Writing", "icon": "🤔", "description": "Develop critical thinking skills" }
     ] },
-    { "id": 4, "title": "SAT/ACT", "description": "Achieve your best scores with comprehensive test preparation", "icon": "Award", "gradient": "from-[#1F396D] to-[#F16112]", "bgGradient": "bg-gradient-to-br from-gray-50 to-gray-100", "iconColor": "text-[#1F396D]", "ctaText": "Explore Test Prep", "ctaUrl": "/courses/sat-prep", "subItems": [
-      { "name": "Math Test Prep", "icon": "🧮", "description": "Master SAT/ACT math sections" },
+    { "id": 4, "title": "SAT/PSAT", "description": "Achieve your best scores with comprehensive test preparation", "icon": "Award", "gradient": "from-[#1F396D] to-[#F16112]", "bgGradient": "bg-gradient-to-br from-gray-50 to-gray-100", "iconColor": "text-[#1F396D]", "ctaText": "Explore Test Prep", "ctaUrl": "/courses/sat-prep", "subItems": [
+      { "name": "Math Test Prep", "icon": "🧮", "description": "Master SAT/PSAT math sections" },
       { "name": "Online SAT Test Prep", "icon": "💻", "description": "Comprehensive SAT preparation" },
-      { "name": "Online ACT Test Prep", "icon": "🎯", "description": "Complete ACT test strategy" }
+      { "name": "PSAT Prep", "icon": "🎯", "description": "PSAT readiness and test strategy" }
     ] }
   ],
   "steamPrograms": [
@@ -116,7 +116,7 @@
   "cta": {
     "title": "Ready to Build an Achievement Plan?",
     "subtitle": "Join 387+ students training for stronger grades, sharper thinking, and long-term academic confidence with GrowWise.",
-    "primaryCta": "Book Readiness Assessment",
+    "primaryCta": "Request Readiness Assessment",
     "primaryCtaUrl": "/book-assessment",
     "secondaryCta": "Talk to GrowWise",
     "secondaryCtaUrl": "/contact"

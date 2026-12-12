@@ -53,7 +53,7 @@ interface BlogPost {
 }
 
 const blogPosts: BlogPost[] = [
-  ...EDITORIAL_BLOG_POSTS.map((post) => ({
+  ...EDITORIAL_BLOG_POSTS.filter((post) => post.slug !== 'reading-fluency-vs-reading-comprehension').map((post) => ({
     id: `editorial-${post.slug}`,
     category: 'academic' as const,
     title: post.headline,
@@ -259,7 +259,7 @@ const blogPosts: BlogPost[] = [
     category: 'Coding',
     title: 'Choosing the Right Summer Camp (Parents)',
     excerpt: 'A comprehensive guide to selecting the perfect summer camp experience for your child.',
-    href: '/growwise-blogs/how-to-choose-the-right-summer-camp-for-your-child-a-parents-guide',
+    href: '/resources/how-to-choose-summer-camp',
     readMore: 'Read article »'
   },
   {
@@ -528,9 +528,9 @@ export default async function GrowWiseBlogsPage({ params, searchParams }: PagePr
         <BlogPostConversionSection
           locale={locale}
           programHref="/book-assessment"
-          programLabel="Book Free Assessment"
+          programLabel="Request Free Assessment"
           headline="Ready to find the right program?"
-          subtext="Book a free assessment — we will recommend academic or STEAM programs for your child."
+          subtext="Request a free assessment — we will recommend academic or STEAM programs for your child."
         />
       </div>
     </>

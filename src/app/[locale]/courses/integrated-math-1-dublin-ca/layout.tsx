@@ -54,8 +54,6 @@ export default async function IntegratedMath1DublinCaLayout({
     url: pageUrl,
     image: `${baseUrl}/assets/growwise-logo.png`,
     offers: {
-      price: '35',
-      priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
       url: absoluteSiteUrl('/enroll', locale, baseUrl),
     },

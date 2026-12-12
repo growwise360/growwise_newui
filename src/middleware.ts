@@ -56,8 +56,9 @@ function redirectToHttps(request: NextRequest): NextResponse | null {
 }
 
 /** Retired URL prefixes — English-only site; none of these should return 200 HTML. */
-// English is next-intl's internal rewrite target, so let next-intl normalize
-// externally requested `/en` URLs instead of redirecting internal rewrites.
+// next-intl uses `/en` as its internal rewrite target when localePrefix is
+// `never`. Let next-intl normalize an externally requested `/en`; treating it
+// as a legacy prefix here also redirects the internal rewrite and loops `/`.
 const LEGACY_LOCALE_PREFIXES = ['hi', 'zh', 'es'] as const;
 
 /**
@@ -215,8 +216,7 @@ export default function middleware(request: NextRequest) {
   if (wwwRedirect) return wwwRedirect;
 
   const pathname = request.nextUrl.pathname;
-  // In local Next 16 previews, next-intl's clean-URL rewrites re-enter middleware
-  // in both `next dev` and `next start`.
+  // In local Next 16 dev, next-intl's clean-URL rewrites re-enter middleware.
   // Let known internal locale routes through so nested pages such as
   // `/student-login` do not redirect back to their public URL indefinitely.
   const host = request.headers.get('host') || '';
@@ -227,6 +227,7 @@ export default function middleware(request: NextRequest) {
       ? pathname.slice(localePrefix.length)
       : null;
   if (
+    process.env.NODE_ENV !== 'production' &&
     /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host) &&
     localPublicPath !== null &&
     (localPublicPath === '/' || KNOWN_PUBLIC_PATHS.has(localPublicPath))

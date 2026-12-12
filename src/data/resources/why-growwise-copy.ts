@@ -168,6 +168,6 @@ export const WHY_GROWWISE_CTA = {
   body: 'The free 10-minute Self-Check identifies your child\'s current mistake patterns — the same diagnostic lens GrowWise uses before placing any student.',
   buttonLabel1: 'Take the Free Self-Check',
   buttonHref1: '/self-check',
-  buttonLabel2: 'Book a Free 45-Minute Assessment',
+  buttonLabel2: 'Request a Free 30-Minute Assessment',
   buttonHref2: '/book-assessment',
 } as const

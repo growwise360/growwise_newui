@@ -27,7 +27,7 @@ export default async function EnglishCoursesLayout({
   const courseSchema = generateCourseSchema({
     name: "English Language Arts Courses - Reading, Writing & Grammar | English Tutoring Dublin CA",
     description:
-      "English and ELA tutoring for grades 3–12 in Dublin, CA. Reading, writing, and grammar in small groups. Book a free assessment.",
+      "English and ELA tutoring for grades 3–12 in Dublin, CA. Reading, writing, and grammar in small groups. Request a free assessment.",
     provider: "GrowWise",
     courseCode: "ELA-K12",
     educationalLevel: "Grades 3–12",
@@ -45,8 +45,6 @@ export default async function EnglishCoursesLayout({
     url: absoluteSiteUrl(MATH_COURSE_PATHS.english, locale, baseUrl),
     image: `${baseUrl}/assets/growwise-logo.png`,
     offers: {
-      price: "35",
-      priceCurrency: "USD",
       availability: "https://schema.org/InStock",
       url: absoluteSiteUrl('/enroll', locale, baseUrl),
     }

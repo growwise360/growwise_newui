@@ -69,3 +69,13 @@ docs/seo-30day-dashboard.md
 docs/seo-post-deploy-checklist.md
 scripts/seo-monitor.mjs
 scripts/seo-verify.mjs
+
+# Local-only planning, prompts, audits and QA artifacts — never ship in a PR
+/AGENTS.md
+/Claude outputs/
+docs/growwise-online-launch-implementation-prompt.md
+docs/online-transition-operations.md
+docs/audits/claims-verification-todo-2026-11-05.md
+docs/audits/online-launch-post-audit-2026-11-05.md
+docs/audits/online-launch-pre-audit-2026-11-05.md
+scripts/validate-december-blog-*

@@ -60,7 +60,7 @@ export function MathGradeBandStubPage({ locale, bandId }: MathGradeBandStubPageP
             href={publicPath('/book-assessment', locale)}
             className="inline-flex items-center gap-1.5 rounded-full bg-[#F16112] px-6 py-3 text-sm font-semibold text-white hover:bg-[#d54f0a]"
           >
-            Book free assessment
+            Request free assessment
             <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
           <Link

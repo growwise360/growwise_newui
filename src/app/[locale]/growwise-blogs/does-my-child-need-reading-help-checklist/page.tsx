@@ -284,7 +284,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                 <p>
                   For next steps, explore our{' '}
                   <Link href={publicPath('/academic/english', locale)}>English and reading programs</Link>, or{' '}
-                  <Link href={publicPath('/book-assessment', locale)}>book an academic assessment</Link> at our
+                  <Link href={publicPath('/book-assessment', locale)}>request an academic assessment</Link> at our
                   Dublin center. Parents comparing reading symptoms can also use our guide to{' '}
                   <Link href={publicPath('/resources/reading-fluency-vs-comprehension', locale)}>
                     reading fluency versus comprehension

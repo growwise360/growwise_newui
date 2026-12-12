@@ -26,7 +26,7 @@ export const PROGRAMS_FAQS: readonly FAQItem[] = [
   {
     question: 'How do I choose the right program for my child?',
     answer:
-      "We recommend booking a free assessment to evaluate your child's strengths and areas for improvement. Our team can then recommend the best combination of Academic and STEAM programs based on your child's needs, interests, and goals.",
+      "We recommend requesting a free assessment to evaluate your child's strengths and areas for improvement. Our team can then recommend the best combination of Academic and STEAM programs based on your child's needs, interests, and goals.",
   },
   {
     question: 'Do you offer trial classes or assessments?',

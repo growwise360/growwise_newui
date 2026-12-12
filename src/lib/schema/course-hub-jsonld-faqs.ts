@@ -42,7 +42,7 @@ export const MATH_COURSE_VISIBLE_FAQS: FAQItem[] = [
   {
     question: 'How do I know which math course is right for my child?',
     answer:
-      "We offer a free 60-minute placement assessment to evaluate your child's current math level and identify strengths and areas for improvement. Our education experts will recommend the perfect math program based on the assessment results, your child's grade level, and learning goals.",
+      "We offer a free 30-minute placement assessment to evaluate your child's current math level and identify strengths and areas for improvement. Our education experts will recommend the perfect math program based on the assessment results, your child's grade level, and learning goals.",
   },
   {
     question: 'Are your math courses aligned with school curriculum?',
@@ -136,7 +136,7 @@ export const BOOK_ASSESSMENT_FAQ_JSONLD: FAQItem[] = [
       'Yes. GrowWise offers a free assessment for students in Grades 3–12. Families receive the identified skill gap and a brief next-step plan. Ask the team about deeper diagnostic options when a more detailed written report and analysis is needed.',
   },
   {
-    question: 'What happens after I book an assessment at GrowWise?',
+    question: 'What happens after I request an assessment at GrowWise?',
     answer:
       "After submitting the form, a GrowWise team member will call or text within 24 hours to confirm the assessment path, timing, and exact next step for your child.",
   },

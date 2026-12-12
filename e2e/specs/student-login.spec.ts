@@ -13,19 +13,17 @@ test.describe('Student login redirect', { tag: '@critical' }, () => {
   for (const width of [390, 1440]) {
     test(`opens the external login page from the header at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
-      // Verify the redirect independently of the external WordPress site's health.
-      await page.route('https://thegrowwise.com/**', (route) => route.fulfill({
-        status: 200,
-        contentType: 'text/html',
-        body: '<h1>External student portal</h1>',
-      }));
+      // `/student-login` is a server 307 (next.config redirects). Playwright cannot stub a request
+      // reached through a server redirect, so assert the redirected request itself; this keeps the
+      // test independent of the external WordPress site's health.
       await page.goto(localePath('/'));
+      const portalRequest = page.waitForRequest((req) => req.url() === STUDENT_LOGIN_URL);
       await page.locator('header').getByRole('link', {
         name: 'Student Login', exact: true,
       }).click();
 
-      await expect(page).toHaveURL(STUDENT_LOGIN_URL);
-      await expect(page.getByRole('heading', { name: 'External student portal' })).toBeVisible();
+      const request = await portalRequest;
+      expect(request.redirectedFrom()?.url()).toMatch(/\/student-login$/);
     });
   }
 });

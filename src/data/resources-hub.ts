@@ -367,6 +367,6 @@ export const RESOURCES_HERO = {
 
 export const RESOURCES_CTA = {
   heading: 'Not sure where to start?',
-  subtext: "Book a free assessment — we'll tell you exactly what your child needs.",
-  button: 'Book Free Assessment →',
+  subtext: "Request a free assessment — we'll tell you exactly what your child needs.",
+  button: 'Request Free Assessment →',
 } as const

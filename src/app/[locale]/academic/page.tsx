@@ -622,7 +622,7 @@ const AcademicPage: React.FC = () => {
                       <UserCheck className="w-6 h-6 text-white" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-lg text-[#1F396D] mb-2">Personalized Attention</h4>
+                      <h3 className="font-bold text-lg text-[#1F396D] mb-2">Personalized Attention</h3>
                       <p className="text-gray-600 leading-relaxed">We provide individualized support to ensure each student reaches their maximum potential and academic goals.</p>
                     </div>
                   </div>
@@ -635,7 +635,7 @@ const AcademicPage: React.FC = () => {
                       <Lightbulb className="w-6 h-6 text-white" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-lg text-[#1F396D] mb-2">Engaging Curriculum</h4>
+                      <h3 className="font-bold text-lg text-[#1F396D] mb-2">Engaging Curriculum</h3>
                       <p className="text-gray-600 leading-relaxed">Innovative and interactive curriculum and engaging thinking learning experience for each student.</p>
                     </div>
                   </div>
@@ -648,7 +648,7 @@ const AcademicPage: React.FC = () => {
                       <GraduationCap className="w-6 h-6 text-white" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-lg text-[#1F396D] mb-2">Expert Instructors</h4>
+                      <h3 className="font-bold text-lg text-[#1F396D] mb-2">Expert Instructors</h3>
                       <p className="text-gray-600 leading-relaxed">Our courses are taught by experienced educators who are passionate about teaching and dedicated to student success.</p>
                     </div>
                   </div>
@@ -661,7 +661,7 @@ const AcademicPage: React.FC = () => {
                       <HeartHandshake className="w-6 h-6 text-white" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-lg text-[#1F396D] mb-2">Comprehensive Support</h4>
+                      <h3 className="font-bold text-lg text-[#1F396D] mb-2">Comprehensive Support</h3>
                       <p className="text-gray-600 leading-relaxed">We offer resources and support to help students excel in their studies and achieve sustained success.</p>
                     </div>
                   </div>

@@ -30,6 +30,6 @@ export const MIDDLE_SCHOOL_TUTORING_DUBLIN_CA_FAQS: FAQItem[] = [
   {
     question: 'How do I know if my child needs middle school tutoring?',
     answer:
-      'Common signs include grades that dropped after switching to middle school, homework that takes much longer than expected, avoidance of a specific subject, a teacher flag on a recent report card, or an upcoming transition to a harder course like IM1 or high school English. A free 45-minute assessment gives you a concrete answer.',
+      'Common signs include grades that dropped after switching to middle school, homework that takes much longer than expected, avoidance of a specific subject, a teacher flag on a recent report card, or an upcoming transition to a harder course like IM1 or high school English. A free 30-minute assessment gives you a concrete answer.',
   },
 ]

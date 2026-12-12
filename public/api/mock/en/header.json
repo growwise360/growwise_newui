@@ -106,7 +106,7 @@
           },
           {
             "key": "bookAssessment",
-            "title": "Book Assessment",
+            "title": "Request Assessment",
             "description": "Schedule academic evaluation and get insights",
             "icon": "BookMarked",
             "href": "/book-assessment",
@@ -308,7 +308,7 @@
       },
       {
         "key": "bookAssessment",
-        "title": "Book Assessment",
+        "title": "Request Assessment",
         "description": "Schedule academic evaluation and get insights",
         "icon": "BookMarked",
         "href": "/book-assessment",

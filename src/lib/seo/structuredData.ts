@@ -27,6 +27,23 @@ export const websiteSchema = {
 }
 
 /**
+ * Pricing policy: GrowWise does not publish paid prices in structured data.
+ * Free offers keep `price: "0"` (a useful "free" signal); paid offers expose
+ * only `category: "Paid"` so stale or conflicting dollar amounts never reach
+ * search or AI answer engines.
+ */
+export function publicOfferPriceFields(
+  price?: string | number | null,
+  priceCurrency?: string,
+): Record<string, string> {
+  if (price === undefined || price === null || price === '') return {}
+  if (Number(price) === 0) {
+    return { price: '0', priceCurrency: priceCurrency || 'USD', category: 'Free' }
+  }
+  return { category: 'Paid' }
+}
+
+/**
  * Generate Course structured data
  */
 export function generateCourseSchema({
@@ -103,8 +120,7 @@ export function generateCourseSchema({
     ...(offers && {
       "offers": {
         "@type": "Offer",
-        ...(offers.price && { "price": offers.price }),
-        ...(offers.priceCurrency && { "priceCurrency": offers.priceCurrency || "USD" }),
+        ...publicOfferPriceFields(offers.price, offers.priceCurrency),
         ...(offers.availability && { "availability": offers.availability || "https://schema.org/InStock" }),
         ...(offers.url && { "url": offers.url }),
         ...(offers.validFrom && { "validFrom": offers.validFrom }),
@@ -190,8 +206,7 @@ export function generateEventSchema({
     ...(offers && {
       "offers": {
         "@type": "Offer",
-        ...(offers.price && { "price": offers.price }),
-        ...(offers.priceCurrency && { "priceCurrency": offers.priceCurrency || "USD" }),
+        ...publicOfferPriceFields(offers.price, offers.priceCurrency),
         ...(offers.availability && { "availability": offers.availability || "https://schema.org/InStock" }),
         ...(offers.url && { "url": offers.url }),
         ...(offers.validFrom && { "validFrom": offers.validFrom }),
@@ -415,7 +430,7 @@ const BREADCRUMB_FOR_FORM: Record<
   FormThankYouId,
   { parentName: string; parentPath: string }
 > = {
-  'book-assessment': { parentName: 'Book assessment', parentPath: '/book-assessment' },
+  'book-assessment': { parentName: 'Request assessment', parentPath: '/book-assessment' },
   enroll: { parentName: 'Enroll', parentPath: '/enroll' },
   'enroll-academic': { parentName: 'Academic enrollment', parentPath: '/enroll-academic' },
   contact: { parentName: 'Contact', parentPath: '/contact' },

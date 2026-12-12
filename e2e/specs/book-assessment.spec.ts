@@ -110,7 +110,7 @@ test.describe('Book assessment form', { tag: '@critical' }, () => {
     await page.goto(localePath('/book-assessment'));
 
     await expect(page.getByRole('heading', { level: 1, name: /Free 30-Minute Assessment/i })).toBeVisible();
-    await expect(page.getByText(/Find the exact gap\. Leave with a written plan\. No cost, no pressure\./i).first()).toBeVisible();
+    await expect(page.getByText(/Find the exact gap\. Leave with a brief written next-step plan\. No cost, no pressure\./i).first()).toBeVisible();
     await expect(page.getByText(/Leave knowing the exact skill gap\. If we cannot identify it, we.ll run a second session free\./i).first()).toBeVisible();
     await expect(page.getByText(/60-Minute Full Diagnostic · \$49/i).first()).toBeVisible();
 

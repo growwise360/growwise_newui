@@ -72,16 +72,14 @@ test.describe('Academic SEO landing pages', { tag: '@nightly' }, () => {
       await expect(page.getByRole('button', { name: /add to cart/i })).toHaveCount(0);
     });
 
-    test(`${seoPage.path} primary CTA opens hub with filter=${seoPage.hubFilterQuery}`, async ({
-      page,
-    }) => {
+    // Summer 2026 has ended: the primary CTA is the Summer 2027 early-bird waitlist, not the hub booking grid.
+    test(`${seoPage.path} primary CTA opens the Summer 2027 early-bird waitlist`, async ({ page }) => {
       await page.goto(localePath(seoPage.path));
-      const cta = page.getByRole('link', { name: 'View schedule & pricing →' }).first();
+      await expect(page.getByText(/Summer 2027 · Coming soon/).first()).toBeVisible();
+      await expect(page.getByRole('link', { name: /schedule & pricing/i })).toHaveCount(0);
+      const cta = page.getByRole('link', { name: 'Join Early-Bird Waitlist →' }).first();
       await expect(cta).toBeVisible();
-      await cta.click();
-      await expect(page).toHaveURL(
-        new RegExp(`/camps/academic-summer-programs-dublin-ca\\?filter=${seoPage.hubFilterQuery}`),
-      );
+      await expect(cta).toHaveAttribute('href', /subject=summer-early-bird-waitlist#contact-form/);
     });
   }
 });
@@ -109,7 +107,7 @@ test.describe('Academic hub — filter query params', { tag: '@nightly' }, () =>
   test('invalid filter param falls back to all programs', async ({ page }) => {
     await page.goto(localePath(`${HUB_PATH}?filter=not-a-real-filter`));
     await expect(visibleProgramTitleInGrid(page, 'Read to Prove').first()).toBeVisible();
-    await expect(visibleProgramTitleInGrid(page, 'Geometry Get Ready').first()).toBeVisible();
+    await expect(visibleProgramTitleInGrid(page, 'IM2 Get Ready').first()).toBeVisible();
   });
 });
 

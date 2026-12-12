@@ -60,7 +60,7 @@ export function MathTrialSection({
               <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
             <Link href={publicPath('/book-assessment', locale)} className="inline-flex items-center justify-center px-4 py-3 text-sm font-medium text-[#1F396D] underline underline-offset-4 transition-colors hover:text-[#F16112]">
-              Or start with the free 45-min assessment first
+              Or start with the free 30-min assessment first
             </Link>
           </div>
           <p className="mt-4 text-xs text-gray-400">{config.footnote}</p>

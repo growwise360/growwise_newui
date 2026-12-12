@@ -36,6 +36,22 @@ describe('CommercialValueProofSlot', () => {
     );
   });
 
+  it('promotes the summer early-bird waitlist on the homepage without inventing an offer', () => {
+    mockUsePathname.mockReturnValue('/');
+    render(<CommercialValueProofSlot />);
+
+    const slot = screen.getByTestId('commercial-value-proof');
+    expect(slot).toHaveTextContent('Summer camp early-bird waitlist: be first to hear Summer 2027 dates.');
+    expect(slot).toHaveTextContent('Math, robotics, coding & AI camps · Dublin, CA');
+    expect(slot).toHaveTextContent('No commitment to enroll');
+    // No discount, deadline, or code until the owner confirms the 2027 early-bird offer.
+    expect(slot.textContent).not.toMatch(/%|\$|GWSUMMER|April|deadline|off\b/i);
+    expect(screen.getByRole('link', { name: 'Join Waitlist' })).toHaveAttribute(
+      'href',
+      '/contact?program=summer-programs&subject=summer-early-bird-waitlist#contact-form',
+    );
+  });
+
   it('does not render on excluded student article routes', () => {
     mockUsePathname.mockReturnValue('/en/resources/student-articles/books-beyond-personality');
     const { container } = render(<CommercialValueProofSlot />);

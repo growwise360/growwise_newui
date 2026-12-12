@@ -26,9 +26,9 @@ export default async function EnglishCoursesLayout({
   const courseSchema = generateCourseSchema({
     name: "English Tutoring Programs for Grades 3–12 | GrowWise Dublin CA",
     description:
-      "Structured English programs for grades 3–12 in Dublin, CA and live online. Reading comprehension, writing, grammar, vocabulary, and essay writing in small groups.",
+      "Structured English programs for grades 3–12 in Dublin, CA and live online. Reading comprehension, writing, grammar, vocabulary, and essay writing in small groups, plus high school essay structure, evidence, reading analysis, and revision.",
     provider: "GrowWise",
-    courseCode: "ELA-1-8",
+    courseCode: "ELA-3-12",
     educationalLevel: "Grades 3–12",
     teaches: [
       "Reading Comprehension",

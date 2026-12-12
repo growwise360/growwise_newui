@@ -125,7 +125,7 @@ export const CARELESS_MATH_MISTAKES_RELATED = [
 export const CARELESS_MATH_MISTAKES_CTA = {
   heading: 'Not sure what pattern your child has?',
   subtext:
-    'Start with the GrowWise free diagnostic tool — a 5-minute self-check that identifies the likely mistake pattern behind your child\'s test scores. Or book a free assessment for a skill snapshot and clear plan.',
+    'Start with the GrowWise free diagnostic tool — a 5-minute self-check that identifies the likely mistake pattern behind your child\'s test scores. Or request a free assessment for a skill snapshot and clear plan.',
   selfCheckLabel: 'Take the Free Diagnostic →',
-  assessmentLabel: 'Book a Free Assessment →',
+  assessmentLabel: 'Request a Free Assessment →',
 } as const

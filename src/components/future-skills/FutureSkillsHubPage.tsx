@@ -54,7 +54,7 @@ export function FutureSkillsHubPage() {
                 href={assessmentHref}
                 className="inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-white/25 bg-white/10 px-6 py-3 font-bold text-white transition hover:bg-white/15 sm:w-auto"
               >
-                Book a Free Assessment
+                Request a Free Assessment
               </Link>
             </div>
           </div>
@@ -210,7 +210,7 @@ export function FutureSkillsHubPage() {
               href={assessmentHref}
               className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#F16112] px-6 py-3 font-bold text-white transition hover:bg-[#d9550f] sm:w-auto"
             >
-              Book a Free Assessment
+              Request a Free Assessment
               <ArrowRight className="h-5 w-5" aria-hidden />
             </Link>
           </div>

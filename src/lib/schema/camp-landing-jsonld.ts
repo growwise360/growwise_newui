@@ -11,13 +11,17 @@ import { getCanonicalSiteUrl } from '@/lib/seo/siteUrl';
 import {
   filterSummerCampHubPrograms,
   getDefaultSummerCampData,
+  getMinimumPublishedSummerCampPriceUsd,
   isSummerCampApplicationsClosed,
   type Level,
   type Program,
 } from '@/lib/summer-camp-data';
 import { orderProgramsBySummerCampTrack } from '@/lib/summer-camp-program-groups';
 import { getSummerCampProgramSeoLink } from '@/lib/summer-camp-seo-links';
+import { isCohortPast, isSummerCamp2026Past } from '@/lib/camps/cohort-status';
 import {
+  SUMMER_CAMP_EVENT_END_ISO,
+  SUMMER_CAMP_EVENT_START_ISO,
   formatCampWeekSlotHeading,
   formatOlympiadTier2SlotHeading,
   getMathOlympiadTier2IsoRange,
@@ -142,6 +146,7 @@ function buildEventNode({
   baseUrl,
   image,
   availability,
+  now,
 }: {
   name: string;
   description: string;
@@ -152,7 +157,10 @@ function buildEventNode({
   baseUrl: string;
   image: string;
   availability?: string;
+  now: Date;
 }): Record<string, unknown> {
+  // Past sessions keep their explicit dates but carry no Offer (nothing is bookable).
+  const pastSession = isCohortPast(endDate, now);
   return stripJsonLdContext(
     generateEventSchema({
       name,
@@ -162,13 +170,17 @@ function buildEventNode({
       location: growWiseEventLocation(),
       organizer: { name: 'GrowWise', url: baseUrl },
       image,
-      offers: {
-        price: String(price),
-        priceCurrency: 'USD',
-        availability: availability ?? IN_STOCK,
-        url: pageUrl,
-        validFrom: '2026-01-01',
-      },
+      ...(pastSession
+        ? {}
+        : {
+            offers: {
+              price: String(price),
+              priceCurrency: 'USD',
+              availability: availability ?? IN_STOCK,
+              url: pageUrl,
+              validFrom: '2026-01-01',
+            },
+          }),
       eventStatus: EVENT_SCHEDULED,
       eventAttendanceMode: OFFLINE_MODE,
       performer: GROWWISE_PERFORMER,
@@ -181,6 +193,7 @@ function buildWeeklySlotEvents(
   program: Program,
   pageUrl: string,
   baseUrl: string,
+  now: Date,
 ): Record<string, unknown>[] {
   const events: Record<string, unknown>[] = [];
   const timeRange = defaultSlotTime(program);
@@ -204,6 +217,7 @@ function buildWeeklySlotEvents(
           baseUrl,
           image: resolveCampEventImage(page, baseUrl),
           availability: offerAvailabilityForProgram(program.id),
+          now,
         }),
       );
     }
@@ -216,6 +230,7 @@ function buildMathOlympiadEvents(
   page: CampLandingPage,
   pageUrl: string,
   baseUrl: string,
+  now: Date,
 ): Record<string, unknown>[] {
   const { olympiadTierConfigs } = getDefaultSummerCampData();
   const tier1 = olympiadTierConfigs.find((t) => t.id === 'tier1');
@@ -237,6 +252,7 @@ function buildMathOlympiadEvents(
           pageUrl,
           baseUrl,
           image: resolveCampEventImage(page, baseUrl),
+          now,
         }),
       );
     }
@@ -256,6 +272,7 @@ function buildMathOlympiadEvents(
           pageUrl,
           baseUrl,
           image: resolveCampEventImage(page, baseUrl),
+          now,
         }),
       );
     }
@@ -268,7 +285,10 @@ function buildCampCourseNode(
   page: CampLandingPage,
   program: Program,
   pageUrl: string,
+  now: Date,
 ): Record<string, unknown> {
+  // Summer 2026 is the only season in data: once it ends, the evergreen Course page has no bookable Offer.
+  const seasonEnded = isSummerCamp2026Past(now);
   return stripJsonLdContext(
     generateCourseSchema({
       name: page.h1,
@@ -277,13 +297,17 @@ function buildCampCourseNode(
       educationalLevel: formatEducationalLevel(program),
       url: pageUrl,
       location: growWiseEventLocation(),
-      offers: {
-        price: String(program.startingPrice),
-        priceCurrency: 'USD',
-        availability: offerAvailabilityForProgram(program.id),
-        url: pageUrl,
-        validFrom: '2026-01-01',
-      },
+      ...(seasonEnded
+        ? {}
+        : {
+            offers: {
+              price: String(program.startingPrice),
+              priceCurrency: 'USD',
+              availability: offerAvailabilityForProgram(program.id),
+              url: pageUrl,
+              validFrom: '2026-01-01',
+            },
+          }),
     }) as Record<string, unknown>,
   );
 }
@@ -324,6 +348,44 @@ function buildCampFaqNode(page: CampLandingPage): Record<string, unknown> | null
   };
 }
 
+export const SUMMER_HUB_EVENT_DESCRIPTION =
+  'Weekly 2026 summer camps in Dublin, CA for Grades 3–12: Math, Robotics, Coding, AI, game development, and writing. Online and in-person options available June through August.';
+
+/**
+ * `/camps/summer` hub Event JSON-LD. Keeps the explicit 2026 season dates; the Offer (price +
+ * InStock) is emitted only while the season has not ended in America/Los_Angeles.
+ */
+export function buildSummerHubEventSchema(
+  locale: string,
+  now: Date = new Date(),
+): Record<string, unknown> {
+  const baseUrl = getCanonicalSiteUrl();
+  const seasonEnded = isCohortPast(SUMMER_CAMP_EVENT_END_ISO, now);
+  return generateEventSchema({
+    name: 'Math, Robotics, Coding & AI Summer Camps 2026 — Dublin, CA',
+    description: SUMMER_HUB_EVENT_DESCRIPTION,
+    startDate: SUMMER_CAMP_EVENT_START_ISO,
+    endDate: SUMMER_CAMP_EVENT_END_ISO,
+    location: growWiseEventLocation(),
+    organizer: { name: 'GrowWise', url: baseUrl },
+    image: `${baseUrl}/og-image.jpg`,
+    ...(seasonEnded
+      ? {}
+      : {
+          offers: {
+            price: String(getMinimumPublishedSummerCampPriceUsd()),
+            priceCurrency: 'USD',
+            availability: IN_STOCK,
+            url: absoluteSiteUrl('/camps/summer', locale, baseUrl),
+            validFrom: '2026-01-01',
+          },
+        }),
+    performer: GROWWISE_PERFORMER,
+    eventStatus: EVENT_SCHEDULED,
+    eventAttendanceMode: OFFLINE_MODE,
+  }) as Record<string, unknown>;
+}
+
 /** ItemList of all 7 summer hub programs in track order. */
 export function buildSummerHubCampItemListSchema(locale: string) {
   const baseUrl = getCanonicalSiteUrl();
@@ -341,6 +403,7 @@ export function buildSummerHubCampItemListSchema(locale: string) {
 export function buildCampLandingJsonLdGraph(
   page: CampLandingPage,
   locale: string,
+  now: Date = new Date(),
 ): Record<string, unknown> {
   const baseUrl = getCanonicalSiteUrl();
   const pageUrl = absoluteSiteUrl(`/camps/${page.slug}`, locale, baseUrl);
@@ -350,12 +413,12 @@ export function buildCampLandingJsonLdGraph(
   const graph: Record<string, unknown>[] = [];
 
   if (program) {
-    graph.push(buildCampCourseNode(page, program, pageUrl));
+    graph.push(buildCampCourseNode(page, program, pageUrl, now));
 
     const events =
       program.id === 'math-olympiad'
-        ? buildMathOlympiadEvents(page, pageUrl, baseUrl)
-        : buildWeeklySlotEvents(page, program, pageUrl, baseUrl);
+        ? buildMathOlympiadEvents(page, pageUrl, baseUrl, now)
+        : buildWeeklySlotEvents(page, program, pageUrl, baseUrl, now);
     graph.push(...events);
   }
 

@@ -131,9 +131,9 @@ const CONFIG: readonly DraftConfig[] = [
     relatedPosts: [
       { title: 'Is Tutoring Worth It?', href: '/growwise-blogs/is-tutoring-worth-it', description: 'Understand what makes tutoring effective.' },
       { title: 'Best Tutoring in Dublin, CA', href: '/resources/best-tutoring-dublin-ca', description: 'Compare local tutoring questions, formats, and fit.' },
-      { title: 'Book a Diagnostic Assessment', href: '/book-assessment', description: 'Start with a clearer picture of what your child needs.' },
+      { title: 'Request a Diagnostic Assessment', href: '/book-assessment', description: 'Start with a clearer picture of what your child needs.' },
     ],
-    programHref: '/book-assessment', programLabel: 'Book a Diagnostic Assessment', ctaHeadline: 'Ask GrowWise all twelve questions', ctaSubtext: 'We will show you how assessment, targeted practice, and progress updates fit together before you choose.',
+    programHref: '/book-assessment', programLabel: 'Request a Diagnostic Assessment', ctaHeadline: 'Ask GrowWise all twelve questions', ctaSubtext: 'We will show you how assessment, targeted practice, and progress updates fit together before you choose.',
   },
   {
     filename: '15-math-olympiad-by-grade.md',

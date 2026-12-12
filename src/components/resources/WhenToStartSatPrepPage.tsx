@@ -16,7 +16,6 @@ export function WhenToStartSatPrepPage() {
   const bookAssessmentHref = publicPath('/book-assessment', locale)
   const mathCoursesHref = publicPath('/academic/math', locale)
   const mathFoundationsHref = publicPath('/camps/summer-math-foundations-dublin-ca', locale)
-  const algebraGetReadyHref = publicPath('/camps/summer-algebra-dublin-ca', locale)
   const highSchoolMathHref = publicPath('/academic/math/high-school', locale)
   const tutoringDublinHref = publicPath('/resources/tutoring-dublin-ca', locale)
 
@@ -37,8 +36,8 @@ export function WhenToStartSatPrepPage() {
       ctaHeading="What to Do Right Now"
       ctaSubtext="The most useful thing you can do today — regardless of your child's grade — is establish a baseline."
       ctas={[
-        { href: '/courses/sat-prep', label: 'Book a Free SAT Assessment' },
-        { href: '/book-assessment', label: 'Book a Free Academic Assessment' },
+        { href: '/courses/sat-prep', label: 'Request a Free SAT Assessment' },
+        { href: '/book-assessment', label: 'Request a Free Academic Assessment' },
       ]}
     >
       <p>
@@ -163,11 +162,11 @@ export function WhenToStartSatPrepPage() {
         <Link href={mathFoundationsHref} className="font-semibold text-[#1F396D] underline-offset-2 hover:underline">
           Summer Math Foundations
         </Link>{' '}
-        and{' '}
-        <Link href={algebraGetReadyHref} className="font-semibold text-[#1F396D] underline-offset-2 hover:underline">
-          Algebra 1 Get Ready
+        program and{' '}
+        <Link href={highSchoolMathHref} className="font-semibold text-[#1F396D] underline-offset-2 hover:underline">
+          Algebra 1 tutoring
         </Link>{' '}
-        programs are built for exactly this window.
+        are built for exactly this window.
       </p>
 
       <p>
@@ -262,7 +261,7 @@ export function WhenToStartSatPrepPage() {
 
       <p>
         <strong>What to do now:</strong> Start immediately. Don&apos;t wait for the perfect moment.{' '}
-        <Link href={satPrepHref}>Book a diagnostic</Link> this week.
+        <Link href={satPrepHref}>Request a diagnostic</Link> this week.
       </p>
 
       <h3>Grade 12: Retake Window Only</h3>
@@ -324,8 +323,8 @@ export function WhenToStartSatPrepPage() {
       </ul>
 
       <p>
-        <Link href={satPrepHref}>Book a free SAT assessment</Link> or{' '}
-        <Link href={bookAssessmentHref}>book a free academic assessment</Link> to get a clear starting point before
+        <Link href={satPrepHref}>Request a free SAT assessment</Link> or{' '}
+        <Link href={bookAssessmentHref}>request a free academic assessment</Link> to get a clear starting point before
         you commit to any program.
       </p>
     </ResourceArticlePage>

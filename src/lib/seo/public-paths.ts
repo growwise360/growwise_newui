@@ -1,5 +1,4 @@
 import decemberBlogs from '@/data/december-blog-manifest.json';
-
 import { ONLINE_SCIENCE_COURSES } from '@/data/online-science-courses';
 
 const CORE_PAGE_PATHS = [
@@ -62,8 +61,6 @@ const CORE_PAGE_PATHS = [
   '/camps/high-school-summer-intensive-dublin-ca',
   '/camps/summer-reading-writing-dublin-ca',
   '/camps/summer-math-foundations-dublin-ca',
-  '/camps/summer-algebra-dublin-ca',
-  '/camps/summer-geometry-precalculus-dublin-ca',
   '/camps/summer-im-get-ready-dublin-ca',
   '/camps/summer-im1-get-ready-dublin-ca',
   '/camps/summer-im2-get-ready-dublin-ca',

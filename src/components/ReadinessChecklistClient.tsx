@@ -510,7 +510,7 @@ export function ReadinessChecklistClient() {
                 }
                 className="mt-3 inline-flex min-h-11 items-center justify-center rounded-lg bg-[#1E3A5F] px-5 py-3 text-sm font-black text-white transition-colors hover:bg-[#142D4C]"
               >
-                Book an assessment
+                Request an assessment
               </Link>
             </div>
           ) : null}

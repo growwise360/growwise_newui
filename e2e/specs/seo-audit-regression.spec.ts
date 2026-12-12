@@ -87,6 +87,8 @@ test.describe('SEO audit regressions @nightly', () => {
         expect(entries.get(path), path).toBe(expectedDate);
       }
     }
+    const pagesAgain = await (await request.get('/sitemap-pages.xml')).text();
+    expect(pagesAgain).toBe(pages);
   });
 
   test('homepage renders without loading-shell or hydration errors', async ({ page, request }) => {

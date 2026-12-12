@@ -464,7 +464,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                     variant="outline"
                     className="h-12 rounded-full border-[#1F396D] bg-white px-8 text-base font-semibold text-[#1F396D]"
                   >
-                    <Link href={publicPath('/book-assessment', locale)}>Book Free Assessment</Link>
+                    <Link href={publicPath('/book-assessment', locale)}>Request Free Assessment</Link>
                   </Button>
                   <Link
                     href={publicPath('/contact', locale)}

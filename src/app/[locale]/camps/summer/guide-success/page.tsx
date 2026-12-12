@@ -3,6 +3,11 @@
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { createLocaleUrl } from '@/components/layout/Header/utils';
+import {
+  SUMMER_2027_WAITLIST_CTA,
+  SUMMER_EARLY_BIRD_WAITLIST_PATH,
+  isSummerCamp2026Past,
+} from '@/lib/camps/cohort-status';
 
 export default function SummerCampGuideSuccessPage() {
   const t = useTranslations('summerCamp.guideSuccess');
@@ -11,6 +16,9 @@ export default function SummerCampGuideSuccessPage() {
   const utm = 'utm_source=web&utm_medium=guide_success&utm_campaign=summer_camp';
   const reserveWithUtm = `${summerBase}?${utm}&utm_content=reserve_cta#slots-section`;
   const programsWithUtm = `${summerBase}?${utm}&utm_content=view_programs#program-groups`;
+  /** Summer 2026 has ended: no weeks to reserve, so the primary CTA is the 2027 waitlist. */
+  const seasonEnded = isSummerCamp2026Past();
+  const primaryHref = seasonEnded ? createLocaleUrl(SUMMER_EARLY_BIRD_WAITLIST_PATH, locale) : reserveWithUtm;
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white font-sans">
@@ -20,14 +28,18 @@ export default function SummerCampGuideSuccessPage() {
         </h1>
         <div className="mt-8 space-y-4 text-center text-slate-700">
           <p className="text-base leading-relaxed">{t('bodyEmail')}</p>
-          <p className="text-sm font-medium text-slate-800 md:text-base">{t('bodyUrgency')}</p>
+          <p className="text-sm font-medium text-slate-800 md:text-base">
+            {seasonEnded
+              ? "Summer 2027 dates are coming soon — join the early-bird waitlist and we'll contact you first."
+              : t('bodyUrgency')}
+          </p>
         </div>
         <div className="mt-10 flex flex-col gap-3 sm:mx-auto sm:max-w-md">
           <Link
-            href={reserveWithUtm}
+            href={primaryHref}
             className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#10b981] px-7 py-3.5 text-center text-sm font-semibold text-white transition-colors hover:bg-[#059669] md:text-base"
           >
-            {t('reserveCta')}
+            {seasonEnded ? SUMMER_2027_WAITLIST_CTA : t('reserveCta')}
           </Link>
           <Link
             href={programsWithUtm}

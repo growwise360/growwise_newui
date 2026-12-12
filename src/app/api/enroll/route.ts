@@ -28,17 +28,28 @@ function escapeHtml(s: string): string {
     .replace(/"/g, '&quot;');
 }
 
+/**
+ * Enrollment INQUIRY (staff calls back; nothing is booked or paid here).
+ * Required to route the request: contact name, email, mobile, level, and
+ * agreement to be contacted about this inquiry. City/postal are optional;
+ * marketing updates are a separate, optional opt-in.
+ */
 interface EnrollFormData {
   fullName: string;
   email: string;
   mobile: string;
-  city: string;
-  postal: string;
+  city?: string;
+  postal?: string;
   bootcamp?: string;
   course?: string;
   level: string;
   agree: boolean;
+  marketing_consent?: boolean;
   sms_consent?: boolean;
+}
+
+function optionalText(value: unknown): string {
+  return typeof value === 'string' ? value.trim() : '';
 }
 
 export async function POST(request: Request) {
@@ -141,16 +152,19 @@ export async function POST(request: Request) {
       fullName,
       email,
       mobile,
-      city,
-      postal,
+      city: rawCity,
+      postal: rawPostal,
       bootcamp,
       course,
       level,
       agree,
+      marketing_consent,
       sms_consent,
     }: EnrollFormData = body as unknown as EnrollFormData;
+    const city = optionalText(rawCity);
+    const postal = optionalText(rawPostal);
 
-    if (!fullName || !email || !mobile || !city || !postal || !level) {
+    if (!fullName || !email || !mobile || !level) {
       return NextResponse.json(
         { error: 'Missing required fields' },
         { status: 400 },
@@ -192,7 +206,7 @@ export async function POST(request: Request) {
 
     if (!agree) {
       return NextResponse.json(
-        { error: 'You must agree to receive communications' },
+        { error: 'Please agree to the Terms and Privacy Policy so we can contact you about this inquiry' },
         { status: 400 },
       );
     }
@@ -207,6 +221,7 @@ export async function POST(request: Request) {
       course: clip(typeof course === 'string' ? course : 'None', FIELD_MAX.shortText) || 'None',
       level: clip(level, FIELD_MAX.shortText),
       agree,
+      marketingConsent: marketing_consent === true,
       timestamp: new Date().toISOString(),
       ip: clientIpFrom(request),
     };
@@ -235,8 +250,10 @@ export async function POST(request: Request) {
         `Level: ${enrollmentData.level}`,
         `Bootcamp: ${enrollmentData.bootcamp}`,
         `Course: ${enrollmentData.course}`,
-        `City: ${enrollmentData.city}`,
-        `Postal: ${enrollmentData.postal}`,
+        `City: ${enrollmentData.city || 'Not provided'}`,
+        `Postal: ${enrollmentData.postal || 'Not provided'}`,
+        `Marketing updates opt-in: ${enrollmentData.marketingConsent ? 'yes' : 'no'}`,
+        'Type: enrollment inquiry (staff to call back)',
         'Source: enroll-form',
       ].join('\n');
 
@@ -250,14 +267,14 @@ export async function POST(request: Request) {
         ],
         {
           pageUri: request.headers.get('referer') ?? '',
-          pageName: 'Enrollment form',
+          pageName: 'Enrollment inquiry form',
         },
         'enroll',
       );
 
       const payload: Record<string, unknown> = {
         success: true,
-        message: 'Enrollment information received successfully. We will contact you within 24 hours.',
+        message: 'Enrollment inquiry received. We will contact you within 24 hours.',
         emailIds: emailResult.emailIds,
       };
       if (process.env.NODE_ENV === 'development') {
@@ -275,7 +292,7 @@ export async function POST(request: Request) {
       {
         success: false,
         error: 'Server error',
-        message: 'Failed to process your enrollment. Please try again or contact us directly.',
+        message: 'We could not send your inquiry. Please try again or contact us directly.',
       },
       { status: 500 },
     );
@@ -292,8 +309,13 @@ interface EnrollmentPayload {
   course: string;
   level: string;
   agree: boolean;
+  marketingConsent: boolean;
   timestamp: string;
   ip: string;
+}
+
+function locationLine(data: Pick<EnrollmentPayload, 'city' | 'postal'>): string {
+  return [data.city, data.postal].filter((part) => part.trim().length > 0).join(', ') || 'Not provided';
 }
 
 /** Brevo when configured (typical production); otherwise Nodemailer SMTP — same as summer-camp-summercamp. */
@@ -348,7 +370,7 @@ async function sendEnrollmentEmails(enrollmentData: EnrollmentPayload) {
 async function sendBusinessEnrollmentEmail(
   enrollmentData: EnrollmentPayload
 ): Promise<{ success: boolean; emailId?: string; error?: string }> {
-  const subject = `New Course Enrollment from ${enrollmentData.fullName.replace(/\s+/g, ' ').slice(0, 200)}`;
+  const subject = `New Enrollment Inquiry from ${enrollmentData.fullName.replace(/\s+/g, ' ').slice(0, 200)}`;
   const result = await deliverEnrollmentEmail({
     to: CONTACT_INFO.businessEmail,
     subject,
@@ -368,7 +390,7 @@ async function sendUserConfirmationEmail(
 ): Promise<{ success: boolean; emailId?: string; error?: string }> {
   const result = await deliverEnrollmentEmail({
     to: enrollmentData.email,
-    subject: 'Thank you for enrolling with GrowWise!',
+    subject: 'We received your GrowWise enrollment inquiry',
     html: generateUserConfirmationEmailHTML(enrollmentData),
     text: generateUserConfirmationEmailText(enrollmentData),
   });
@@ -385,8 +407,8 @@ function generateBusinessEnrollmentEmailHTML(data: EnrollmentPayload) {
   const n = escapeHtml(data.fullName);
   const e = escapeHtml(data.email);
   const m = escapeHtml(data.mobile);
-  const city = escapeHtml(data.city);
-  const postal = escapeHtml(data.postal);
+  const location = escapeHtml(locationLine(data));
+  const marketing = data.marketingConsent ? 'Yes' : 'No';
   const lvl = escapeHtml(data.level);
   const boot = escapeHtml(data.bootcamp);
   const crs = escapeHtml(data.course);
@@ -394,20 +416,22 @@ function generateBusinessEnrollmentEmailHTML(data: EnrollmentPayload) {
   const ip = escapeHtml(data.ip);
   return `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-      <h2 style="color: #1F396D;">New Course Enrollment</h2>
-      
+      <h2 style="color: #1F396D;">New Enrollment Inquiry</h2>
+      <p style="color: #444;">This family has requested a call back. They are <strong>not enrolled yet</strong>.</p>
+
       <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
-        <h3 style="color: #F16112; margin-top: 0;">Student Information</h3>
+        <h3 style="color: #F16112; margin-top: 0;">Contact Information</h3>
         <p><strong>Name:</strong> ${n}</p>
         <p><strong>Email:</strong> ${e}</p>
         <p><strong>Mobile:</strong> ${m}</p>
-        <p><strong>Location:</strong> ${city}, ${postal}</p>
+        <p><strong>Location:</strong> ${location}</p>
         <p><strong>Level:</strong> ${lvl}</p>
+        <p><strong>Marketing updates opt-in:</strong> ${marketing}</p>
         <p><strong>Submitted:</strong> ${submitted}</p>
       </div>
 
       <div style="background-color: #fff; padding: 20px; border-radius: 8px; border-left: 4px solid #F16112;">
-        <h3 style="color: #1F396D; margin-top: 0;">Course Selection</h3>
+        <h3 style="color: #1F396D; margin-top: 0;">Program Interest</h3>
         <p><strong>Bootcamp:</strong> ${boot}</p>
         <p><strong>Course:</strong> ${crs}</p>
       </div>
@@ -415,17 +439,16 @@ function generateBusinessEnrollmentEmailHTML(data: EnrollmentPayload) {
       <div style="margin-top: 30px; padding: 20px; background-color: #e8f4f8; border-radius: 8px;">
         <h3 style="color: #1F396D; margin-top: 0;">Next Steps</h3>
         <ul>
-          <li>Contact the student within 24 hours</li>
-          <li>Send course materials and schedule</li>
-          <li>Schedule placement assessment if needed</li>
-          <li>Add to student management system</li>
-          <li>Send welcome package</li>
+          <li>Call the family within 24 hours</li>
+          <li>Answer questions and recommend a starting program</li>
+          <li>Schedule a placement assessment if needed</li>
+          <li>Once they choose a program, complete registration and add them to the student system</li>
         </ul>
       </div>
 
       <hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">
       <p style="color: #666; font-size: 12px;">
-        This email was generated from the GrowWise enrollment form.<br>
+        This email was generated from the GrowWise enrollment inquiry form.<br>
         IP Address: ${ip}
       </p>
     </div>
@@ -435,26 +458,27 @@ function generateBusinessEnrollmentEmailHTML(data: EnrollmentPayload) {
 // Generate text email for business (receiver)
 function generateBusinessEnrollmentEmailText(data: EnrollmentPayload) {
   return `
-New Course Enrollment
+New Enrollment Inquiry
+This family has requested a call back. They are not enrolled yet.
 
-Student Information:
+Contact Information:
 Name: ${data.fullName}
 Email: ${data.email}
 Mobile: ${data.mobile}
-Location: ${data.city}, ${data.postal}
+Location: ${locationLine(data)}
 Level: ${data.level}
+Marketing updates opt-in: ${data.marketingConsent ? 'Yes' : 'No'}
 Submitted: ${new Date(data.timestamp).toLocaleString()}
 
-Course Selection:
+Program Interest:
 Bootcamp: ${data.bootcamp}
 Course: ${data.course}
 
 Next Steps:
-- Contact the student within 24 hours
-- Send course materials and schedule
-- Schedule placement assessment if needed
-- Add to student management system
-- Send welcome package
+- Call the family within 24 hours
+- Answer questions and recommend a starting program
+- Schedule a placement assessment if needed
+- Once they choose a program, complete registration and add them to the student system
   `;
 }
 
@@ -463,29 +487,29 @@ function generateUserConfirmationEmailHTML(data: EnrollmentPayload) {
   const n = escapeHtml(data.fullName);
   const e = escapeHtml(data.email);
   const m = escapeHtml(data.mobile);
-  const city = escapeHtml(data.city);
-  const postal = escapeHtml(data.postal);
+  const location = escapeHtml(locationLine(data));
   const lvl = escapeHtml(data.level);
   const boot = escapeHtml(data.bootcamp);
   const crs = escapeHtml(data.course);
   return `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
       <div style="text-align: center; margin-bottom: 30px;">
-        <h1 style="color: #1F396D; margin: 0;">Welcome to GrowWise!</h1>
-        <p style="color: #F16112; font-size: 18px; margin: 10px 0;">Thank you for enrolling with us</p>
+        <h1 style="color: #1F396D; margin: 0;">Thanks for your inquiry!</h1>
+        <p style="color: #F16112; font-size: 18px; margin: 10px 0;">We received your enrollment request</p>
+        <p style="color: #444; font-size: 14px; margin: 10px 0;">Your child is not enrolled yet. A GrowWise advisor will call you to discuss options before anything is confirmed.</p>
       </div>
       
       <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
-        <h3 style="color: #1F396D; margin-top: 0;">Your Enrollment Details</h3>
+        <h3 style="color: #1F396D; margin-top: 0;">Your Inquiry Details</h3>
         <p><strong>Name:</strong> ${n}</p>
         <p><strong>Email:</strong> ${e}</p>
         <p><strong>Mobile:</strong> ${m}</p>
-        <p><strong>Location:</strong> ${city}, ${postal}</p>
+        <p><strong>Location:</strong> ${location}</p>
         <p><strong>Level:</strong> ${lvl}</p>
       </div>
 
       <div style="background-color: #fff; padding: 20px; border-radius: 8px; border-left: 4px solid #F16112;">
-        <h3 style="color: #1F396D; margin-top: 0;">Selected Programs</h3>
+        <h3 style="color: #1F396D; margin-top: 0;">Programs You Asked About</h3>
         <p><strong>Bootcamp:</strong> ${boot}</p>
         <p><strong>Course:</strong> ${crs}</p>
       </div>
@@ -493,11 +517,10 @@ function generateUserConfirmationEmailHTML(data: EnrollmentPayload) {
       <div style="margin-top: 30px; padding: 20px; background-color: #e8f4f8; border-radius: 8px;">
         <h3 style="color: #1F396D; margin-top: 0;">What Happens Next?</h3>
         <ul>
-          <li>Our team will contact you within 24 hours</li>
-          <li>We'll send you detailed course information</li>
-          <li>We'll schedule your placement assessment</li>
-          <li>You'll receive your welcome package</li>
-          <li>We'll set up your learning account</li>
+          <li>An advisor will contact you within 24 hours</li>
+          <li>We'll answer your questions and recommend a starting point</li>
+          <li>If helpful, we'll schedule a placement assessment</li>
+          <li>Enrollment is confirmed only after you choose a program with us</li>
         </ul>
       </div>
 
@@ -519,27 +542,26 @@ function generateUserConfirmationEmailHTML(data: EnrollmentPayload) {
 // Generate text email for user (sender)
 function generateUserConfirmationEmailText(data: EnrollmentPayload) {
   return `
-Welcome to GrowWise!
+Thanks for your inquiry!
 
-Thank you for enrolling with us.
+We received your enrollment request. Your child is not enrolled yet. A GrowWise advisor will call you to discuss options before anything is confirmed.
 
-Your Enrollment Details:
+Your Inquiry Details:
 Name: ${data.fullName}
 Email: ${data.email}
 Mobile: ${data.mobile}
-Location: ${data.city}, ${data.postal}
+Location: ${locationLine(data)}
 Level: ${data.level}
 
-Selected Programs:
+Programs You Asked About:
 Bootcamp: ${data.bootcamp}
 Course: ${data.course}
 
 What Happens Next?
-- Our team will contact you within 24 hours
-- We'll send you detailed course information
-- We'll schedule your placement assessment
-- You'll receive your welcome package
-- We'll set up your learning account
+- An advisor will contact you within 24 hours
+- We'll answer your questions and recommend a starting point
+- If helpful, we'll schedule a placement assessment
+- Enrollment is confirmed only after you choose a program with us
 
 Visit our website: https://growwiseschool.org
 

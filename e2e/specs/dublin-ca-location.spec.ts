@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { findGraphNode } from '../helpers/jsonLdAudit'
+import { findGraphNode, parseAllJsonLdOnPage } from '../helpers/jsonLdAudit'
 import { localePath } from '../localePath'
 
 test.describe('/dublin-ca location hub', () => {
@@ -7,7 +7,7 @@ test.describe('/dublin-ca location hub', () => {
     await page.goto(localePath('/dublin-ca'))
 
     await expect(page.locator('main h1')).toHaveCount(1)
-    await expect(page.locator('main h1')).toHaveText('K-12 Tutoring & Coding Classes in Dublin, CA')
+    await expect(page.locator('main h1')).toHaveText('Grades 3–12 Tutoring & Coding Classes in Dublin, CA')
 
     const programHrefs = [
       '/academic/math',
@@ -26,17 +26,24 @@ test.describe('/dublin-ca location hub', () => {
 
     await expect(page.getByRole('button', { name: 'Do you serve San Ramon families?' })).toBeVisible()
 
-    await expect(page.getByRole('heading', { name: /Book a Free In-Person Assessment at our Dublin center/i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Request a Free In-Person Assessment at our Dublin center/i })).toBeVisible()
     await expect(page.locator('main a[href="/book-assessment"]').first()).toBeVisible()
   })
 
-  test('includes LocalBusiness JSON-LD graph', async ({ page }) => {
+  test('page graph points at the site-wide LocalBusiness organization', async ({ page }) => {
     await page.goto(localePath('/dublin-ca'))
-    const localBusiness = await findGraphNode<{
-      name: string
-      openingHours: string[]
-    }>(page, 'LocalBusiness')
-    expect(localBusiness?.name).toBe('GrowWise School — Dublin, CA')
-    expect(localBusiness?.openingHours).toEqual(['Mo-Fr 09:00-19:00', 'Sa 10:00-16:00'])
+    // The Dublin graph no longer repeats a LocalBusiness node; its WebPage is `about` the single
+    // site-wide EducationalOrganization + LocalBusiness entity (c027e5e6c, SEO audit fixes).
+    const webPage = await findGraphNode<{ about?: { '@id'?: string } }>(page, 'WebPage')
+    expect(webPage?.about?.['@id']).toMatch(/#organization$/)
+
+    const payloads = await parseAllJsonLdOnPage(page)
+    const organization = payloads.find(
+      (p): p is Record<string, unknown> =>
+        !!p && typeof p === 'object' && String((p as Record<string, unknown>)['@id']).endsWith('#organization'),
+    )
+    expect(organization?.['@type']).toEqual(expect.arrayContaining(['LocalBusiness']))
+    expect((organization?.address as { addressLocality?: string } | undefined)?.addressLocality).toBe('Dublin')
+    expect(organization?.openingHours).toEqual(['Mo-Fr 09:00-19:00', 'Sa 10:00-16:00'])
   })
 })

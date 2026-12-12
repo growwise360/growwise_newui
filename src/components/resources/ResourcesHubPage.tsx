@@ -152,7 +152,7 @@ export function ResourcesHubPage() {
                 variant="outline"
                 className="min-h-[52px] rounded-lg border-white bg-white/95 px-6 text-sm font-bold text-[#1F396D] hover:bg-white sm:text-base"
               >
-                <Link href={bookAssessmentHref}>Book an Assessment</Link>
+                <Link href={bookAssessmentHref}>Request an Assessment</Link>
               </Button>
             </div>
             <div className="mt-6 grid gap-3 text-sm text-white/95 sm:grid-cols-3">
