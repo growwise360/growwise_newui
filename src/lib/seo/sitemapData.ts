@@ -85,7 +85,6 @@ const corePages: SitemapEntry[] = [
   { path: '/enroll-academic', priority: 0.9, changefreq: 'monthly' },
   { path: '/book-assessment', priority: 0.9, changefreq: 'monthly' },
   { path: '/online-tutoring', priority: 0.95, changefreq: 'weekly' },
-  { path: '/pricing', priority: 0.95, changefreq: 'monthly' },
   { path: '/self-check', priority: 0.85, changefreq: 'monthly' },
   { path: '/math-finals-practice-session', priority: 0.85, changefreq: 'weekly' },
   { path: '/workshop-calendar', priority: 0.8, changefreq: 'weekly' },

@@ -14,6 +14,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: 'Online Tutoring Pricing | GrowWise',
     description: `Compare monthly online ${ONLINE_SCIENCE_ENABLED ? 'Math, English, Chemistry, and Physics' : 'Math and English'} plans for Grades 3–12. A teacher confirms placement and schedule before enrollment.`,
     alternates: { canonical },
+    // Noindex (GGW-54): page stays live and linked, but must not appear in search.
+    robots: { index: false, follow: true },
     openGraph: { title: 'Online Tutoring Pricing | GrowWise', description: 'Compare online learning plans by subject and grade band.', url: canonical, type: 'website' },
   }
 }

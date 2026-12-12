@@ -173,6 +173,14 @@ const nextConfig: NextConfig = {
       },
     ];
 
+    /** /pricing stays live but is noindex (GGW-54); header covers streamed responses. */
+    const noindexPages = [
+      {
+        source: '/pricing',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
+      },
+    ];
+
     const security = [
       {
         source: '/:path*',
@@ -199,11 +207,12 @@ const nextConfig: NextConfig = {
 
     // Long immutable cache breaks Next dev HMR for /_next/static; apply only in production.
     if (!isProd) {
-      return [...campGuidePdf, ...security];
+      return [...campGuidePdf, ...noindexPages, ...security];
     }
 
     return [
       ...campGuidePdf,
+      ...noindexPages,
       ...security,
       {
         source: '/images/:path*',
