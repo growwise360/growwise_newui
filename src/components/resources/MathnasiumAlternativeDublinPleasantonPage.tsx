@@ -32,7 +32,7 @@ export function MathnasiumAlternativeDublinPleasantonPage() {
       ctaHeading="Find the real gap before choosing a program"
       ctaSubtext="A free GrowWise assessment shows you exactly which skills need work — useful no matter which center you pick."
       ctas={[
-        { href: '/book-assessment', label: 'Book Free Assessment' },
+        { href: '/book-assessment', label: 'Request Free Assessment' },
         { href: '/academic/math', label: 'View Math Programs' },
       ]}
     >
@@ -87,7 +87,7 @@ export function MathnasiumAlternativeDublinPleasantonPage() {
 
       <p>
         <Link href={bookAssessmentHref} className="font-semibold text-[#1F396D] underline-offset-2 hover:underline">
-          Book a free GrowWise assessment
+          Request a free GrowWise assessment
         </Link>{' '}
         to see exactly which skills are behind the struggle — then judge any program, including ours, on whether it
         addresses those specific gaps.

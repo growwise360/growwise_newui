@@ -443,7 +443,7 @@ export default function MobileNavigation({
                 className="block w-full mt-6 px-6 py-3 rounded-full font-medium text-center transition-all duration-300 bg-[#F16112] text-white hover:bg-[#F1894F] shadow-lg"
                 onClick={onCloseMobileMenu}
               >
-                Book Assessment
+                Request Assessment
               </Link>
 
               <div className="mt-6 pt-6 border-t border-gray-200">

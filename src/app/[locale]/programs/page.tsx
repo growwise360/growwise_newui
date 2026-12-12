@@ -40,7 +40,7 @@ export default function ProgramsPage() {
         </div>
         <div className="mb-10 flex flex-col sm:flex-row gap-4">
           <Button asChild className="rounded-full bg-[#F16112] hover:bg-[#F1894F] text-white px-8 py-6 text-base font-semibold">
-            <Link href={createLocaleUrl('/book-assessment')}>Book Free Assessment</Link>
+            <Link href={createLocaleUrl('/book-assessment')}>Request Free Assessment</Link>
           </Button>
           <Button asChild variant="outline" className="rounded-full border-[#1F396D] text-[#1F396D] px-8 py-6 text-base font-semibold">
             <Link href={createLocaleUrl('/enroll')}>Enroll Now</Link>

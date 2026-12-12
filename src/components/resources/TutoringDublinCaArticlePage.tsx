@@ -34,9 +34,9 @@ export function TutoringDublinCaArticlePage() {
       faqs={TUTORING_DUBLIN_CA_FAQS}
       relatedArticles={TUTORING_DUBLIN_CA_RELATED}
       ctaHeading="Not sure which program fits your child?"
-      ctaSubtext="Book a free assessment at our Dublin center — or online. We identify the specific gap before recommending anything."
+      ctaSubtext="Request a free assessment at our Dublin center — or online. We identify the specific gap before recommending anything."
       ctas={[
-        { href: '/book-assessment', label: 'Book Free Assessment →' },
+        { href: '/book-assessment', label: 'Request Free Assessment →' },
         { href: '/dublin-ca', label: 'View Dublin Center →' },
       ]}
     >
@@ -216,8 +216,6 @@ export function TutoringDublinCaArticlePage() {
         <ArticleLink href="/camps/academic-summer-programs-dublin-ca">Academic summer hub</ArticleLink> ·{' '}
         <ArticleLink href="/camps/summer-reading-writing-dublin-ca">Reading &amp; Writing Sprint</ArticleLink> ·{' '}
         <ArticleLink href="/camps/summer-math-foundations-dublin-ca">Math Foundations</ArticleLink> ·{' '}
-        <ArticleLink href="/camps/summer-algebra-dublin-ca">Algebra 1 Get Ready</ArticleLink> ·{' '}
-        <ArticleLink href="/camps/summer-geometry-precalculus-dublin-ca">Geometry Get Ready</ArticleLink> ·{' '}
         <ArticleLink href="/camps/summer-im1-get-ready-dublin-ca">IM1 Get Ready</ArticleLink> ·{' '}
         <ArticleLink href="/camps/summer-im2-get-ready-dublin-ca">IM2 Get Ready</ArticleLink> ·{' '}
         <ArticleLink href="/camps/summer">STEAM Coding Camps</ArticleLink>
@@ -260,7 +258,7 @@ export function TutoringDublinCaArticlePage() {
       </ul>
 
       <p>
-        <ArticleLink href="/book-assessment">Book a Free In-Person or Online Assessment →</ArticleLink>
+        <ArticleLink href="/book-assessment">Request a Free In-Person or Online Assessment →</ArticleLink>
         {' · '}
         <ArticleLink href="/academic">View All Programs →</ArticleLink>
       </p>

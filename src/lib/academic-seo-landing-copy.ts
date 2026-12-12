@@ -4,6 +4,12 @@ import mathFoundationsCopy from '@/i18n/messages/summer-math-foundations-dublin-
 import algebraCopy from '@/i18n/messages/summer-algebra-dublin-ca-en.json';
 import geometryCopy from '@/i18n/messages/summer-geometry-precalculus-dublin-ca-en.json';
 import type { AcademicSeoFaqItem } from '@/lib/schema/academic-seo-landing-jsonld';
+import {
+  SUMMER_2027_COMING_SOON_BADGE,
+  SUMMER_2027_DATES_COMING_SOON,
+  SUMMER_2027_WAITLIST_CTA,
+  isSummerCamp2026Past,
+} from '@/lib/camps/cohort-status';
 
 export type AcademicSeoBodyWeekBlock = {
   title: string;
@@ -88,8 +94,29 @@ const COPY_BY_PAGE: Record<AcademicSeoLandingPageId, AcademicSeoLandingCopy> = {
   geometry: geometryCopy as AcademicSeoLandingCopy,
 };
 
+/** After Summer 2026: "Summer 2027 · Coming soon", no 2026 start date, waitlist CTAs. */
+function toSummer2027LandingCopy(copy: AcademicSeoLandingCopy): AcademicSeoLandingCopy {
+  return {
+    ...copy,
+    hero: {
+      ...copy.hero,
+      eyebrow: copy.hero.eyebrow.replace(/^Summer 2026 · /, `${SUMMER_2027_COMING_SOON_BADGE} · `),
+      ctaLabel: `${SUMMER_2027_WAITLIST_CTA} →`,
+    },
+    keyDetails: copy.keyDetails.map((detail) =>
+      /^Starts [A-Z][a-z]+ \d{1,2}$/.test(detail) ? SUMMER_2027_DATES_COMING_SOON : detail,
+    ),
+    mainCta: {
+      headline: 'Want first notice for Summer 2027?',
+      subtext: "Join the early-bird waitlist and we'll contact you when 2027 dates are confirmed.",
+      button: `${SUMMER_2027_WAITLIST_CTA} →`,
+    },
+  };
+}
+
 export function getAcademicSeoLandingCopy(pageId: AcademicSeoLandingPageId): AcademicSeoLandingCopy {
-  return COPY_BY_PAGE[pageId];
+  const copy = COPY_BY_PAGE[pageId];
+  return isSummerCamp2026Past() ? toSummer2027LandingCopy(copy) : copy;
 }
 
 function countWords(text: string): number {

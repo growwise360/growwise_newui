@@ -21,8 +21,17 @@ import { useLocale } from 'next-intl';
 import { publicPath } from '@/lib/publicPath';
 import { HIGH_SCHOOL_SUMMER_INTENSIVE_FAQS } from '@/lib/schema/high-school-summer-intensive-jsonld-faqs';
 import pageCopy from '@/i18n/messages/high-school-summer-intensive-en.json';
+import {
+  SUMMER_2027_COMING_SOON_BADGE,
+  SUMMER_2027_DATES_COMING_SOON,
+  SUMMER_EARLY_BIRD_WAITLIST_PATH,
+  isHighSchoolSummerIntensive2026Past,
+} from '@/lib/camps/cohort-status';
+import { SHOW_CAMP_PRICES } from '@/lib/camps/camp-price-visibility';
 
 const PAGE = pageCopy;
+/** Once the 2026 cohort has ended the page reads "Summer 2027 · Coming soon" (no 2027 dates yet). */
+const COHORT_ENDED_LABEL = SUMMER_2027_COMING_SOON_BADGE;
 
 // Types
 type SummerEnrollmentCourse = {
@@ -635,8 +644,12 @@ export function HighSchoolSummerIntensivePage() {
   const [summerEnrollmentError, setSummerEnrollmentError] = useState('');
   const [courseSchedules, setCourseSchedules] = useState<Record<string, string>>({});
   const [expandedCurriculum, setExpandedCurriculum] = useState<Record<string, boolean>>({});
+  /** Summer 2026 cohort ended (America/Los_Angeles): no enrollment, CTAs go to the early-bird waitlist. */
+  const cohortEnded = useMemo(() => isHighSchoolSummerIntensive2026Past(), []);
+  const nextDatesHref = publicPath(SUMMER_EARLY_BIRD_WAITLIST_PATH, locale);
 
   const handleEnroll = (course: { id: string; name: string }) => {
+    if (cohortEnded) return;
     const schedule = courseSchedules[course.id] ?? DEFAULT_SCHEDULE;
     setSelectedSummerCourse({
       id: course.id,
@@ -668,7 +681,7 @@ export function HighSchoolSummerIntensivePage() {
 
   const handleSummerEnrollmentSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!selectedSummerCourse) return;
+    if (!selectedSummerCourse || cohortEnded) return;
 
     const { parentName, email, studentName, grade, subject } = summerEnrollmentForm;
     if (!parentName.trim() || !email.trim() || !studentName.trim() || !grade.trim() || !subject.trim()) {
@@ -724,13 +737,15 @@ export function HighSchoolSummerIntensivePage() {
             <div className={`rounded-lg p-4 ${courseTheme.iconTilePrimary}`}>
               <Calendar className="w-5 h-5 mb-2" />
               <p className="text-xs font-semibold text-gray-900">{PAGE.courses.durationLabel}</p>
-              <p className="text-sm mt-1">{course.campDuration}</p>
+              <p className="text-sm mt-1">{cohortEnded ? SUMMER_2027_DATES_COMING_SOON : course.campDuration}</p>
             </div>
-            <div className={`rounded-lg p-4 ${courseTheme.iconTileSecond}`}>
-              <DollarSign className="w-5 h-5 mb-2" />
-              <p className="text-xs font-semibold text-gray-900">Price</p>
-              <p className="text-sm mt-1">${course.price.toLocaleString()}</p>
-            </div>
+            {SHOW_CAMP_PRICES ? (
+              <div className={`rounded-lg p-4 ${courseTheme.iconTileSecond}`}>
+                <DollarSign className="w-5 h-5 mb-2" />
+                <p className="text-xs font-semibold text-gray-900">Price</p>
+                <p className="text-sm mt-1">${course.price.toLocaleString()}</p>
+              </div>
+            ) : null}
             <div className={`rounded-lg p-4 ${courseTheme.iconTilePrimary}`}>
               <Clock className="w-5 h-5 mb-2" />
               <p className="text-xs font-semibold text-gray-900">{PAGE.courses.dailyHoursLabel}</p>
@@ -778,7 +793,9 @@ export function HighSchoolSummerIntensivePage() {
             </Link>
           </div>
           <h1 className="text-4xl lg:text-5xl font-bold text-white mb-4">{PAGE.hero.h1}</h1>
-          <p className="text-lg text-white/90 mb-3">{PAGE.hero.dateLine}</p>
+          <p className="text-lg text-white/90 mb-3">
+            {cohortEnded ? COHORT_ENDED_LABEL : PAGE.hero.dateLine}
+          </p>
           <p className="text-base text-white/80 max-w-3xl">{PAGE.hero.subhead}</p>
         </div>
       </section>
@@ -930,7 +947,9 @@ export function HighSchoolSummerIntensivePage() {
                   {/* Price & Schedule Section */}
                   <div className="border-t pt-6 mb-6">
                     <div className="mb-4">
-                      <p className="text-3xl font-bold text-gray-900">${course.price.toLocaleString()}</p>
+                      {SHOW_CAMP_PRICES ? (
+                        <p className="text-3xl font-bold text-gray-900">${course.price.toLocaleString()}</p>
+                      ) : null}
                       <p className="text-sm text-gray-600 mt-1">2 hours everyday for 6 weeks - 60 hours</p>
                     </div>
 
@@ -957,13 +976,27 @@ export function HighSchoolSummerIntensivePage() {
                     </div>
                   </div>
 
-                  {/* Enroll Button */}
-                  <Button
-                    onClick={() => handleEnroll(course)}
-                    className={`w-full rounded-lg px-6 py-4 text-base font-semibold text-white ${courseTheme.buttonBg} ${courseTheme.buttonShadow} transition-all hover:shadow-md mt-auto`}
-                  >
-                    {PAGE.courses.enrollCta}
-                  </Button>
+                  {/* Enroll Button — past cohort routes to the contact page instead of enrollment */}
+                  {cohortEnded ? (
+                    <div className="mt-auto">
+                      <p className="mb-3 text-sm font-semibold text-gray-600">
+                        {COHORT_ENDED_LABEL}. {PAGE.seasonEnded.courseNote}
+                      </p>
+                      <Link
+                        href={nextDatesHref}
+                        className={`inline-flex w-full items-center justify-center rounded-lg px-6 py-4 text-base font-semibold text-white ${courseTheme.buttonBg} ${courseTheme.buttonShadow} transition-all hover:shadow-md`}
+                      >
+                        {PAGE.seasonEnded.courseCta}
+                      </Link>
+                    </div>
+                  ) : (
+                    <Button
+                      onClick={() => handleEnroll(course)}
+                      className={`w-full rounded-lg px-6 py-4 text-base font-semibold text-white ${courseTheme.buttonBg} ${courseTheme.buttonShadow} transition-all hover:shadow-md mt-auto`}
+                    >
+                      {PAGE.courses.enrollCta}
+                    </Button>
+                  )}
                 </div>
               </article>
             );
@@ -1089,15 +1122,28 @@ export function HighSchoolSummerIntensivePage() {
       <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg z-40 py-4">
         <div className="max-w-6xl mx-auto px-4 lg:px-8 flex items-center justify-between gap-4">
           <div>
-            <p className="font-semibold text-gray-900">{PAGE.sticky.headline}</p>
-            <p className="text-xs text-gray-600">{PAGE.sticky.subline}</p>
+            <p className="font-semibold text-gray-900">
+              {cohortEnded ? COHORT_ENDED_LABEL : PAGE.sticky.headline}
+            </p>
+            <p className="text-xs text-gray-600">
+              {cohortEnded ? PAGE.seasonEnded.stickySubline : PAGE.sticky.subline}
+            </p>
           </div>
-          <Button
-            onClick={() => document.querySelector('[data-section="courses"]')?.scrollIntoView({ behavior: 'smooth' })}
-            className="bg-[#F16112] hover:bg-[#d54f0a] text-white px-6 py-2 rounded-full font-semibold whitespace-nowrap"
-          >
-            {PAGE.sticky.cta}
-          </Button>
+          {cohortEnded ? (
+            <Link
+              href={nextDatesHref}
+              className="inline-flex items-center justify-center bg-[#F16112] hover:bg-[#d54f0a] text-white px-6 py-2 rounded-full font-semibold whitespace-nowrap text-sm"
+            >
+              {PAGE.seasonEnded.stickyCta}
+            </Link>
+          ) : (
+            <Button
+              onClick={() => document.querySelector('[data-section="courses"]')?.scrollIntoView({ behavior: 'smooth' })}
+              className="bg-[#F16112] hover:bg-[#d54f0a] text-white px-6 py-2 rounded-full font-semibold whitespace-nowrap"
+            >
+              {PAGE.sticky.cta}
+            </Button>
+          )}
         </div>
       </div>
 

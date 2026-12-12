@@ -32,7 +32,7 @@ export function BackToSchoolNightParentQuestionsPage() {
       ctaHeading="If a concern came up at back-to-school night"
       ctaSubtext="A GrowWise diagnostic shows exactly where the gap starts — before it compounds into a larger problem."
       ctas={[
-        { href: '/book-assessment', label: 'Book Free Diagnostic' },
+        { href: '/book-assessment', label: 'Request Free Diagnostic' },
         { href: '/self-check', label: 'Take the Free Self-Check' },
       ]}
     >
@@ -142,7 +142,7 @@ export function BackToSchoolNightParentQuestionsPage() {
       </p>
 
       <p>
-        A 20-minute GrowWise diagnostic shows the exact skill gap, not just a general concern. It identifies the
+        A free 30-minute GrowWise assessment shows the exact skill gap, not just a general concern. It identifies the
         specific prerequisite that is missing and provides a starting point for structured gap-closing support —
         aligned to your child&apos;s school curriculum.
       </p>

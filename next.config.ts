@@ -1,8 +1,14 @@
 import type { NextConfig } from "next";
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import createNextIntlPlugin from 'next-intl/plugin';
-import { LEGACY_PATH_REDIRECTS } from './src/lib/seo/legacy-path-redirects';
+
+// Node 24 can stall while dynamically importing the next-intl ESM bridge from
+// a TypeScript Next config. Loading the package export through createRequire
+// keeps local dev and production config evaluation deterministic.
+const require = createRequire(import.meta.url);
+const createNextIntlPlugin = require('next-intl/plugin') as typeof import('next-intl/plugin').default;
+const { LEGACY_PATH_REDIRECTS } = require('./src/lib/seo/legacy-path-redirects.ts') as typeof import('./src/lib/seo/legacy-path-redirects');
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/config.ts');
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
@@ -293,6 +299,19 @@ const nextConfig: NextConfig = {
         destination: '/camps/academic-summer-programs-dublin-ca',
         permanent: true,
       },
+      // Fixed redirects live here (not in page `redirect()` calls): `[locale]/loading.tsx` makes pages
+      // stream, which turns an in-page redirect into a 200 + client redirect. Config redirects also run
+      // before the middleware 404 guard.
+      {
+        source: '/student-login',
+        destination: 'https://thegrowwise.com/tutor-login-5/?utm_source=gwstudents',
+        permanent: false,
+      },
+      {
+        source: '/growwise-blogs/how-to-read-line-by-line-cite-evidence',
+        destination: '/growwise-blogs/tell-tale-heart-reading-comprehension-cite-evidence',
+        permanent: true,
+      },
       { source: '/detective', destination: '/self-check', permanent: true },
       { source: '/results', destination: '/self-check', permanent: true },
       { source: '/en/detective', destination: '/self-check', permanent: true },
@@ -311,8 +330,9 @@ const nextConfig: NextConfig = {
       { source: '/camp/:slug', destination: '/camps/:slug', permanent: true },
       { source: '/en/camp', destination: '/camps/summer', permanent: true },
       { source: '/en/camp/:slug', destination: '/camps/:slug', permanent: true },
-      { source: '/en', destination: '/', permanent: true },
-      { source: '/en/:path*', destination: '/:path*', permanent: true },
+      // `/en` cleanup is handled in middleware before next-intl. Defining the
+      // same redirects here also catches next-intl's internal `/en` rewrite in
+      // Next 16, creating a `/` ↔ `/en` redirect loop in local development.
       { source: `/:locale(${retiredLocale})`, destination: '/', permanent: true },
       { source: `/:locale(${retiredLocale})/:path*`, destination: '/:path*', permanent: true },
       {

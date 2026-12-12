@@ -120,7 +120,7 @@ export const PATTERNS: Record<string, ErrorPattern> = {
     commonGrades: 'Grades 5–9',
     description:
       'Your child cannot reliably determine the meaning of unfamiliar words from surrounding context.',
-    blocksNext: 'SAT/ACT reading comprehension and academic writing.',
+    blocksNext: 'SAT reading comprehension and academic writing.',
     domain: 'vocabulary',
   },
 };

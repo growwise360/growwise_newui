@@ -117,6 +117,10 @@ const DEFAULT_ASSESSMENT_HEADLINE =
 
 const DEFAULT_ASSESSMENT_TYPE = 'Free 30-Minute Assessment';
 const FULL_DIAGNOSTIC_TYPE = 'Full Diagnostic';
+// The form sends a request; staff confirm the time. Do not use "booked/confirmed" copy here.
+const FREE_ASSESSMENT_CTA_LABEL = 'Request a free 30-minute assessment';
+const ASSESSMENT_ELIGIBILITY_LINE =
+  "Math & English, grades 3–12 · Dublin or online · We'll contact you to confirm";
 const VALID_ASSESSMENT_SUBJECTS = ['Math', 'English', 'Chemistry', 'Physics', 'Both', 'SAT/PSAT', 'Coding / AI / Game Development', 'Robotics'];
 const VALID_ASSESSMENT_GRADES = Array.from({ length: 10 }, (_, i) => `Grade ${i + 3}`);
 
@@ -186,8 +190,8 @@ export default function BookAssessmentPageClient() {
   const hasLoggedAssessmentPageView = useRef(false);
   const hasTrackedGrowyPromptView = useRef(false);
 
-  // Default consent to true so users (and automated tests) are not blocked if they miss this single checkbox.
-  const [agreeToCommunications, setAgreeToCommunications] = useState(true);
+  // SMS opt-in is optional and must start unchecked; it is never required to submit.
+  const [agreeToCommunications, setAgreeToCommunications] = useState(false);
   const initialFormData = useMemo<FormData>(
     () => ({
       parentName: '',
@@ -372,16 +376,11 @@ export default function BookAssessmentPageClient() {
       errors.subjectInterest = 'Subject interest is required';
     }
 
-    // Validate communication consent
-    if (!agreeToCommunications) {
-      errors.agreeToCommunications = t('commonForm.privacy.agreeError');
-    }
-
     setFormErrors(errors);
     setPhoneError(errors.phone || null);
 
     return { isValid: Object.keys(errors).length === 0, errors };
-  }, [formData, agreeToCommunications, t]);
+  }, [formData]);
 
   const handleSubmit = useCallback(async (e: React.FormEvent) => {
     e.preventDefault();
@@ -505,7 +504,7 @@ export default function BookAssessmentPageClient() {
           assessment_type: assessmentData.assessmentType,
           subject_interest: formData.subjectInterest,
           grade: assessmentData.grade,
-          value: 49,
+          assessment_price: assessmentData.assessmentType === FULL_DIAGNOSTIC_TYPE ? 49 : 0,
           currency: 'USD',
         });
         router.replace(publicPath('/book-assessment/thank-you', locale));
@@ -534,7 +533,7 @@ export default function BookAssessmentPageClient() {
   ]);
 
   // const processSteps = [
-  //   { number: '1', title: 'Book Your Assessment', description: 'Choose your package and schedule a convenient time', icon: Calendar, color: 'from-[#1F396D] to-[#29335C]' },
+  //   { number: '1', title: 'Request Your Assessment', description: 'Choose your package and schedule a convenient time', icon: Calendar, color: 'from-[#1F396D] to-[#29335C]' },
   //   { number: '2', title: 'Take the Assessment', description: 'Complete the evaluation with our expert teachers', icon: FileText, color: 'from-[#F16112] to-[#F1894F]' },
   //   { number: '3', title: 'Receive Your Report', description: 'Get detailed insights within 48 hours', icon: FileText, color: 'from-[#1F396D] to-[#F16112]' },
   //   { number: '4', title: 'Plan Your Path', description: 'Schedule a consultation to discuss next steps', icon: Lightbulb, color: 'from-[#F1894F] to-[#1F396D]' }
@@ -551,7 +550,10 @@ export default function BookAssessmentPageClient() {
 
   const scrollToForm = () => {
     const formSection = document.getElementById('assessment-booking-form');
-    if (formSection) formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (formSection) {
+      formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('parentName')?.focus({ preventScroll: true });
+    }
   };
 
   const selectFreeAssessmentAndScroll = () => {
@@ -655,11 +657,11 @@ export default function BookAssessmentPageClient() {
 
       <section id="assessment-form" className="bg-white">
         <div
-          className="sticky top-0 z-40 flex min-h-10 items-center justify-center bg-[#F16112] px-4 py-2 text-center text-sm font-black text-white shadow-md"
+          className="sticky top-0 z-40 flex min-h-10 items-center justify-center bg-[#C44B0A] px-4 py-2 text-center text-sm font-black text-white shadow-md"
           role="status"
           aria-label="Assessment availability"
         >
-          Free Assessments Available Until July 31
+          Free 30-Minute Assessments · Grades 3–12 · In Person or Online
         </div>
         <div className="relative isolate min-h-[24rem] overflow-hidden bg-[#1F396D] md:min-h-[26rem]" aria-labelledby="book-assessment-hero-h1">
           <div className="absolute inset-0">
@@ -691,7 +693,7 @@ export default function BookAssessmentPageClient() {
               Free 30-Minute Assessment
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/90 md:text-lg">
-              Find the exact gap. Leave with a written plan. No cost, no pressure.
+              Find the exact gap. Leave with a brief written next-step plan. No cost, no pressure.
             </p>
             <p className="mt-5 text-sm font-black text-[#FED7AA] sm:text-base">
               {SITE_PROOF_LINE}
@@ -712,9 +714,10 @@ export default function BookAssessmentPageClient() {
                 onClick={selectFreeAssessmentAndScroll}
                 className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#F16112] px-6 py-3 text-sm font-black text-white transition-colors hover:bg-[#d64f0d]"
               >
-                Get My Child&apos;s Free Assessment
+                {FREE_ASSESSMENT_CTA_LABEL}
               </button>
             </div>
+            <p className="mt-3 text-sm font-semibold text-white/85">{ASSESSMENT_ELIGIBILITY_LINE}</p>
             <ul className="mt-7 hidden gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-4" aria-label="Assessment highlights">
               {['Grades 3–12', 'Math and English', 'In-person or online', 'No pressure to enroll'].map((stat) => (
                 <li
@@ -927,6 +930,9 @@ export default function BookAssessmentPageClient() {
                           required
                         >
                           <SelectTrigger
+                            id="grade"
+                            aria-label="Child's current grade"
+                            aria-required="true"
                             data-testid="assessment-grade-trigger"
                             className="bg-white border border-gray-300 rounded-lg hover:border-gray-400 transition-all h-11 text-sm"
                           >
@@ -1016,21 +1022,13 @@ export default function BookAssessmentPageClient() {
                       checked={agreeToCommunications}
                       onCheckedChange={(checked) => {
                         setAgreeToCommunications(checked);
-                        if (checked && formErrors.agreeToCommunications) {
-                          setFormErrors((prev) => {
-                            const next = { ...prev };
-                            delete next.agreeToCommunications;
-                            return next;
-                          });
-                        }
                       }}
-                      error={formErrors.agreeToCommunications}
-                      required
+                      required={false}
                       showSubmitDisclaimer
                       variant="compact"
                       alignPrivacyWithConsent
                       className="[&_h3]:!text-sm [&_label]:!text-xs [&_p]:!text-xs"
-                      agreeLabel="I agree to receive SMS messages from GrowWise School about my inquiry, assessment, enrollment, class scheduling, reminders, and related program updates. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out and HELP for help. Consent is not a condition of purchase."
+                      agreeLabel="Optional: I agree to receive SMS messages from GrowWise School about my inquiry, assessment, enrollment, class scheduling, reminders, and related program updates. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out and HELP for help. Consent is not a condition of purchase."
                     />
 
                     {/* Form Validation Errors Summary */}
@@ -1079,12 +1077,6 @@ export default function BookAssessmentPageClient() {
                                   <span><strong>Assessment Type:</strong> {formErrors.assessmentType}</span>
                                 </li>
                               )}
-                              {formErrors.agreeToCommunications && (
-                                <li className="flex items-center gap-2">
-                                  <X className="w-4 h-4" />
-                                  <span><strong>Consent:</strong> {formErrors.agreeToCommunications}</span>
-                                </li>
-                              )}
                             </ul>
                           </div>
                         </div>
@@ -1107,9 +1099,7 @@ export default function BookAssessmentPageClient() {
                         data-testid="assessment-submit"
                         disabled={
                           isSubmitting ||
-                          !agreeToCommunications ||
-                          // Only block on non-consent errors; consent itself is derived from agreeToCommunications
-                          Object.keys(formErrors).some((key) => key !== 'agreeToCommunications')
+                          Object.keys(formErrors).length > 0
                         }
                         className="w-full bg-gradient-to-r from-[#F16112] via-[#F1894F] to-[#F16112] bg-size-200 bg-pos-0 hover:bg-pos-100 text-white h-14 md:h-16 rounded-xl md:rounded-2xl shadow-lg md:shadow-2xl hover:shadow-xl transition-all duration-500 disabled:opacity-50 text-base md:text-lg font-semibold group relative overflow-hidden"
                       >
@@ -1124,11 +1114,16 @@ export default function BookAssessmentPageClient() {
                             <Send className="w-6 h-6 mr-3 group-hover:translate-x-1 transition-transform" />
                             {isFullDiagnosticSelected
                               ? "Request My Child's 60-Min Full Diagnostic →"
-                              : "Get My Child's Free 30-Min Assessment →"}
+                              : `${FREE_ASSESSMENT_CTA_LABEL} →`}
                             <Sparkles className="w-5 h-5 ml-3 group-hover:scale-110 transition-transform" />
                           </>
                         )}
                       </Button>
+                      {!isFullDiagnosticSelected ? (
+                        <p className="mt-3 text-center text-sm font-semibold text-[#1F396D]">
+                          {ASSESSMENT_ELIGIBILITY_LINE}
+                        </p>
+                      ) : null}
                       <p className="mt-3 text-center text-xs text-slate-500">
                         {isFullDiagnosticSelected
                           ? '24-hour response · SSL secure · Scheduling and payment confirmed by our team'
@@ -1210,7 +1205,7 @@ export default function BookAssessmentPageClient() {
                     onClick={selectFreeAssessmentAndScroll}
                     className="min-h-11 rounded-full bg-[#F16112] px-5 text-sm font-bold text-white hover:bg-[#d94f0d]"
                   >
-                    Get My Child&apos;s Free Assessment
+                    {FREE_ASSESSMENT_CTA_LABEL}
                     <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
                   </Button>
                 </div>

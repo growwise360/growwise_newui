@@ -20,7 +20,7 @@ export default function ParentResourcesBar() {
       <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-start sm:items-center gap-3">
           <FileText
-            className="w-6 h-6 text-[#F16112] flex-shrink-0 mt-0.5 sm:mt-0"
+            className="w-6 h-6 text-[#F47A36] flex-shrink-0 mt-0.5 sm:mt-0"
             aria-hidden
           />
           <div>
@@ -45,7 +45,7 @@ export default function ParentResourcesBar() {
           href="https://thegrowwise.com/courses/"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-shrink-0 inline-flex items-center gap-2 bg-[#F16112] hover:bg-[#d54f0a] text-white font-semibold text-sm rounded-full px-5 py-2.5 transition-colors whitespace-nowrap shadow-lg"
+          className="flex-shrink-0 inline-flex items-center gap-2 bg-[#C44B0A] hover:bg-[#A83E05] text-white font-semibold text-sm rounded-full px-5 py-2.5 transition-colors whitespace-nowrap shadow-lg"
         >
           Browse Free Assessments
           <ArrowRight className="w-4 h-4" aria-hidden />

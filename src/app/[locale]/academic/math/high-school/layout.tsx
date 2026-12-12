@@ -26,7 +26,7 @@ export default async function HighSchoolMathLayout({
   const courseSchema = generateCourseSchema({
     name: "High School Math Courses - Algebra Through Calculus",
     description:
-      "High school math in Dublin, CA: algebra through calculus. DUSD aligned, small groups. Book a free assessment.",
+      "High school math in Dublin, CA: algebra through calculus. DUSD aligned, small groups. Request a free assessment.",
     provider: "GrowWise",
     educationalLevel: "High School",
     teaches: [

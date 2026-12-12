@@ -21,6 +21,9 @@ import {
   getSummerCampProgramSeoLink,
   summerCampSeoMessagePath,
 } from '@/lib/summer-camp-seo-links';
+import canonicalSummerCampEn from '@/i18n/messages/summer-camp-canonical-en.json';
+
+const SC_ENDED = canonicalSummerCampEn.seasonEnded;
 
 function groupProgramsByTrack(ordered: Program[]): Array<{
   track: SummerCampProgramTrack | 'unknown';
@@ -57,17 +60,22 @@ const SummerCampProgramPickCard = memo(function SummerCampProgramPickCard({
   onSelect,
   imageSizes,
   imageWrapperClassName,
+  seasonEnded,
 }: {
   program: Program;
   isSelected: boolean;
   onSelect: (program: Program) => void;
   imageSizes: string;
   imageWrapperClassName: string;
+  /** Summer 2026 ended: card only opens the read-only sessions panel ("View program"). */
+  seasonEnded: boolean;
 }) {
   const t = useTranslations('summerCamp');
   const locale = useLocale();
   const cardMeta = getSummerCampPickCardMeta(program.id);
-  const applicationsClosed = isSummerCampApplicationsClosed(program.id);
+  // "Applications closed for Summer 2026" no longer applies once 2027 is "coming soon":
+  // every card opens the same read-only panel with the early-bird waitlist link.
+  const applicationsClosed = !seasonEnded && isSummerCampApplicationsClosed(program.id);
 
   const handleEnroll = useCallback(() => {
     if (applicationsClosed) return;
@@ -153,7 +161,11 @@ const SummerCampProgramPickCard = memo(function SummerCampProgramPickCard({
               : 'bg-[#1A2B4A] min-[769px]:group-hover:bg-[#1F396D]'
           }`}
         >
-          {applicationsClosed ? cardMeta.ctaLabelClosed : cardMeta.ctaLabel}
+          {applicationsClosed
+            ? cardMeta.ctaLabelClosed
+            : seasonEnded
+              ? SC_ENDED.cardCta
+              : cardMeta.ctaLabel}
         </span>
       </div>
     </>
@@ -187,10 +199,13 @@ export const ProgramList = memo(function ProgramList({
   programs = [],
   onSelectProgram,
   selectedProgramId,
+  seasonEnded = false,
 }: {
   programs?: Program[] | null;
   onSelectProgram: (p: Program) => void;
   selectedProgramId: string | null;
+  /** Summer 2026 season is past (America/Los_Angeles) — no enroll wording on cards. */
+  seasonEnded?: boolean;
 }) {
   const t = useTranslations('summerCamp');
   const locale = useLocale();
@@ -238,6 +253,7 @@ export const ProgramList = memo(function ProgramList({
           onSelect={onSelectProgram}
           imageSizes={imageSizes}
           imageWrapperClassName={imageWrapperClassName}
+          seasonEnded={seasonEnded}
         />
         {seo ? (
           <Link
@@ -277,11 +293,13 @@ export const ProgramList = memo(function ProgramList({
             ) : null}
           </Fragment>
         ))}
-        <p className="text-center min-[769px]:hidden">
-          <a href="#lead-capture" className="text-[13px] font-medium text-[#065f46]">
-            {t('mobile.summercampLink')}
-          </a>
-        </p>
+        {seasonEnded ? null : (
+          <p className="text-center min-[769px]:hidden">
+            <a href="#lead-capture" className="text-[13px] font-medium text-[#065f46]">
+              {t('mobile.summercampLink')}
+            </a>
+          </p>
+        )}
       </div>
 
       <div className="max-[768px]:hidden">

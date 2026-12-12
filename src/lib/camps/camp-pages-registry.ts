@@ -1,7 +1,7 @@
 import { getCampSlugs } from '@/lib/camps/get-camp-page';
 import {
-  ACADEMIC_SEO_LANDING_PAGE_IDS,
   ACADEMIC_SEO_LANDING_PAGES,
+  PUBLISHED_ACADEMIC_SEO_LANDING_PAGE_IDS,
   type AcademicSeoLandingPageId,
 } from '@/lib/academic-seo-landing-config';
 import { ACADEMIC_HUB_FILTER_QUERY_VALUES } from '@/lib/academic-summer-program-filters';
@@ -26,7 +26,7 @@ export const CAMP_STATIC_HUB_PATHS = [
 export type CampStaticHubPath = (typeof CAMP_STATIC_HUB_PATHS)[number];
 
 /** Published academic SEO landing pages under `/camps/summer-*-dublin-ca`. */
-export const ACADEMIC_SEO_CAMP_PATHS = ACADEMIC_SEO_LANDING_PAGE_IDS.map(
+export const ACADEMIC_SEO_CAMP_PATHS = PUBLISHED_ACADEMIC_SEO_LANDING_PAGE_IDS.map(
   (id) => ACADEMIC_SEO_LANDING_PAGES[id].path,
 );
 
@@ -62,10 +62,8 @@ export const ACADEMIC_HUB_FILTER_SMOKE_CASES: readonly HubFilterSmokeCase[] = [
       'Bridge the Gap Math',
       'IM1 Get Ready',
       'IM2 Get Ready',
-      'Algebra Get Ready',
-      'Geometry Get Ready',
     ],
-    hiddenProgramTitles: [],
+    hiddenProgramTitles: ['Algebra Get Ready', 'Geometry Get Ready'],
   },
   {
     query: ACADEMIC_HUB_FILTER_QUERY_VALUES.readingWriting,
@@ -82,8 +80,8 @@ export const ACADEMIC_HUB_FILTER_SMOKE_CASES: readonly HubFilterSmokeCase[] = [
   {
     query: ACADEMIC_HUB_FILTER_QUERY_VALUES.getReadyMath,
     activeChipLabel: 'Get Ready Math',
-    visibleProgramTitles: ['IM1 Get Ready', 'IM2 Get Ready', 'Algebra Get Ready', 'Geometry Get Ready'],
-    hiddenProgramTitles: ['Read to Prove', 'Bridge the Gap Math'],
+    visibleProgramTitles: ['IM1 Get Ready', 'IM2 Get Ready'],
+    hiddenProgramTitles: ['Read to Prove', 'Bridge the Gap Math', 'Algebra Get Ready', 'Geometry Get Ready'],
   },
 ];
 
@@ -131,7 +129,7 @@ function getAcademicSeoPageH1(pageId: AcademicSeoLandingPageId): string {
 }
 
 export function getAcademicSeoPageSmokeExpectations(): AcademicSeoPageSmokeExpectation[] {
-  return ACADEMIC_SEO_LANDING_PAGE_IDS.map((id) => {
+  return PUBLISHED_ACADEMIC_SEO_LANDING_PAGE_IDS.map((id) => {
     const config = ACADEMIC_SEO_LANDING_PAGES[id];
     return {
       path: config.path as AcademicSeoCampPath,
@@ -159,5 +157,13 @@ export const CAMP_REDIRECT_PATHS: ReadonlyArray<{
   {
     from: '/camps/academic-summer-sprint-dublin-ca',
     toPattern: /\/camps\/academic-summer-programs-dublin-ca/,
+  },
+  {
+    from: '/camps/summer-algebra-dublin-ca',
+    toPattern: /\/academic\/math\/high-school/,
+  },
+  {
+    from: '/camps/summer-geometry-precalculus-dublin-ca',
+    toPattern: /\/academic\/math\/high-school/,
   },
 ];

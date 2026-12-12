@@ -464,7 +464,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                     variant="outline"
                     className="h-12 rounded-full border-[#1F396D] bg-white px-8 text-base font-semibold text-[#1F396D]"
                   >
-                    <Link href={publicPath('/book-assessment', locale)}>Book Free Assessment</Link>
+                    <Link href={publicPath('/book-assessment', locale)}>Request Free Assessment</Link>
                   </Button>
                   <Link
                     href={publicPath('/contact', locale)}
@@ -482,6 +482,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
               subheading="Same information as the FAQ data on this page—tap to expand."
               faqs={[...BLOG_FAQS]}
             />
+
+            <section className="not-prose mt-10 rounded-xl border border-slate-200 bg-slate-50 p-6" aria-label="Focused Math practice resources">
+              <h2 className="text-xl font-bold text-[#1F396D]">Choose a specific skill to review</h2>
+              <p className="mt-3 leading-7 text-slate-700">Use the <Link className="font-semibold underline" href={publicPath('/growwise-blogs/algebra-2-help', locale)}>Algebra 2 skill checks</Link>, <Link className="font-semibold underline" href={publicPath('/growwise-blogs/precalculus-readiness-test', locale)}>precalculus prerequisite practice</Link>, or <Link className="font-semibold underline" href={publicPath('/growwise-blogs/ap-precalculus-units-frq-practice', locale)}>AP Precalculus unit guide and original tasks</Link>. Each provides explanations to help select the next review step.</p>
+            </section>
 
             {/* Program Callout */}
             <div className="not-prose mt-10 p-6 bg-[#1F396D]/5 border border-[#1F396D]/20 rounded-xl">

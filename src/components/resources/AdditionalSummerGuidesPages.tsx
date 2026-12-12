@@ -51,7 +51,7 @@ export function MathSprintBreakdownPage() {
       ctas={[
         { href: '/camps/academic-summer-programs-dublin-ca', label: 'Academic Summer Programs' },
         { href: '/self-check', label: 'Use the Self-Check' },
-        { href: '/book-assessment', label: 'Book Free Assessment' },
+        { href: '/book-assessment', label: 'Request Free Assessment' },
       ]}
     >
       <p>
@@ -133,7 +133,7 @@ export function ReadingProgramGrades12DublinCAPage() {
       ctaHeading="Check Reading Readiness"
       ctaSubtext="A focused assessment can show whether the gap is phonics, fluency, comprehension, or confidence."
       ctas={[
-        { href: '/book-assessment', label: 'Book Free Assessment' },
+        { href: '/book-assessment', label: 'Request Free Assessment' },
         { href: '/camps/summer-reading-writing-dublin-ca', label: 'Reading & Writing Sprint' },
       ]}
     >
@@ -200,7 +200,7 @@ export function SmallGroupTutoringVsOneOnOnePage() {
       ctaSubtext="The best format depends on the student, the goal, and whether the skill needs to transfer back to school."
       ctas={[
         { href: '/resources/tutoring-dublin-ca', label: 'Compare Tutoring Options' },
-        { href: '/book-assessment', label: 'Book Free Assessment' },
+        { href: '/book-assessment', label: 'Request Free Assessment' },
       ]}
     >
       <p>
@@ -262,7 +262,7 @@ export function CaliforniaMathStandardsByGradePage() {
       ctaSubtext="A baseline assessment can show whether your child is ready for the next grade or next math course."
       ctas={[
         { href: '/self-check', label: 'Use the Self-Check' },
-        { href: '/book-assessment', label: 'Book Free Assessment' },
+        { href: '/book-assessment', label: 'Request Free Assessment' },
         { href: '/camps/academic-summer-programs-dublin-ca', label: 'Summer Math Programs' },
       ]}
     >
@@ -320,7 +320,7 @@ export function ChildStrugglesWithWritingDublinCAPage() {
       ctaHeading="Get a Clearer Writing Read"
       ctaSubtext="Find out whether the issue is structure, revision, confidence, or a mix."
       ctas={[
-        { href: '/book-assessment', label: 'Book Free Assessment' },
+        { href: '/book-assessment', label: 'Request Free Assessment' },
         { href: '/camps/summer-reading-writing-dublin-ca', label: 'Reading & Writing Sprint' },
       ]}
     >

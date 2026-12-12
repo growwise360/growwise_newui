@@ -12,7 +12,10 @@ import { getCampSlugs } from '@/lib/camps/get-camp-page';
 import { getMetadataConfig } from '@/lib/seo/metadataConfig';
 import { buildPagesUrls } from '@/lib/seo/sitemapData';
 import { buildAcademicSeoLandingCourseSchema } from '@/lib/schema/academic-seo-landing-jsonld';
-import { ACADEMIC_SEO_LANDING_PAGE_IDS } from '@/lib/academic-seo-landing-config';
+import {
+  ACADEMIC_SEO_LANDING_PAGE_IDS,
+  PUBLISHED_ACADEMIC_SEO_LANDING_PAGE_IDS,
+} from '@/lib/academic-seo-landing-config';
 import { getAcademicSeoLandingCopy } from '@/lib/academic-seo-landing-copy';
 
 const STANDARD_ACADEMIC_SEO_LANDING_PAGE_IDS = ACADEMIC_SEO_LANDING_PAGE_IDS.filter(
@@ -48,7 +51,7 @@ describe('camp-pages-registry', () => {
 
   it('maps each SEO page to hub filter and related paths', () => {
     const expectations = getAcademicSeoPageSmokeExpectations();
-    expect(expectations).toHaveLength(ACADEMIC_SEO_LANDING_PAGE_IDS.length);
+    expect(expectations).toHaveLength(PUBLISHED_ACADEMIC_SEO_LANDING_PAGE_IDS.length);
     for (const page of expectations) {
       expect(page.h1.length).toBeGreaterThan(10);
       expect(page.faqCount).toBeGreaterThanOrEqual(5);
@@ -59,8 +62,20 @@ describe('camp-pages-registry', () => {
     }
 
     const standardPages = expectations.filter((page) => page.kind === 'standard');
-    expect(standardPages).toHaveLength(4);
-    expect(standardPages.map((page) => page.faqCount)).toEqual([5, 5, 7, 7]);
+    expect(standardPages).toHaveLength(2);
+    expect(standardPages.map((page) => page.faqCount)).toEqual([5, 5]);
+  });
+
+  it('keeps retired Algebra and Geometry summer pages out of sitemap, smoke and related links', () => {
+    const urls = buildPagesUrls('https://growwiseschool.org', '2026-12-11').map((u) => u.loc);
+    for (const path of ['/camps/summer-algebra-dublin-ca', '/camps/summer-geometry-precalculus-dublin-ca']) {
+      expect(ACADEMIC_SEO_CAMP_PATHS).not.toContain(path);
+      expect(urls).not.toContain(`https://growwiseschool.org${path}`);
+      for (const page of getAcademicSeoPageSmokeExpectations()) {
+        expect(page.relatedPaths).not.toContain(path);
+      }
+      expect(CAMP_REDIRECT_PATHS.some((entry) => entry.from === path)).toBe(true);
+    }
   });
 });
 

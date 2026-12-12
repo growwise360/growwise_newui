@@ -53,7 +53,7 @@ interface BlogPost {
 }
 
 const blogPosts: BlogPost[] = [
-  ...EDITORIAL_BLOG_POSTS.map((post) => ({
+  ...EDITORIAL_BLOG_POSTS.filter((post) => post.slug !== 'reading-fluency-vs-reading-comprehension').map((post) => ({
     id: `editorial-${post.slug}`,
     category: 'academic' as const,
     title: post.headline,
@@ -259,7 +259,7 @@ const blogPosts: BlogPost[] = [
     category: 'Coding',
     title: 'Choosing the Right Summer Camp (Parents)',
     excerpt: 'A comprehensive guide to selecting the perfect summer camp experience for your child.',
-    href: '/growwise-blogs/how-to-choose-the-right-summer-camp-for-your-child-a-parents-guide',
+    href: '/resources/how-to-choose-summer-camp',
     readMore: 'Read article »'
   },
   {
@@ -476,7 +476,7 @@ export default async function GrowWiseBlogsPage({ params, searchParams }: PagePr
 
             {/* Pagination */}
             {totalPages > 1 && (
-              <div className="mt-12 flex justify-center items-center gap-4">
+              <nav aria-label="Blog pagination" className="mt-12 flex flex-wrap justify-center items-center gap-4">
                 {currentPage > 1 ? (
                   <Link
                     href={publicPath(`/growwise-blogs${currentPage > 2 ? `?page=${currentPage - 1}` : ''}`, locale)}
@@ -491,7 +491,7 @@ export default async function GrowWiseBlogsPage({ params, searchParams }: PagePr
                     <span>Previous Page</span>
                   </div>
                 )}
-                <div className="flex items-center gap-2">
+                <div className="order-last flex w-full flex-wrap justify-center items-center gap-2 sm:order-none sm:w-auto">
                   {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
                     <Link
                       key={pageNum}
@@ -520,7 +520,7 @@ export default async function GrowWiseBlogsPage({ params, searchParams }: PagePr
                     <ArrowRight className="w-4 h-4" />
                   </div>
                 )}
-              </div>
+              </nav>
             )}
           </div>
         </section>
@@ -528,9 +528,9 @@ export default async function GrowWiseBlogsPage({ params, searchParams }: PagePr
         <BlogPostConversionSection
           locale={locale}
           programHref="/book-assessment"
-          programLabel="Book Free Assessment"
+          programLabel="Request Free Assessment"
           headline="Ready to find the right program?"
-          subtext="Book a free assessment — we will recommend academic or STEAM programs for your child."
+          subtext="Request a free assessment — we will recommend academic or STEAM programs for your child."
         />
       </div>
     </>

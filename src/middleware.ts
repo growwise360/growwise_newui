@@ -56,7 +56,10 @@ function redirectToHttps(request: NextRequest): NextResponse | null {
 }
 
 /** Retired URL prefixes — English-only site; none of these should return 200 HTML. */
-const LEGACY_LOCALE_PREFIXES = ['en', 'hi', 'zh', 'es'] as const;
+// next-intl uses `/en` as its internal rewrite target when localePrefix is
+// `never`. Let next-intl normalize an externally requested `/en`; treating it
+// as a legacy prefix here also redirects the internal rewrite and loops `/`.
+const LEGACY_LOCALE_PREFIXES = ['hi', 'zh', 'es'] as const;
 
 /**
  * With `localePrefix: 'never'`, public URLs must not use `/en/` (or retired `/hi|zh|es/`).

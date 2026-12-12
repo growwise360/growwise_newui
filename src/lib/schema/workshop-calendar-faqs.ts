@@ -38,12 +38,12 @@ export const WORKSHOP_CALENDAR_FAQS: FAQItem[] = [
   {
     question: 'What is the difference between a parent workshop and a free assessment?',
     answer:
-      'A parent workshop is a group session for parents — you learn about programs, what to watch for, and how GrowWise works. A free assessment is a one-on-one 45-minute diagnostic session for your child, resulting in a personalized program recommendation. Both are free. Most families attend a parent workshop first, then book a free assessment for their child within the same week.',
+      'A parent workshop is a group session for parents — you learn about programs, what to watch for, and how GrowWise works. A free assessment is a one-on-one 30-minute assessment for your child, resulting in a personalized program recommendation. Both are free. Most families attend a parent workshop first, then request a free assessment for their child within the same week.',
   },
   {
     question: 'Will I get a recommendation for my child after the workshop?',
     answer:
-      'Yes. After attending a parent workshop, you can schedule a free 45-minute diagnostic assessment for your child. You will leave with a specific academic gap analysis and program recommendation tailored to your child\'s grade level and current curriculum.',
+      'Yes. After attending a parent workshop, you can request a free 30-minute assessment for your child. You will leave with a specific academic gap analysis and program recommendation tailored to your child\'s grade level and current curriculum.',
   },
   {
     question: 'How is a GrowWise workshop different from a typical open house?',

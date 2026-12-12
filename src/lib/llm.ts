@@ -34,7 +34,7 @@ About ${CHATBOT_BRAND_NAME}:
 - Personalized tutoring, small groups, workshops, and camps
 
 Tutoring & academics highlights:
-- Accelerated Math paths, English and Writing intensives, SAT/ACT support
+- Accelerated Math paths, English and Writing intensives, SAT/PSAT prep (ACT prep is not offered)
 
 STEM / enrichment highlights:
 - Coding (e.g., Python, Scratch, game-building), AI/ML introductions, robotics experiences, seasonal workshops and camps

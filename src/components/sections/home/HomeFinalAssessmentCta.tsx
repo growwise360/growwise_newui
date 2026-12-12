@@ -15,14 +15,14 @@ export function HomeFinalAssessmentCta() {
       <div className="home-section-inner home-final-inner">
         <h2 className="home-final-h2">Ready to know exactly what to do next?</h2>
         <p className="home-final-sub">
-          Book an assessment request — clear next step, personalized plan, no commitment.
+          Send an assessment request — clear next step, personalized plan, no commitment.
         </p>
         <Link
           href={assessmentHref}
           className="home-btn-final"
           onClick={() => trackCTAClick('final_assessment_cta_click', 'homepage_final_cta')}
         >
-          Book a Free Assessment
+          Request a Free Assessment
         </Link>
       </div>
     </section>

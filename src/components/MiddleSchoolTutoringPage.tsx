@@ -39,7 +39,7 @@ export function MiddleSchoolTutoringPage({ locale = 'en' }: MiddleSchoolTutoring
               href={assessmentHref}
               className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#F16112] px-6 py-3 text-sm font-black text-white transition-colors hover:bg-[#d64f0d]"
             >
-              Book a Free Assessment
+              Request a Free Assessment
             </Link>
             <a
               href={phoneHref}
@@ -120,7 +120,7 @@ export function MiddleSchoolTutoringPage({ locale = 'en' }: MiddleSchoolTutoring
 
             {/* English */}
             <div className="rounded-2xl border border-gray-200 bg-white p-8">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#F16112]">English · Grades 1–8</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#F16112]">English · Grades 3–12</p>
               <h3 className="font-heading mt-3 text-xl font-black text-[#1F396D]">
                 Reading &amp; Writing Classes
               </h3>
@@ -155,14 +155,14 @@ export function MiddleSchoolTutoringPage({ locale = 'en' }: MiddleSchoolTutoring
             How GrowWise identifies your child&apos;s gaps
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-gray-600">
-            We do not start with a placement test — we start with a pattern finder. The free 45-minute
+            We do not start with a placement test — we start with a pattern finder. The free 30-minute
             assessment surfaces the specific skill behind the struggle: a missed fraction concept from 5th grade,
             a fluency gap that slows reading comprehension, or a vocabulary gap that makes essay prompts
             confusing. That finding drives the program — not a generic grade-level syllabus.
           </p>
           <div className="mt-8 grid gap-5 sm:grid-cols-3">
             {[
-              { step: '1', label: 'Free 45-min assessment', body: 'Instructor-led session that finds the skill gap behind the visible struggle.' },
+              { step: '1', label: 'Free 30-min assessment', body: 'Instructor-led session that finds the skill gap behind the visible struggle.' },
               { step: '2', label: 'Parent debrief', body: 'We explain what we found, which program fits, and what the first 30 days will address.' },
               { step: '3', label: 'Structured small-group program', body: 'Groups of up to 8 students. DUSD-aligned, monthly progress reports, live sessions.' },
             ].map(({ step, label, body }) => (
@@ -205,17 +205,17 @@ export function MiddleSchoolTutoringPage({ locale = 'en' }: MiddleSchoolTutoring
       <section className="bg-[#1D9E75] py-14 md:py-16">
         <div className="mx-auto max-w-4xl px-5 text-center md:px-12">
           <h2 className="font-heading text-2xl font-black text-white md:text-3xl">
-            Book a free middle school assessment
+            Request a free middle school assessment
           </h2>
           <p className="mt-3 text-base text-white/90">
-            45 minutes. In-person in Dublin, CA or online. We identify the gap and explain what to do about it —
+            30 minutes. In-person in Dublin, CA or online. We identify the gap and explain what to do about it —
             at no cost.
           </p>
           <Link
             href={assessmentHref}
             className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-white px-8 py-3 text-sm font-black text-[#1F396D] transition-colors hover:bg-gray-100"
           >
-            Book a Free Assessment
+            Request a Free Assessment
           </Link>
         </div>
       </section>

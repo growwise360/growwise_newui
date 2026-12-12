@@ -6,7 +6,7 @@ const DISPLAY_DATE = 'August 26, 2026'
 const assessmentCta = {
   headline: 'Not sure what the grades are missing?',
   text: 'A free GrowWise assessment can show which skills are secure, which need support, and what a sensible next step looks like for your child.',
-  label: 'Book a Free Assessment',
+  label: 'Request a Free Assessment',
   href: '/book-assessment',
 } as const
 

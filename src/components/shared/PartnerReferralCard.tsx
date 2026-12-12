@@ -62,7 +62,7 @@ export default function PartnerReferralCard({ partner }: PartnerReferralCardProp
         return (
           <span className="text-center text-2xl font-extrabold tracking-tight">
             <span className="text-[#2767B2]">Activity</span>
-            <span className="text-[#F16112]">Hero</span>
+            <span className="text-[#B9470A]">Hero</span>
           </span>
         );
       case '6crickets':
@@ -141,7 +141,7 @@ export default function PartnerReferralCard({ partner }: PartnerReferralCardProp
 
           {/* Reassurance Line */}
           <p className="text-center text-xs sm:text-sm text-gray-600 leading-relaxed">
-            Book your free assessment first. Your partner benefit will be applied after enrollment confirmation.
+            Request your free assessment first. Your partner benefit will be applied after enrollment confirmation.
           </p>
         </CardContent>
       </Card>

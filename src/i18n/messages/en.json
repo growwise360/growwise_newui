@@ -69,7 +69,7 @@
     },
     "cta": {
       "title": "Ready to Transform Your Child's Learning?",
-      "subtitle": "Book a free assessment and discover personalized learning opportunities",
+      "subtitle": "Request a free assessment and discover personalized learning opportunities",
       "primaryCta": "Choose Enrollment Type",
       "secondaryCta": "Talk to GrowWise"
     }
@@ -112,7 +112,7 @@
     "subjects": {
       "math": "Math",
       "english": "English",
-      "sat": "SAT/ACT"
+      "sat": "SAT/PSAT"
     },
     "days": {
       "mon": "Monday",
@@ -167,7 +167,7 @@
     "suggestions": {
       "k12Programs": "What programs do you offer?",
       "steamCourses": "Tell me about STEM and coding",
-      "bookAssessment": "How do I book a free assessment?",
+      "bookAssessment": "How do I request a free assessment?",
       "pricing": "What are your prices?",
       "getStarted": "I want to get started",
       "campsSummer": "Tell me about summer camp tracks",
@@ -183,7 +183,7 @@
       "campsAcademicSummer": "Hi! You're on our Academic Summer Programs page. I can help with Read to Prove, Write to Explain, Bridge the Gap Math, or Get Ready tracks for grades 3–12.",
       "campsWinter": "Hi! You're browsing GrowWise Winter Camp options. Tell me your child's grade and interests and I'll suggest a fit.",
       "campSlug": "Hi! You're viewing {pageLabel}. Ask me about schedules, ages, pricing, or how to request a seat.",
-      "assessment": "Hi! Ready to book a free assessment? I can walk you through what to expect and help you submit a request.",
+      "assessment": "Hi! Ready to request a free assessment? I can walk you through what to expect and help you submit a request.",
       "enroll": "Hi! You're on an enrollment page. Tell me what program you're interested in and I can help you take the next step.",
       "contact": "Hi! Need to reach our team? I can help you send a message or share our phone and email."
     },
@@ -191,7 +191,7 @@
       "welcome": "Hello! Welcome to GrowWise School! 🎓 We serve Tri-Valley families with these program areas: {categories}. How can we help today?",
       "courses": "GrowWise School offers tutoring, accelerated math, English and writing, STEM enrichment, coding, AI, robotics, workshops, and camps. Tell us your child's grade or interests and we can suggest a path.",
       "assessment": "We offer complimentary assessments and trial-style experiences on many tracks. Our team can recommend the right fit after a short conversation.",
-      "pricing": "Pricing depends on the programs that fit your goals. Book a free assessment and we'll share clear options—no surprises.",
+      "pricing": "Pricing depends on the programs that fit your goals. Request a free assessment and we'll share clear options—no surprises.",
       "contact": "You can reach us by phone, email at contact@growwiseschool.org, or this chat. We typically respond within 24 hours.",
       "fallback": "Happy to help! GrowWise School focuses on tutoring, accelerated math, English and writing, STEM enrichment, coding, AI, robotics, workshops, and camps. What would you like to explore?"
     }
@@ -280,7 +280,7 @@
           "machineLearning": "Machine Learning Algorithms",
           "dataScience": "Data Science & Analytics"
         },
-        "cta": "Book a Free Assessment"
+        "cta": "Request a Free Assessment"
       },
       "gameDev": {
         "title": "Game Development",
@@ -306,7 +306,7 @@
     "cta": {
       "title": "Ready to Start Your STEAM Journey?",
       "subtitle": "Explore project-based programs that help students build practical skills",
-      "primaryCta": "Book a Free Assessment",
+      "primaryCta": "Request a Free Assessment",
       "secondaryCta": "Join Free Saturday Workshop"
     },
     "mlAi": {
@@ -367,7 +367,7 @@
       "cta": {
         "title": "Ready to Build the Future with AI?",
         "subtitle": "Start your journey into artificial intelligence and machine learning today",
-        "primaryCta": "Book a Free Assessment",
+        "primaryCta": "Request a Free Assessment",
         "secondaryCta": "View Curriculum"
       }
     },
@@ -482,7 +482,7 @@
     "cta": {
       "title": "Ready to Excel in Academics?",
       "subtitle": "Explore personalized academic pathways matched to a student's learning needs.",
-      "primary": "Book a Free Assessment",
+      "primary": "Request a Free Assessment",
       "secondary": "Learn More"
     },
     "modal": {
@@ -614,7 +614,7 @@
       "title": "Not Sure Which Course is Right?",
       "subtitle": "Our education experts will assess your child's current level and recommend the perfect math program to accelerate their learning journey.",
       "cta": {
-        "primary": "Schedule Free Assessment",
+        "primary": "Request Free Assessment",
         "secondary": "Call (925) 456-4606"
       }
     },
@@ -631,12 +631,12 @@
       "titleHighlight": "Arts & Mathematics",
       "subtitle": "Prepare for the future with hands-on STEAM education. From coding and game development to AI and entrepreneurship, our programs combine creativity with cutting-edge technology.",
       "explorePrograms": "Explore Programs",
-      "bookFreeTrial": "Book a Free Assessment"
+      "bookFreeTrial": "Request a Free Assessment"
     },
     "programs": {
       "title": "Our STEAM Programs",
       "subtitle": "Comprehensive programs designed to prepare students for the digital future",
-      "startLearning": "Book a Free Assessment"
+      "startLearning": "Request a Free Assessment"
     },
     "gameDevelopment": {
       "title": "Game Development",
@@ -671,7 +671,7 @@
     "cta": {
       "title": "Ready to Start Your STEAM Journey?",
       "subtitle": "Explore technology programs through guided projects and pathways",
-      "primaryCta": "Book a Free Assessment",
+      "primaryCta": "Request a Free Assessment",
       "secondaryCta": "Join Free Saturday Workshop"
     }
   },
@@ -862,7 +862,7 @@
     },
     "enrollmentPanel": {
       "emptyTitle": "Select a program",
-      "emptyPanel": "Tap a program above or select a pill to view weeks and pricing.",
+      "emptyPanel": "Tap a program above or select a pill to view weeks and details.",
       "mobileSwitcherLabel": "Switch program"
     },
     "summercamp": {
@@ -1301,8 +1301,8 @@
     }
   },
   "enrollnow": {
-    "h1": "Enroll at GrowWise School — Dublin, CA",
-    "metaDescription": "Enroll your child at GrowWise — grades 3–12 tutoring and STEAM programs in Dublin, CA. Fill out the form and we'll respond within 24 hours."
+    "h1": "Enrollment Inquiry — GrowWise School, Dublin, CA",
+    "metaDescription": "Ask about enrolling in GrowWise grades 3–12 tutoring or STEAM programs in Dublin, CA. Send an inquiry and an advisor will call you within 24 hours."
   },
   "notFound": {
     "title": "Page not found",

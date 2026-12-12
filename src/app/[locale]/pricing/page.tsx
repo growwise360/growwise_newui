@@ -32,7 +32,15 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
         </div>
       </section>
 
-      <section className="px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="learning-system-title">
+      <section className="px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="plan-pricing-title">
+        <div className="mx-auto max-w-6xl">
+          <h2 id="plan-pricing-title" className="text-3xl font-bold text-[#1F396D]">Choose a grade band</h2>
+          <p className="mt-2 max-w-3xl text-slate-600">Prices are per subject, per month, on a three-month term. The four-week trial is a separate one-time purchase per student and subject.</p>
+          <OnlinePricingTabs />
+        </div>
+      </section>
+
+      <section className="bg-slate-50 px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="learning-system-title">
         <div className="mx-auto max-w-6xl">
           <h2 id="learning-system-title" className="text-2xl font-bold text-[#1F396D]">A five-step learning system</h2>
           <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -40,14 +48,6 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
               <li key={step} className="rounded-xl border border-slate-200 bg-white p-4"><span className="text-sm font-bold text-[#C44B0A]">0{index + 1}</span><p className="mt-1 font-semibold text-[#1F396D]">{step}</p></li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section className="bg-slate-50 px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="plan-pricing-title">
-        <div className="mx-auto max-w-6xl">
-          <h2 id="plan-pricing-title" className="text-3xl font-bold text-[#1F396D]">Choose a grade band</h2>
-          <p className="mt-2 max-w-3xl text-slate-600">Prices are per subject, per month, on a three-month term. The four-week trial is a separate one-time purchase per student and subject.</p>
-          <OnlinePricingTabs />
         </div>
       </section>
 
@@ -80,11 +80,21 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
       <section className="bg-blue-50 px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="savings-title">
         <div className="mx-auto max-w-6xl">
           <h2 id="savings-title" className="text-3xl font-bold text-[#1F396D]">Ways to save</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <article className="rounded-xl bg-white p-5"><h3 className="font-bold text-[#1F396D]">Subject bundles</h3><ul className="mt-3 space-y-2 text-sm text-slate-700">{ONLINE_CATALOG_CONFIG.bundles.map((bundle) => <li key={bundle.id}>{bundle.label}: {bundle.core ? formatOnlinePrice(bundle.core) : ''}{bundle.core && bundle.advanced ? ' Core · ' : ''}{bundle.advanced ? `${formatOnlinePrice(bundle.advanced)} Advanced` : ''} / month</li>)}</ul><p className="mt-3 text-xs text-slate-500">Each bundle covers the listed subjects for one student.</p></article>
-            <article className="rounded-xl bg-white p-5"><h3 className="font-bold text-[#1F396D]">Purchase credits</h3><p className="mt-2 text-sm leading-6 text-slate-700">Credit offers are being prepared. The amounts, expiry, and redemption terms will be confirmed before credits become available to purchase or use.</p></article>
-            <article className="rounded-xl bg-white p-5"><h3 className="font-bold text-[#1F396D]">Pay the term upfront</h3><p className="mt-2 text-sm leading-6 text-slate-700">Planned: a {ONLINE_CATALOG_CONFIG.upfrontDiscountPercent}% discount for paying a three-month term upfront. The total will be rounded to an amount ending in 7.</p><ul className="mt-3 space-y-1 text-sm text-slate-700">{ONLINE_CATALOG_CONFIG.bands.map((band) => <li key={band.id}>{band.label}: Core {formatOnlinePrice(upfrontTermPrice(band.core))}{band.advanced ? ` · Advanced ${formatOnlinePrice(upfrontTermPrice(band.advanced))}` : ''}</li>)}</ul></article>
             <article className="rounded-xl bg-white p-5"><h3 className="font-bold text-[#1F396D]">Homework help add-on</h3><p className="mt-2 text-sm leading-6 text-slate-700">Available for high-school students; contact GrowWise to confirm its current price. Elementary and middle-school availability is still being confirmed.</p></article>
+          </div>
+        </div>
+      </section>
+
+      {/* Not active offers: credits (creditLedgerEnabled=false) and the upfront-term discount (labelled "Planned", checkoutEnabled=false) are pending owner confirmation. */}
+      <section className="px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="pending-offers-title">
+        <div className="mx-auto max-w-6xl">
+          <h2 id="pending-offers-title" className="text-2xl font-bold text-[#1F396D]">Being confirmed — not yet available</h2>
+          <p className="mt-2 max-w-3xl text-sm text-slate-600">These offers are not part of current pricing and cannot be purchased or applied yet.</p>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            <article className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-5"><h3 className="font-bold text-[#1F396D]">Purchase credits</h3><p className="mt-2 text-sm leading-6 text-slate-700">Credit offers are being prepared. The amounts, expiry, and redemption terms will be confirmed before credits become available to purchase or use.</p></article>
+            <article className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-5"><h3 className="font-bold text-[#1F396D]">Pay the term upfront</h3><p className="mt-2 text-sm leading-6 text-slate-700">Planned: a {ONLINE_CATALOG_CONFIG.upfrontDiscountPercent}% discount for paying a three-month term upfront. The total will be rounded to an amount ending in 7.</p><ul className="mt-3 space-y-1 text-sm text-slate-700">{ONLINE_CATALOG_CONFIG.bands.map((band) => <li key={band.id}>{band.label}: Core {formatOnlinePrice(upfrontTermPrice(band.core))}{band.advanced ? ` · Advanced ${formatOnlinePrice(upfrontTermPrice(band.advanced))}` : ''}</li>)}</ul></article>
           </div>
         </div>
       </section>
@@ -101,7 +111,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
       <section className="bg-[#1F396D] px-4 py-12 text-center text-white sm:px-6 lg:px-8">
         <h2 className="text-3xl font-bold">Find the right starting point</h2>
         <p className="mx-auto mt-3 max-w-2xl text-blue-100">A parent completes the assessment. A teacher confirms placement, schedule, and tuition before the family decides. This page does not collect payment or complete enrollment.</p>
-        <Link href={publicPath('/book-assessment', locale)} className="mt-6 inline-flex min-h-12 items-center rounded-lg bg-[#F16112] px-6 py-3 font-bold text-white hover:bg-[#d54f0a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Book a free assessment</Link>
+        <Link href={publicPath('/book-assessment', locale)} className="mt-6 inline-flex min-h-12 items-center rounded-lg bg-[#F16112] px-6 py-3 font-bold text-white hover:bg-[#d54f0a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Request a free assessment</Link>
       </section>
     </main>
   )

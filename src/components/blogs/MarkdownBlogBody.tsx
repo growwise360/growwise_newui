@@ -87,5 +87,5 @@ export function MarkdownBlogBody({ markdown }: { markdown: string }): ReactNode 
     blocks.push(`<p>${inlineMarkdown(paragraph.join(' '))}</p>`)
   }
 
-  return <div dangerouslySetInnerHTML={{ __html: blocks.join('') }} />
+  return <div className="space-y-5 text-base leading-8 [&_h2]:pt-6 [&_h2]:text-2xl [&_h2]:font-bold [&_h3]:mt-6 [&_h3]:text-lg [&_h3]:font-bold [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:my-2 [&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-2 [&_blockquote]:border-l-4 [&_blockquote]:border-[#C44B0A] [&_blockquote]:bg-slate-50 [&_blockquote]:p-5 [&_table]:w-full [&_table]:border-collapse [&_th]:border [&_th]:border-slate-200 [&_th]:bg-slate-100 [&_th]:p-3 [&_th]:text-left [&_td]:min-w-[9rem] [&_td]:border [&_td]:border-slate-200 [&_td]:p-3 [&_td]:align-top" dangerouslySetInnerHTML={{ __html: blocks.join('') }} />
 }

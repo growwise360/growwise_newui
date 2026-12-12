@@ -176,7 +176,7 @@ export const FALLBACK_MENU_ITEMS: MenuItem[] = [
         },
         {
           key: 'bookAssessment',
-          title: 'Book Assessment',
+          title: 'Request Assessment',
           description: 'Schedule academic evaluation and get insights',
           icon: 'BookMarked',
           href: '/book-assessment',

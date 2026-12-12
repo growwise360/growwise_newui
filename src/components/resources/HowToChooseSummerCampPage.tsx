@@ -76,7 +76,7 @@ const RECOMMENDATIONS: Record<GoalId, Recommendation> = {
     href: '/camps/academic-summer-programs-dublin-ca',
     cta: 'See Academic Programs',
     secondaryHref: '/book-assessment?source=camp-guide-academic',
-    secondaryCta: 'Book Free Assessment',
+    secondaryCta: 'Request Free Assessment',
   },
   steam: {
     title: 'STEAM Coding or Robotics Camp',
@@ -283,7 +283,7 @@ export function HowToChooseSummerCampPage() {
                 onClick={() => trackCta('hero_assessment', '/book-assessment?source=camp-guide-hero')}
                 className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/40 px-7 py-3 text-sm font-black text-white transition-colors hover:bg-white/10"
               >
-                Book Free Assessment
+                Request Free Assessment
               </Link>
             </div>
             <p className="mt-4 text-sm font-semibold text-blue-100">
@@ -575,7 +575,7 @@ export function HowToChooseSummerCampPage() {
               Not sure which program fits?
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-blue-50 sm:text-base">
-              Book a free assessment. We&apos;ll look at your child&apos;s actual gaps and goals, then recommend the right summer path before you commit.
+              Request a free assessment. We&apos;ll look at your child&apos;s actual gaps and goals, then recommend the right summer path before you commit.
             </p>
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
               <Link
@@ -583,7 +583,7 @@ export function HowToChooseSummerCampPage() {
                 onClick={() => trackCta('final_assessment', '/book-assessment?source=camp-guide-final')}
                 className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#F97316] px-7 py-3 text-sm font-black text-white hover:bg-orange-500"
               >
-                Book Free Assessment
+                Request Free Assessment
               </Link>
               <Link
                 href={publicPath('/camps/summer', locale)}

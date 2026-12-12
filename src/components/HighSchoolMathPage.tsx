@@ -33,6 +33,7 @@ import ProgramRecommendationModal from './ProgramRecommendationModal';
 import { getIconComponent } from '@/lib/iconMap';
 import { RelatedContent } from './seo/RelatedContent';
 import { MathParentGuidesSection } from '@/components/courses/MathParentGuidesSection';
+import { DecemberLearningGuides } from '@/components/blogs/DecemberLearningGuides';
 import { useLocale } from 'next-intl';
 import { publicPath } from '@/lib/publicPath';
 import { siteGoogleTrustReviewCards } from '@/lib/siteGoogleTrustReviews';
@@ -1163,6 +1164,7 @@ const HighSchoolMathPage: React.FC = () => {
       </section>
 
       {/* Related Content Section */}
+      <DecemberLearningGuides locale={locale} group="math" />
       <MathParentGuidesSection locale={locale} pageId="high-school-math" />
       <RelatedContent locale={locale} currentPage="high-school-math" />
 

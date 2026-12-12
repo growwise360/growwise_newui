@@ -518,7 +518,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                 <p>
                   Start by identifying the job. If the issue is a math or reading gap, explore GrowWise{' '}
                   <Link href={publicPath('/academic', locale)}>academic programs</Link> or{' '}
-                  <Link href={publicPath('/book-assessment', locale)}>book a free assessment</Link>. If the goal is to
+                  <Link href={publicPath('/book-assessment', locale)}>request a free assessment</Link>. If the goal is to
                   understand how AI works and use it responsibly, review our{' '}
                   <Link href={publicPath('/future-skills/ai-machine-learning', locale)}>
                     AI and machine learning pathway

@@ -103,7 +103,7 @@ export function HomeAcademicSection() {
         <p className="home-standards-badge-row">
           <span className="home-standards-badge-row-label">Aligned with:</span>
           {' '}
-          State Standards · Schools · Common Core · Integrated Math 1/2/3 · SAT/ACT · College Board AP · SBAC
+          State Standards · Schools · Common Core · Integrated Math 1/2/3 · SAT/PSAT · College Board AP · SBAC
         </p>
 
         <div className="home-section-cta">
@@ -112,7 +112,7 @@ export function HomeAcademicSection() {
             className="home-btn-section-academic"
             onClick={() => trackCTAClick('pillar_assessment_cta_click', 'homepage_pillars')}
           >
-            Book a Free Assessment →
+            Request a Free Assessment →
           </Link>
           <p className="home-section-cta-note home-section-cta-note-academic">
             Personalized next step · No commitment

@@ -246,7 +246,7 @@ export function MathFinalsPracticeLanding() {
         </div>
       </section>
 
-      {/* 3. Signup form — Book Assessment style (navy/orange, card + gradient panels) */}
+      {/* 3. Signup form — Request Assessment style (navy/orange, card + gradient panels) */}
       <section
         id="signup"
         className="scroll-mt-20 py-16 sm:py-20 bg-gradient-to-br from-gray-50 via-white to-gray-50 relative overflow-hidden"

@@ -60,7 +60,7 @@ const KNOWLEDGE_BASE: KnowledgeBaseEntry[] = [
       'Math Courses: Elementary Math, Middle School Math, DUSD Accelerated Math, High School Math (including Calculus)',
       'ELA Courses: English Mastery Grades 3–12, Reading Enrichment, Grammar Boost',
       'Writing Lab: Creative Writing, Essay Writing, Create & Reflect programs',
-      'SAT/ACT Prep: Math Test Prep, Online SAT Test Prep, Online ACT Test Prep'
+      'SAT/PSAT Prep: Math Test Prep, Online SAT Test Prep, PSAT Prep (ACT prep is not offered)'
     ]
   },
   {
@@ -78,7 +78,7 @@ const KNOWLEDGE_BASE: KnowledgeBaseEntry[] = [
   {
     category: 'services',
     key: 'assessments',
-    value: 'FREE 60-minute assessment for Grades 3–12 programs',
+    value: 'FREE 30-minute assessment for Grades 3–12 programs (optional $49 60-minute Full Diagnostic)',
   },
   {
     category: 'services',

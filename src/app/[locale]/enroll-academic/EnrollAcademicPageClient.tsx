@@ -17,17 +17,25 @@ import { validatePhoneSimple } from '@/lib/phoneValidation';
 import FormPrivacyConsent from '@/components/form/FormPrivacyConsent';
 import { getRecaptchaToken } from '@/lib/recaptcha';
 import { trackGenerateLead } from '@/lib/analytics/gtmEvents';
+import {
+  ENROLL_INQUIRY_CONTACT_CONSENT_LABEL,
+  ENROLL_INQUIRY_MARKETING_LABEL,
+} from '@/lib/enrollInquiry';
 
+/**
+ * Academic enrollment INQUIRY: staff call the family back before anything is
+ * booked or paid. Only fields needed to route the request are collected; the
+ * child's name and postal code are gathered later during real registration.
+ */
 interface EnrollFormData {
   parentName: string;
-  studentName: string;
   subject: string;
   grade: string;
   mobilePhone: string;
   email: string;
   city: string;
-  postalCode: string;
   agreeToContact: boolean;
+  marketingConsent: boolean;
 }
 
 export default function EnrollAcademicPageClient() {
@@ -37,14 +45,13 @@ export default function EnrollAcademicPageClient() {
   const [phoneError, setPhoneError] = useState<string | null>(null);
   const [formData, setFormData] = useState<EnrollFormData>({
     parentName: "",
-    studentName: "",
     subject: "",
     grade: "",
     mobilePhone: "",
     email: "",
     city: "",
-    postalCode: "",
     agreeToContact: false,
+    marketingConsent: false,
   });
 
   const subjects = [
@@ -100,22 +107,22 @@ export default function EnrollAcademicPageClient() {
 
       // Map form data to backend API format
       const enrollmentData = {
-        fullName: formData.studentName || formData.parentName, // Use student name, fallback to parent name
+        fullName: formData.parentName.trim(),
         email: formData.email,
         mobile: formData.mobilePhone,
-        city: formData.city,
-        postal: formData.postalCode,
-        bootcamp: 'None', // Not used in academic enrollment
+        city: formData.city.trim(),
+        bootcamp: 'None', // Not used in academic inquiries
         course: formData.subject || 'None', // Map subject to course
         level: formData.grade || 'Not specified', // Map grade to level
         agree: formData.agreeToContact,
+        marketing_consent: formData.marketingConsent,
         recaptchaToken: recaptchaToken || undefined,
       };
 
       // Validate required fields
-      if (!enrollmentData.fullName || !enrollmentData.email || !enrollmentData.mobile || 
-          !enrollmentData.city || !enrollmentData.postal || !enrollmentData.agree) {
-        alert('Please fill in all required fields and agree to receive communications.');
+      if (!enrollmentData.fullName || !enrollmentData.email || !enrollmentData.mobile ||
+          !formData.subject || !enrollmentData.agree) {
+        alert('Please fill in all required fields and agree to be contacted about this inquiry.');
         setIsSubmitting(false);
         return;
       }
@@ -155,11 +162,11 @@ export default function EnrollAcademicPageClient() {
         router.replace(publicPath("/enroll-academic/thank-you", locale));
         return;
       } else {
-        throw new Error(result.message || 'Failed to submit enrollment');
+        throw new Error(result.message || 'Failed to send your inquiry');
       }
     } catch (error) {
       console.error('Enrollment submission error:', error);
-      alert(error instanceof Error ? error.message : 'Failed to submit enrollment. Please try again or contact us directly.');
+      alert(error instanceof Error ? error.message : 'We could not send your inquiry. Please try again or contact us directly.');
     } finally {
       setIsSubmitting(false);
     }
@@ -177,14 +184,14 @@ export default function EnrollAcademicPageClient() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-12">
             <h1 className="text-white mb-6 text-4xl lg:text-6xl">
-              Enroll Now – <br />
+              Academic Enrollment Inquiry – <br />
               <span className="bg-gradient-to-r from-[#F16112] to-[#F1894F] bg-clip-text text-transparent">Academic Excellence Awaits</span>
             </h1>
             <Badge className="mb-6 bg-white/20 backdrop-blur-xl text-white border-2 border-white/30 px-6 py-2">
               Start Your Academic Journey Today
             </Badge>
             <p className="text-white/90 max-w-3xl mx-auto text-lg">
-              Choose an academic program and complete a parent-led assessment to find the right starting point.
+              Tell us about your child&apos;s needs. This is a request, not a completed enrollment: an advisor will call you within 24 hours to recommend a starting point before anything is confirmed.
             </p>
           </div>
         </div>
@@ -229,10 +236,10 @@ export default function EnrollAcademicPageClient() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <Badge className="mb-4 bg-gradient-to-r from-[#F16112] to-[#F1894F] text-white border-0 px-6 py-2">
-              <GraduationCap className="w-4 h-4 mr-2" /> Registration Form
+              <GraduationCap className="w-4 h-4 mr-2" /> Inquiry Form
             </Badge>
-            <h2 className="text-gray-900 mb-2">Complete Your Enrollment</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">Fill out the form below and our academic advisors will contact you within 24 hours</p>
+            <h2 className="text-gray-900 mb-2">Send an Enrollment Inquiry</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">Fill out the form below and an academic advisor will call you within 24 hours. Nothing is booked or charged until you choose a program.</p>
           </div>
 
           <Card className="bg-white/95 backdrop-blur-xl border-2 border-white/60 shadow-xl rounded-3xl overflow-hidden">
@@ -244,19 +251,8 @@ export default function EnrollAcademicPageClient() {
                         <GraduationCap className="w-5 h-5 text-white" />
                       </div>
                       <div>
-                        <h3 className="text-gray-900">Student Information</h3>
-                        <p className="text-sm text-gray-500">Tell us about the student</p>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <div className="space-y-2">
-                        <Label htmlFor="parentName">Parent Name</Label>
-                        <Input id="parentName" value={formData.parentName} onChange={(e) => handleInputChange("parentName", e.target.value)} placeholder="Parent's Name (Only for minors)" />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="studentName">Student/Candidate Name <span className="text-red-500">*</span></Label>
-                        <Input id="studentName" value={formData.studentName} onChange={(e) => handleInputChange("studentName", e.target.value)} placeholder="Student's Full Name" required />
+                        <h3 className="text-gray-900">Program Interest</h3>
+                        <p className="text-sm text-gray-500">What would you like help with?</p>
                       </div>
                     </div>
 
@@ -264,7 +260,7 @@ export default function EnrollAcademicPageClient() {
                       <div className="space-y-2">
                         <Label htmlFor="subject">Subject <span className="text-red-500">*</span></Label>
                         <Select onValueChange={(v) => handleInputChange("subject", v)}>
-                          <SelectTrigger>
+                          <SelectTrigger id="subject">
                             <SelectValue placeholder="Select a subject" />
                           </SelectTrigger>
                           <SelectContent>
@@ -277,7 +273,7 @@ export default function EnrollAcademicPageClient() {
                       <div className="space-y-2">
                         <Label htmlFor="grade">Grade</Label>
                         <Select onValueChange={(v) => handleInputChange("grade", v)}>
-                          <SelectTrigger>
+                          <SelectTrigger id="grade">
                             <SelectValue placeholder="Select grade level" />
                           </SelectTrigger>
                           <SelectContent>
@@ -303,6 +299,10 @@ export default function EnrollAcademicPageClient() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2">
+                        <Label htmlFor="parentName">Parent/Guardian Name <span className="text-red-500">*</span></Label>
+                        <Input id="parentName" value={formData.parentName} onChange={(e) => handleInputChange("parentName", e.target.value)} placeholder="Your name (or the student's, if 18+)" required />
+                      </div>
+                      <div className="space-y-2">
                         <Label htmlFor="mobilePhone">Mobile Phone Number <span className="text-red-500">*</span></Label>
                         <Input
                           id="mobilePhone"
@@ -326,12 +326,8 @@ export default function EnrollAcademicPageClient() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2">
-                        <Label htmlFor="city">City <span className="text-red-500">*</span></Label>
-                        <Input id="city" value={formData.city} onChange={(e) => handleInputChange("city", e.target.value)} placeholder="Dublin" required />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="postalCode">Postal Code <span className="text-red-500">*</span></Label>
-                        <Input id="postalCode" value={formData.postalCode} onChange={(e) => handleInputChange("postalCode", e.target.value)} placeholder="94568" required />
+                        <Label htmlFor="city">City <span className="text-sm font-normal text-gray-500">(optional)</span></Label>
+                        <Input id="city" value={formData.city} onChange={(e) => handleInputChange("city", e.target.value)} placeholder="Helps us suggest in-person or online" />
                       </div>
                     </div>
                   </div>
@@ -342,14 +338,27 @@ export default function EnrollAcademicPageClient() {
                     onCheckedChange={(checked) => handleInputChange('agreeToContact', checked)}
                     required
                     showSubmitDisclaimer
+                    agreeLabel={ENROLL_INQUIRY_CONTACT_CONSENT_LABEL}
                   />
+
+                  <div className="flex items-start gap-3 rounded-xl border border-gray-200 bg-white p-4">
+                    <Checkbox
+                      id="enroll-academic-marketing"
+                      checked={formData.marketingConsent}
+                      onCheckedChange={(checked) => handleInputChange('marketingConsent', checked === true)}
+                      className="mt-0.5"
+                    />
+                    <Label htmlFor="enroll-academic-marketing" className="text-sm font-normal leading-relaxed text-gray-700">
+                      {ENROLL_INQUIRY_MARKETING_LABEL}
+                    </Label>
+                  </div>
 
                   <div className="pt-2">
                     <Button type="submit" disabled={isSubmitting} className="w-full bg-gradient-to-r from-[#1F396D] via-[#29335C] to-[#1F396D] text-white h-14 rounded-2xl">
-                      {isSubmitting ? "Processing Registration..." : (
+                      {isSubmitting ? "Sending your inquiry..." : (
                         <div className="flex items-center justify-center gap-2">
                           <GraduationCap className="w-5 h-5" />
-                          <span>Complete Registration</span>
+                          <span>Send Enrollment Inquiry</span>
                           <Send className="w-5 h-5" />
                         </div>
                       )}

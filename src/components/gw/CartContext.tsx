@@ -13,6 +13,8 @@ export interface CartItem {
   duration?: string;
   instructor?: string;
   level?: string;
+  /** YYYY-MM-DD end date of the cohort this item books (seasonal camps); checkout blocks past cohorts. */
+  cohortEndDate?: string;
 }
 
 interface CartState {

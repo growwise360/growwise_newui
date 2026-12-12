@@ -42,7 +42,7 @@ export default async function OnlineTutoringPage({ params }: { params: Promise<{
           <h1 className="mt-3 max-w-4xl text-4xl font-black tracking-tight text-[#1F396D] sm:text-5xl">One learning system for the gap behind the grade</h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-700">Start with an assessment. A teacher confirms the subject, level, available class schedule, and enrollment details with the parent or guardian.</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link className="inline-flex min-h-12 items-center rounded-lg bg-[#F16112] px-5 py-3 font-bold text-white hover:bg-[#d54f0a]" href={publicPath('/book-assessment', locale)}>Book a free assessment</Link>
+            <Link className="inline-flex min-h-12 items-center rounded-lg bg-[#F16112] px-5 py-3 font-bold text-white hover:bg-[#d54f0a]" href={publicPath('/book-assessment', locale)}>Request a free assessment</Link>
             <Link className="inline-flex min-h-12 items-center rounded-lg border border-[#1F396D] bg-white px-5 py-3 font-bold text-[#1F396D]" href={publicPath('/pricing', locale)}>View pricing</Link>
           </div>
         </div>

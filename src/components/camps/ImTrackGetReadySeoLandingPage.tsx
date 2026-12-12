@@ -17,21 +17,21 @@ import {
 } from '@/components/camps/im-get-ready/im-get-ready-layout';
 import { createLocaleUrl } from '@/components/layout/Header/utils';
 import '@/components/camps/academic-summer-programs-page.global.css';
-import { ACADEMIC_SEO_HUB_PATH } from '@/lib/academic-seo-landing-config';
-import { ACADEMIC_HUB_FILTER_QUERY_VALUES } from '@/lib/academic-summer-program-filters';
 import { ACADEMIC_TRACK_BANNER_SRC } from '@/lib/academic-summer-programs-hub-data';
 import type { ImTrackGetReadySeoLandingCopy } from '@/lib/im-get-ready-seo-landing-copy';
 import { getParentGuidesForLandingPage } from '@/lib/academic-seo-parent-guides';
 import { cn } from '@/lib/utils';
+import { SHOW_CAMP_PRICES } from '@/lib/camps/camp-price-visibility';
+import { getImGetReadyReservePath } from '@/lib/im-get-ready-seo-landing-copy';
 
 type ImTrackGetReadySeoLandingPageProps = {
   locale: string;
   copy: ImTrackGetReadySeoLandingCopy;
 };
 
+/** Booking grid while Summer 2026 is open; early-bird waitlist once it has ended. */
 function hubReserveHref(locale: string, trackId: 'im1' | 'im2'): string {
-  const query = ACADEMIC_HUB_FILTER_QUERY_VALUES.getReadyMath;
-  return createLocaleUrl(`${ACADEMIC_SEO_HUB_PATH}?filter=${query}#track-${trackId}`, locale);
+  return createLocaleUrl(getImGetReadyReservePath(trackId), locale);
 }
 
 function BulletList({ items }: { items: readonly string[] }) {
@@ -113,7 +113,7 @@ export function ImTrackGetReadySeoLandingPage({ locale, copy }: ImTrackGetReadyS
             </p>
             <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-zinc-200 sm:mt-3 sm:gap-x-4 sm:text-sm" role="list">
               <li>{copy.hero.programLength}</li>
-              <li className="font-semibold text-white">{copy.hero.priceLabel}</li>
+              {SHOW_CAMP_PRICES ? <li className="font-semibold text-white">{copy.hero.priceLabel}</li> : null}
               <li>{copy.hero.seatsLabel}</li>
             </ul>
             <div className="mt-4 flex flex-col gap-2.5 sm:mt-5 sm:flex-row sm:items-center sm:gap-3">
@@ -136,11 +136,14 @@ export function ImTrackGetReadySeoLandingPage({ locale, copy }: ImTrackGetReadyS
           </div>
         </section>
 
-        <ImGetReadyThankYouBenefitBanner
-          title={copy.detail.thankYouBenefit.title}
-          copy={copy.detail.thankYouBenefit.copy}
-          note={copy.detail.thankYouBenefit.eligibilityNote}
-        />
+        {/* "$120 savings" thank-you offer: hidden with camp prices (camp-price-visibility.ts). */}
+        {SHOW_CAMP_PRICES ? (
+          <ImGetReadyThankYouBenefitBanner
+            title={copy.detail.thankYouBenefit.title}
+            copy={copy.detail.thankYouBenefit.copy}
+            note={copy.detail.thankYouBenefit.eligibilityNote}
+          />
+        ) : null}
 
         <ImGetReadySectionContainer className={cn('bg-white', IM_GET_READY_SECTION_STACK)}>
           <div className={cn('mx-auto max-w-[720px]', IM_GET_READY_BLOCK_STACK)}>

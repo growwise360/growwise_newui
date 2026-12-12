@@ -16,7 +16,7 @@ function getAcademicDropdownItems() {
 describe('header academic math nested menu', () => {
   const academicItems = getAcademicDropdownItems();
 
-  it('lists Math, English, SAT, and Book Assessment at Academic level (no Courses wrapper)', () => {
+  it('lists Math, English, SAT, and Request Assessment at Academic level (no Courses wrapper)', () => {
     expect(academicItems.map((item) => item.key)).toEqual([
       'math',
       'english',

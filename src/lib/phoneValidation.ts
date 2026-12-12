@@ -30,11 +30,13 @@ const COUNTRY_RULES: Record<string, CountryRule> = {
   US: {
     callingCode: '+1',
     nationalDigitsLength: 10,
+    leadingDigitConstraints: [2, 3, 4, 5, 6, 7, 8, 9], // NANP area codes never start with 0 or 1
     example: '(555) 123-4567'
   },
   CA: {
     callingCode: '+1',
     nationalDigitsLength: 10,
+    leadingDigitConstraints: [2, 3, 4, 5, 6, 7, 8, 9], // NANP area codes never start with 0 or 1
     example: '(555) 123-4567'
   },
 
@@ -137,7 +139,8 @@ function matchesLeadingDigitConstraint(
  * Check if input contains a "+" or starts with a calling code
  * Returns true if input should be rejected
  */
-function containsCountryCode(rawInput: string, callingCode: string): boolean {
+function containsCountryCode(rawInput: string, rule: CountryRule): boolean {
+  const { callingCode } = rule;
   const trimmed = rawInput.trim();
   
   // Reject if contains "+"
@@ -149,8 +152,11 @@ function containsCountryCode(rawInput: string, callingCode: string): boolean {
   const digitsOnly = trimmed.replace(/\D/g, '');
   const callingCodeDigits = callingCode.substring(1); // Remove "+" from calling code
   
-  // Reject if starts with calling code digits
-  if (digitsOnly.startsWith(callingCodeDigits)) {
+  // Starts with the calling code digits AND is longer than a national number
+  // (e.g. "19255550142" for +1). A short or mistyped number such as "123" is a length error instead.
+  const maxNationalDigits =
+    typeof rule.nationalDigitsLength === 'number' ? rule.nationalDigitsLength : rule.nationalDigitsLength.max;
+  if (digitsOnly.startsWith(callingCodeDigits) && digitsOnly.length > maxNationalDigits) {
     return true;
   }
   
@@ -270,7 +276,7 @@ export function validatePhone(
   }
   
   // Step 4: Check if user included country code (reject if so)
-  if (containsCountryCode(rawNationalInput, rule.callingCode)) {
+  if (containsCountryCode(rawNationalInput, rule)) {
     return {
       isValid: false,
       e164: null,
@@ -316,7 +322,9 @@ export function validatePhone(
   
   // Step 7: Validate leading digit constraints (if any)
   if (!matchesLeadingDigitConstraint(nationalDigits, rule.leadingDigitConstraints)) {
-    const allowedDigits = rule.leadingDigitConstraints?.join(', ') || '';
+    const allowed = rule.leadingDigitConstraints ?? [];
+    const isRange = allowed.length > 2 && allowed.every((d, i) => i === 0 || d === allowed[i - 1] + 1);
+    const allowedDigits = isRange ? `a digit from ${allowed[0]} to ${allowed[allowed.length - 1]}` : allowed.join(', ');
     return {
       isValid: false,
       e164: null,

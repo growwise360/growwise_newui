@@ -106,7 +106,7 @@ export function RelatedContent({ locale, currentPage }: RelatedContentProps) {
       id: 'assessment',
       href: publicPath('/book-assessment', locale),
       title: 'Free Assessment',
-      description: 'Book a free academic assessment to identify strengths and areas for improvement.',
+      description: 'Request a free academic assessment to identify strengths and areas for improvement.',
       icon: CheckCircle,
       gradient: 'from-red-50 to-rose-50',
       border: 'border-red-100 hover:border-red-300',
@@ -119,14 +119,14 @@ export function RelatedContent({ locale, currentPage }: RelatedContentProps) {
   const relatedItems = allItems.filter(item => item.id !== currentPage).slice(0, 6)
 
   const anchorCta: Record<(typeof allItems)[number]['id'], string> = {
-    math: 'Book a Free Assessment',
-    english: 'Book a Free Assessment',
+    math: 'Request a Free Assessment',
+    english: 'Request a Free Assessment',
     'sat-prep': 'Book SAT Readiness Check',
-    'high-school-math': 'Book a Free Assessment',
+    'high-school-math': 'Request a Free Assessment',
     'high-school-summer-intensive': 'View Summer Programs',
-    academic: 'Book a Free Assessment',
-    steam: 'Book a Free Assessment',
-    assessment: 'Book a Free Assessment',
+    academic: 'Request a Free Assessment',
+    steam: 'Request a Free Assessment',
+    assessment: 'Request a Free Assessment',
   }
 
   return (

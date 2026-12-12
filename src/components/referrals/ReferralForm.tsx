@@ -121,7 +121,7 @@ export function ReferralForm() {
                 <option value="">Not sure yet</option>
                 <option>Math tutoring</option>
                 <option>English tutoring</option>
-                <option>SAT/ACT preparation</option>
+                <option>SAT/PSAT preparation</option>
                 <option>Coding or STEAM</option>
                 <option>Summer program</option>
               </select>
