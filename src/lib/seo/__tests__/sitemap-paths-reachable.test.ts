@@ -11,7 +11,7 @@ jest.mock('next-intl/middleware', () => ({
   __esModule: true,
   default: () => () => NextResponse.next(),
 }))
-import { ONLINE_SCIENCE_COURSES } from '@/data/online-science-courses'
+import { ONLINE_SCIENCE_COURSES, PUBLISHED_ONLINE_SCIENCE_COURSES } from '@/data/online-science-courses'
 import { buildBlogPaths, buildPagesPaths } from '@/lib/seo/sitemapData'
 
 const ORIGIN = 'https://growwiseschool.org'
@@ -43,14 +43,21 @@ describe('sitemap paths are reachable through production middleware', () => {
     expect(notFound).toEqual([])
   })
 
-  it('serves the online launch pages and every science course page', () => {
+  it('serves the online launch pages and every published science course page', () => {
     const paths = [
       '/pricing',
       '/online-tutoring',
-      ...ONLINE_SCIENCE_COURSES.map((course) => `/academic/science/${course.slug}`),
+      ...PUBLISHED_ONLINE_SCIENCE_COURSES.map((course) => `/academic/science/${course.slug}`),
     ]
     for (const pathname of paths) {
       expect({ pathname, status: productionStatus(pathname) }).not.toMatchObject({ status: 404 })
+    }
+  })
+
+  it('hard-404s hidden science course pages', () => {
+    const hidden = ONLINE_SCIENCE_COURSES.filter((course) => !PUBLISHED_ONLINE_SCIENCE_COURSES.includes(course))
+    for (const course of hidden) {
+      expect(productionStatus(`/academic/science/${course.slug}`)).toBe(404)
     }
   })
 

@@ -15,12 +15,12 @@ import { getParentGuidesForSatPrepPage } from '@/lib/academic-seo-parent-guides'
 import { useLocale } from 'next-intl';
 import { publicPath } from '@/lib/publicPath';
 
-// Single SAT readiness CTA: the assessment intake prefills the SAT/PSAT subject.
-// GrowWise does not offer ACT prep, so nothing here should route ACT to SAT.
-const SAT_READINESS_CTA_LABEL = 'Request a free SAT readiness assessment';
+// Single SAT & ACT readiness CTA: the assessment intake prefills the SAT/PSAT subject;
+// the teacher recommends SAT or ACT after the readiness assessment.
+const SAT_READINESS_CTA_LABEL = 'Request a free SAT or ACT readiness assessment';
 const SAT_READINESS_ASSESSMENT_PATH = '/book-assessment?subject=SAT%2FPSAT';
 const SAT_READINESS_NEXT_STEP =
-  "SAT & PSAT · Grades 9–12 · Dublin, CA · 2-hour sessions · We'll contact you to confirm a time";
+  "SAT, ACT & PSAT · Grades 9–12 · Dublin, CA and online · 2-hour sessions · We'll contact you to confirm a time";
 
 const SAT_FLOATING_SYMBOLS = [
   { symbol: 'SAT', left: 8, top: 12, duration: 8 },
@@ -593,7 +593,7 @@ const SATPage: React.FC<{ learningGuides?: React.ReactNode }> = ({ learningGuide
               },
               {
                 q: 'Does GrowWise offer ACT prep as well?',
-                a: 'No. GrowWise offers SAT and PSAT preparation only, which aligns with the current testing landscape in the Tri-Valley. Many core math and reading skills overlap between the tests, but we do not run ACT-specific prep.',
+                a: 'Yes. GrowWise offers ACT prep alongside SAT and PSAT prep for Grades 9–12, in person in Dublin, CA and online. After the readiness assessment, a teacher recommends whether the SAT or ACT is the better fit, and our team confirms the schedule and pricing.',
               },
             ].map((faq, i) => (
               <AccordionItem key={i} value={`faq-${i}`} className="bg-white border border-gray-200 rounded-xl shadow-sm">

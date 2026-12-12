@@ -231,11 +231,11 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   },
 
   '/courses/sat-prep': {
-    title: 'SAT Prep Dublin CA | Small Groups & Practice Tests',
+    title: 'SAT & ACT Prep Dublin CA | Small Groups & Practice Tests',
     description:
-      'Build an SAT plan from diagnostic results, then improve with small groups, full practice tests, and Math and Reading/Writing strategy in Dublin.',
+      'Build an SAT or ACT plan from diagnostic results, then improve with small groups, full practice tests, and test strategy in Dublin, CA and online.',
     keywords:
-      'SAT prep Dublin CA, SAT preparation, SAT course, SAT tutoring Dublin, SAT test prep, SAT strategies, SAT practice tests, SAT classes Dublin CA, SAT help, SAT tutor near me, SAT prep course, SAT score improvement, college entrance exam prep',
+      'SAT prep Dublin CA, ACT prep Dublin CA, ACT prep online, SAT preparation, SAT course, SAT tutoring Dublin, SAT test prep, SAT strategies, SAT practice tests, SAT classes Dublin CA, SAT help, SAT tutor near me, SAT prep course, SAT score improvement, college entrance exam prep',
     path: '/courses/sat-prep',
   },
 

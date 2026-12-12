@@ -4,6 +4,7 @@ import { ONLINE_CATALOG_CONFIG, formatOnlinePrice, upfrontTermPrice } from '@/co
 import { OnlinePricingTabs } from '@/components/pricing/OnlinePricingTabs'
 import FAQSchema from '@/components/schema/FAQSchema'
 import { absoluteSiteUrl, publicPath } from '@/lib/publicPath'
+import { ONLINE_SCIENCE_ENABLED } from '@/data/online-science-courses'
 import { getCanonicalSiteUrl } from '@/lib/seo/siteUrl'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -11,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const canonical = absoluteSiteUrl('/pricing', locale, getCanonicalSiteUrl())
   return {
     title: 'Online Tutoring Pricing | GrowWise',
-    description: 'Compare monthly online Math, English, Chemistry, and Physics plans for Grades 3–12. A teacher confirms placement and schedule before enrollment.',
+    description: `Compare monthly online ${ONLINE_SCIENCE_ENABLED ? 'Math, English, Chemistry, and Physics' : 'Math and English'} plans for Grades 3–12. A teacher confirms placement and schedule before enrollment.`,
     alternates: { canonical },
     openGraph: { title: 'Online Tutoring Pricing | GrowWise', description: 'Compare online learning plans by subject and grade band.', url: canonical, type: 'website' },
   }

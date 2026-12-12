@@ -1,3 +1,10 @@
+/**
+ * Online Science (Chemistry, Physics, AP) is hidden for now (owner decision 2026-12-12):
+ * the pages 404, and science is left out of the sitemap, menus, Online Tutoring, pricing,
+ * and the assessment form. Set this to true to bring it all back.
+ */
+export const ONLINE_SCIENCE_ENABLED = false as boolean
+
 export const ONLINE_SCIENCE_COURSES = [
   {
     slug: 'chemistry',
@@ -71,6 +78,14 @@ export const ONLINE_SCIENCE_COURSES = [
   },
 ] as const
 
+/** Science courses currently shown on the site (empty while science is hidden). */
+export type OnlineScienceCourse = (typeof ONLINE_SCIENCE_COURSES)[number]
+
+export const PUBLISHED_ONLINE_SCIENCE_COURSES: readonly OnlineScienceCourse[] = ONLINE_SCIENCE_ENABLED ? ONLINE_SCIENCE_COURSES : []
+
+/** Online subjects offered on Online Tutoring, pricing, and the assessment form. */
+export const ONLINE_SCIENCE_SUBJECTS: readonly ('Chemistry' | 'Physics')[] = ONLINE_SCIENCE_ENABLED ? ['Chemistry', 'Physics'] : []
+
 export function getOnlineScienceCourse(slug: string) {
-  return ONLINE_SCIENCE_COURSES.find((course) => course.slug === slug)
+  return PUBLISHED_ONLINE_SCIENCE_COURSES.find((course) => course.slug === slug)
 }

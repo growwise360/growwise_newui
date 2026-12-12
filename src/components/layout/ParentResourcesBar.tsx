@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { FileText, ArrowRight } from 'lucide-react';
 
+// Matches the free courses on thegrowwise.com/courses (see src/data/free-online-courses.ts).
 const ASSESSMENTS = [
   { label: 'Math · Grades 3–8', badge: '🧮' },
-  { label: 'English · Grades 4–5', badge: '📖' },
   { label: 'Algebra 2', badge: '📐' },
+  { label: 'Python', badge: '💻' },
 ];
 
 /**

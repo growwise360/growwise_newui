@@ -30,4 +30,4 @@ Write a reason: “SAT practice gave a clearer starting point for these skills, 
 
 Choose a path after that decision. SAT readers can build a [junior-year timeline](/growwise-blogs/when-to-take-sat-junior-year) and [study cycle](/growwise-blogs/sat-study-plan-pdf). ACT readers should check [Science optionality](/growwise-blogs/is-act-science-optional) and the [ACT self-study guide](/growwise-blogs/how-to-start-act-prep).
 
-GrowWise currently describes SAT/PSAT preparation, not an ACT-specific course. The comparison should remain useful whichever test a family chooses.
+GrowWise offers both SAT and ACT preparation, so this comparison is meant to help you choose the right test, not a particular program.

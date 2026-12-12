@@ -28,4 +28,4 @@ Keep the uncertainty visible: identify which policy or registration detail needs
 
 For choosing the overall test, use [SAT vs. ACT](/growwise-blogs/sat-vs-act-which-one-to-take). For self-study after the decision, use the [ACT practice-plan guide](/growwise-blogs/how-to-start-act-prep) and [official ACT practice](https://www.act.org/content/act/en/products-and-services/the-act/test-preparation/free-act-test-prep.html). If the student's decision points toward SAT instead, the [junior-year SAT timeline](/growwise-blogs/when-to-take-sat-junior-year) is a separate resource.
 
-GrowWise currently offers SAT/PSAT preparation, not ACT-specific preparation. This page provides educational guidance and official resources; it does not advertise an ACT course.
+GrowWise offers ACT preparation for Grades 9–12. This page provides educational guidance and official resources that are useful whether or not you enroll.

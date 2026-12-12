@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { ONLINE_SCIENCE_COURSES } from '../../src/data/online-science-courses';
+import { ONLINE_SCIENCE_COURSES, PUBLISHED_ONLINE_SCIENCE_COURSES } from '../../src/data/online-science-courses';
 
 const bands = [
   { label: 'Elementary', trial: '$197', core: '$327', advanced: null },
@@ -9,9 +9,12 @@ const bands = [
 
 test.describe('Online launch regression checks', { tag: '@critical' }, () => {
   test('published online routes return 200 and unknown paths remain 404', async ({ request }) => {
-    for (const path of ['/pricing', '/online-tutoring', ...ONLINE_SCIENCE_COURSES.map(({ slug }) => `/academic/science/${slug}`)]) {
+    for (const path of ['/pricing', '/online-tutoring', ...PUBLISHED_ONLINE_SCIENCE_COURSES.map(({ slug }) => `/academic/science/${slug}`)]) {
       const response = await request.get(path);
       expect(response.status(), path).toBe(200);
+    }
+    for (const course of ONLINE_SCIENCE_COURSES.filter((item) => !PUBLISHED_ONLINE_SCIENCE_COURSES.includes(item))) {
+      expect((await request.get(`/academic/science/${course.slug}`)).status(), course.slug).toBe(404);
     }
     expect((await request.get('/not-a-growwise-page-pr408')).status()).toBe(404);
   });
@@ -94,10 +97,10 @@ test.describe('Online launch regression checks', { tag: '@critical' }, () => {
       test('an explicitly selected grade and subject still reach the assessment', async ({ page }) => {
         await page.goto('/online-tutoring');
         await page.getByLabel(/^Student grade/).selectOption('12');
-        await page.getByLabel(/^Subject/).selectOption('Physics');
+        await page.getByLabel(/^Subject/).selectOption('English');
         await page.getByRole('button', { name: 'Continue with parent or guardian', exact: true }).click();
         await expect(page.getByTestId('assessment-grade-trigger')).toContainText('Grade 12');
-        await expect(page.locator('#subjectInterest')).toContainText('Physics');
+        await expect(page.locator('#subjectInterest')).toContainText('English');
       });
 
       test('summer program details have no empty claim items', async ({ page }) => {

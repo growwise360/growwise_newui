@@ -1,5 +1,5 @@
 import decemberBlogs from '@/data/december-blog-manifest.json';
-import { ONLINE_SCIENCE_COURSES } from '@/data/online-science-courses';
+import { PUBLISHED_ONLINE_SCIENCE_COURSES } from '@/data/online-science-courses';
 
 const CORE_PAGE_PATHS = [
   '/',
@@ -38,7 +38,7 @@ const CORE_PAGE_PATHS = [
   '/academic/math/high-school',
   '/academic/english',
   '/academic/english/elementary',
-  ...ONLINE_SCIENCE_COURSES.map(({ slug }) => `/academic/science/${slug}`),
+  ...PUBLISHED_ONLINE_SCIENCE_COURSES.map(({ slug }) => `/academic/science/${slug}`),
   '/courses/sat-prep',
   '/courses/integrated-math-1-dublin-ca',
   '/steam',

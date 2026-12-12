@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { ONLINE_SCIENCE_SUBJECTS } from '@/data/online-science-courses';
 import Image from 'next/image';
 import { useLocale } from 'next-intl';
 import { Card, CardContent } from '@/components/ui/card';
@@ -120,7 +121,7 @@ const FULL_DIAGNOSTIC_TYPE = 'Full Diagnostic';
 const FREE_ASSESSMENT_CTA_LABEL = 'Request a free 30-minute assessment';
 const ASSESSMENT_ELIGIBILITY_LINE =
   "Math & English, grades 3–12 · Dublin or online · We'll contact you to confirm";
-const VALID_ASSESSMENT_SUBJECTS = ['Math', 'English', 'Chemistry', 'Physics', 'Both', 'SAT/PSAT', 'Coding / AI / Game Development', 'Robotics'];
+const VALID_ASSESSMENT_SUBJECTS = ['Math', 'English', ...ONLINE_SCIENCE_SUBJECTS, 'Both', 'SAT/PSAT', 'ACT', 'Coding / AI / Game Development', 'Robotics'];
 const VALID_ASSESSMENT_GRADES = Array.from({ length: 10 }, (_, i) => `Grade ${i + 3}`);
 
 const ASSESSMENT_PROCESS_STEPS = [
@@ -961,10 +962,12 @@ export default function BookAssessmentPageClient() {
                           <SelectContent className="bg-white/95 backdrop-blur-xl border-2 border-white/60 rounded-xl shadow-2xl">
                             <SelectItem value="Math" className="hover:bg-[#F16112]/10 py-3">Math</SelectItem>
                             <SelectItem value="English" className="hover:bg-[#F16112]/10 py-3">English</SelectItem>
-                            <SelectItem value="Chemistry" className="hover:bg-[#F16112]/10 py-3">Chemistry</SelectItem>
-                            <SelectItem value="Physics" className="hover:bg-[#F16112]/10 py-3">Physics</SelectItem>
+                            {ONLINE_SCIENCE_SUBJECTS.map((science) => (
+                              <SelectItem key={science} value={science} className="hover:bg-[#F16112]/10 py-3">{science}</SelectItem>
+                            ))}
                             <SelectItem value="Both" className="hover:bg-[#F16112]/10 py-3">Both</SelectItem>
                             <SelectItem value="SAT/PSAT" className="hover:bg-[#F16112]/10 py-3">SAT / PSAT</SelectItem>
+                            <SelectItem value="ACT" className="hover:bg-[#F16112]/10 py-3">ACT</SelectItem>
                             <SelectItem value="Coding / AI / Game Development" className="hover:bg-[#F16112]/10 py-3">Coding / AI / Game Development</SelectItem>
                             <SelectItem value="Robotics" className="hover:bg-[#F16112]/10 py-3">Robotics</SelectItem>
                           </SelectContent>

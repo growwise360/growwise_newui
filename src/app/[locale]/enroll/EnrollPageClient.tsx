@@ -230,7 +230,7 @@ function EnrollPageInner() {
                   </div>
                   <div>
                     <span className="font-semibold text-gray-900">Academic</span>
-                    <p className="text-sm text-gray-500">Math, ELA, Writing Lab, SAT/PSAT Prep</p>
+                    <p className="text-sm text-gray-500">Math, ELA, Writing Lab, SAT/ACT/PSAT Prep</p>
                   </div>
                 </button>
                 <button
@@ -266,7 +266,7 @@ function EnrollPageInner() {
                       <SelectItem value="math">Math Courses</SelectItem>
                       <SelectItem value="english">ELA / English Courses</SelectItem>
                       <SelectItem value="writing">Writing Lab</SelectItem>
-                      <SelectItem value="sat-act">SAT / PSAT Prep</SelectItem>
+                      <SelectItem value="sat-act">SAT / ACT / PSAT Prep</SelectItem>
                     </SelectContent>
                   </Select>
                   <input type="hidden" name="course" value={course ?? ''} />

@@ -60,7 +60,7 @@ const KNOWLEDGE_BASE: KnowledgeBaseEntry[] = [
       'Math Courses: Elementary Math, Middle School Math, DUSD Accelerated Math, High School Math (including Calculus)',
       'ELA Courses: English Mastery Grades 3–12, Reading Enrichment, Grammar Boost',
       'Writing Lab: Creative Writing, Essay Writing, Create & Reflect programs',
-      'SAT/PSAT Prep: Math Test Prep, Online SAT Test Prep, PSAT Prep (ACT prep is not offered)'
+      'SAT, ACT & PSAT Prep (Grades 9–12, in person and online): Math Test Prep, SAT Prep, ACT Prep, PSAT Prep'
     ]
   },
   {
