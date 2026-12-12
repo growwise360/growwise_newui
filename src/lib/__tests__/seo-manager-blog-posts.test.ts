@@ -22,7 +22,7 @@ describe('SEO Manager blog batch', () => {
       expect(post.articleSection).toBeTruthy()
       expect(post.keywords?.length).toBeGreaterThanOrEqual(3)
       expect(post.sources?.length).toBeGreaterThanOrEqual(1)
-      expect(post.modifiedDate).toBe(post.publishedDate)
+      expect(post.modifiedDate! >= post.publishedDate).toBe(true)
       expect(fs.existsSync(path.join(ROOT, 'public', post.image))).toBe(true)
     }
   })

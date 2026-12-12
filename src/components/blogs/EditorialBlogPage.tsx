@@ -5,6 +5,7 @@ import { ArrowLeft, Calendar, User } from 'lucide-react'
 import { BlogFaqAccordion, type BlogFaqItem } from '@/components/blogs/BlogFaqAccordion'
 import { BlogPostConversionSection } from '@/components/blogs/BlogPostConversionSection'
 import { publicPath } from '@/lib/publicPath'
+import { BlogEngagementTracker } from '@/components/blogs/BlogEngagementTracker'
 
 type RelatedPost = { title: string; href: string; description: string }
 
@@ -27,6 +28,11 @@ type EditorialBlogPageProps = {
   ctaSubtext: string
   relatedPosts: readonly RelatedPost[]
   sources?: ReadonlyArray<{ name: string; url: string }>
+  resource?: { href: string; label: string; description: string; answerHref?: string }
+  assessmentHref?: string | false
+  assessmentLabel?: string
+  showEnrollment?: boolean
+  tracking?: { slug: string; topic: string }
 }
 
 export function EditorialBlogPage({
@@ -48,9 +54,15 @@ export function EditorialBlogPage({
   ctaSubtext,
   relatedPosts,
   sources,
+  resource,
+  assessmentHref,
+  assessmentLabel,
+  showEnrollment,
+  tracking,
 }: EditorialBlogPageProps) {
   return (
-    <div className="min-h-screen bg-[#f6f8fb]">
+    <div className="min-h-screen bg-[#f6f8fb]" data-blog-slug={tracking?.slug}>
+      {tracking ? <BlogEngagementTracker {...tracking} /> : null}
       <section className="bg-[#1F396D] px-4 py-12 text-white sm:px-6 lg:px-8">
         <div className="mx-auto max-w-4xl">
           <Link
@@ -75,6 +87,19 @@ export function EditorialBlogPage({
             <h2 className="text-xl font-bold">Quick answer</h2>
             <p className="mt-3 leading-7">{quickAnswer}</p>
           </div>
+          {resource ? (
+            <aside className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-5" aria-label="Free printable resource">
+              <h2 className="text-lg font-bold text-[#1F396D]">Use the free printable resource</h2>
+              <p className="mt-2 text-sm leading-6 text-slate-700">{resource.description}</p>
+              <div className="mt-4 flex flex-wrap items-center gap-4">
+                <a href={resource.href} download data-testid="blog-resource-download" className="inline-flex rounded-lg bg-[#A83E05] px-5 py-3 text-sm font-bold text-white hover:bg-[#863104]">
+                  {resource.label}
+                </a>
+                {resource.answerHref ? <a href={resource.answerHref} download data-testid="blog-answer-download" className="text-sm font-semibold text-[#1F396D] underline underline-offset-2">Download the worked answer key</a> : null}
+              </div>
+              {resource.answerHref ? <p className="mt-3 text-xs text-slate-600">Try the student questions independently before checking the explanations.</p> : null}
+            </aside>
+          ) : null}
           <figure className="my-8 overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
             <Image src={image} alt={imageAlt} width={1600} height={900} priority sizes="(max-width: 768px) 100vw, 900px" className="h-auto w-full" />
           </figure>
@@ -104,6 +129,9 @@ export function EditorialBlogPage({
         headline={ctaHeadline}
         subtext={ctaSubtext}
         relatedPosts={relatedPosts}
+        assessmentHref={assessmentHref}
+        assessmentLabel={assessmentLabel}
+        showEnrollment={showEnrollment}
       />
     </div>
   )

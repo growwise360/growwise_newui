@@ -30,14 +30,14 @@ describe('summer hub FAQ (UI + JSON-LD single source)', () => {
     }
   });
 
-  it('priority copy reflects hub grid (no Math Olympiad on booking grid)', () => {
+  it('booking FAQ says Summer 2027 is not open yet and points to the waitlist (no dates or prices)', () => {
     const offer = SUMMER_HUB_PRIORITY_FAQS.find((f) =>
       f.question.includes('book on this page'),
     );
-    expect(offer?.answer).toContain('Scratch coding');
-    expect(offer?.answer).toContain('not accepting applications');
+    expect(offer?.answer).toContain('Summer 2027 camps are not open for booking yet');
+    expect(offer?.answer).toContain('early-bird waitlist');
     expect(offer?.answer).toContain('dedicated camp pages');
-    expect(offer?.answer).not.toContain('Math Olympiad, and Young Authors');
+    expect(offer?.answer).not.toMatch(/\$\d|2026|reserve weeks/i);
   });
 
   it('enroll FAQ uses canonical phone', () => {

@@ -1,4 +1,5 @@
 import type { CampLandingPage } from "@/lib/camps/camp-types";
+import { withSummerSeasonStatus } from "@/lib/camps/camp-season-overrides";
 
 import { CampHero } from "./CampHero";
 import { CampInquiryForm } from "./CampInquiryForm";
@@ -13,7 +14,9 @@ type CampLandingTemplateProps = {
   page: CampLandingPage;
 };
 
-export function CampLandingTemplate({ page }: CampLandingTemplateProps) {
+export function CampLandingTemplate({ page: rawPage }: CampLandingTemplateProps) {
+  // Past Summer 2026 season: "ended" label + CTAs routed to the in-page inquiry form (no enroll links).
+  const page = withSummerSeasonStatus(rawPage);
   return (
     <>
       <article className="relative z-10">

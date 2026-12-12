@@ -27,7 +27,7 @@ export const RSM_ALTERNATIVE_DUBLIN_CA_FAQS: readonly ResourceArticleFaq[] = [
   {
     question: 'Is there an RSM alternative in Dublin CA that is school-aligned and less overwhelming?',
     answer:
-      'Yes. GrowWise School on Dublin Blvd teaches the content your child\'s school is covering this week and builds depth through in-session practice rather than heavy take-home packets — practice is covered with the teacher before students leave. Classes meet once a week for 150 minutes in small groups, typically 6–10 students. Book a free assessment at growwiseschool.org/book-assessment.',
+      'Yes. GrowWise School on Dublin Blvd teaches the content your child\'s school is covering this week and builds depth through in-session practice rather than heavy take-home packets — practice is covered with the teacher before students leave. Classes meet once a week for 150 minutes in small groups, typically 6–10 students. Request a free assessment at growwiseschool.org/book-assessment.',
   },
   {
     question: 'How much does GrowWise cost compared to RSM?',

@@ -18,7 +18,7 @@ const heroSlides = [
     title: "Master the Core",
     subtitle: "Personalized and small group learning",
     description: "Build strong academic foundations with expert Grades 3–12 instruction tailored to your child's learning style.",
-    cta: "Book 60 minutes Free Assessment",
+    cta: "Request a Free 30-Minute Assessment",
     icon: BookOpen,
     bgGradient: "bg-gradient-to-br from-[#1F396D] via-[#29335C] to-[#2a4a7c]",
     iconColor: "text-white",

@@ -8,6 +8,13 @@ import {
 const BASE_URL = 'https://growwiseschool.org';
 
 describe('academic-summer-programs-hub-jsonld', () => {
+  // These cover the in-season (Summer 2026) schema; after the season the schedule is dropped.
+  // Schemas below are built at collection time, so the clock is pinned here, not in beforeEach.
+  jest.useFakeTimers().setSystemTime(new Date('2026-06-01T12:00:00-07:00'));
+  afterAll(() => {
+    jest.useRealTimers();
+  });
+
   describe('buildAcademicSummerProgramsOrgSchema', () => {
     const schema = buildAcademicSummerProgramsOrgSchema(BASE_URL) as Record<string, unknown>;
 
@@ -44,10 +51,10 @@ describe('academic-summer-programs-hub-jsonld', () => {
     const schema = buildAcademicSummerProgramsCourseItemListSchema() as Record<string, unknown>;
     const items = schema.itemListElement as Array<Record<string, unknown>>;
 
-    it('uses ItemList with 7 courses', () => {
+    it('uses ItemList with 5 courses (Algebra/Geometry retired)', () => {
       expect(schema['@type']).toBe('ItemList');
       expect(schema.name).toBe('GrowWise Academic Summer Programs');
-      expect(items).toHaveLength(7);
+      expect(items).toHaveLength(5);
     });
 
     it('lists courses in prompt order with nested Course items', () => {
@@ -61,8 +68,6 @@ describe('academic-summer-programs-hub-jsonld', () => {
         'Bridge the Gap Math',
         'IM1 Get Ready Sprint',
         'IM2 Get Ready Sprint',
-        'Algebra 1 Get Ready Sprint',
-        'Geometry Get Ready Sprint',
       ]);
       for (const [index, entry] of items.entries()) {
         expect(entry['@type']).toBe('ListItem');
@@ -79,14 +84,16 @@ describe('academic-summer-programs-hub-jsonld', () => {
       }
     });
 
-    it('includes expected offer prices for sprint and get-ready courses', () => {
+    it('hides paid offer prices for sprint and get-ready courses (pricing policy)', () => {
       const readToProve = items[0].item as Record<string, unknown>;
       const offers = readToProve.offers as Array<Record<string, unknown>>;
-      expect(offers.map((o) => o.price)).toEqual(['249', '349']);
+      expect(offers.map((o) => o.price)).toEqual([undefined, undefined]);
+      expect(offers.map((o) => o.category)).toEqual(['Paid', 'Paid']);
 
-      const geometry = items[6].item as Record<string, unknown>;
-      const geometryOffers = geometry.offers as Array<Record<string, unknown>>;
-      expect(geometryOffers.map((o) => o.price)).toEqual(['279', '499']);
+      const im2 = items[4].item as Record<string, unknown>;
+      const im2Offers = im2.offers as Array<Record<string, unknown>>;
+      expect(im2Offers.map((o) => o.price)).toEqual([undefined, undefined]);
+      expect(im2Offers.map((o) => o.category)).toEqual(['Paid', 'Paid']);
     });
 
     it('uses prompt schedule dates for academic sprint and get-ready courses', () => {
@@ -112,12 +119,6 @@ describe('academic-summer-programs-hub-jsonld', () => {
       expect(im2Schedule.startDate).toBe('2026-07-20');
       expect(im2Schedule.endDate).toBe('2026-08-15');
 
-      const algebraSchedule = (items[5].item as Record<string, unknown>).courseSchedule as Record<
-        string,
-        unknown
-      >;
-      expect(algebraSchedule.startDate).toBe('2026-06-15');
-      expect(algebraSchedule.endDate).toBe('2026-07-11');
     });
   });
 

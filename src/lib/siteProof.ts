@@ -1,23 +1,36 @@
+import { SUMMER_EARLY_BIRD_WAITLIST_PATH } from '@/lib/camps/cohort-status';
 export const SITE_PROOF_LINE = 'Diagnostic-led placement · Parent-visible next steps';
 
-type CommercialValueOffer = {
+export type CommercialValueOffer = {
   outcome: string;
   firstResult: string;
   actionLabel: string;
   actionHref: string;
+  /** Replaces SITE_PROOF_LINE when the route promotes a different offer (e.g. camps). */
+  proofLine?: string;
+  /** Replaces "No pressure to enroll". */
+  assuranceLabel?: string;
 };
 
+/** Contact-form subject the summer waitlist CTA prefills (see Contact.tsx allowlist). */
+export const SUMMER_EARLY_BIRD_WAITLIST_SUBJECT = 'Summer camp early-bird waitlist';
+
 export const COMMERCIAL_VALUE_ROUTES = {
+  // Homepage: the hero carries the assessment CTA, so this strip promotes the summer
+  // waitlist instead. No discount, deadline, or dates are stated until the owner confirms
+  // the 2027 early-bird offer; the CTA uses the existing contact inquiry flow.
   '/': {
-    outcome: 'Find the right learning framework for your child.',
-    firstResult: 'Written next-step plan after a 30-minute assessment',
-    actionLabel: 'Find the Right Starting Point',
-    actionHref: '/book-assessment',
+    outcome: 'Summer camp early-bird waitlist: be first to hear Summer 2027 dates.',
+    firstResult: "We'll email you when dates and early-bird details are confirmed",
+    actionLabel: 'Join Waitlist',
+    actionHref: SUMMER_EARLY_BIRD_WAITLIST_PATH,
+    proofLine: 'Math, robotics, coding & AI camps · Dublin, CA',
+    assuranceLabel: 'No commitment to enroll',
   },
   '/academic': {
     outcome: 'Find the academic gap and leave with a clear next step.',
     firstResult: 'Clear response within 24 hours',
-    actionLabel: 'Book a Free Assessment',
+    actionLabel: 'Request a Free Assessment',
     actionHref: '/book-assessment',
   },
   '/academic/math': {
@@ -80,18 +93,6 @@ export const COMMERCIAL_VALUE_ROUTES = {
     actionLabel: 'Compare IM Tracks',
     actionHref: '#course-cards',
   },
-  '/camps/summer-algebra-dublin-ca': {
-    outcome: 'Refresh equations, functions, and graphing before the first week of Algebra.',
-    firstResult: 'See schedule, fit, and pricing now',
-    actionLabel: 'View Algebra Sprint Options',
-    actionHref: '/camps/academic-summer-programs-dublin-ca?filter=get-ready-math',
-  },
-  '/camps/summer-geometry-precalculus-dublin-ca': {
-    outcome: 'Rebuild the algebra and geometry skills that advanced math expects on day one.',
-    firstResult: 'See schedule, fit, and pricing now',
-    actionLabel: 'View Geometry Options',
-    actionHref: '/camps/academic-summer-programs-dublin-ca?filter=get-ready-math',
-  },
   '/camps/summer-math-foundations-dublin-ca': {
     outcome: 'Strengthen number sense, fractions, and problem solving before the next grade.',
     firstResult: 'See schedule, fit, and pricing now',
@@ -119,7 +120,7 @@ export const COMMERCIAL_VALUE_ROUTES = {
   '/dublin-ca': {
     outcome: 'Get local academic support matched to your child’s current level.',
     firstResult: 'Clear response within 24 hours',
-    actionLabel: 'Book a Free Assessment',
+    actionLabel: 'Request a Free Assessment',
     actionHref: '/book-assessment',
   },
   '/contact': {

@@ -15,7 +15,7 @@
     { "value": "math-courses", "label": "Math Courses" },
     { "value": "english-courses", "label": "English Courses" },
     { "value": "steam-programs", "label": "STEAM Programs" },
-    { "value": "test-prep", "label": "SAT/ACT Test Prep" },
+    { "value": "test-prep", "label": "SAT/PSAT Test Prep" },
     { "value": "summer-programs", "label": "Summer Programs" },
     { "value": "tutoring", "label": "One-on-One Tutoring" }
   ],

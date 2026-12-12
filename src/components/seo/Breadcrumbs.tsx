@@ -86,9 +86,10 @@ export function Breadcrumbs({ items, className = '', noSchema = false }: Breadcr
                   {index === 0 ? (
                     <Link
                       href={href}
+                      aria-label="Home"
                       className="hover:text-[#F16112] transition-colors flex items-center"
                     >
-                      <Home className="w-4 h-4" />
+                      <Home className="w-4 h-4" aria-hidden />
                     </Link>
                   ) : (
                     <>

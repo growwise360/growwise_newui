@@ -124,7 +124,7 @@ export default function StudentCornerPage() {
               href="/book-assessment"
               className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-white/40 px-6 text-sm font-bold text-white transition-colors hover:bg-white/10 sm:text-base"
             >
-              Book an Assessment
+              Request an Assessment
               <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
             </Link>
           </div>

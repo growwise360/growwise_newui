@@ -7,6 +7,7 @@ import { useLocale } from 'next-intl';
 import { Check } from 'lucide-react';
 import type { Program } from '@/lib/summer-camp-data';
 import pageCopy from '@/i18n/messages/academic-summer-programs-en.json';
+import { summerScheduleLine } from '@/lib/camps/cohort-status';
 import { createLocaleUrl } from '@/components/layout/Header/utils';
 import {
   getAcademicGetReadyPickCardMeta,
@@ -334,7 +335,7 @@ export const AcademicProgramList = memo(function AcademicProgramList({
             <h3 className="font-heading text-base font-black uppercase tracking-tight text-slate-800">
               {sectionHeading(groupEntry.group)}
             </h3>
-            <p className="text-xs text-slate-500">{COPY.groups[groupEntry.group].subtext}</p>
+            <p className="text-xs text-slate-500">{summerScheduleLine(COPY.groups[groupEntry.group].subtext)}</p>
             <ul
               className="m-0 grid list-none grid-cols-1 gap-3 p-0 min-[769px]:grid-cols-2"
               aria-label={sectionHeading(groupEntry.group)}

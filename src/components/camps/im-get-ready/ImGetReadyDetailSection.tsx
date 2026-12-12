@@ -12,11 +12,10 @@ import {
   IM_GET_READY_SECTION_STACK,
 } from '@/components/camps/im-get-ready/im-get-ready-layout';
 import { createLocaleUrl } from '@/components/layout/Header/utils';
-import { ACADEMIC_SEO_HUB_PATH } from '@/lib/academic-seo-landing-config';
-import { ACADEMIC_HUB_FILTER_QUERY_VALUES } from '@/lib/academic-summer-program-filters';
 import { getDefaultOpenFaqValues } from '@/lib/faq-accordion';
 import type { ImGetReadyImDetailCopy } from '@/lib/im-get-ready-seo-landing-copy';
 import { cn } from '@/lib/utils';
+import { getImGetReadyReservePath } from '@/lib/im-get-ready-seo-landing-copy';
 
 const DIAGNOSTIC_ICONS = [Search, Wrench, Sparkles] as const;
 const CARD = 'rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:rounded-2xl sm:p-5';
@@ -41,9 +40,9 @@ function BulletList({ items }: { items: readonly string[] }) {
   );
 }
 
+/** Booking grid while Summer 2026 is open; early-bird waitlist once it has ended. */
 function hubReserveHref(locale: string, trackId: 'im1' | 'im2'): string {
-  const query = ACADEMIC_HUB_FILTER_QUERY_VALUES.getReadyMath;
-  return createLocaleUrl(`${ACADEMIC_SEO_HUB_PATH}?filter=${query}#track-${trackId}`, locale);
+  return createLocaleUrl(getImGetReadyReservePath(trackId), locale);
 }
 
 export function ImGetReadyDetailSection({ locale, trackId, detail }: ImGetReadyDetailSectionProps) {

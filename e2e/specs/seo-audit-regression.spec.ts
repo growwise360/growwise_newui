@@ -62,8 +62,14 @@ test.describe('SEO audit regressions @nightly', () => {
     const blogs = await (await request.get('/sitemap-blogs.xml')).text();
 
     expect(pages).not.toContain('/camps/winter');
-    expect(pages).not.toContain('<lastmod>');
-    expect(blogs).not.toContain('<lastmod>');
+    // lastmod comes from real content-edit dates (src/lib/seo/sitemap-lastmod.json), never the
+    // request time: plain YYYY-MM-DD dates that stay identical across requests.
+    for (const xml of [pages, blogs]) {
+      const dates = [...xml.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)].map((m) => m[1]);
+      for (const date of dates) expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+    const pagesAgain = await (await request.get('/sitemap-pages.xml')).text();
+    expect(pagesAgain).toBe(pages);
   });
 
   test('homepage renders without loading-shell or hydration errors', async ({ page, request }) => {

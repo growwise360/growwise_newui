@@ -52,16 +52,16 @@ const k12Programs = [
   },
   {
     id: 4,
-    title: 'SAT/ACT',
+    title: 'SAT/PSAT',
     description: 'Achieve your best scores with comprehensive test preparation',
     icon: Award,
     gradient: 'from-[#1F396D] to-[#F16112]',
     bgGradient: 'bg-gradient-to-br from-gray-50 to-gray-100',
     iconColor: 'text-[#1F396D]',
     subItems: [
-      { name: 'Math Test Prep', icon: '🧮', description: 'Master SAT/ACT math sections' },
+      { name: 'Math Test Prep', icon: '🧮', description: 'Master SAT/PSAT math sections' },
       { name: 'Online SAT Test Prep', icon: '💻', description: 'Comprehensive SAT preparation' },
-      { name: 'Online ACT Test Prep', icon: '🎯', description: 'Complete ACT test strategy' }
+      { name: 'PSAT Prep', icon: '🎯', description: 'PSAT readiness and test strategy' }
     ]
   },
   {

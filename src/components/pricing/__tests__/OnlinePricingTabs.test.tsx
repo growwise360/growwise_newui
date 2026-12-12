@@ -26,9 +26,10 @@ function card(panel: HTMLElement, title: string) {
 describe('online pricing inquiry and billing', () => {
   it.each(bands)('$label preserves band and plan without inventing a student grade', ({ label, advanced }) => {
     const panel = showBand(label)
-    const plans = advanced ? ['Trial month', 'Core', 'Advanced'] : ['Trial month', 'Core']
-    for (const plan of plans) {
-      const link = within(card(panel, plan)).getByRole('link', { name: 'Book a free assessment' })
+    // Card heading → package label sent to /book-assessment.
+    const plans: Array<[string, string]> = [['Four-week trial', 'Trial month'], ['Core', 'Core'], ...(advanced ? [['Advanced', 'Advanced'] as [string, string]] : [])]
+    for (const [heading, plan] of plans) {
+      const link = within(card(panel, heading)).getByRole('link', { name: 'Request a free assessment' })
       const url = new URL(link.getAttribute('href')!, 'https://growwiseschool.org')
       expect(url.pathname).toBe('/book-assessment')
       expect(url.searchParams.has('grade')).toBe(false)
@@ -40,17 +41,17 @@ describe('online pricing inquiry and billing', () => {
 
   it.each(bands)('$label distinguishes a one-time trial from monthly term plans', ({ label, trial, core, advanced }) => {
     const panel = showBand(label)
-    const trialCard = card(panel, 'Trial month')
+    const trialCard = card(panel, 'Four-week trial')
     expect(trialCard).toHaveTextContent(`${trial} one-time`)
-    expect(trialCard).toHaveTextContent('Four weeks · one time per student and subject')
+    expect(trialCard).toHaveTextContent('Four weeks · single payment · once per student and subject')
     expect(trialCard).not.toHaveTextContent('/ month')
     const coreCard = card(panel, 'Core')
     expect(coreCard).toHaveTextContent(`${core} / month`)
-    expect(coreCard).toHaveTextContent('three-month term')
+    expect(coreCard).toHaveTextContent('3 months')
     if (advanced) {
       const advancedCard = card(panel, 'Advanced')
       expect(advancedCard).toHaveTextContent(`${advanced} / month`)
-      expect(advancedCard).toHaveTextContent('three-month term')
+      expect(advancedCard).toHaveTextContent('3 months')
     }
   })
 })

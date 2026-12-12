@@ -500,7 +500,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                 <p>
                   Families in Dublin, Pleasanton, San Ramon, Livermore, and nearby Tri-Valley communities can explore
                   our <Link href={publicPath('/academic/math', locale)}>math programs</Link> or{' '}
-                  <Link href={publicPath('/book-assessment', locale)}>book a free assessment</Link> to identify the
+                  <Link href={publicPath('/book-assessment', locale)}>request a free assessment</Link> to identify the
                   concept that needs attention.
                 </p>
 

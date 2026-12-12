@@ -31,9 +31,9 @@ export function SummerSlideDublinCaArticlePage() {
       faqs={SUMMER_SLIDE_DUBLIN_CA_FAQS}
       relatedArticles={SUMMER_SLIDE_DUBLIN_CA_RELATED}
       ctaHeading="Ready to find your child's actual gaps before June ends?"
-      ctaSubtext="Book a free assessment — in-person in Dublin or online. We identify the specific skill gaps before recommending any program."
+      ctaSubtext="Request a free assessment — in-person in Dublin or online. We identify the specific skill gaps before recommending any program."
       ctas={[
-        { href: '/book-assessment', label: 'Book Free Assessment →' },
+        { href: '/book-assessment', label: 'Request Free Assessment →' },
         { href: '/camps/academic-summer-programs-dublin-ca', label: 'View Summer Programs →' },
       ]}
     >
@@ -111,7 +111,7 @@ export function SummerSlideDublinCaArticlePage() {
       </p>
 
       <p>
-        <ArticleLink href="/book-assessment">Book a free assessment</ArticleLink> to find out where your child's gaps
+        <ArticleLink href="/book-assessment">Request a free assessment</ArticleLink> to find out where your child's gaps
         actually are before summer starts.
       </p>
     </ResourceArticlePage>

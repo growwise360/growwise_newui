@@ -25,6 +25,7 @@ import {
   EnrollmentPanelShell,
   EnrollmentPanelSlotList,
 } from '@/components/camps/EnrollmentPanelLayout';
+import { SHOW_CAMP_PRICES } from '@/lib/camps/camp-price-visibility';
 
 const COPY = hubCopy.enrollmentPanel;
 
@@ -72,7 +73,7 @@ function GetReadySlotRow({
             >
               {slot.label}
             </p>
-            {isBoth && saveLabel ? (
+            {isBoth && saveLabel && SHOW_CAMP_PRICES ? (
               <span className="mt-0.5 inline-flex rounded-full bg-[#0F6E56] px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wide text-white">
                 {saveLabel}
               </span>

@@ -162,7 +162,7 @@ export const MATH_HUB_COPY = {
         symptoms: 'Grades dropping, homework avoidance, inconsistent test scores',
         resolution:
           "A gap from 12–18 months back that hasn't been named. We run a diagnostic before the first session to find it.",
-        primaryCta: { label: 'Book free assessment', href: '/book-assessment' },
+        primaryCta: { label: 'Request free assessment', href: '/book-assessment' },
         secondaryCta: { label: 'See rescue programs', href: '/academic/math' },
       },
       {
@@ -182,7 +182,7 @@ export const MATH_HUB_COPY = {
         resolution:
           'The GrowWise pattern finder runs before instruction begins. We identify the real gap — not just the symptom.',
         primaryCta: { label: 'Try the free Self-Check', href: '/self-check' },
-        secondaryCta: { label: 'Book assessment', href: '/book-assessment' },
+        secondaryCta: { label: 'Request assessment', href: '/book-assessment' },
       },
       {
         id: 'ahead',
@@ -199,7 +199,7 @@ export const MATH_HUB_COPY = {
         symptoms: 'Weekly instruction that tracks school, progress updates, continuity',
         resolution:
           '3-month rolling programs with monthly parent reports. Renew by quarter.',
-        primaryCta: { label: 'Book free assessment', href: '/book-assessment' },
+        primaryCta: { label: 'Request free assessment', href: '/book-assessment' },
         secondaryCta: { label: 'See year-round packages', href: '/academic/math#packages' },
       },
     ] satisfies readonly MathHubJtbdSituation[],
@@ -358,7 +358,7 @@ export const MATH_HUB_COPY = {
       {
         question: 'How do I know which grade band is right?',
         answer:
-          'Use the free Self-Check or book an assessment request. The assessment gives you a clear answer before you commit to anything.',
+          'Use the free Self-Check or send an assessment request. The assessment gives you a clear answer before you commit to anything.',
       },
       {
         question: 'Where did the old /courses/math pages go?',
@@ -370,7 +370,7 @@ export const MATH_HUB_COPY = {
   cta: {
     heading: 'Not sure where to start?',
     body: 'A free assessment identifies the real gap, places your child in the right program, and gives you a concrete plan — before you pay anything.',
-    primary: { label: 'Book free assessment', href: '/book-assessment' },
+    primary: { label: 'Request free assessment', href: '/book-assessment' },
     secondary: { label: 'Try the free Self-Check', href: '/self-check' },
     phoneLabel: 'Call (925) 456-4606',
   },
@@ -436,28 +436,28 @@ export const MATH_HUB_METADATA = {
   '/academic/math': {
     title: 'Math Tutoring Programs Online — Grades 3–12 | GrowWise',
     description:
-      'Structured math programs for Grades 3–12. Live online small groups. Elementary, middle school, and high school tracks. 3-month curriculum packages. Book a free assessment.',
+      'Structured math programs for Grades 3–12. Live online small groups. Elementary, middle school, and high school tracks. 3-month curriculum packages. Request a free assessment.',
     keywords:
       'math tutoring online, online math program grades 3–12, elementary math tutoring, middle school math help, IM1 tutoring, high school math tutoring, AP calculus tutoring online, math small group online, 3-month math program, math tutoring small group',
   },
   '/academic/math/elementary': {
     title: 'Elementary Math Tutoring Online — Grades 1–5 | GrowWise',
     description:
-      '3-month elementary math program for Grades 1–5. Number sense, fractions, operations, and word problems. Live online small groups. Book a free assessment.',
+      '3-month elementary math program for Grades 1–5. Number sense, fractions, operations, and word problems. Live online small groups. Request a free assessment.',
     keywords:
       'elementary math tutoring online, grades 1-5 math program, number sense tutoring, fractions tutoring online',
   },
   '/academic/math/middle-school': {
     title: 'Middle School Math Tutoring — Grades 6–8 | GrowWise',
     description:
-      'Middle school math programs for Grades 6–8. Pre-Algebra, Integrated Math 1 & 2. Live online small groups. 3-month curriculum. Book a free assessment.',
+      'Middle school math programs for Grades 6–8. Pre-Algebra, Integrated Math 1 & 2. Live online small groups. 3-month curriculum. Request a free assessment.',
     keywords:
       'middle school math tutoring, IM1 tutoring, IM2 tutoring, pre-algebra tutoring online, grades 6-8 math program',
   },
   '/academic/math/high-school': {
     title: 'High School Math Tutoring Online — Grades 9–12 | GrowWise',
     description:
-      'High school math programs: Algebra 1, Algebra 2, Advanced Algebra 2, Precalculus, AP Precalculus, and Calculus. Course-specific 3-month programs. Book a free assessment.',
+      'High school math programs: Algebra 1, Algebra 2, Advanced Algebra 2, Precalculus, AP Precalculus, and Calculus. Course-specific 3-month programs. Request a free assessment.',
     keywords:
       'high school math tutoring online, algebra 1 tutoring, algebra 2 tutoring, advanced algebra 2 tutoring, precalculus tutoring, AP precalculus tutoring, calculus tutoring, grades 9-12 math program',
   },

@@ -10,9 +10,9 @@ export function EnrollPageJsonLd() {
     '@graph': [
       {
         '@type': 'WebPage',
-        name: 'Enroll at GrowWise — Dublin CA',
+        name: 'Enrollment Inquiry — GrowWise Dublin CA',
         description:
-          'Enroll your child in Grades 3–12 tutoring, STEAM, or summer camp programs at GrowWise in Dublin, CA.',
+          'Send an enrollment inquiry for Grades 3–12 tutoring, STEAM, or summer camp programs at GrowWise in Dublin, CA. An advisor calls back within 24 hours.',
         url: pageUrl,
         provider: {
           '@type': 'EducationalOrganization',

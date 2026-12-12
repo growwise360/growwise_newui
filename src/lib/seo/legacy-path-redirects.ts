@@ -53,4 +53,14 @@ export const LEGACY_PATH_REDIRECTS = [
     to: '/resources/how-to-choose-summer-camp',
     note: 'Duplicate legacy summer-camp guide consolidated into the canonical resource guide',
   },
+  {
+    from: '/camps/summer-algebra-dublin-ca',
+    to: '/academic/math/high-school',
+    note: 'Algebra 1 is regular high school math tutoring, not a summer program',
+  },
+  {
+    from: '/camps/summer-geometry-precalculus-dublin-ca',
+    to: '/academic/math/high-school',
+    note: 'Geometry is regular high school math tutoring, not a summer program',
+  },
 ] as const;

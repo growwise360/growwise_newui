@@ -58,7 +58,7 @@ export default function PartnerTrustStrip() {
           >
             <span className="text-center text-xl font-extrabold tracking-tight">
               <span className="text-[#2767B2]">Activity</span>
-              <span className="text-[#F16112]">Hero</span>
+              <span className="text-[#B9470A]">Hero</span>
             </span>
           </a>
 

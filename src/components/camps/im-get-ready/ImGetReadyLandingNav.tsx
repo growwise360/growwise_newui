@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { createLocaleUrl } from '@/components/layout/Header/utils';
-import type { ImGetReadyNavItemCopy } from '@/lib/im-get-ready-seo-landing-copy';
+import { isImGetReadyComingSoon, type ImGetReadyNavItemCopy } from '@/lib/im-get-ready-seo-landing-copy';
 
 type ImGetReadyLandingNavProps = {
   locale: string;
@@ -67,7 +67,8 @@ export function ImGetReadyLandingNav({
           aria-label={ctaLabel}
           className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#F16112] px-2.5 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#d54f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F16112] focus-visible:ring-offset-2 sm:px-4 sm:py-2 sm:text-sm"
         >
-          <span className="sm:hidden">Reserve</span>
+          {/* Short mobile label must match the CTA: waitlist once Summer 2026 has ended. */}
+          <span className="sm:hidden">{isImGetReadyComingSoon() ? 'Waitlist' : 'Reserve'}</span>
           <span className="hidden sm:inline">{ctaLabel}</span>
         </Link>
       </div>

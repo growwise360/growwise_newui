@@ -46,7 +46,13 @@ import { getIconComponent } from '@/lib/iconMap';
 import { trackGenerateLead } from '@/lib/analytics/gtmEvents';
 import { contactService } from '@/lib/contactService';
 import { CONTACT_INFO } from '@/lib/constants';
+import { SUMMER_EARLY_BIRD_WAITLIST_SUBJECT } from '@/lib/siteProof';
 import FormPrivacyConsent from '@/components/form/FormPrivacyConsent';
+
+/** Allowlisted `?subject=` keys for contact-form prefill. */
+const CONTACT_SUBJECT_PREFILLS: Record<string, string | undefined> = {
+  'summer-early-bird-waitlist': SUMMER_EARLY_BIRD_WAITLIST_SUBJECT,
+};
 
 export default function Contact() {
   const router = useRouter();
@@ -77,6 +83,29 @@ export default function Contact() {
   React.useEffect(() => {
     if (!contact && !contactLoading) dispatch(fetchContactRequested());
   }, [contact, contactLoading, dispatch]);
+
+  const programs = useMemo(() => contact?.programs ?? [], [contact?.programs]);
+
+  // Prefill from links such as the homepage summer waitlist strip
+  // (`/contact?program=summer-programs&subject=summer-early-bird-waitlist`).
+  // Only known values are applied: the program must exist in the loaded list and
+  // the subject must be an allowlisted key. Unknown values are ignored, and the
+  // parent can still edit both fields.
+  const hasAppliedQueryPrefill = React.useRef(false);
+  React.useEffect(() => {
+    if (hasAppliedQueryPrefill.current || programs.length === 0 || typeof window === 'undefined') return;
+    hasAppliedQueryPrefill.current = true;
+    const params = new URLSearchParams(window.location.search);
+    const requestedProgram = params.get('program') ?? '';
+    const requestedSubject = CONTACT_SUBJECT_PREFILLS[params.get('subject') ?? ''];
+    const program = programs.some((option) => option.value === requestedProgram) ? requestedProgram : '';
+    if (!program && !requestedSubject) return;
+    setFormData((prev) => ({
+      ...prev,
+      program: prev.program || program,
+      subject: prev.subject || requestedSubject || '',
+    }));
+  }, [programs]);
 
   // Handle hash navigation to scroll to specific sections
   React.useEffect(() => {
@@ -151,8 +180,6 @@ export default function Contact() {
       setIsSubmitting(false);
     }
   };
-
-  const programs = contact?.programs ?? [];
 
   const contactInfo = contact?.contactInfo ?? [];
 
@@ -346,7 +373,7 @@ export default function Contact() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <Label>Interested Program *</Label>
-                        <Select onValueChange={(value) => handleInputChange('program', value)}>
+                        <Select value={formData.program || undefined} onValueChange={(value) => handleInputChange('program', value)}>
                           <SelectTrigger className="border-gray-300 focus:border-[#F16112] focus:ring-[#F16112]">
                             <SelectValue placeholder="Select a program" />
                           </SelectTrigger>
@@ -746,16 +773,18 @@ export default function Contact() {
             Don't wait - transform your child's learning journey today. Our expert team is ready to help you find the perfect program.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button className="bg-[#F16112] hover:bg-[#d54f0a] text-white px-8 py-3 text-lg">
-              <Phone className="w-5 h-5 mr-2" />
-              Call {CONTACT_INFO.phone}
+            <Button asChild className="bg-[#F16112] hover:bg-[#d54f0a] text-white px-8 py-3 text-lg">
+              <a href={`tel:${CONTACT_INFO.phone.replace(/[\s()-]/g, '')}`}>
+                <Phone className="w-5 h-5 mr-2" />
+                Call {CONTACT_INFO.phone}
+              </a>
             </Button>
             <Button 
               onClick={openChatbot}
               className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-[#1F396D] px-8 py-3 text-lg"
             >
               <MessageCircle className="w-5 h-5 mr-2" />
-              Schedule Free Assessment
+              Request Free Assessment
             </Button>
         </div>
       </div>

@@ -7,16 +7,16 @@ export default function EnrollPage() {
   return (
     <>
       <EnrollPageJsonLd />
-      <h1 className="sr-only">Enroll at GrowWise School in Dublin, CA</h1>
+      <h1 className="sr-only">Enrollment Inquiry — GrowWise School, Dublin, CA</h1>
       <Suspense
         fallback={
           <SeoPageFallback
-            eyebrow="Enrollment"
-            title="Enroll at GrowWise"
-            description="Start a GrowWise enrollment for tutoring, academic programs, coding, camps, and readiness support in Dublin, CA. Families can review the next steps, share student details, and choose the right program path."
+            eyebrow="Enrollment inquiry"
+            title="Ask about enrolling at GrowWise"
+            description="Send an enrollment inquiry for tutoring, academic programs, coding, camps, and readiness support in Dublin, CA. An advisor calls you within 24 hours to recommend the right program path before anything is confirmed."
             links={[
               { href: '/programs', label: 'Explore programs' },
-              { href: '/book-assessment', label: 'Book a free assessment' },
+              { href: '/book-assessment', label: 'Request a free assessment' },
               { href: '/contact', label: 'Contact GrowWise' },
             ]}
           />

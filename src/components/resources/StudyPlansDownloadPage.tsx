@@ -161,7 +161,7 @@ export function StudyPlansDownloadPage() {
             {[
               ['No more guessing', 'Turn uncertainty into a weekly training routine.'],
               ['One command center', 'Keep Math and English practice together.'],
-              ['Clear next step', 'Use the plan, then book an assessment if you want us to identify the exact gap.'],
+              ['Clear next step', 'Use the plan, then request an assessment if you want us to identify the exact gap.'],
             ].map(([title, text]) => (
               <div key={title} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <Target className="size-6 text-[#F16112]" aria-hidden="true" />
@@ -321,7 +321,7 @@ export function StudyPlansDownloadPage() {
           </p>
           <Button asChild className="mt-7 min-h-[48px] rounded-lg bg-[#F16112] px-6 text-white hover:bg-[#d54f0a]">
             <Link href={bookAssessmentHref}>
-              Book an Assessment
+              Request an Assessment
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </Button>

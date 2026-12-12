@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+import { SHOW_CAMP_PRICES } from '@/lib/camps/camp-price-visibility';
 
 /** Shared pricing-row layout for academic enrollment panels. */
 export function AcademicPricingSlotRowLayout({
@@ -53,6 +54,7 @@ export function AcademicPricingSlotPrice({
   compareAtPrice?: number | null;
   priceClassName?: string;
 }) {
+  if (!SHOW_CAMP_PRICES) return null;
   return (
     <div className="flex flex-col items-end gap-0">
       {compareAtPrice ? (

@@ -84,7 +84,7 @@ const JTBD_SITUATIONS: JTBDSituation[] = [
     heading: '"My child has been struggling and falling behind"',
     body: 'This is the most common presentation. The gap usually started 6–18 months ago and has been compounding ever since. The diagnostic finds the root concept; the Beginner track closes it systematically.',
     cta: 'assessment',
-    ctaLabel: 'Book free assessment',
+    ctaLabel: 'Request free assessment',
     levelTag: 'Beginner level',
     levelColor: 'bg-green-100 text-green-700',
   },
@@ -93,7 +93,7 @@ const JTBD_SITUATIONS: JTBDSituation[] = [
     heading: '"They\'re doing okay but I want them more consistent"',
     body: "Your child is at grade level but performance is uneven — good days and bad days, strong on some topics and shaky on others. The Champ track builds the consistency that makes math reliable.",
     cta: 'assessment',
-    ctaLabel: 'Book free assessment',
+    ctaLabel: 'Request free assessment',
     levelTag: 'Champ level',
     levelColor: 'bg-blue-100 text-blue-700',
   },
@@ -111,7 +111,7 @@ const JTBD_SITUATIONS: JTBDSituation[] = [
     heading: '"Teacher says they need more practice but I don\'t know of what"',
     body: '"More practice" applied to the wrong concept produces frustration, not progress. The free 30-minute assessment identifies exactly which concept needs work and whether Beginner or Champ is the right starting point.',
     cta: 'assessment',
-    ctaLabel: 'Book free assessment',
+    ctaLabel: 'Request free assessment',
     levelTag: 'Beginner or Champ · assessment decides',
     levelColor: 'bg-gray-100 text-gray-600',
   },
@@ -304,7 +304,7 @@ const ElementaryMathPage: React.FC = () => {
           <div className="flex flex-wrap justify-center gap-3">
             <Link href={publicPath('/book-assessment', locale)} className="inline-flex items-center rounded-full bg-gradient-to-r from-[#F16112] to-[#F1894F] px-8 py-4 text-base font-semibold text-white shadow-lg transition-shadow hover:shadow-xl">
               <Calculator className="mr-2 h-5 w-5" aria-hidden />
-              Book free assessment
+              Request free assessment
             </Link>
             <Link
               href={publicPath('/self-check', locale)}
@@ -419,7 +419,7 @@ const ElementaryMathPage: React.FC = () => {
             href={publicPath('/book-assessment', locale)}
             className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#F16112] to-[#F1894F] px-7 py-3 text-sm font-semibold text-white shadow hover:shadow-md transition-shadow"
           >
-            Book free 30-minute assessment
+            Request free 30-minute assessment
             <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>
@@ -645,7 +645,7 @@ const ElementaryMathPage: React.FC = () => {
           <div className="flex flex-wrap justify-center gap-4">
             <Link href={publicPath('/book-assessment', locale)} className="inline-flex items-center rounded-full bg-gradient-to-r from-[#F16112] to-[#F1894F] px-8 py-4 text-base font-semibold text-white shadow-lg transition-shadow hover:shadow-xl">
               <Calculator className="mr-2 h-5 w-5" aria-hidden />
-              Book free assessment
+              Request free assessment
             </Link>
             <Link
               href={publicPath('/self-check', locale)}

@@ -38,8 +38,6 @@ export default async function GameDevLayout({
     url: absoluteSiteUrl('/game-dev', locale, baseUrl),
     image: `${baseUrl}/assets/growwise-logo.png`,
     offers: {
-      price: '35',
-      priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
       url: absoluteSiteUrl('/enroll', locale, baseUrl),
     },

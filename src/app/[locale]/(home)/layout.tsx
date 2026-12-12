@@ -25,7 +25,7 @@ export default function HomeLayout({ children }: { children: ReactNode }) {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Grades 3–12 Online Tutoring & Coding Classes | GrowWise",
-    "description": "GrowWise helps Grades 3–12 students become confident, independent learners. Academic tutoring, Python & AI coding, and STEAM programs. Live online nationwide + in-person in Dublin, CA. Book a free assessment today.",
+    "description": "GrowWise helps Grades 3–12 students become confident, independent learners. Academic tutoring, Python & AI coding, and STEAM programs. Live online nationwide + in-person in Dublin, CA. Request a free assessment today.",
     "url": baseUrl,
     "isPartOf": {
       "@type": "WebSite",

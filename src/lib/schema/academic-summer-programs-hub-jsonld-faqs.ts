@@ -1,12 +1,13 @@
 import { CONTACT_INFO } from '@/lib/constants';
 import type { FAQItem } from '@/components/schema/FAQSchema';
+import { isSummerCamp2026Past } from '@/lib/camps/cohort-status';
 
 /** Visible FAQ accordion + FAQPage JSON-LD — single source of truth (8 items). */
 export const ACADEMIC_SUMMER_PROGRAMS_HUB_FAQS: FAQItem[] = [
   {
     question: 'What grades do these programs serve?',
     answer:
-      'Academic Summer Sprint (Read to Prove, Write to Explain, Bridge the Gap Math) serves Grades 1–8. Get Ready Sprint (IM1, IM2, Algebra 1, Geometry) serves Grades 7–10. Both programs run at 4564 Dublin Blvd, Dublin, CA.',
+      'Academic Summer Sprint (Read to Prove, Write to Explain, Bridge the Gap Math) serves Grades 1–8. IM1 and IM2 Get Ready serve students entering Integrated Math 1 or Integrated Math 2. Both programs run at 4564 Dublin Blvd, Dublin, CA.',
   },
   {
     question: 'How is this different from tutoring?',
@@ -26,7 +27,7 @@ export const ACADEMIC_SUMMER_PROGRAMS_HUB_FAQS: FAQItem[] = [
   {
     question: 'Are these programs DUSD aligned?',
     answer:
-      'Yes. Get Ready Sprint programs (IM1, IM2, Algebra 1, Geometry) are 100% aligned to Dublin Unified School District curriculum. Academic Summer Sprint programs follow Common Core standards and are designed to prepare students for DUSD and PUSD grade-level expectations.',
+      'Yes. IM1 and IM2 Get Ready programs are 100% aligned to Dublin Unified School District curriculum. Academic Summer Sprint programs follow Common Core standards and are designed to prepare students for DUSD and PUSD grade-level expectations.',
   },
   {
     question: 'What if my child misses a session?',
@@ -36,10 +37,12 @@ export const ACADEMIC_SUMMER_PROGRAMS_HUB_FAQS: FAQItem[] = [
   {
     question: 'Can my child enroll in more than one track?',
     answer:
-      'Yes. Tracks run at different times so a student can enroll in multiple programs. For example, a student could attend Bridge the Gap Math in the morning and Algebra Get Ready in the evening. Contact us to confirm schedule compatibility before enrolling.',
+      'Yes, as long as the schedules do not overlap — for example, one track in Cohort 1 and another in Cohort 2. Contact us to confirm schedule compatibility before enrolling.',
   },
   {
     question: 'How do I enroll?',
-    answer: `Select your program and cohort on this page, then add to cart and complete checkout. Spots are limited to 8 students per class. If a cohort is full, Cohort 2 is available as an alternative start date. Call ${CONTACT_INFO.phone} with any questions.`,
+    answer: isSummerCamp2026Past()
+      ? `Summer 2027 dates are coming soon. Join the early-bird waitlist on our contact page and we will reach out as soon as 2027 cohorts are confirmed. Classes are limited to 8 students. Call ${CONTACT_INFO.phone} with any questions.`
+      : `Select your program and cohort on this page, then add to cart and complete checkout. Spots are limited to 8 students per class. If a cohort is full, Cohort 2 is available as an alternative start date. Call ${CONTACT_INFO.phone} with any questions.`,
   },
 ];

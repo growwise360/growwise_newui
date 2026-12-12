@@ -1,5 +1,14 @@
 import imGetReadyCopy from '@/i18n/messages/summer-im-get-ready-dublin-ca-en.json';
 import type { AcademicSeoFaqItem } from '@/lib/schema/academic-seo-landing-jsonld';
+import { ACADEMIC_SEO_HUB_PATH } from '@/lib/academic-seo-landing-config';
+import { ACADEMIC_HUB_FILTER_QUERY_VALUES } from '@/lib/academic-summer-program-filters';
+import {
+  SUMMER_2027_COMING_SOON_BADGE,
+  SUMMER_2027_WAITLIST_CTA,
+  SUMMER_EARLY_BIRD_WAITLIST_PATH,
+  isSummerCamp2026Past,
+  toSummer2027ScheduleLine,
+} from '@/lib/camps/cohort-status';
 
 export type ImGetReadyNavItemCopy = {
   readonly label: string;
@@ -190,7 +199,64 @@ export type ImGetReadySeoLandingCopy = {
   readonly faq: readonly AcademicSeoFaqItem[];
 };
 
-const COPY = imGetReadyCopy as ImGetReadySeoLandingCopy;
+const RAW_COPY = imGetReadyCopy as ImGetReadySeoLandingCopy;
+
+/**
+ * Summer 2026 is over: the IM Get Ready pages read "Summer 2027 · Coming soon" (no 2026 start
+ * date) and every "Reserve" CTA becomes the early-bird waitlist. No 2027 dates or prices are
+ * stated until the business confirms them.
+ */
+export const IM_GET_READY_COMING_SOON_BADGE = SUMMER_2027_COMING_SOON_BADGE;
+export const IM_GET_READY_WAITLIST_CTA = SUMMER_2027_WAITLIST_CTA;
+
+export function isImGetReadyComingSoon(now: Date = new Date()): boolean {
+  return isSummerCamp2026Past(now);
+}
+
+/**
+ * Target of the "Reserve" CTAs: the academic hub booking grid while Summer 2026 is open,
+ * the early-bird waitlist contact form afterwards. Locale-free; wrap with createLocaleUrl.
+ */
+export function getImGetReadyReservePath(trackId?: 'im1' | 'im2'): string {
+  if (isImGetReadyComingSoon()) return SUMMER_EARLY_BIRD_WAITLIST_PATH;
+  const query = ACADEMIC_HUB_FILTER_QUERY_VALUES.getReadyMath;
+  return `${ACADEMIC_SEO_HUB_PATH}?filter=${query}${trackId ? `#track-${trackId}` : ''}`;
+}
+
+export const toComingSoonScheduleLine = toSummer2027ScheduleLine;
+
+function comingSoonCard(card: ImGetReadyProgramCardCopy): ImGetReadyProgramCardCopy {
+  return {
+    ...card,
+    scheduleLine: toComingSoonScheduleLine(card.scheduleLine),
+    ctaLabel: IM_GET_READY_WAITLIST_CTA,
+  };
+}
+
+function comingSoonDetail(detail: ImGetReadyImDetailCopy): ImGetReadyImDetailCopy {
+  return { ...detail, finalCta: { ...detail.finalCta, primaryCta: IM_GET_READY_WAITLIST_CTA } };
+}
+
+/** Season-aware copy: unchanged while Summer 2026 is current, "coming soon" afterwards. */
+function seasonCopy(): ImGetReadySeoLandingCopy {
+  if (!isImGetReadyComingSoon()) return RAW_COPY;
+  return {
+    ...RAW_COPY,
+    topNav: { ...RAW_COPY.topNav, ctaLabel: IM_GET_READY_WAITLIST_CTA },
+    hero: {
+      ...RAW_COPY.hero,
+      eyebrow: `${IM_GET_READY_COMING_SOON_BADGE} · ${RAW_COPY.hero.eyebrow}`,
+      primaryCta: IM_GET_READY_WAITLIST_CTA,
+    },
+    programCards: {
+      im1: comingSoonCard(RAW_COPY.programCards.im1),
+      im2: comingSoonCard(RAW_COPY.programCards.im2),
+    },
+    im1Detail: comingSoonDetail(RAW_COPY.im1Detail),
+    im2Detail: comingSoonDetail(RAW_COPY.im2Detail),
+    finalCta: { ...RAW_COPY.finalCta, primaryCta: IM_GET_READY_WAITLIST_CTA },
+  };
+}
 
 export type ImTrackGetReadySeoLandingCopy = {
   readonly trackId: 'im1' | 'im2';
@@ -227,10 +293,11 @@ export const IM_GET_READY_OVERVIEW_HERO_H1 =
   'IM1 & IM2 Get Ready Summer Cohorts — DUSD & PUSD, Dublin CA';
 
 export function getImGetReadySeoLandingCopy(): ImGetReadySeoLandingCopy {
+  const copy = seasonCopy();
   return {
-    ...COPY,
+    ...copy,
     hero: {
-      ...COPY.hero,
+      ...copy.hero,
       h1: IM_GET_READY_OVERVIEW_HERO_H1,
     },
   };
@@ -246,17 +313,23 @@ function buildTrackNav(trackId: 'im1' | 'im2'): ImGetReadySeoLandingCopy['topNav
       { label: 'Regular Tutoring', href: '/academic/math/high-school', type: 'route' },
       { label: 'FAQ', href: faqAnchor, type: 'anchor' },
     ],
-    ctaLabel: trackId === 'im1' ? 'Reserve IM1 Spot' : 'Reserve IM2 Spot',
+    ctaLabel: isImGetReadyComingSoon()
+      ? IM_GET_READY_WAITLIST_CTA
+      : trackId === 'im1'
+        ? 'Reserve IM1 Spot'
+        : 'Reserve IM2 Spot',
   };
 }
 
 function buildTrackHero(trackId: 'im1' | 'im2'): ImTrackGetReadySeoLandingCopy['hero'] {
-  const card = COPY.programCards[trackId];
-  const combinedHero = COPY.hero;
+  const copy = seasonCopy();
+  const card = copy.programCards[trackId];
+  const combinedHero = copy.hero;
+  const badge = isImGetReadyComingSoon() ? `${IM_GET_READY_COMING_SOON_BADGE} · ` : '';
 
   if (trackId === 'im1') {
     return {
-      eyebrow: 'DUSD & PUSD-Aligned · IM1 Get Ready · Dublin, CA',
+      eyebrow: `${badge}DUSD & PUSD-Aligned · IM1 Get Ready · Dublin, CA`,
       h1: 'IM1 Get Ready Summer Cohort for Integrated Math 1',
       subheadline: card.headline ?? 'Start IM1 with strong algebra habits before the pace picks up.',
       supportingText: card.subheadline ?? combinedHero.supportingText,
@@ -272,7 +345,7 @@ function buildTrackHero(trackId: 'im1' | 'im2'): ImTrackGetReadySeoLandingCopy['
   }
 
   return {
-    eyebrow: 'DUSD & PUSD-Aligned · IM2 Get Ready · Dublin, CA',
+    eyebrow: `${badge}DUSD & PUSD-Aligned · IM2 Get Ready · Dublin, CA`,
     h1: 'IM2 Get Ready Summer Cohort for Integrated Math 2',
     subheadline: card.headline ?? 'Move into IM2 ready for geometry reasoning, proof, and similarity.',
     supportingText: card.subheadline ?? combinedHero.supportingText,
@@ -292,9 +365,9 @@ export function getIm1GetReadySeoLandingCopy(): ImTrackGetReadySeoLandingCopy {
     trackId: 'im1',
     topNav: buildTrackNav('im1'),
     hero: buildTrackHero('im1'),
-    detail: COPY.im1Detail,
-    comparison: COPY.comparison,
-    whatStudentsReceive: COPY.whatStudentsReceive,
+    detail: seasonCopy().im1Detail,
+    comparison: RAW_COPY.comparison,
+    whatStudentsReceive: RAW_COPY.whatStudentsReceive,
     siblingPage: {
       href: '/camps/summer-im2-get-ready-dublin-ca',
       label: 'View IM2 Get Ready →',
@@ -309,8 +382,8 @@ export function getIm1GetReadySeoLandingCopy(): ImTrackGetReadySeoLandingCopy {
         { href: '/contact', label: 'Contact us with questions' },
       ],
     },
-    footerMicrocopy: COPY.footerMicrocopy,
-    faq: COPY.im1Detail.faq,
+    footerMicrocopy: RAW_COPY.footerMicrocopy,
+    faq: RAW_COPY.im1Detail.faq,
   };
 }
 
@@ -319,9 +392,9 @@ export function getIm2GetReadySeoLandingCopy(): ImTrackGetReadySeoLandingCopy {
     trackId: 'im2',
     topNav: buildTrackNav('im2'),
     hero: buildTrackHero('im2'),
-    detail: COPY.im2Detail,
-    comparison: COPY.comparison,
-    whatStudentsReceive: COPY.whatStudentsReceive,
+    detail: seasonCopy().im2Detail,
+    comparison: RAW_COPY.comparison,
+    whatStudentsReceive: RAW_COPY.whatStudentsReceive,
     siblingPage: {
       href: '/camps/summer-im1-get-ready-dublin-ca',
       label: 'View IM1 Get Ready →',
@@ -336,7 +409,7 @@ export function getIm2GetReadySeoLandingCopy(): ImTrackGetReadySeoLandingCopy {
         { href: '/contact', label: 'Contact us with questions' },
       ],
     },
-    footerMicrocopy: COPY.footerMicrocopy,
-    faq: COPY.im2Detail.faq,
+    footerMicrocopy: RAW_COPY.footerMicrocopy,
+    faq: RAW_COPY.im2Detail.faq,
   };
 }

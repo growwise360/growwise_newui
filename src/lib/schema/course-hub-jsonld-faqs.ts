@@ -23,12 +23,12 @@ export const ENGLISH_COURSE_FAQ_JSONLD: FAQItem[] = [
   {
     question: 'Does GrowWise offer English tutoring in Dublin CA?',
     answer:
-      'Yes. GrowWise offers in-person English, reading, and writing programs for grades 1-8 in Dublin, CA at 4564 Dublin Blvd. Live online options are also available.',
+      'Yes. GrowWise offers in-person English, reading, and writing programs for grades 3–12 in Dublin, CA at 4564 Dublin Blvd. Live online options are also available.',
   },
   {
     question: 'What English programs does GrowWise offer?',
     answer:
-      'GrowWise offers two separate English programs: English Mastery for grades 1-8 and Young Authors, a creative writing cohort for grades 3-5.',
+      'GrowWise offers two separate English programs: English Mastery for grades 3–12 and Young Authors, a creative writing cohort for grades 3-5.',
   },
 ]
 
@@ -42,7 +42,7 @@ export const MATH_COURSE_VISIBLE_FAQS: FAQItem[] = [
   {
     question: 'How do I know which math course is right for my child?',
     answer:
-      "We offer a free 60-minute placement assessment to evaluate your child's current math level and identify strengths and areas for improvement. Our education experts will recommend the perfect math program based on the assessment results, your child's grade level, and learning goals.",
+      "We offer a free 30-minute placement assessment to evaluate your child's current math level and identify strengths and areas for improvement. Our education experts will recommend the perfect math program based on the assessment results, your child's grade level, and learning goals.",
   },
   {
     question: 'Are your math courses aligned with school curriculum?',
@@ -75,7 +75,7 @@ export const ENGLISH_COURSE_VISIBLE_FAQS: FAQItem[] = [
   {
     question: 'What English and writing programs does GrowWise offer in Dublin, CA?',
     answer:
-      'GrowWise offers English Mastery for Grades 1–8, an Essay Writing focus track, and Young Authors, a creative writing cohort for Grades 3–5. Programs run in small groups and focus on reading comprehension, writing clarity, and school assignments. Families receive current options and pricing after a short program-fit request or free assessment.',
+      'GrowWise offers English Mastery for Grades 3–12, an Essay Writing focus track, and Young Authors, a creative writing cohort for Grades 3–5. Programs run in small groups and focus on reading comprehension, writing clarity, and school assignments. Families receive current options and pricing after a short program-fit request or free assessment.',
   },
   {
     question: 'Do I have to commit to 3 months upfront?',
@@ -85,7 +85,7 @@ export const ENGLISH_COURSE_VISIBLE_FAQS: FAQItem[] = [
   {
     question: 'Is Young Authors the same as English Mastery?',
     answer:
-      'No. English Mastery is the core grades 1-8 English program covering reading comprehension, writing, grammar, vocabulary, and essay skills. Young Authors is a separate creative writing program for grades 3-5.',
+      'No. English Mastery is the core grades 3–12 English program covering reading comprehension, writing, grammar, vocabulary, and essay skills. Young Authors is a separate creative writing program for grades 3-5.',
   },
   {
     question: 'How much does Young Authors cost?',
@@ -101,6 +101,11 @@ export const ENGLISH_COURSE_VISIBLE_FAQS: FAQItem[] = [
     question: 'What is the difference between elementary and middle school English?',
     answer:
       'Elementary English focuses on reading comprehension, paragraph writing, grammar mechanics, and vocabulary. Middle school English builds toward essay writing, literary analysis, argument structure, and evidence integration.',
+  },
+  {
+    question: 'Do you offer high school English?',
+    answer:
+      'Yes. For Grades 9–12, English work focuses on essay structure, using evidence from texts, reading analysis, and revision. Start with a free assessment so GrowWise can identify which of these skills needs attention first.',
   },
   {
     question: 'Is this in-person or online?',
@@ -131,7 +136,7 @@ export const BOOK_ASSESSMENT_FAQ_JSONLD: FAQItem[] = [
       'Yes. GrowWise offers a free assessment for students in Grades 3–12. Families receive the identified skill gap and a brief next-step plan. Ask the team about deeper diagnostic options when a more detailed written report and analysis is needed.',
   },
   {
-    question: 'What happens after I book an assessment at GrowWise?',
+    question: 'What happens after I request an assessment at GrowWise?',
     answer:
       "After submitting the form, a GrowWise team member will call or text within 24 hours to confirm the assessment path, timing, and exact next step for your child.",
   },
@@ -171,7 +176,7 @@ export const SAT_PREP_FAQ_JSONLD: FAQItem[] = [
   {
     question: 'Does GrowWise offer ACT prep as well?',
     answer:
-      'Our primary focus is SAT and PSAT preparation. If your student is specifically preparing for the ACT, contact us to discuss options — many of the skills and strategies overlap significantly between the two tests.',
+      'No. GrowWise offers SAT and PSAT preparation only, which aligns with the current testing landscape in the Tri-Valley. Many core math and reading skills overlap between the tests, but we do not run ACT-specific prep.',
   },
   {
     question: 'What SAT score improvements do students typically see?',

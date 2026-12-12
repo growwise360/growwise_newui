@@ -38,8 +38,6 @@ export default async function CodingLayout({
     url: absoluteSiteUrl('/coding', locale, baseUrl),
     image: `${baseUrl}/assets/growwise-logo.png`,
     offers: {
-      price: '35',
-      priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
       url: absoluteSiteUrl('/enroll', locale, baseUrl),
     },
