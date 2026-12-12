@@ -33,7 +33,7 @@ export function BestTutoringDublinCaPage() {
       ctaHeading="Not sure where your child's gap starts?"
       ctaSubtext="A GrowWise diagnostic gives you a clear starting point before you choose any program."
       ctas={[
-        { href: '/book-assessment', label: 'Book Free Assessment' },
+        { href: '/book-assessment', label: 'Request Free Assessment' },
         { href: '/courses/sat-prep', label: 'View SAT Prep' },
       ]}
     >
@@ -150,7 +150,7 @@ export function BestTutoringDublinCaPage() {
       <p>
         Ready to see SAT prep options?{' '}
         <Link href={assessmentHref} className="font-semibold text-[#1F396D] underline-offset-2 hover:underline">
-          Book an assessment →
+          Request an assessment →
         </Link>
       </p>
     </ResourceArticlePage>

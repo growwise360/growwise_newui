@@ -34,7 +34,7 @@ export function HowToChooseCodingSchoolForKidsPage() {
       ctaSubtext="GrowWise offers structured coding programs from Scratch through Python and AI — with a clear progression path and real project output."
       ctas={[
         { href: '/future-skills', label: 'View Coding Programs' },
-        { href: '/book-assessment', label: 'Book Free Assessment' },
+        { href: '/book-assessment', label: 'Request Free Assessment' },
       ]}
     >
       <p>
@@ -131,7 +131,7 @@ export function HowToChooseCodingSchoolForKidsPage() {
       <p>
         To see which level is the right starting point for your child,{' '}
         <Link href={bookAssessmentHref} className="font-semibold text-[#1F396D] underline-offset-2 hover:underline">
-          book a free assessment
+          request a free assessment
         </Link>
         . We&apos;ll identify the appropriate entry point and explain the progression from there.
       </p>
@@ -139,7 +139,7 @@ export function HowToChooseCodingSchoolForKidsPage() {
       <p>
         Ready to enroll?{' '}
         <Link href={assessmentHref} className="font-semibold text-[#1F396D] underline-offset-2 hover:underline">
-          Book an assessment →
+          Request an assessment →
         </Link>
       </p>
     </ResourceArticlePage>

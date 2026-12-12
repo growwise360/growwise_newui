@@ -13,7 +13,7 @@ export default function AcademicSummerProgramsRoutePage() {
           links={[
             { href: '/camps/summer', label: 'Summer camps' },
             { href: '/resources/summer-academic-program-checklist', label: 'Summer checklist' },
-            { href: '/book-assessment', label: 'Book a free assessment' },
+            { href: '/book-assessment', label: 'Request a free assessment' },
           ]}
         />
       }

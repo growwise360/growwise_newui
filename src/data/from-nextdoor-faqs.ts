@@ -28,6 +28,6 @@ export const FROM_NEXTDOOR_FAQS: ReadonlyArray<{
   },
   {
     question: 'Can I visit or call before enrolling?',
-    answer: `Yes. Call ${CONTACT_INFO.phone} to schedule a visit or book a free assessment online. Hours: ${OFFICE_HOURS.summary}.`,
+    answer: `Yes. Call ${CONTACT_INFO.phone} to schedule a visit or request a free assessment online. Hours: ${OFFICE_HOURS.summary}.`,
   },
 ]

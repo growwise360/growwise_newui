@@ -334,11 +334,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                   Ready for Professional Support?
                 </p>
                 <p className="mb-6">
-                  Contact GrowWise Tutoring for expert math tutoring, English tutoring, or SAT/ACT test prep in Dublin, Pleasanton, and San Ramon. Our personalized programs align with Tri-Valley school standards to help your child excel.
+                  Contact GrowWise Tutoring for expert math tutoring, English tutoring, or SAT/PSAT test prep in Dublin, Pleasanton, and San Ramon. Our personalized programs align with Tri-Valley school standards to help your child excel.
                 </p>
                 <Link href="/book-assessment">
                   <Button className="bg-white text-[#1F396D] hover:bg-gray-100 text-lg px-8 py-6">
-                    Schedule a Free Assessment Today!
+                    Request a Free Assessment Today!
                   </Button>
                 </Link>
               </div>
@@ -443,7 +443,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                     <li><strong>Flexible options:</strong> Offering <strong>one-on-one online</strong> and in-person sessions.</li>
                   </ul>
                   <p className="text-gray-700 mt-3 font-semibold">
-                    <strong>Schedule a Free Assessment</strong> with GrowWise to help your child excel!
+                    <strong>Request a Free Assessment</strong> with GrowWise to help your child excel!
                   </p>
                 </div>
 
@@ -468,7 +468,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                 </p>
                 <Link href="/book-assessment">
                   <Button className="bg-white text-[#1F396D] hover:bg-gray-100 text-lg px-8 py-6">
-                    Schedule a Free Assessment
+                    Request a Free Assessment
                   </Button>
                 </Link>
               </div>
@@ -496,7 +496,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
                 </Link>{' '}
                 — personalized, small-group sessions at GrowWise in Dublin, CA.{' '}
                 <Link href={publicPath('/book-assessment', locale)} className="text-[#F16112] font-semibold underline hover:text-[#F1894F]">
-                  Book a free diagnostic assessment &rarr;
+                  Request a free diagnostic assessment &rarr;
                 </Link>
               </p>
             </div>

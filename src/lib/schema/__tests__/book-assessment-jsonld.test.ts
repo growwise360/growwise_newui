@@ -13,6 +13,7 @@ describe('book assessment structured data copy', () => {
     expect(source).toContain("name: 'Free 30-Minute Assessment'")
     expect(source).toContain("name: 'Full Diagnostic'")
     expect(source).toContain("price: '0'")
+    // The $49 Full Diagnostic price stays public; only camp prices are hidden.
     expect(source).toContain("price: '49'")
     expect(source).not.toContain('Free 20-Minute Assessment')
     expect(source).not.toContain('60-Minute Full Gap Diagnostic')

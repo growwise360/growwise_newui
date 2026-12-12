@@ -14,7 +14,7 @@ describe('summer camp hub Event JSON-LD', () => {
     expect(SUMMER_CAMP_EVENT_END_ISO >= SUMMER_CAMP_EVENT_START_ISO).toBe(true);
   });
 
-  it('includes price, priceCurrency, and performer for GSC rich results', () => {
+  it('includes a Paid offer (no published price) and performer for GSC rich results', () => {
     const minPrice = getMinimumPublishedSummerCampPriceUsd();
     const event = generateEventSchema({
       name: 'Summer STEAM Camp 2026 — Dublin, CA',
@@ -47,10 +47,11 @@ describe('summer camp hub Event JSON-LD', () => {
 
     expect(event.offers).toMatchObject({
       '@type': 'Offer',
-      price: String(minPrice),
-      priceCurrency: 'USD',
+      category: 'Paid',
       validFrom: '2026-01-01',
     });
+    expect((event.offers as Record<string, unknown>).price).toBeUndefined();
+    expect((event.offers as Record<string, unknown>).priceCurrency).toBeUndefined();
     expect(event.performer).toMatchObject({
       '@type': 'Organization',
       name: 'GrowWise School',

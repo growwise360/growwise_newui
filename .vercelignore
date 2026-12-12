@@ -1,0 +1,21 @@
+# Build tools, review material, local workspace data, and duplicate checkout.
+/docs/
+/scripts/
+/e2e/
+/performance-testing/
+/coverage/
+/playwright-report/
+/test-results/
+/artifacts/
+/growwise_newui/
+/.github/
+/.agents/
+/.codex/
+/.cursor/
+/*.md
+/src/**/__tests__/
+/src/**/*.test.*
+/src/**/*.spec.*
+# These authoring inputs are bundled into src/data/december-blog-bodies.json.
+/content/blogs-dec/
+# content/seo-manager/*.md is intentionally retained: existing routes read it.

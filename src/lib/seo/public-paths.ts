@@ -1,4 +1,5 @@
-import { ONLINE_SCIENCE_COURSES } from '@/data/online-science-courses';
+import decemberBlogs from '@/data/december-blog-manifest.json';
+import { PUBLISHED_ONLINE_SCIENCE_COURSES } from '@/data/online-science-courses';
 
 const CORE_PAGE_PATHS = [
   '/',
@@ -23,6 +24,7 @@ const CORE_PAGE_PATHS = [
   '/programs',
   '/growwise-blogs',
   '/resources',
+  '/resources/free-courses',
   '/resources/student-corner',
   '/resources/student-corner/submit',
   '/resources/student-articles',
@@ -36,7 +38,7 @@ const CORE_PAGE_PATHS = [
   '/academic/math/high-school',
   '/academic/english',
   '/academic/english/elementary',
-  ...ONLINE_SCIENCE_COURSES.map(({ slug }) => `/academic/science/${slug}`),
+  ...PUBLISHED_ONLINE_SCIENCE_COURSES.map(({ slug }) => `/academic/science/${slug}`),
   '/courses/sat-prep',
   '/courses/integrated-math-1-dublin-ca',
   '/steam',
@@ -60,8 +62,6 @@ const CORE_PAGE_PATHS = [
   '/camps/high-school-summer-intensive-dublin-ca',
   '/camps/summer-reading-writing-dublin-ca',
   '/camps/summer-math-foundations-dublin-ca',
-  '/camps/summer-algebra-dublin-ca',
-  '/camps/summer-geometry-precalculus-dublin-ca',
   '/camps/summer-im-get-ready-dublin-ca',
   '/camps/summer-im1-get-ready-dublin-ca',
   '/camps/summer-im2-get-ready-dublin-ca',
@@ -177,6 +177,7 @@ const RESOURCE_PAGE_PATHS = [
 ] as const;
 
 export const PUBLIC_SITEMAP_PATHS = [
+  ...decemberBlogs.map((post) => `/growwise-blogs/${post.slug}`),
   ...CORE_PAGE_PATHS,
   ...BLOG_PAGE_PATHS,
   ...RESOURCE_PAGE_PATHS,

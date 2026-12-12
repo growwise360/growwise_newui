@@ -24,6 +24,7 @@ import {
   EnrollmentPanelShell,
   EnrollmentPanelSlotList,
 } from '@/components/camps/EnrollmentPanelLayout';
+import { SHOW_CAMP_PRICES } from '@/lib/camps/camp-price-visibility';
 
 const COPY = hubCopy.enrollmentPanel;
 
@@ -70,7 +71,7 @@ function AcademicSprintSlotRow({
   const isBothCohorts = slot.id.endsWith('-both');
   const isCohort2 = slot.id.endsWith('-cohort2');
   const compareAtPrice = isBothCohorts ? tier.perCohortPrice * 2 : null;
-  const upfrontNote = isBothCohorts
+  const upfrontNote = isBothCohorts && SHOW_CAMP_PRICES
     ? buildSprintBothUpfrontNote(tier.bothCohortsPrice, saveAmount)
     : undefined;
   const saveLabel = COPY.sprintSaveBadge.replace(
@@ -92,9 +93,11 @@ function AcademicSprintSlotRow({
           </p>
           {isBothCohorts ? (
             <div className="mt-0.5 flex flex-wrap items-center gap-1">
-              <span className="rounded-full bg-[#0F6E56] px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wide text-white">
-                {saveLabel}
-              </span>
+              {SHOW_CAMP_PRICES ? (
+                <span className="rounded-full bg-[#0F6E56] px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wide text-white">
+                  {saveLabel}
+                </span>
+              ) : null}
               <span className="rounded-full border border-emerald-300 bg-white px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-[#0F6E56]">
                 {COPY.sprintBestValueBadge}
               </span>

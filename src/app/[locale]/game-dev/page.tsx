@@ -26,7 +26,7 @@ export default function GameDevPage() {
           links={[
             { href: '/future-skills', label: 'Future Skills pathways' },
             { href: '/coding/python', label: 'Python coding' },
-            { href: '/book-assessment', label: 'Book a free assessment' },
+            { href: '/book-assessment', label: 'Request a free assessment' },
           ]}
           className="page-bg-gamedev"
         />

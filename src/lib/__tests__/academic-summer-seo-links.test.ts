@@ -7,9 +7,14 @@ describe('academic-summer-seo-links', () => {
     ['bridge-the-gap-math', 'summer-math-foundations-dublin-ca'],
     ['im1', 'summer-im1-get-ready-dublin-ca'],
     ['im2', 'summer-im2-get-ready-dublin-ca'],
-    ['algebra-1', 'summer-algebra-dublin-ca'],
-    ['geometry', 'summer-geometry-precalculus-dublin-ca'],
   ] as const)('maps %s to /camps/%s', (programId, slug) => {
     expect(getAcademicProgramSeoLink(programId)?.slug).toBe(slug);
   });
+
+  it.each(['algebra-1', 'geometry'])(
+    'has no summer page for %s (regular high school math tutoring)',
+    (programId) => {
+      expect(getAcademicProgramSeoLink(programId)).toBeUndefined();
+    },
+  );
 });

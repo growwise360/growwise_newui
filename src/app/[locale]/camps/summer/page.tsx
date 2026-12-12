@@ -36,6 +36,10 @@ import { FeaturedCampGuidesSection } from '@/components/camps/FeaturedCampGuides
 import { SummerCampParentsKnowStrip } from '@/components/camps/SummerCampParentsKnowStrip';
 import { SummerCampEmptySlotsPanel } from '@/components/camps/SummerCampUI';
 import { trackGenerateLead } from '@/lib/analytics/gtmEvents';
+import {
+  SUMMER_EARLY_BIRD_WAITLIST_PATH,
+  isSummerCamp2026Past,
+} from '@/lib/camps/cohort-status';
 const SummerCampGuideLeadDialog = dynamic(
   () => import('./SummerCampGuideLeadDialog').then((m) => ({ default: m.SummerCampGuideLeadDialog })),
   { ssr: false },
@@ -47,6 +51,12 @@ const SummerCampGuideLeadDialog = dynamic(
  */
 const SUMMER_CAMP_HERO_EN = canonicalSummerCampEn.hero;
 const SC = canonicalSummerCampEn.conversion;
+/**
+ * Copy used once Summer 2026 has ended: the page becomes "Summer 2027 — coming soon"
+ * (no reserve/checkout, no 2026 weeks or prices, no scarcity). 2027 dates/prices are not
+ * shown until the business confirms them.
+ */
+const SC_ENDED = canonicalSummerCampEn.seasonEnded;
 
 /** Module-scoped default data — avoids per-render `getDefaultSummerCampData()` calls (singleton inside that fn anyway). */
 const DEFAULT_CAMP_DATA = getDefaultSummerCampData();
@@ -157,6 +167,12 @@ export default function SummerCampPage() {
   const slotsSectionRef = useRef<HTMLElement>(null);
   const shouldScrollToPanelRef = useRef(false);
   const faqSentinelRef = useRef<HTMLDivElement>(null);
+  /**
+   * Summer 2026 ended (America/Los_Angeles): page shows "Summer 2027 — coming soon", the booking
+   * panel hides 2026 weeks/prices, and CTAs go to the early-bird waitlist contact form.
+   */
+  const seasonEnded = useMemo(() => isSummerCamp2026Past(), []);
+  const nextDatesHref = publicPath(SUMMER_EARLY_BIRD_WAITLIST_PATH, locale);
   const markGuideModalOpenIntent = useCallback(() => {
     guideModalOpenedAtRef.current = Date.now();
   }, []);
@@ -194,6 +210,9 @@ export default function SummerCampPage() {
     };
 
     if (shouldSkipByStorage()) return;
+    // The camp guide emails the 2026 brochure; do not auto-open it while 2027 is "coming soon".
+    // Explicit requests (?openGuide=1, #lead-capture links) still open it.
+    if (!shouldForce() && isSummerCamp2026Past()) return;
 
     let opened = false;
     const tryOpen = () => {
@@ -620,22 +639,28 @@ export default function SummerCampPage() {
               'px-5 py-8 sm:px-8 md:px-12 md:py-14 lg:px-16 lg:py-16'
             )}
           >
+            {seasonEnded ? (
+              <p className="mb-2 inline-flex w-fit rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white ring-1 ring-white/40">
+                {SC_ENDED.heroBadge}
+              </p>
+            ) : null}
             <h1 className="font-heading max-w-[700px] text-[1.5rem] font-bold leading-[1.15] text-white sm:text-[1.75rem] md:text-[2.25rem] lg:text-[2.625rem]">
               {SUMMER_CAMP_HERO_EN.h1}
             </h1>
             <p className="mt-2 max-w-[650px] text-base leading-snug text-zinc-100 sm:mt-2.5 md:text-lg md:leading-snug">
-              {SUMMER_CAMP_HERO_EN.subhead}
+              {seasonEnded ? SC_ENDED.heroSubhead : SUMMER_CAMP_HERO_EN.subhead}
             </p>
             <p className="mt-2 max-w-[650px] text-base leading-snug text-zinc-100 sm:mt-2.5 md:text-lg md:leading-snug">
-              {SUMMER_CAMP_HERO_EN.subheadDetail}
+              {seasonEnded ? SC_ENDED.heroSubheadDetail : SUMMER_CAMP_HERO_EN.subheadDetail}
             </p>
             <div className="mt-4 flex w-full max-w-2xl flex-col gap-2.5 sm:mt-5 sm:flex-row sm:items-stretch sm:gap-3 md:gap-4">
               <Link
-                href="#slots-section"
+                href={seasonEnded ? nextDatesHref : '#slots-section'}
                 className="inline-flex min-h-[44px] w-full min-w-0 flex-1 items-center justify-center rounded-lg bg-[#1F396D] px-4 py-3 text-center text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#183056] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F396D] focus-visible:ring-offset-2 sm:min-h-[48px] sm:px-6 sm:py-3 sm:text-base"
               >
-                {SUMMER_CAMP_HERO_EN.primaryCta}
+                {seasonEnded ? SC_ENDED.nextDatesCta : SUMMER_CAMP_HERO_EN.primaryCta}
               </Link>
+              {seasonEnded ? null : (
               <a
                 href={SUMMER_CAMP_HERO_EN.brochurePdf}
                 target="_blank"
@@ -645,6 +670,7 @@ export default function SummerCampPage() {
               >
                 {SUMMER_CAMP_HERO_EN.secondaryCta}
               </a>
+              )}
             </div>
           </div>
         </section>
@@ -781,10 +807,10 @@ export default function SummerCampPage() {
                   </div>
 
                   <h2 className="font-heading font-black text-3xl text-slate-900 mb-2 uppercase tracking-tight">
-                    {SC.bookingSectionTitle}
+                    {seasonEnded ? SC_ENDED.bookingSectionTitle : SC.bookingSectionTitle}
                   </h2>
                   <p className="text-slate-500 text-sm font-medium">
-                    {SC.bookingSectionSub}
+                    {seasonEnded ? SC_ENDED.bookingSectionSub : SC.bookingSectionSub}
                   </p>
                 </div>
 
@@ -794,6 +820,7 @@ export default function SummerCampPage() {
                       programs={filteredPrograms}
                       onSelectProgram={handleSelectProgram}
                       selectedProgramId={selectedProgram?.id ?? null}
+                      seasonEnded={seasonEnded}
                     />
                   </div>
 
@@ -811,6 +838,8 @@ export default function SummerCampPage() {
                         selectedProgramId={selectedProgram.id}
                         onSelectProgram={handleSelectProgram}
                         olympiadTierConfigs={olympiadTierConfigs}
+                        seasonEnded={seasonEnded}
+                        nextDatesHref={nextDatesHref}
                       />
                     ) : (
                       <div className="min-[769px]:hidden">
@@ -843,7 +872,7 @@ export default function SummerCampPage() {
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
                 <h3 className="font-heading text-lg font-bold text-slate-900">For academic readiness</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-700">
-                  Choose reading, writing, math foundations, Algebra, Geometry, or IM readiness if your child needs
+                  Choose reading, writing, math foundations, or IM1/IM2 readiness if your child needs
                   a stronger start before the new school year.
                 </p>
                 <Link
@@ -889,15 +918,27 @@ export default function SummerCampPage() {
             <h2 id="final-cta-heading" className="font-heading text-2xl font-bold text-slate-900 md:text-4xl">
               {SC.finalHeading}
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm font-medium text-slate-700 md:text-base">{SC.finalSubtext}</p>
+            <p className="mx-auto mt-4 max-w-2xl text-sm font-medium text-slate-700 md:text-base">
+              {seasonEnded ? SC_ENDED.finalSubtext : SC.finalSubtext}
+            </p>
             <div className="mx-auto mt-8 flex w-full max-w-md flex-col gap-3 sm:max-w-lg">
-              <button
-                type="button"
-                onClick={scrollToSlots}
-                className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#1F396D] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#183056] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F396D] focus-visible:ring-offset-2 md:text-base"
-              >
-                {SC.finalReserveCta}
-              </button>
+              {seasonEnded ? (
+                <Link
+                  href={nextDatesHref}
+                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#1F396D] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#183056] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F396D] focus-visible:ring-offset-2 md:text-base"
+                >
+                  {SC_ENDED.nextDatesCta}
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={scrollToSlots}
+                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#1F396D] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#183056] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F396D] focus-visible:ring-offset-2 md:text-base"
+                >
+                  {SC.finalReserveCta}
+                </button>
+              )}
+              {seasonEnded ? null : (
               <button
                 type="button"
                 onClick={openGuideModal}
@@ -905,6 +946,7 @@ export default function SummerCampPage() {
               >
                 {SC.finalGuidePdfCta}
               </button>
+              )}
             </div>
           </div>
         </section>
@@ -997,7 +1039,7 @@ export default function SummerCampPage() {
                 href={publicPath('/book-assessment', locale)}
                 className="font-semibold text-[#1F396D] underline hover:text-[#F16112]"
               >
-                Book a free assessment
+                Request a free assessment
               </Link>
               {' '}to find the right program.
             </p>
@@ -1052,13 +1094,23 @@ export default function SummerCampPage() {
       {showBottomStickyBar && !guideModalOpen ? (
         <div className="fixed bottom-0 left-0 right-0 z-[100] border-t border-slate-200/80 bg-white/95 p-3 shadow-[0_-4px_24px_rgba(0,0,0,0.08)] backdrop-blur-sm md:px-6">
           <div className="mx-auto flex max-w-[1100px] flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
-            <button
-              type="button"
-              onClick={scrollToSlots}
-              className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#1F396D] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#183056] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F396D] focus-visible:ring-offset-2 sm:w-auto md:text-base"
-            >
-              {SC.finalReserveCta}
-            </button>
+            {seasonEnded ? (
+              <Link
+                href={nextDatesHref}
+                className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#1F396D] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#183056] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F396D] focus-visible:ring-offset-2 sm:w-auto md:text-base"
+              >
+                {SC_ENDED.stickyCta}
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={scrollToSlots}
+                className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#1F396D] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#183056] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F396D] focus-visible:ring-offset-2 sm:w-auto md:text-base"
+              >
+                {SC.finalReserveCta}
+              </button>
+            )}
+            {seasonEnded ? null : (
             <button
               type="button"
               onClick={openGuideModal}
@@ -1066,6 +1118,7 @@ export default function SummerCampPage() {
             >
               {SC.finalGuidePdfCta}
             </button>
+            )}
           </div>
         </div>
       ) : null}

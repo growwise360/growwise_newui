@@ -1,0 +1,1085 @@
+{
+  "high-school-essay-writing-format": {
+    "title": "Essay planning sheet",
+    "instructions": "Use your actual assignment. Keep the model as an example; write your own claims and reasoning.",
+    "sections": [
+      {
+        "title": "Before drafting",
+        "items": [
+          "Copy the assignment and underline its action word.",
+          "Turn the assignment into one question.",
+          "List three relevant observations.",
+          "Write a working answer you can support."
+        ]
+      },
+      {
+        "title": "Paragraph plan",
+        "items": [
+          "Paragraph 1: point, evidence, and what the evidence shows.",
+          "Paragraph 2: a different point, evidence, and explanation.",
+          "Introduction: context the reader needs and the thesis.",
+          "Conclusion: what becomes clearer because of the argument."
+        ]
+      },
+      {
+        "title": "Revision",
+        "items": [
+          "Does every paragraph answer the assignment?",
+          "Which explanation adds something the quotation does not already say?",
+          "What did you change, and why?"
+        ]
+      }
+    ],
+    "questions": [],
+    "passage": ""
+  },
+  "how-to-write-thesis-statement-examples": {
+    "title": "Thesis revision practice",
+    "instructions": "Write your revision before opening the separate model answers.",
+    "sections": [
+      {
+        "title": "Self-check",
+        "items": [
+          "Does the sentence answer the prompt?",
+          "What evidence would support it?",
+          "What is its most important qualification?"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Revise: School lunches are important. Make a debatable policy claim and name the reason.",
+        "answer": "One possible revision: Schools should provide a longer lunch period so students have time to eat without choosing between food and required activities. This names a specific change and an arguable reason; the reason still needs evidence.",
+        "skill": "Argumentative claim"
+      },
+      {
+        "prompt": "Revise: Maya is brave. Explain a change visible in the original passage.",
+        "answer": "Maya learns that speaking honestly can be courageous even when her voice still shakes. This interprets two details instead of attaching a broad label.",
+        "skill": "Analytical claim"
+      },
+      {
+        "prompt": "Revise: The two narrators are similar and different. Name a meaningful comparison using two texts you have read.",
+        "answer": "A defensible answer names both narrators, a shared feature, and a significant difference supported by the actual texts. Example structure: Both narrators hide uncertainty, but one admits it to the reader while the other conceals it. Verify the pattern in your texts.",
+        "skill": "Compare/contrast claim"
+      }
+    ],
+    "passage": ""
+  },
+  "high-school-reading-comprehension-practice": {
+    "title": "High-school reading practice",
+    "instructions": "Read independently. Explain your reasoning. This is original general practice, not a reading-level diagnosis.",
+    "sections": [
+      {
+        "title": "Response self-check",
+        "items": [
+          "State a conclusion.",
+          "Identify a specific detail.",
+          "Explain the connection without inventing information."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What is the main idea of the passage?",
+        "answer": "The group improves its understanding of the entrance by observing actual use and considering different visitors before choosing a design. The final paragraph states the shift in its central question.",
+        "skill": "Main idea"
+      },
+      {
+        "prompt": "How does the repeated seeding in paragraph 1 prepare for the later discussion?",
+        "answer": "It establishes a recurring response that fails to change the underlying route people choose, creating a reason to investigate the problem differently.",
+        "skill": "Structure"
+      },
+      {
+        "prompt": "Why is Park likely to favor observation before ordering the fence? Use evidence.",
+        "answer": "She wants to understand who uses the shortcut and when; the earlier sign and repeated seeding have not solved the pattern. This supports an inference that she doubts another barrier alone addresses the cause.",
+        "skill": "Inference"
+      },
+      {
+        "prompt": "Does the passage suggest that paving the worn line would help every visitor? Explain.",
+        "answer": "No. The slope may make the direct line difficult for some visitors, particularly when wet. Preference for a shortcut does not establish universal accessibility.",
+        "skill": "Inference"
+      },
+      {
+        "prompt": "Which detail best supports the claim that visitors have different route needs?",
+        "answer": "Parents with strollers take the longer pavement, and some people using canes stop at the curb. These observations show differences without proving each visitor's private reason.",
+        "skill": "Textual evidence"
+      },
+      {
+        "prompt": "Give evidence that the map is a starting point rather than a finished design.",
+        "answer": "The adviser asks for checks of surface changes, drainage, and turning space, and the passage explicitly calls the sketch the beginning of a design process.",
+        "skill": "Textual evidence"
+      },
+      {
+        "prompt": "What does \"continuous\" most nearly mean in the paved-approach paragraph?",
+        "answer": "Connected or uninterrupted. The context concerns a paved route that joins the entrance approach, not an activity that lasts forever.",
+        "skill": "Vocabulary in context"
+      },
+      {
+        "prompt": "In 3-5 sentences, explain how the group's definition of the problem changes. Use two details.",
+        "answer": "A strong response contrasts keeping people off the grass with improving how different visitors reach the building. It uses the failed sign/seeding and the slope or stroller observations, then explains why those details widen the problem. Credit other text-supported explanations.",
+        "skill": "Analytical response"
+      }
+    ],
+    "passage": "At the edge of the town library, a narrow strip of grass had become a shortcut. People leaving the bus stop crossed it on their way to the entrance, wearing a pale path through the lawn. Each spring, the grounds crew planted new seed. Each autumn, the same path returned. A sign asking visitors to stay on the pavement had made little difference.\n\nWhen the library planned a small outdoor renovation, staff initially proposed another barrier. A low fence would protect the grass, and a second sign would direct visitors toward the paved route. Before ordering it, however, librarian Elena Park asked the planning group to watch the entrance for a week. She wanted to understand who used the shortcut and when. The group agreed, partly because observation would cost less than replacing another patch of lawn.\n\nVolunteers recorded movement without collecting names or photographs. They counted people at several times of day and noted the route each person took. On rainy mornings, fewer visitors crossed the grass, but many still approached the entrance from the bus stop. Parents with strollers followed the pavement even when it required a longer turn. Some visitors using canes stopped at the curb before choosing a route. The volunteers could describe these patterns; they could not know every person's reason for choosing them.\n\nThe notes also changed how volunteers talked about evidence. A count could show how many people used a route, but it could not explain a visitor's needs by itself. One member proposed asking the library's regular users about difficult parts of the approach before settling on a design. Another suggested walking both proposed routes with the adviser rather than judging them only from the map. Neither suggestion made the observations useless. Instead, each identified a question the counts had not answered. The group began treating its records as evidence with limits, not as a complete explanation of everyone who entered the building.\n\nAt the next meeting, a volunteer suggested paving the worn path. It would recognize the route people already preferred and end the repeated seeding. Another member pointed out that the shortest line crossed a slope near the entrance. A direct path could remain difficult for some visitors, especially in wet weather. The group realized that following an existing shortcut was not the same as making an entrance accessible to everyone.\n\nThey drew two possible routes on a large map. One followed the worn line exactly. The other began near the bus stop, curved around the steepest part of the slope, and joined the existing pavement closer to the door. The second route was slightly longer, but it gave visitors a more continuous paved approach. A local accessibility adviser reviewed the proposal and asked the group to check surface changes, drainage, and the space needed to turn. The sketch became the beginning of a design process rather than its conclusion.\n\nThe budget did not allow every improvement at once. The library chose to repair a damaged section of existing pavement first and collect more information before building the new approach. Some volunteers were disappointed that the worn path would remain for another season. Park explained that immediate action and useful action were not always identical. A quick strip of pavement might solve the grounds crew's problem while leaving other visitors' difficulties untouched.\n\nBy winter, the group had changed the question it was asking. Instead of asking how to keep people off the grass, it asked how visitors reached the library and where the route became difficult. The grass still needed care, and the final design still needed funding. Yet the observations had given the group a better starting point. The shortcut was no longer treated simply as evidence that people ignored instructions. It had become information about a route the original pavement did not fully provide."
+  },
+  "9th-grade-english-curriculum": {
+    "title": "Grade 9 English transition checklist",
+    "instructions": "Record observations from real work. Use them to ask the teacher specific questions.",
+    "sections": [
+      {
+        "title": "Reading",
+        "items": [
+          "Can the student state a central idea and support it with a detail?",
+          "Can the student distinguish a claim from an inference?",
+          "Can the student explain a word using its context?"
+        ]
+      },
+      {
+        "title": "Writing",
+        "items": [
+          "Can the student answer a prompt with a claim?",
+          "Can each body paragraph have a distinct purpose?",
+          "Can the student explain why a quotation supports the claim?"
+        ]
+      },
+      {
+        "title": "Discussion and revision",
+        "items": [
+          "Can the student listen, respond, and refer to evidence?",
+          "Can the student explain a revision made after feedback?",
+          "Which task is independent, prompted, or still needs a model?"
+        ]
+      },
+      {
+        "title": "Questions for school",
+        "items": [
+          "Confirm the course and current-year syllabus.",
+          "Ask for an example of successful work.",
+          "Ask which one skill to practice next."
+        ]
+      }
+    ],
+    "questions": [],
+    "passage": ""
+  },
+  "how-to-cite-textual-evidence-mla": {
+    "title": "Evidence, citation, and analysis practice",
+    "instructions": "Work from an actual source. Citation examples with invented names are format demonstrations only.",
+    "sections": [
+      {
+        "title": "Quote-to-analysis checklist",
+        "items": [
+          "Name the claim this evidence supports.",
+          "Give necessary context.",
+          "Integrate only the words you need.",
+          "Credit the actual source and available locator.",
+          "Explain a significant word or relationship.",
+          "Connect the explanation to the paragraph claim."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Repair this explanation: Maya's voice \"shook on the last word.\" This means her voice was shaky.",
+        "answer": "One possible repair: The shaking shows that she remains afraid, so her decision to keep speaking changes the meaning of courage from feeling certain to acting honestly while nervous.",
+        "skill": "Analysis"
+      },
+      {
+        "prompt": "A web source has no page numbers. Your teacher asks for MLA citation. Should you invent a page number or count paragraphs yourself?",
+        "answer": "No. Use the source information and available locators that MLA guidance and the assignment support. Do not invent a page number or treat self-counted web paragraphs as published numbering.",
+        "skill": "Source accuracy"
+      }
+    ],
+    "passage": ""
+  },
+  "how-to-write-literary-analysis-essay": {
+    "title": "Summary-to-analysis practice",
+    "instructions": "Use the original Maya passage from the linked guide. Explain a relationship between details, not just what happens.",
+    "sections": [
+      {
+        "title": "Analysis questions",
+        "items": [
+          "Which precise choice or detail am I examining?",
+          "What effect does it create here?",
+          "How does that effect support the claim?",
+          "What detail could challenge or qualify my reading?"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Rewrite: Maya asks whether the ending is a warning. Then her voice shakes. She does not take it back.",
+        "answer": "One defensible revision: Maya's continued question shows that courage does not require a steady voice. The contrast between her nervous delivery and her decision to keep speaking turns courage into a choice rather than a feeling.",
+        "skill": "Summary to analysis"
+      },
+      {
+        "prompt": "Choose another detail from the Maya passage and explain a writer's choice, its effect, and a text-supported interpretation.",
+        "answer": "A possible response examines the crossed-out word: making the revision visible in the notebook dramatizes the move from copying the group to recording her own judgment. Other interpretations need a specific detail and a plausible explanation.",
+        "skill": "Interpretation"
+      }
+    ],
+    "passage": "Maya had always thought brave people spoke without hesitating. When the class agreed that the story's ending was hopeful, she wrote hopeful in her notebook, even though she thought the opposite. She crossed the word out. \"Could the ending be a warning?\" she asked. Her voice shook on the last word. This time, she did not take it back."
+  },
+  "argumentative-essay-outline": {
+    "title": "Argumentative essay outline",
+    "instructions": "Use real assigned or verified sources. The article's school-library notes are fictional demonstrations.",
+    "sections": [
+      {
+        "title": "Decision and claim",
+        "items": [
+          "Exact question being debated:",
+          "My position and its important qualification:",
+          "What would a reasonable reader need me to prove?"
+        ]
+      },
+      {
+        "title": "Reasons and evidence",
+        "items": [
+          "Reason 1, source detail, and explanation:",
+          "Reason 2, source detail, and explanation:",
+          "What does each source fail to establish?"
+        ]
+      },
+      {
+        "title": "Counterclaim",
+        "items": [
+          "A reasonable objection:",
+          "Evidence supporting that concern:",
+          "My response or change to the proposal:"
+        ]
+      },
+      {
+        "title": "Conclusion",
+        "items": [
+          "What decision follows from this evidence?",
+          "What uncertainty should the reader still understand?"
+        ]
+      }
+    ],
+    "questions": [],
+    "passage": ""
+  },
+  "high-school-essay-writing-prompts": {
+    "title": "Twelve focused writing prompts",
+    "instructions": "Choose one skill group. Locate the required passage using the article links. Work independently before comparing the models.",
+    "sections": [
+      {
+        "title": "Thesis",
+        "items": [
+          "Using the Maya passage, argue what changes in her understanding of courage. Write: One precise claim and two supporting details. Check: Does the claim explain a change rather than name a trait?",
+          "Using two texts you have read, compare how their narrators reveal uncertainty. Write: A thesis naming both texts and a meaningful relationship. Check: Can each part be supported by the actual texts?",
+          "Use the library planning scenario to propose a limited next action. Write: One policy claim with a condition. Check: Does the condition reflect what is still unknown?"
+        ]
+      },
+      {
+        "title": "Evidence and analysis",
+        "items": [
+          "Explain why Maya's shaking voice matters to her decision to keep speaking. Write: A paragraph with context, evidence, and explanation. Check: Does the explanation add an inference the quote does not state?",
+          "Use the original library reading passage to explain why the worn path changes the planning question. Write: A paragraph using two details. Check: Does each detail help explain the change?",
+          "Choose a descriptive word from an assigned text and explain its effect. Write: One claim, a short exact quotation, and analysis. Check: Would a different word change your explanation?"
+        ]
+      },
+      {
+        "title": "Counterclaim",
+        "items": [
+          "Using the fictional study-period scenario, respond to the staffing objection. Write: A fair objection, response, and any needed condition. Check: Have you acknowledged the evidence limit?",
+          "Propose a classroom practice and identify what evidence could challenge it. Write: A claim and a plausible evidence-based counterclaim. Check: Is the objection more substantial than \"some people disagree\"?",
+          "Find a genuine objection in an assigned source packet and revise your claim. Write: Original claim, objection, revised claim. Check: Can you explain why the qualification matters?"
+        ]
+      },
+      {
+        "title": "Revision",
+        "items": [
+          "Revise \"Maya is brave because she is brave enough to speak.\" Write: A sentence linking a detail to an interpretation. Check: Have you removed circular reasoning?",
+          "Take a paragraph from your own work and write its purpose in the margin. Write: One purpose statement and a revised paragraph. Check: Does every sentence contribute to that job?",
+          "Replace a summary-only sentence after a quotation with analysis. Write: Before/after sentences and a change note. Check: Does the new sentence explain significance?"
+        ]
+      }
+    ],
+    "questions": [],
+    "passage": ""
+  },
+  "high-school-english-tutor-vs-writing-tutor": {
+    "title": "Choosing high-school English or writing support",
+    "instructions": "Use a real work sample and the teacher's feedback. Record observations rather than diagnosing the student.",
+    "sections": [
+      {
+        "title": "Work sample",
+        "items": [
+          "Assignment and date:",
+          "Where the student works independently:",
+          "Where prompting is needed:",
+          "What the teacher has already suggested:"
+        ]
+      },
+      {
+        "title": "Provider questions",
+        "items": [
+          "How do you investigate the specific task?",
+          "Which high-school reading/writing experience is relevant?",
+          "What will the student produce?",
+          "How do you avoid rewriting the assignment for the student?",
+          "How will an independent task show transfer?",
+          "How will progress be explained to the family?"
+        ]
+      },
+      {
+        "title": "Next step",
+        "items": [
+          "Teacher discussion, independent practice, or assessment request:",
+          "Why this next step fits the observed need:"
+        ]
+      }
+    ],
+    "questions": [],
+    "passage": ""
+  },
+  "high-school-essay-revision-checklist": {
+    "title": "Essay revision and proofreading checklist",
+    "instructions": "Complete pass one before pass two. Use the space to explain one change that improves meaning.",
+    "sections": [
+      {
+        "title": "Pass one: revision",
+        "items": [
+          "Does the thesis answer this exact prompt?",
+          "Is the claim specific enough for the available evidence?",
+          "Does each body paragraph have a distinct job?",
+          "Does each important example actually support the paragraph claim?",
+          "Have I explained why the detail matters?",
+          "Have I represented a counterclaim fairly where required?",
+          "Does the order make the reasoning easier to follow?",
+          "Does the conclusion explain what follows from the argument?"
+        ]
+      },
+      {
+        "title": "Pass two: proofreading",
+        "items": [
+          "Check sentence boundaries and punctuation.",
+          "Check subject-verb agreement and consistent tense.",
+          "Check names, titles, and quotation accuracy.",
+          "Check citations against the actual sources.",
+          "Check spelling and word choice in context.",
+          "Check the teacher's formatting and submission instructions."
+        ]
+      },
+      {
+        "title": "Change log",
+        "items": [
+          "Before:",
+          "After:",
+          "Why this change helps the reader:",
+          "What I will check independently in the next assignment:"
+        ]
+      }
+    ],
+    "questions": [],
+    "passage": ""
+  },
+  "integrated-math-1-practice-test-pdf": {
+    "title": "Integrated Math 1: 12-question practice check",
+    "instructions": "Original selective practice. Show your steps; try without a calculator first. No time limit or placement cutoff is assigned.",
+    "sections": [
+      {
+        "title": "After correcting",
+        "items": [
+          "Question and first step that needed repair:",
+          "Skill to review:",
+          "New example to try independently:"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Solve 3(2x - 1) = 15. Show the inverse operations.",
+        "answer": "Divide by 3: 2x - 1 = 5. Add 1, then divide by 2: x = 3. Substitution gives 3(6 - 1) = 15.",
+        "skill": "Linear equations"
+      },
+      {
+        "prompt": "Solve 2x + 5 <= 13 and describe the solution set.",
+        "answer": "Subtract 5 and divide by positive 2: x <= 4. All real values at or below 4 satisfy the inequality; dividing by a positive value does not reverse its sign.",
+        "skill": "Inequalities"
+      },
+      {
+        "prompt": "Solve (x - 2)/3 = 4.",
+        "answer": "Multiply both sides by 3: x - 2 = 12, so x = 14. Check: (14 - 2)/3 = 4.",
+        "skill": "Equation structure"
+      },
+      {
+        "prompt": "For f(x) = -2x + 7, find f(3).",
+        "answer": "Substitute 3 for x: -2(3) + 7 = 1. The notation asks for the output at input 3, not multiplication by f.",
+        "skill": "Function evaluation"
+      },
+      {
+        "prompt": "A line passes through (1,4) and (5,12). Find its slope and an equation.",
+        "answer": "Slope = (12 - 4)/(5 - 1) = 2. Substitute (1,4) into y = 2x + b to find b = 2. Thus y = 2x + 2.",
+        "skill": "Linear representations"
+      },
+      {
+        "prompt": "Plan A costs 10 + 3t dollars and Plan B costs 16 + 2t dollars. For which nonnegative t do their costs match?",
+        "answer": "Set 10 + 3t = 16 + 2t. Then t = 6, and both cost 28 dollars. The intersection represents equal costs, not the lowest possible cost of either plan.",
+        "skill": "Model comparison"
+      },
+      {
+        "prompt": "Solve y = 2x + 1 and y = -x + 10 as a system.",
+        "answer": "Set 2x + 1 = -x + 10. Then x = 3, and y = 7. The point (3,7) satisfies both equations.",
+        "skill": "Systems"
+      },
+      {
+        "prompt": "Twelve tickets are sold: adult tickets cost $8 and child tickets $5. Revenue is $78. How many of each were sold?",
+        "answer": "Let a + c = 12 and 8a + 5c = 78. Substitute c = 12 - a: 3a + 60 = 78. Thus a = 6 and c = 6; their revenues total 48 + 30 = 78.",
+        "skill": "Modeling with systems"
+      },
+      {
+        "prompt": "Translate the point (2,-1) three units left and four units up.",
+        "answer": "Subtract 3 from the x-coordinate and add 4 to the y-coordinate: (-1,3). A translation changes position without changing shape or size.",
+        "skill": "Transformations"
+      },
+      {
+        "prompt": "A triangle has angles 52 degrees and 67 degrees. Find the third angle.",
+        "answer": "The angles of a Euclidean triangle sum to 180 degrees. The remaining angle is 180 - 52 - 67 = 61 degrees.",
+        "skill": "Geometry reasoning"
+      },
+      {
+        "prompt": "For the data 2,4,4,6,9, find the mean and median.",
+        "answer": "The sum is 25 across 5 values, so the mean is 5. The ordered middle value is 4, so the median is 4. These are different summaries of the same data.",
+        "skill": "Data summaries"
+      },
+      {
+        "prompt": "A sample records 12,20,28 pages read after 1,2,3 hours. Describe the pattern and a limitation of the model p = 8h + 4.",
+        "answer": "The sample increases by 8 pages per additional hour and matches p = 8h + 4 at the recorded inputs. Three observations do not guarantee the same rate for every reader or prove that the model remains accurate beyond the observed interval.",
+        "skill": "Data and modeling"
+      }
+    ],
+    "passage": ""
+  },
+  "integrated-math-2-practice-test-pdf": {
+    "title": "Integrated Math 2: 12-question practice check",
+    "instructions": "Original selective practice. Use exact values, show work, and try without a calculator. This is not a school placement or honors test.",
+    "sections": [
+      {
+        "title": "Review record",
+        "items": [
+          "First uncertain step:",
+          "Concept behind that step:",
+          "A parallel question and independent retry:"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Factor x^2 - 5x + 6.",
+        "answer": "Find numbers whose product is 6 and sum is -5: -2 and -3. Thus x^2 - 5x + 6 = (x - 2)(x - 3). Expanding verifies the factorization.",
+        "skill": "Quadratic expressions"
+      },
+      {
+        "prompt": "Solve x^2 = 18 over the real numbers.",
+        "answer": "Both square roots are needed: x = +/-sqrt(18) = +/-3sqrt(2). Squaring either value gives 18.",
+        "skill": "Quadratic equations"
+      },
+      {
+        "prompt": "For y = (x - 2)^2 - 9, state the vertex and the x-intercepts.",
+        "answer": "The vertex is (2,-9). Set y = 0: (x - 2)^2 = 9, so x = -1 or 5. The intercepts are (-1,0) and (5,0).",
+        "skill": "Quadratic functions"
+      },
+      {
+        "prompt": "A height model is h(t) = -t^2 + 6t for 0 <= t <= 6. Find its maximum and explain the endpoints.",
+        "answer": "Complete the square: h(t) = -(t - 3)^2 + 9. Its maximum is 9 at t = 3. The endpoints give h(0) = h(6) = 0. Interpret heights and times in the units supplied by the actual model.",
+        "skill": "Quadratic modeling"
+      },
+      {
+        "prompt": "Simplify sqrt(50) exactly.",
+        "answer": "Since 50 = 25 times 2, sqrt(50) = 5sqrt(2). It is not 25sqrt(2) or sqrt(25) + sqrt(2).",
+        "skill": "Radicals"
+      },
+      {
+        "prompt": "Simplify (a^3 b^2)^2 / (a^2 b), assuming a and b are nonzero.",
+        "answer": "Raise each factor to the second power: a^6 b^4. Subtract exponents when dividing like bases: a^4 b^3. The stated nonzero restriction makes the original quotient defined.",
+        "skill": "Exponent rules"
+      },
+      {
+        "prompt": "Similar triangles have corresponding sides 6 and 9. A second side of the smaller triangle is 10. Find its corresponding larger side.",
+        "answer": "The larger-to-smaller scale factor is 9/6 = 3/2, so the corresponding side is 10(3/2) = 15. Match corresponding sides before forming the ratio.",
+        "skill": "Similarity"
+      },
+      {
+        "prompt": "A right triangle has legs 6 and 8. Find its hypotenuse.",
+        "answer": "c^2 = 6^2 + 8^2 = 100, so the positive length c = 10. A length is not -10.",
+        "skill": "Right-triangle geometry"
+      },
+      {
+        "prompt": "For an acute angle in a right triangle, the opposite leg is 5 and adjacent leg is 12. Find its tangent exactly.",
+        "answer": "tan(theta) = opposite/adjacent = 5/12. The question asks for the ratio, not the angle or the opposite-to-hypotenuse ratio.",
+        "skill": "Right-triangle trigonometry"
+      },
+      {
+        "prompt": "A circle has radius 4. Find the length of a 90-degree arc.",
+        "answer": "The full circumference is 2pi(4) = 8pi. A 90-degree arc is one quarter of the circle, so its length is 2pi.",
+        "skill": "Circles and angle measure"
+      },
+      {
+        "prompt": "A fair six-sided die is rolled. What is the probability of an even result?",
+        "answer": "The favorable results are 2,4,6: three of six equally likely outcomes. The probability is 3/6 = 1/2.",
+        "skill": "Probability"
+      },
+      {
+        "prompt": "A bag has 3 red and 2 blue counters. Two are drawn without replacement. Find the probability that both are red.",
+        "answer": "The first-red probability is 3/5. Given that draw, 2 red remain among 4 counters, so the probability is (3/5)(2/4) = 3/10. Without replacement changes the second denominator and numerator.",
+        "skill": "Conditional probability"
+      }
+    ],
+    "passage": ""
+  },
+  "integrated-math-2-topics-honors": {
+    "title": "IM2 topic and course-planning checklist",
+    "instructions": "Separate general preparation from the school's actual requirements.",
+    "sections": [
+      {
+        "title": "Skill observations",
+        "items": [
+          "Linear equations and substitution:",
+          "Factoring and quadratic representations:",
+          "Ratios, similarity, and right triangles:",
+          "Probability and explanations:"
+        ]
+      },
+      {
+        "title": "Verify with school",
+        "items": [
+          "Exact course title and academic year:",
+          "Prerequisites and placement procedure:",
+          "What honors changes: depth, pace, extensions, or another expectation:",
+          "Teacher-recommended preparation:",
+          "Policy for outside coursework or credit:"
+        ]
+      }
+    ],
+    "questions": [],
+    "passage": ""
+  },
+  "integrated-math-3-vs-algebra-2": {
+    "title": "IM3 and Algebra 2 course-comparison worksheet",
+    "instructions": "Complete this with the actual current syllabi. Obtain school confirmation for credit and placement.",
+    "sections": [
+      {
+        "title": "Course documents",
+        "items": [
+          "School, academic year, and course titles:",
+          "Links or document dates:",
+          "Next course being considered:"
+        ]
+      },
+      {
+        "title": "Compare content",
+        "items": [
+          "Polynomial and rational work in each course:",
+          "Exponential/logarithmic work in each course:",
+          "Geometry, statistics, and trigonometry in each course:",
+          "Expected independent reasoning and tools:"
+        ]
+      },
+      {
+        "title": "Ask counselor",
+        "items": [
+          "Does each course satisfy the specific prerequisite?",
+          "Is prior approval needed for outside coursework?",
+          "What evidence controls transfer credit or placement?",
+          "Written next step and date confirmed:"
+        ]
+      }
+    ],
+    "questions": [],
+    "passage": ""
+  },
+  "algebra-2-help": {
+    "title": "Algebra 2: three skill checks",
+    "instructions": "Nine original questions in three groups. Work independently and identify the first step needing review.",
+    "sections": [
+      {
+        "title": "Review plan",
+        "items": [
+          "Function input or output step to review:",
+          "Factoring or equation step to review:",
+          "Graph or interval step to review:",
+          "A new example to try:"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "For f(x) = x^2 - 4, find f(3).",
+        "answer": "f(3) = 3^2 - 4 = 5. Function notation asks for the output associated with the specified input.",
+        "skill": "Functions: evaluate"
+      },
+      {
+        "prompt": "Find the real zeros of f(x) = x^2 - 4.",
+        "answer": "Set x^2 - 4 = 0. Factor (x - 2)(x + 2) = 0, giving x = 2 or -2. A zero is an input producing output 0.",
+        "skill": "Functions: zeros"
+      },
+      {
+        "prompt": "For f(x) = x^2 - 4, expand f(x - 1).",
+        "answer": "Replace the entire input: (x - 1)^2 - 4 = x^2 - 2x - 3. This is different from f(x) - 1 = x^2 - 5.",
+        "skill": "Functions: substituted input"
+      },
+      {
+        "prompt": "Factor x^2 + x - 6.",
+        "answer": "The factors are (x + 3)(x - 2), because 3 times -2 = -6 and 3 + -2 = 1. Expand to check.",
+        "skill": "Factoring: structure"
+      },
+      {
+        "prompt": "Solve x^2 + x - 6 = 0.",
+        "answer": "Use (x + 3)(x - 2) = 0. A product is zero when a factor is zero, so x = -3 or 2. Factoring and solving are different tasks.",
+        "skill": "Factoring: equation"
+      },
+      {
+        "prompt": "Does x^2 + 9 = (x + 3)(x - 3)? Explain over the real numbers.",
+        "answer": "No. The proposed product is x^2 - 9. A sum of squares x^2 + 9 has no real linear factorization and no real zeros; it is positive for every real x.",
+        "skill": "Factoring: check a claim"
+      },
+      {
+        "prompt": "For y = (x + 2)^2 - 1, state the vertex and minimum value.",
+        "answer": "The squared term is smallest at x = -2. The vertex is (-2,-1), and the minimum y-value is -1.",
+        "skill": "Graphs: vertex"
+      },
+      {
+        "prompt": "Find the x-intercepts of y = (x + 2)^2 - 1.",
+        "answer": "Set (x + 2)^2 = 1. Then x + 2 = +/-1, giving x = -3 or -1. Intercepts are (-3,0) and (-1,0).",
+        "skill": "Graphs: intercepts"
+      },
+      {
+        "prompt": "For which x is (x + 2)^2 - 1 < 0?",
+        "answer": "The expression is negative between its zeros: -3 < x < -1. Equivalently, (x + 2)^2 < 1 means -1 < x + 2 < 1. The endpoints are excluded because the inequality is strict.",
+        "skill": "Graphs: inequality"
+      }
+    ],
+    "passage": ""
+  },
+  "precalculus-readiness-test": {
+    "title": "Precalculus prerequisite practice: 12 questions",
+    "instructions": "Original selective practice, not a placement test. Compare coverage with the actual course. Use exact answers and explain steps.",
+    "sections": [
+      {
+        "title": "Review tracker",
+        "items": [
+          "Independent skills:",
+          "Skills completed after a model:",
+          "Topics to ask the teacher about:",
+          "Next parallel problem:"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Find the real domain of f(x) = sqrt(x - 3).",
+        "answer": "The square-root input must be nonnegative: x - 3 >= 0, so x >= 3. The function is defined at the endpoint x = 3.",
+        "skill": "Function domain"
+      },
+      {
+        "prompt": "If f(x) = 2x + 1 and g(x) = x^2, find f(g(3)).",
+        "answer": "First g(3) = 9; then f(9) = 19. Composition follows the nested input order.",
+        "skill": "Function composition"
+      },
+      {
+        "prompt": "Find the inverse of f(x) = 3x - 4 over the real numbers.",
+        "answer": "Write y = 3x - 4, solve for x: x = (y + 4)/3. Thus f inverse of x is (x + 4)/3. Composition in either direction returns x.",
+        "skill": "Inverse functions"
+      },
+      {
+        "prompt": "For r(x) = (x^2 - 1)/(x - 1), simplify and state the restriction. What point is missing from the resulting line?",
+        "answer": "Factor and cancel to get x + 1, but only for x != 1. The original is undefined at x = 1, so the graph is missing (1,2). Cancellation does not erase the restriction.",
+        "skill": "Rational representations"
+      },
+      {
+        "prompt": "Solve x^2 - 5x + 6 = 0.",
+        "answer": "(x - 2)(x - 3) = 0, so x = 2 or 3. Both values satisfy the original equation.",
+        "skill": "Quadratic equations"
+      },
+      {
+        "prompt": "Simplify 2/x + 1/x and state a restriction.",
+        "answer": "The common denominator is x, giving 3/x with x != 0. Adding numerators does not require adding the identical denominators.",
+        "skill": "Rational expressions"
+      },
+      {
+        "prompt": "Solve 2/(x - 1) = 1 and check the original domain.",
+        "answer": "x cannot be 1. Multiplying by x - 1 gives 2 = x - 1, so x = 3. Substitution gives 2/(3 - 1) = 1.",
+        "skill": "Rational equations"
+      },
+      {
+        "prompt": "Solve (x - 2)(x + 1) <= 0.",
+        "answer": "The zeros are -1 and 2. Testing intervals shows the product is negative between them and zero at the endpoints. Thus -1 <= x <= 2.",
+        "skill": "Algebraic inequalities"
+      },
+      {
+        "prompt": "Solve 3^x = 81.",
+        "answer": "Since 81 = 3^4, x = 4. Matching bases lets us equate the exponents for this positive base different from 1.",
+        "skill": "Exponential relationships"
+      },
+      {
+        "prompt": "Evaluate log base 2 of 8 and explain its meaning.",
+        "answer": "The value is 3 because 2^3 = 8. A logarithm answers which exponent gives the specified positive number.",
+        "skill": "Logarithmic relationships"
+      },
+      {
+        "prompt": "Convert 180 degrees to radians.",
+        "answer": "A half turn is pi radians, so 180 degrees = pi radians. Radians measure angle by arc length relative to radius.",
+        "skill": "Angle measure"
+      },
+      {
+        "prompt": "In a right triangle, the opposite side to an acute angle is 3 and the hypotenuse is 5. Find sine and cosine of that angle.",
+        "answer": "The adjacent side is sqrt(25 - 9) = 4. Therefore sine = 3/5 and cosine = 4/5. The ratios depend on the chosen angle.",
+        "skill": "Trigonometric foundations"
+      }
+    ],
+    "passage": ""
+  },
+  "ap-precalculus-units-frq-practice": {
+    "title": "AP Precalculus: three original free-response-style tasks",
+    "instructions": "Unofficial practice, not an AP score predictor. Use a calculator for the logarithmic approximation in task 2. Check AP Central for current exam rules.",
+    "sections": [
+      {
+        "title": "Response checklist",
+        "items": [
+          "Show the relation or model.",
+          "Carry restrictions through simplification.",
+          "Explain the result in context.",
+          "Distinguish exact values, approximations, and whole-period answers."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Unit 1 task. Let f(x) = (x^2 - 4)/(x - 2). (a) State the domain. (b) Simplify where defined. (c) Find f(5). (d) Explain the missing point on the graph.",
+        "answer": "(a) x != 2. (b) Factor (x - 2)(x + 2) and cancel for x != 2, giving x + 2. (c) f(5) = 7. (d) The line would give y = 4 at x = 2, but the original denominator is zero there; the graph has a hole at (2,4), not a filled point.",
+        "skill": "Polynomial and rational representations"
+      },
+      {
+        "prompt": "Unit 2 task. An illustrative model is A(t) = 120(1.25)^t for t >= 0. (a) Interpret the initial value and factor. (b) Find A(2). (c) Solve A(t) = 240, approximately. (d) If t must be a whole number, when does the model first reach at least 240?",
+        "answer": "(a) A(0) = 120, and the factor 1.25 represents a 25% increase per unit of t. (b) A(2) = 187.5. (c) 1.25^t = 2, so t = ln(2)/ln(1.25), approximately 3.106. (d) The first whole number is 4: A(3) = 234.375 < 240 and A(4) = 292.96875 >= 240. Treat this as a mathematical model, not a promised real-world return.",
+        "skill": "Exponential and logarithmic modeling"
+      },
+      {
+        "prompt": "Unit 3 task. Let h(t) = 5 + 3 sin(pi t/6). (a) Give amplitude and midline. (b) Find the period. (c) Find the maximum and its first occurrence for t >= 0. (d) Convert the polar point (r,theta) = (2,pi/3) to Cartesian coordinates.",
+        "answer": "(a) Amplitude 3 and midline h = 5. (b) Period = 2pi/(pi/6) = 12. (c) Maximum 8, first at t = 3 because the sine input is pi/2. (d) x = 2cos(pi/3) = 1 and y = 2sin(pi/3) = sqrt(3). The point is (1,sqrt(3)).",
+        "skill": "Trigonometric and polar functions"
+      }
+    ],
+    "passage": ""
+  },
+  "sat-vs-act-which-one-to-take": {
+    "title": "SAT or ACT decision worksheet",
+    "instructions": "Use official sources and comparable practice. Raw scores use different scales; do not compare their numbers directly.",
+    "sections": [
+      {
+        "title": "College needs",
+        "items": [
+          "College, admission year, and official policy URL:",
+          "Testing required, optional, not considered, or another policy:",
+          "Score and scholarship deadlines:"
+        ]
+      },
+      {
+        "title": "Practice comparison",
+        "items": [
+          "SAT form/date, conditions, and observations:",
+          "ACT form/date, conditions, and observations:",
+          "Recurring skills to practice on each test:",
+          "Pacing/tool and format observations:"
+        ]
+      },
+      {
+        "title": "Decision",
+        "items": [
+          "Test provisionally selected and reasons:",
+          "Optional-section rules confirmed for the actual registration:",
+          "What evidence would make us revisit the choice?"
+        ]
+      }
+    ],
+    "questions": [],
+    "passage": ""
+  },
+  "when-to-take-sat-junior-year": {
+    "title": "Junior-year SAT timeline",
+    "instructions": "Use the current official calendar. Write the admission year and deadlines that apply to your own college list.",
+    "sections": [
+      {
+        "title": "Requirements",
+        "items": [
+          "Colleges and admission-year testing policies:",
+          "Score receipt and application deadlines:",
+          "Official SAT calendar last checked:"
+        ]
+      },
+      {
+        "title": "School calendar",
+        "items": [
+          "AP exams, school finals, activities, travel, or other conflicts:",
+          "Baseline practice date and review needs:",
+          "Realistic weekly practice blocks:"
+        ]
+      },
+      {
+        "title": "Testing plan",
+        "items": [
+          "Proposed first test and registration deadline/timezone:",
+          "Device or accommodation steps to confirm if applicable:",
+          "Possible later attempt and why it would be useful:",
+          "What would make us change the plan?"
+        ]
+      }
+    ],
+    "questions": [],
+    "passage": ""
+  },
+  "sat-study-plan-pdf": {
+    "title": "Four-week SAT practice planner and error log",
+    "instructions": "Use current official practice. The full baseline and any full retest need separate testing blocks. Extend the cycle when needed.",
+    "sections": [
+      {
+        "title": "Week 1: establish a baseline",
+        "items": [
+          "Reserve a full block for one scored official Bluebook test, following the intended conditions.",
+          "Review the explanations in a separate session.",
+          "Record mistakes by skill and the first uncertain step. Choose two priorities."
+        ]
+      },
+      {
+        "title": "Week 2: practice priority one",
+        "items": [
+          "Study one example carefully.",
+          "Complete a small set of new questions targeting the same skill.",
+          "Explain corrections and try parallel questions without notes."
+        ]
+      },
+      {
+        "title": "Week 3: practice priority two and mix",
+        "items": [
+          "Repeat the targeted process for the second priority.",
+          "Mix both skills with other relevant questions so you must recognize the method.",
+          "Record timing difficulties separately from knowledge gaps."
+        ]
+      },
+      {
+        "title": "Week 4: check and revise",
+        "items": [
+          "Use new questions or a different official full-length form when a full retest is appropriate.",
+          "Compare explanations and patterns, not only totals.",
+          "Choose the next cycle, allowing more foundation work if needed."
+        ]
+      },
+      {
+        "title": "Weekly schedule",
+        "items": [
+          "Day and available time:",
+          "Specific skill and question source:",
+          "Correction session:",
+          "Independent retry:"
+        ]
+      },
+      {
+        "title": "Error log",
+        "items": [
+          "Question identifier, not copied official question text:",
+          "What I thought and why:",
+          "First incorrect step or inference:",
+          "Corrected explanation:",
+          "New question to check transfer:"
+        ]
+      },
+      {
+        "title": "Next-cycle decision",
+        "items": [
+          "What improved independently?",
+          "What still needs instruction?",
+          "Will another full-length test inform a real decision now?"
+        ]
+      }
+    ],
+    "questions": [],
+    "passage": ""
+  },
+  "sat-reading-writing-practice": {
+    "title": "SAT Reading and Writing: original practice",
+    "instructions": "Unofficial skill illustrations, not an official test or score predictor. All scenarios are original. Choose before checking the separate key.",
+    "sections": [
+      {
+        "title": "Error log",
+        "items": [
+          "My answer and why it seemed plausible:",
+          "Why it fails the exact task:",
+          "Evidence or rule supporting the correct answer:",
+          "A new question to try independently:"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "An original passage: A library group first planned a fence to protect a worn lawn. After observing visitors, it considered a paved route from the bus stop, while also checking slope and access needs. Which best states the main idea? A: Fences never work. B: Observing use can improve how a group defines a design problem. C: Every visitor prefers grass. D: The new route has already been built.",
+        "answer": "B. The group changes its understanding after observation. A makes an unsupported universal claim; C invents a preference for every visitor; D claims construction that the passage does not report.",
+        "skill": "Information and Ideas: central idea"
+      },
+      {
+        "prompt": "Original data scenario: Three sample gardens used 12,18,24 liters in a week. Which conclusion is supported? A: Every garden needs at least 12 liters. B: The sample mean is 18 liters. C: Watering caused equal growth. D: All gardens in town use the same amount.",
+        "answer": "B. (12 + 18 + 24)/3 = 18. A generalizes beyond the sample, C invents a causal growth result, and D contradicts the different values and extends beyond the data.",
+        "skill": "Information and Ideas: quantitative evidence"
+      },
+      {
+        "prompt": "Original sentence: The pilot was modest: it involved one room for one afternoon. Here, modest most nearly means A: shy. B: limited in scale. C: secret. D: expensive.",
+        "answer": "B. The explanation after the colon defines the small scale. A is a different meaning of modest, C is unsupported, and D is not a meaning indicated by the sentence.",
+        "skill": "Craft and Structure: words in context"
+      },
+      {
+        "prompt": "Original passage: The first sketch followed the shortcut exactly. The second curved around the steepest slope. The writer compares the sketches primarily to A: show two approaches to the same access problem. B: prove the shorter route is safest. C: give the total construction cost. D: explain the history of every path.",
+        "answer": "A. The contrast concerns alternative designs. B states a conclusion not established, C adds absent costs, and D broadens the purpose beyond the two sketches.",
+        "skill": "Craft and Structure: text purpose"
+      },
+      {
+        "prompt": "Original sentences: Another sign had not changed the pattern. ___ the group began collecting observations before choosing its next response. Which transition best fits? A: Consequently, B: For example, C: Similarly, D: Nevertheless,",
+        "answer": "A. The ineffective sign motivates the next action, a cause-and-response relationship. B would introduce an example, C a parallel situation, and D a concession or contrast rather than the stated reason for changing approach.",
+        "skill": "Expression of Ideas: transitions"
+      },
+      {
+        "prompt": "Original notes: Maya copies the group's answer. She later offers her own interpretation. Her voice still shakes. A student wants to emphasize that action changes before fear disappears. Which sentence best does that? A: Maya owns a notebook. B: The class discusses an ending. C: Maya offers her own reading while her shaking voice shows she remains nervous. D: Everyone becomes fearless.",
+        "answer": "C. It combines the changed action with continuing fear. A and B give context without the target relationship. D invents a universal outcome contradicted by the shaking voice.",
+        "skill": "Expression of Ideas: rhetorical synthesis"
+      },
+      {
+        "prompt": "Choose the form that makes this original sentence grammatical: The collection of essays ___ on the shelf. A: are B: is C: have been D: were",
+        "answer": "B. The singular subject is collection; of essays is a modifying phrase. A, C, and D use plural agreement in this sentence.",
+        "skill": "Standard English Conventions: agreement"
+      },
+      {
+        "prompt": "Choose the punctuation that joins the two independent clauses in this original sentence: The team reviewed the map___the proposed route crossed a slope. A: comma only B: semicolon C: no punctuation D: comma followed by however and no further punctuation",
+        "answer": "B. A semicolon can join these related independent clauses. A creates a comma splice; C creates a fused sentence; D lacks the punctuation needed around the conjunctive adverb and between the clauses. A period could also work, but it is not one of these choices.",
+        "skill": "Standard English Conventions: sentence boundaries"
+      },
+      {
+        "prompt": "Original sentence: The set of maps ___ on the table. Choose is or are and explain.",
+        "answer": "Is. The singular subject is set; of maps does not change its number.",
+        "skill": "Agreement retry"
+      },
+      {
+        "prompt": "Original passage: A group added a sign, but the route pattern persisted. It then observed visitors. State a supported inference about why it observed.",
+        "answer": "The group sought more information after the sign failed to change the pattern. The passage does not establish every visitor's reason or prove signs never help.",
+        "skill": "Evidence retry"
+      },
+      {
+        "prompt": "Original sentence: The proposal was narrow: it addressed one entrance rather than the whole building. Explain narrow in context.",
+        "answer": "Limited in scope. The second clause identifies the single-entrance focus; the sentence is not about physical width.",
+        "skill": "Context retry"
+      }
+    ],
+    "passage": ""
+  },
+  "can-you-use-desmos-on-sat": {
+    "title": "SAT calculator decision practice",
+    "instructions": "Original examples. Practice in Bluebook and check current official rules. Explain the quantity requested before using a tool.",
+    "sections": [
+      {
+        "title": "Decision checklist",
+        "items": [
+          "What quantity is requested?",
+          "Which method reveals it most clearly?",
+          "How will I verify and interpret the result?"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Solve the intersection problem y = 2x + 1 and y = -x + 10. State which coordinate answers when they match.",
+        "answer": "The intersection is (3,7). They match at input x = 3 with common output 7. Substitution verifies both equations.",
+        "skill": "Intersection interpretation"
+      },
+      {
+        "prompt": "If 4(x + 3) = 20, find x + 3 without first finding x.",
+        "answer": "Divide by 4: x + 3 = 5. The requested quantity is the expression, not x itself.",
+        "skill": "Expression structure"
+      }
+    ],
+    "passage": ""
+  },
+  "is-act-science-optional": {
+    "title": "ACT Science decision checklist and college-policy log",
+    "instructions": "Check the actual testing program and each institution's current policy. This is a decision worksheet, not admissions advice for an unnamed college.",
+    "sections": [
+      {
+        "title": "Testing program",
+        "items": [
+          "National, state/district, or international:",
+          "Who controls optional-section participation?",
+          "Official source or coordinator confirmation and date:"
+        ]
+      },
+      {
+        "title": "College/program log",
+        "items": [
+          "College, program, scholarship, and admission year:",
+          "Policy: required / recommended / considered / not stated:",
+          "Exact official source URL and date checked:",
+          "Question still needing clarification:"
+        ]
+      },
+      {
+        "title": "Decision",
+        "items": [
+          "Reason Science would or would not serve the application plan:",
+          "Preparation and timing considerations:",
+          "Registration choice confirmed on:"
+        ]
+      }
+    ],
+    "questions": [],
+    "passage": ""
+  },
+  "how-to-start-act-prep": {
+    "title": "ACT weekly practice planner and correction log",
+    "instructions": "Use current official practice matching the intended administration. Full tests need separate full testing blocks. This is a self-study planning resource.",
+    "sections": [
+      {
+        "title": "Baseline and review",
+        "items": [
+          "Choose current official practice for the intended paper/online format and applicable sections.",
+          "Record conditions, interruptions, and accommodations used in practice.",
+          "Review the scoring information and explanations; identify recurring skills rather than one disappointing total."
+        ]
+      },
+      {
+        "title": "Weekly cycle",
+        "items": [
+          "Session 1: learn or review one selected concept.",
+          "Session 2: try new questions targeting it.",
+          "Session 3: explain mistakes and attempt a parallel task independently.",
+          "Session 4 if time permits: mix that skill with other relevant work."
+        ]
+      },
+      {
+        "title": "Next check",
+        "items": [
+          "Choose new questions or a different official practice form when appropriate.",
+          "Compare reasoning and pacing under comparable conditions.",
+          "Revise the next week based on what remains difficult."
+        ]
+      },
+      {
+        "title": "Correction log",
+        "items": [
+          "Official question identifier:",
+          "What I thought the task required:",
+          "First incorrect step:",
+          "Correct explanation or rule:",
+          "New task and independent result:"
+        ]
+      },
+      {
+        "title": "Next week",
+        "items": [
+          "Highest-priority skill:",
+          "Available practice blocks:",
+          "Source and applicable optional sections:",
+          "What would show useful transfer?"
+        ]
+      }
+    ],
+    "questions": [],
+    "passage": ""
+  }
+}

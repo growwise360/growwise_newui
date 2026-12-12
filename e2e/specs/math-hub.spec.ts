@@ -63,7 +63,7 @@ test.describe('Math hub (grade-band router)', { tag: '@critical' }, () => {
     await situation.click();
 
     await expect(page.getByText(/A gap from 12–18 months back/).filter({ visible: true })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Book free assessment' }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Request free assessment' }).first()).toBeVisible();
   });
 
   test('/academic/math/high-school serves canonical high school page', async ({ page }) => {

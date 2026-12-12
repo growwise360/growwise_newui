@@ -4,7 +4,7 @@ import { FOUNDER_COPY } from '@/data/founder-copy'
 export const FROM_NEXTDOOR_PATH = '/from-nextdoor' as const
 
 export const FROM_NEXTDOOR_DESCRIPTION =
-  'Dublin parents choose GrowWise for STEM, coding, and tutoring. Top-rated locally. Book a free assessment.'
+  'Dublin parents choose GrowWise for STEM, coding, and tutoring. Top-rated locally. Request a free assessment.'
 
 export type FromNextdoorProgramCard = {
   title: string
@@ -19,7 +19,7 @@ export const FROM_NEXTDOOR_COPY = {
       'Parents on Nextdoor praise our structured classes, expert Python instructors, and hands-on projects that build confidence, curiosity, and real problem-solving skills.',
     intro:
       'You found us through neighbors you trust — welcome. GrowWise is a local Grades 3–12 enrichment center at 4564 Dublin Blvd with small classes and caring educators, not a corporate chain.',
-    assessmentCta: 'Book Free Assessment',
+    assessmentCta: 'Request Free Assessment',
     phoneLabel: 'Call',
     phone: CONTACT_INFO.phone,
   },
@@ -29,7 +29,7 @@ export const FROM_NEXTDOOR_COPY = {
   },
   programs: {
     heading: 'Programs Dublin families love',
-    intro: 'Explore in-person tutoring and STEAM paths — then book a free assessment to find the right fit for your child.',
+    intro: 'Explore in-person tutoring and STEAM paths — then request a free assessment to find the right fit for your child.',
     cards: [
       {
         title: 'Academic Tutoring',
@@ -66,6 +66,6 @@ export const FROM_NEXTDOOR_COPY = {
   },
   cta: {
     heading: 'Ready to see if GrowWise is right for your child?',
-    subtext: 'Book a free diagnostic assessment — no commitment. We will recommend a path based on your child’s goals.',
+    subtext: 'Request a free diagnostic assessment — no commitment. We will recommend a path based on your child’s goals.',
   },
 } as const

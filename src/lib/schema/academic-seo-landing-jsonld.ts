@@ -1,6 +1,8 @@
 import { CONTACT_INFO } from '@/lib/constants';
+import { publicOfferPriceFields } from '@/lib/seo/structuredData';
 import type { AcademicSeoLandingPageId } from '@/lib/academic-seo-landing-config';
 import { ACADEMIC_SEO_LANDING_PAGES } from '@/lib/academic-seo-landing-config';
+import { isSummerCamp2026Past } from '@/lib/camps/cohort-status';
 
 const ORG_NAME = 'GrowWise School';
 const PROVIDER_ADDRESS = `${CONTACT_INFO.street}, Dublin, CA ${CONTACT_INFO.zipCode}`;
@@ -57,8 +59,7 @@ function courseSchedule(schedule: {
 function courseOffer(offer: { price: string; priceCurrency: string; name: string }) {
   return {
     '@type': 'Offer' as const,
-    price: offer.price,
-    priceCurrency: offer.priceCurrency,
+    ...publicOfferPriceFields(offer.price, offer.priceCurrency),
     name: offer.name,
   };
 }
@@ -128,7 +129,7 @@ const GEOMETRY_COURSE = {
   ],
 };
 
-const IM1_GET_READY_COURSE = {
+const IM1_GET_READY_COURSE_2026 = {
   '@type': 'Course' as const,
   name: 'IM1 Get Ready — Integrated Math 1 Summer Prep Dublin CA',
   description:
@@ -138,7 +139,7 @@ const IM1_GET_READY_COURSE = {
   offers: STANDARD_GET_READY_OFFERS.map(courseOffer),
 };
 
-const IM2_GET_READY_COURSE = {
+const IM2_GET_READY_COURSE_2026 = {
   '@type': 'Course' as const,
   name: 'IM2 Get Ready — Integrated Math 2 Summer Prep Dublin CA',
   description:
@@ -147,6 +148,21 @@ const IM2_GET_READY_COURSE = {
   courseSchedule: courseSchedule(MWF_SCHEDULE_JULY),
   offers: STANDARD_GET_READY_OFFERS.map(courseOffer),
 };
+
+type SummerCourse = { description: string; courseSchedule: ReturnType<typeof courseSchedule> };
+
+/**
+ * After Summer 2026 the academic summer pages read "Summer 2027 · Coming soon": drop the past
+ * 2026 schedule and start date from the Course schema (no 2027 dates until confirmed).
+ */
+function seasonCourse<T extends SummerCourse>(course: T): Omit<T, 'courseSchedule'> | T {
+  if (!isSummerCamp2026Past()) return course;
+  const { courseSchedule: _pastSchedule, ...rest } = course;
+  return {
+    ...rest,
+    description: course.description.replace(/Starts [A-Z][a-z]+ \d{1,2}\./, 'Summer 2027 coming soon.'),
+  };
+}
 
 export type AcademicSeoFaqItem = {
   question: string;
@@ -161,30 +177,30 @@ export function buildAcademicSeoLandingCourseSchema(pageId: AcademicSeoLandingPa
         '@type': 'ItemList',
         name: 'Summer Reading & Writing Programs Dublin CA',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, item: READ_TO_PROVE_COURSE },
-          { '@type': 'ListItem', position: 2, item: WRITE_TO_EXPLAIN_COURSE },
+          { '@type': 'ListItem', position: 1, item: seasonCourse(READ_TO_PROVE_COURSE) },
+          { '@type': 'ListItem', position: 2, item: seasonCourse(WRITE_TO_EXPLAIN_COURSE) },
         ],
       };
     case 'mathFoundations':
-      return { '@context': 'https://schema.org', ...BRIDGE_THE_GAP_COURSE };
+      return { '@context': 'https://schema.org', ...seasonCourse(BRIDGE_THE_GAP_COURSE) };
     case 'algebra':
-      return { '@context': 'https://schema.org', ...ALGEBRA_COURSE };
+      return { '@context': 'https://schema.org', ...seasonCourse(ALGEBRA_COURSE) };
     case 'geometry':
-      return { '@context': 'https://schema.org', ...GEOMETRY_COURSE };
+      return { '@context': 'https://schema.org', ...seasonCourse(GEOMETRY_COURSE) };
     case 'imGetReady':
       return {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
         name: 'IM1 & IM2 Get Ready Programs Dublin CA',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, item: IM1_GET_READY_COURSE },
-          { '@type': 'ListItem', position: 2, item: IM2_GET_READY_COURSE },
+          { '@type': 'ListItem', position: 1, item: seasonCourse(IM1_GET_READY_COURSE_2026) },
+          { '@type': 'ListItem', position: 2, item: seasonCourse(IM2_GET_READY_COURSE_2026) },
         ],
       };
     case 'im1GetReady':
-      return { '@context': 'https://schema.org', ...IM1_GET_READY_COURSE };
+      return { '@context': 'https://schema.org', ...seasonCourse(IM1_GET_READY_COURSE_2026) };
     case 'im2GetReady':
-      return { '@context': 'https://schema.org', ...IM2_GET_READY_COURSE };
+      return { '@context': 'https://schema.org', ...seasonCourse(IM2_GET_READY_COURSE_2026) };
     default: {
       const _exhaustive: never = pageId;
       return _exhaustive;

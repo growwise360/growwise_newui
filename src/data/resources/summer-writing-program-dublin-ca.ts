@@ -60,7 +60,7 @@ export const SUMMER_WRITING_PROGRAM_DUBLIN_CA_RELATED: readonly ResourceArticleR
     description: '10-minute assessment for writing readiness.',
   },
   {
-    title: 'Book a Free Writing Assessment',
+    title: 'Request a Free Writing Assessment',
     href: '/book-assessment',
     description: 'Get a detailed writing profile from a GrowWise instructor.',
   },

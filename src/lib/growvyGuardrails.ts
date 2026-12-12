@@ -100,9 +100,9 @@ const CORE_KNOWLEDGE: readonly KnowledgeRecord[] = [
   },
   {
     id: 'program.test-readiness',
-    name: 'SAT and ACT Support',
-    aliases: ['sat', 'act', 'test prep', 'test readiness'],
-    overview: 'GrowWise offers SAT- and ACT-focused math and verbal support. Growvy can describe the service but cannot answer test questions or provide answer keys.',
+    name: 'SAT, ACT and PSAT Prep',
+    aliases: ['sat', 'psat', 'act', 'test prep', 'test readiness'],
+    overview: 'GrowWise offers SAT, ACT, and PSAT prep for Grades 9–12, in person in Dublin, CA and online; a teacher recommends SAT or ACT after the readiness assessment, and the team confirms schedule and pricing. Growvy can describe the service but cannot answer test questions or provide answer keys.',
     sourcePaths: ['src/lib/chatbotScope.ts', 'src/lib/llm.ts'],
   },
   {

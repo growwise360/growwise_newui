@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import copy from '@/i18n/messages/academic-summer-programs-en.json';
 import { cn } from '@/lib/utils';
+import { isSummerCamp2026Past } from '@/lib/camps/cohort-status';
 
 export const ACADEMIC_SUMMER_BANNER_SRC = '/assets/camps/acabanner.webp' as const;
 
@@ -45,7 +46,7 @@ export function AcademicProgramsHero({ onInquireClick }: AcademicProgramsHeroPro
           {HERO.subhead}
         </p>
         <p className="mt-2 max-w-[650px] text-base leading-snug text-zinc-100 sm:mt-2.5 md:text-lg md:leading-snug">
-          {HERO.detailLine}
+          {isSummerCamp2026Past() ? copy.seasonEnded.heroDetailLine : HERO.detailLine}
         </p>
         <ul
           className="mt-4 flex max-w-full flex-wrap gap-2 overflow-hidden sm:mt-5 sm:max-w-2xl"

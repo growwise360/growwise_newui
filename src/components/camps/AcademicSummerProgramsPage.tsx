@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useParams, useSearchParams } from 'next/navigation';
 import { HelpCircle } from 'lucide-react';
 import { AcademicEnrollmentPanel } from '@/components/camps/AcademicEnrollmentPanel';
@@ -33,6 +34,11 @@ import { getParentGuidesForAcademicHub } from '@/lib/academic-seo-parent-guides'
 import type { Program } from '@/lib/summer-camp-data';
 import { CONTACT_INFO } from '@/lib/constants';
 import { cn } from '@/lib/utils';
+import {
+  SUMMER_2027_WAITLIST_CTA,
+  SUMMER_EARLY_BIRD_WAITLIST_PATH,
+  isSummerCamp2026Past,
+} from '@/lib/camps/cohort-status';
 import pageStyles from '@/components/camps/academic-summer-programs-page.module.css';
 
 const PAGE = copy;
@@ -82,6 +88,9 @@ export function AcademicSummerProgramsPage() {
   const filterParam = searchParams.get('filter');
   const locale = typeof params?.locale === 'string' ? params.locale : 'en';
   const { openChatbot } = useChatbot();
+  /** Summer 2026 has ended: no add-to-cart, Summer 2027 waitlist instead. */
+  const seasonEnded = isSummerCamp2026Past();
+  const waitlistHref = createLocaleUrl(SUMMER_EARLY_BIRD_WAITLIST_PATH, locale);
   const slotsSectionRef = useRef<HTMLElement>(null);
   const [selectedProgram, setSelectedProgram] = useState<Program | null>(() =>
     getDefaultAcademicHubProgram(),
@@ -264,11 +273,15 @@ export function AcademicSummerProgramsPage() {
               <h2 className="font-heading mb-2 text-3xl font-black uppercase tracking-tight text-slate-900">
                 {PAGE.booking.sectionTitle}
               </h2>
-              <p className="text-sm font-medium text-slate-500">{PAGE.booking.sectionSub}</p>
-              <p className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-950">
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-600" aria-hidden />
-                {PAGE.booking.july4HolidayNote}
+              <p className="text-sm font-medium text-slate-500">
+                {seasonEnded ? PAGE.seasonEnded.bookingSectionSub : PAGE.booking.sectionSub}
               </p>
+              {seasonEnded ? null : (
+                <p className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-950">
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-600" aria-hidden />
+                  {PAGE.booking.july4HolidayNote}
+                </p>
+              )}
             </div>
 
             <div className="relative grid items-start gap-8 lg:grid-cols-12">
@@ -313,13 +326,19 @@ export function AcademicSummerProgramsPage() {
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-sm font-medium text-slate-700 md:text-base">{PAGE.finalCta.body}</p>
             <div className="mx-auto mt-8 flex w-full max-w-md flex-col gap-3 sm:max-w-lg">
-              <button
-                type="button"
-                onClick={scrollToSlots}
-                className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#1F396D] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#183056] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F396D] focus-visible:ring-offset-2 md:text-base"
-              >
-                {PAGE.finalCta.secondaryCta}
-              </button>
+              {seasonEnded ? (
+                <Link href={waitlistHref} className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#1F396D] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#183056] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F396D] focus-visible:ring-offset-2 md:text-base">
+                  {SUMMER_2027_WAITLIST_CTA}
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={scrollToSlots}
+                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#1F396D] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#183056] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F396D] focus-visible:ring-offset-2 md:text-base"
+                >
+                  {PAGE.finalCta.secondaryCta}
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() =>
@@ -398,7 +417,7 @@ export function AcademicSummerProgramsPage() {
 
         <SectionContainer className="bg-white">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm leading-relaxed text-slate-600 md:text-base">{PAGE.finalCta.footerNote}</p>
+            <p className="text-sm leading-relaxed text-slate-600 md:text-base">{seasonEnded ? PAGE.seasonEnded.footerNote : PAGE.finalCta.footerNote}</p>
             <a
               href={phoneHref}
               className="mt-4 inline-flex min-h-[44px] items-center justify-center text-sm font-semibold text-slate-600 hover:text-[#1F396D]"
@@ -412,13 +431,19 @@ export function AcademicSummerProgramsPage() {
       {showBottomStickyBar ? (
         <div className="fixed bottom-0 left-0 right-0 z-[100] border-t border-slate-200/80 bg-white/95 p-3 shadow-[0_-4px_24px_rgba(0,0,0,0.08)] backdrop-blur-sm md:px-6">
           <div className="mx-auto flex max-w-[1100px] flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
-            <button
-              type="button"
-              onClick={scrollToSlots}
-              className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#1F396D] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#183056] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F396D] focus-visible:ring-offset-2 sm:w-auto md:text-base"
-            >
-              {PAGE.stickyCta.primaryButton}
-            </button>
+            {seasonEnded ? (
+              <Link href={waitlistHref} className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#1F396D] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#183056] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F396D] focus-visible:ring-offset-2 sm:w-auto md:text-base">
+                {SUMMER_2027_WAITLIST_CTA}
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={scrollToSlots}
+                className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#1F396D] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#183056] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F396D] focus-visible:ring-offset-2 sm:w-auto md:text-base"
+              >
+                {PAGE.stickyCta.primaryButton}
+              </button>
+            )}
             <button
               type="button"
               onClick={() => openAcademicAssistant('schedule')}

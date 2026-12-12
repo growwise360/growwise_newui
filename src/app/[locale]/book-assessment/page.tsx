@@ -13,8 +13,8 @@ export default function BookAssessmentPage() {
           <SeoPageFallback
             eyebrow="Free assessment"
             headingLevel="p"
-            title="Book a Free Math and English Assessment at GrowWise"
-            description="Schedule a free GrowWise assessment for math, English, or academic readiness in Dublin, CA. Families get a clear next step before choosing tutoring or enrichment."
+            title="Request a Free Math and English Assessment at GrowWise"
+            description="Request a free 30-minute GrowWise assessment for math or English, grades 3–12, in Dublin, CA or online. We'll contact you to confirm a time, and families get a clear next step before choosing tutoring or enrichment."
             links={[
               { href: '/academic', label: 'Explore academics' },
               { href: '/contact', label: 'Contact GrowWise' },
@@ -29,7 +29,7 @@ export default function BookAssessmentPage() {
           <div className="text-center">
             <p className="text-xs font-black uppercase tracking-[0.14em] text-[#F16112]">Assessment FAQ</p>
             <h2 id="assessment-faq-heading" className="mt-2 text-2xl font-bold tracking-tight text-[#1F396D] sm:text-3xl">
-              Questions parents ask before booking
+              Questions parents ask before requesting an assessment
             </h2>
             <p className="mt-3 text-base leading-7 text-slate-600">
               Clear answers about the free assessment, the full diagnostic, and what happens after you submit the form.

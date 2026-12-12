@@ -514,14 +514,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
 
               <div className="bg-gradient-to-r from-[#1F396D] to-[#F16112] text-white p-8 rounded-xl my-8 text-center">
                 <p className="text-xl font-bold mb-4">
-                  🎯 Book a Free Assessment at GrowWise
+                  🎯 Request a Free Assessment at GrowWise
                 </p>
                 <p className="mb-6">
                   Let's track progress, uncover potential, and help your child move forward—confidently and clearly.
                 </p>
                 <Link href="/book-assessment">
                   <Button className="bg-white text-[#1F396D] hover:bg-gray-100 text-lg px-8 py-6">
-                    Book Assessment
+                    Request Assessment
                   </Button>
                 </Link>
               </div>
@@ -566,7 +566,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
         <BlogPostConversionSection
           locale={locale}
           programHref="/book-assessment"
-          programLabel="Book Free Assessment"
+          programLabel="Request Free Assessment"
         />
       </div>
     </>

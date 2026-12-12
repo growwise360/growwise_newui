@@ -42,7 +42,7 @@ export function AffordableSummerAcademicProgramsDublinCaPage() {
       ctaSubtext="See schedules, tracks, and enrollment details for Dublin, CA and Tri-Valley families."
       ctas={[
         { href: AFFORDABLE_SUMMER_ACADEMIC_PROGRAMS_DUBLIN_CA_FRONTMATTER.ctaUrl, label: AFFORDABLE_SUMMER_ACADEMIC_PROGRAMS_DUBLIN_CA_FRONTMATTER.ctaText },
-        { href: '/book-assessment', label: 'Book Free Assessment' },
+        { href: '/book-assessment', label: 'Request Free Assessment' },
         { href: '/self-check', label: 'Self-Check' },
         { href: '/contact', label: 'Contact Us' },
       ]}
@@ -222,7 +222,7 @@ export function AffordableSummerAcademicProgramsDublinCaPage() {
         <ArticleLink href="/camps/academic-summer-programs-dublin-ca">academic summer programs page</ArticleLink>.
         For year-round support, see our{' '}
         <ArticleLink href="/resources/tutoring-dublin-ca">Dublin tutoring guide</ArticleLink> or{' '}
-        <ArticleLink href="/book-assessment">book a free assessment</ArticleLink>.
+        <ArticleLink href="/book-assessment">request a free assessment</ArticleLink>.
       </p>
 
       <h2>How should parents evaluate the best fit?</h2>

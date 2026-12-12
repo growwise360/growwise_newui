@@ -3,7 +3,7 @@
     "eyebrow": "Summer 2026 · Dublin, CA · Grades 1–8",
     "h1": "Summer Reading & Writing Programs in Dublin, CA",
     "subtext": "Focused daily instruction in reading comprehension and writing — not a camp, not tutoring. A 2-week academic sprint for Grades 1–8 in small groups of max 8 students.",
-    "ctaLabel": "View schedule & pricing →"
+    "ctaLabel": "View schedule →"
   },
   "keyDetails": ["90 min/day", "Max 8 students", "Starts June 15", "4564 Dublin Blvd"],
   "bodySections": {
@@ -73,23 +73,23 @@
   "mainCta": {
     "headline": "Ready to reserve a spot?",
     "subtext": "Select your cohort and grade band on the full program page.",
-    "button": "View full schedule & pricing →"
+    "button": "View full schedule →"
   },
   "relatedPrograms": {
     "heading": "Related summer programs",
-    "hubLinkLabel": "View all programs & pricing →",
+    "hubLinkLabel": "View all programs →",
     "items": {
       "mathFoundations": {
         "label": "Summer Math Foundations",
         "description": "Bridge the Gap Math · Grades 1–8 · evenings"
       },
-      "algebra": {
-        "label": "Algebra 1 Get Ready",
-        "description": "Grades 7–8 · Mon/Wed/Fri evenings"
+      "im1GetReady": {
+        "label": "IM1 Get Ready",
+        "description": "Integrated Math 1 first-quarter readiness · often Grade 7 accelerated"
       },
-      "geometry": {
-        "label": "Geometry Get Ready",
-        "description": "Grades 9–10 · proofs & spatial reasoning prep"
+      "im2GetReady": {
+        "label": "IM2 Get Ready",
+        "description": "Integrated Math 2 geometry & proof readiness"
       }
     }
   },

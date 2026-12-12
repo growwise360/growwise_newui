@@ -2,6 +2,7 @@ import type { LucideIcon } from 'lucide-react';
 import { BookOpen, Calculator, PenTool } from 'lucide-react';
 import hubCopy from '@/i18n/messages/academic-summer-programs-hub-en.json';
 import type { Program, ProgramDetails, Slot } from '@/lib/summer-camp-data';
+import { SUMMER_2027_DATES_COMING_SOON, isSummerCamp2026Past, summerScheduleLine } from '@/lib/camps/cohort-status';
 import hubDataJson from '../../public/api/mock/en/academic-summer-programs-hub.json';
 
 export const ACADEMIC_SUMMER_BANNER_SRC = '/assets/camps/acabanner.webp' as const;
@@ -447,7 +448,7 @@ export function getAcademicSprintPickCardMeta(
 
   return {
     gradeBadge: cardCopy.gradeBadge,
-    scheduleLine: track.scheduleLine,
+    scheduleLine: summerScheduleLine(track.scheduleLine),
     bestFor: track.bestFor,
     bestForLabel: cardCopy.bestForLabel,
   };
@@ -491,7 +492,7 @@ export function getAcademicGetReadyPickCardMeta(
 
   return {
     gradeBadge: track.gradeBadge,
-    scheduleLine: track.scheduleLine,
+    scheduleLine: summerScheduleLine(track.scheduleLine),
     bestFor: track.bestFor,
     bestForLabel: cardCopy.bestForLabel,
   };
@@ -529,7 +530,7 @@ export function getAcademicProgramCardDisplay(
       name: trackCopy.name,
       tagline: trackCopy.tagline,
       gradeLabel: meta.gradeBadge,
-      startLabel: hubCopy.programList.juneStartLabel,
+      startLabel: isSummerCamp2026Past() ? SUMMER_2027_DATES_COMING_SOON : hubCopy.programList.juneStartLabel,
       startingPrice,
     };
   }
@@ -541,7 +542,7 @@ export function getAcademicProgramCardDisplay(
     name: trackCopy.name,
     tagline: trackCopy.tagline,
     gradeLabel: meta.gradeBadge,
-    startLabel: hubCopy.programList.julyStartLabel,
+    startLabel: isSummerCamp2026Past() ? SUMMER_2027_DATES_COMING_SOON : hubCopy.programList.julyStartLabel,
     startingPrice: prices.twoWeek,
   };
 }

@@ -31,11 +31,11 @@ export function IM1SummerPrepDublinCAPage() {
       faqs={IM1_SUMMER_PREP_DUBLIN_CA_FAQS}
       relatedArticles={IM1_SUMMER_PREP_DUBLIN_CA_RELATED}
       ctaHeading="Reserve an IM1 Get Ready Spot"
-      ctaSubtext="Not sure if your child is ready? Use the Self-Check or book a free assessment before the school-year pace starts."
+      ctaSubtext="Not sure if your child is ready? Use the Self-Check or request a free assessment before the school-year pace starts."
       ctas={[
         { href: im1GetReadyHref, label: 'IM1 Get Ready Program' },
         { href: selfCheckHref, label: 'Use the Self-Check' },
-        { href: '/book-assessment', label: 'Book Free Assessment' },
+        { href: '/book-assessment', label: 'Request Free Assessment' },
       ]}
     >
       <p>
@@ -148,11 +148,9 @@ export function IM1SummerPrepDublinCAPage() {
       <p>
         <strong>Format:</strong> Small group | Mon/Wed/Fri · 5:00–6:30 PM
         <br />
-        <strong>Starts:</strong> July 20
+        <strong>Next cohort:</strong> Summer 2027 · dates coming soon
         <br />
         <strong>Aligned to:</strong> DUSD and PUSD IM1 curriculum sequence
-        <br />
-        <strong>Price:</strong> From $249
       </p>
 
       <p>

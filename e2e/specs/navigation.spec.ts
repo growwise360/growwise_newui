@@ -8,9 +8,9 @@ test.describe('Navigation and layout', { tag: '@critical' }, () => {
     // Header is visible
     await expect(page.getByRole('banner')).toBeVisible({ timeout: 15000 });
 
-    // Book Assessment CTA in header has correct href (replaced Enroll in PR #379)
-    const bookAssessmentLink = page.getByRole('banner').getByRole('link', { name: /book assessment/i }).first();
-    await expect(bookAssessmentLink).toHaveAttribute('href', localePath('/book-assessment'));
+    // Request Assessment CTA in header has correct href (P0-02: the form sends a request, staff confirm)
+    const requestAssessmentLink = page.getByRole('banner').getByRole('link', { name: /request assessment/i }).first();
+    await expect(requestAssessmentLink).toHaveAttribute('href', localePath('/book-assessment'));
 
     // Cart icon link points to cart page
     const cartLink = page.getByRole('link', { name: /shopping cart/i }).first();

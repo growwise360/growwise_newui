@@ -41,7 +41,7 @@ export function BackToSchoolMathAssessmentDublinCAPage() {
       ctaHeading="Want a clearer math starting point before August?"
       ctaSubtext="GrowWise can check the exact skills your child needs for the next grade or math course."
       ctas={[
-        { href: '/book-assessment', label: 'Book Free Assessment' },
+        { href: '/book-assessment', label: 'Request Free Assessment' },
         { href: '/academic/math', label: 'View Math Programs' },
       ]}
     >
@@ -109,7 +109,7 @@ export function BackToSchoolMathAssessmentDublinCAPage() {
 
       <p>
         The cleanest next step is a short diagnostic.{' '}
-        <Link href={assessmentHref}>Book a free GrowWise assessment</Link> and use the results to choose a focused August
+        <Link href={assessmentHref}>Request a free GrowWise assessment</Link> and use the results to choose a focused August
         plan.
       </p>
     </ResourceArticlePage>
@@ -138,7 +138,7 @@ export function EnglishTutorVsReadingTutorVsWritingClassPage() {
       ctaHeading="Not sure which English gap is blocking progress?"
       ctaSubtext="A short diagnostic can separate fluency, comprehension, grammar, writing structure, and confidence issues."
       ctas={[
-        { href: '/book-assessment', label: 'Book Free Assessment' },
+        { href: '/book-assessment', label: 'Request Free Assessment' },
         { href: '/academic/english', label: 'View English Programs' },
       ]}
     >
@@ -199,7 +199,7 @@ export function EnglishTutorVsReadingTutorVsWritingClassPage() {
 
       <p>
         The best next step is to avoid guessing.{' '}
-        <Link href={assessmentHref}>Book a free GrowWise assessment</Link> and identify the exact English, reading, or
+        <Link href={assessmentHref}>Request a free GrowWise assessment</Link> and identify the exact English, reading, or
         writing skill to target before August.
       </p>
     </ResourceArticlePage>
@@ -228,7 +228,7 @@ export function KumonVsMathnasiumVsPrivateTutorDublinCAPage() {
       ctaHeading="Want a clear starting point before choosing a math program?"
       ctaSubtext="A free GrowWise diagnostic maps your child's exact skill gaps so any program decision is based on data, not guesswork."
       ctas={[
-        { href: '/book-assessment', label: 'Book Free Assessment' },
+        { href: '/book-assessment', label: 'Request Free Assessment' },
         { href: '/academic/math', label: 'View Math Programs' },
       ]}
     >
@@ -378,7 +378,7 @@ export function KumonVsMathnasiumVsPrivateTutorDublinCAPage() {
       <p>
         Explore{' '}
         <Link href={mathHref}>GrowWise math programs for Grades 3–12</Link> or{' '}
-        <Link href={assessmentHref}>book a free assessment</Link> to get a precise picture before the school year
+        <Link href={assessmentHref}>request a free assessment</Link> to get a precise picture before the school year
         begins.
       </p>
     </ResourceArticlePage>
@@ -407,7 +407,7 @@ export function MiddleSchoolMathReadinessChecklistPage() {
       ctaHeading="Want to know which middle school math skill is weakest?"
       ctaSubtext="GrowWise can identify the prerequisite gap before the first unit test arrives."
       ctas={[
-        { href: '/book-assessment', label: 'Book Free Assessment' },
+        { href: '/book-assessment', label: 'Request Free Assessment' },
         { href: '/academic/math/middle-school', label: 'View Middle School Math' },
       ]}
     >
@@ -455,7 +455,7 @@ export function MiddleSchoolMathReadinessChecklistPage() {
         GrowWise middle school math programs focus on Course 1, Course 2, Course 3, IM1, and IM2 readiness for Dublin,
         Pleasanton, San Ramon, and Tri-Valley families. See the{' '}
         <Link href={middleSchoolHref}>middle school math program</Link> or{' '}
-        <Link href={assessmentHref}>book a free assessment</Link> to identify the right starting point.
+        <Link href={assessmentHref}>request a free assessment</Link> to identify the right starting point.
       </p>
     </ResourceArticlePage>
   )

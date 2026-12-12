@@ -1,6 +1,5 @@
 import { CONTACT_INFO } from '@/lib/constants'
 import { getCanonicalSiteUrl } from '@/lib/seo/siteUrl'
-import { getMinimumPublishedSummerCampPriceUsd } from '@/lib/summer-camp-data'
 
 interface EventSchemaProps {
   name: string
@@ -71,8 +70,7 @@ export default function EventSchema({
     offers: {
       '@type': 'Offer',
       url,
-      price: String(getMinimumPublishedSummerCampPriceUsd()),
-      priceCurrency: 'USD',
+      category: 'Paid',
       availability: 'https://schema.org/InStock',
       validFrom: '2026-01-01',
     },

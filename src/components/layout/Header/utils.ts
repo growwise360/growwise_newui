@@ -8,7 +8,7 @@ import {
 } from './constants';
 import { MATH_COURSE_PATHS } from '@/lib/math-course-paths';
 import { ENABLED_LOCALES } from '@/i18n/localeConfig';
-import { publicPath } from '@/lib/publicPath';
+import { publicPath, pathWithoutLocalePrefix } from '@/lib/publicPath';
 import { isRoboticsCampSeoPath } from '@/lib/camps/camp-seo-landing-slugs';
 
 /** True when the current path is one where the header cart should not be shown. */
@@ -53,8 +53,9 @@ export function isSubmenuItemPathActive(
   pathname: string | null,
   locale: string,
 ): boolean {
-  const itemUrl = createLocaleUrl(item.href, locale);
-  if (item.href !== '#' && pathname?.startsWith(itemUrl)) {
+  const itemUrl = pathWithoutLocalePrefix(createLocaleUrl(item.href, locale));
+  const currentPath = pathname ? pathWithoutLocalePrefix(pathname) : null;
+  if (item.href !== '#' && currentPath?.startsWith(itemUrl)) {
     return true;
   }
   if (item.hasSubmenu && item.submenuItems?.length) {
@@ -72,7 +73,8 @@ export function isDropdownItemPathActive(
   pathname: string | null,
   locale: string,
 ): boolean {
-  if (pathname?.startsWith(createLocaleUrl(dropdownItem.href, locale))) {
+  const currentPath = pathname ? pathWithoutLocalePrefix(pathname) : null;
+  if (currentPath?.startsWith(pathWithoutLocalePrefix(createLocaleUrl(dropdownItem.href, locale)))) {
     return true;
   }
   if (dropdownItem.submenuItems?.length) {
@@ -90,7 +92,7 @@ export function isMenuItemActive(item: MenuItem, pathname: string | null, locale
       isDropdownItemPathActive(dropdownItem, pathname, locale)
     );
   }
-  return pathname === createLocaleUrl(item.href, locale);
+  return pathname !== null && pathWithoutLocalePrefix(pathname) === pathWithoutLocalePrefix(createLocaleUrl(item.href, locale));
 }
 
 export function getVisibleMenuItems(menuItems: MenuItem[]): MenuItem[] {
@@ -142,7 +144,7 @@ export function normalizeAcademicMathNav(menuItems: MenuItem[]): MenuItem[] {
   });
 }
 
-export function getVisibleDropdownItems(dropdownItems: any[]): any[] {
+export function getVisibleDropdownItems<T extends { visible?: boolean }>(dropdownItems: readonly T[]): T[] {
   return dropdownItems.filter((item) => item.visible !== false);
 }
 

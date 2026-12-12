@@ -40,7 +40,7 @@ export function HomeDiagnosticSection() {
             step.
           </p>
           <p className="home-diag-bridge">
-            If the results match what you&apos;re seeing at home, book a free assessment to get
+            If the results match what you&apos;re seeing at home, request a free assessment to get
             the full learning plan.
           </p>
           <Link
@@ -56,7 +56,7 @@ export function HomeDiagnosticSection() {
               className="home-diag-assessment-link"
               onClick={() => trackCTAClick('diagnostic_assessment_link_click', 'homepage_diagnostic')}
             >
-              Book a Free Assessment instead
+              Request a Free Assessment instead
             </Link>
           </p>
         </div>

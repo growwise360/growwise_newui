@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { ONLINE_SCIENCE_COURSES } from '../../src/data/online-science-courses';
+import { ONLINE_SCIENCE_COURSES, PUBLISHED_ONLINE_SCIENCE_COURSES } from '../../src/data/online-science-courses';
 
 const bands = [
   { label: 'Elementary', trial: '$197', core: '$327', advanced: null },
@@ -9,9 +9,12 @@ const bands = [
 
 test.describe('Online launch regression checks', { tag: '@critical' }, () => {
   test('published online routes return 200 and unknown paths remain 404', async ({ request }) => {
-    for (const path of ['/pricing', '/online-tutoring', ...ONLINE_SCIENCE_COURSES.map(({ slug }) => `/academic/science/${slug}`)]) {
+    for (const path of ['/pricing', '/online-tutoring', ...PUBLISHED_ONLINE_SCIENCE_COURSES.map(({ slug }) => `/academic/science/${slug}`)]) {
       const response = await request.get(path);
       expect(response.status(), path).toBe(200);
+    }
+    for (const course of ONLINE_SCIENCE_COURSES.filter((item) => !PUBLISHED_ONLINE_SCIENCE_COURSES.includes(item))) {
+      expect((await request.get(`/academic/science/${course.slug}`)).status(), course.slug).toBe(404);
     }
     expect((await request.get('/not-a-growwise-page-pr408')).status()).toBe(404);
   });
@@ -69,7 +72,7 @@ test.describe('Online launch regression checks', { tag: '@critical' }, () => {
         for (const { label, trial, core, advanced } of bands) {
           await page.getByRole('tab', { name: label, exact: true }).click();
           const panel = page.getByRole('tabpanel', { name: label, exact: true });
-          const trialCard = panel.locator('article').filter({ has: page.getByRole('heading', { name: 'Trial month', exact: true }) });
+          const trialCard = panel.locator('article').filter({ has: page.getByRole('heading', { name: 'Four-week trial', exact: true }) });
           await expect(trialCard).toContainText(`${trial} one-time`);
           await expect(trialCard).not.toContainText('/ month');
           const coreCard = panel.locator('article').filter({ has: page.getByRole('heading', { name: 'Core', exact: true }) });
@@ -78,7 +81,7 @@ test.describe('Online launch regression checks', { tag: '@critical' }, () => {
             const advancedCard = panel.locator('article').filter({ has: page.getByRole('heading', { name: 'Advanced', exact: true }) });
             await expect(advancedCard).toContainText(`${advanced} / month`);
           }
-          for (const link of await panel.getByRole('link', { name: 'Book a free assessment', exact: true }).all()) {
+          for (const link of await panel.getByRole('link', { name: 'Request a free assessment', exact: true }).all()) {
             const url = new URL((await link.getAttribute('href'))!, baseURL);
             expect(url.searchParams.has('grade')).toBe(false);
             expect(url.searchParams.get('package')).toContain(`${label} · `);
@@ -86,7 +89,7 @@ test.describe('Online launch regression checks', { tag: '@critical' }, () => {
         }
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
         const core = page.getByRole('tabpanel', { name: 'High school', exact: true }).locator('article').filter({ has: page.getByRole('heading', { name: 'Core', exact: true }) });
-        await core.getByRole('link', { name: 'Book a free assessment', exact: true }).click();
+        await core.getByRole('link', { name: 'Request a free assessment', exact: true }).click();
         await expect(page.getByTestId('assessment-grade-trigger')).not.toContainText(/Grade\s+\d/);
         await expect(page.locator('#mainConcern')).toHaveValue('Package interest: High school · Core');
       });
@@ -94,10 +97,10 @@ test.describe('Online launch regression checks', { tag: '@critical' }, () => {
       test('an explicitly selected grade and subject still reach the assessment', async ({ page }) => {
         await page.goto('/online-tutoring');
         await page.getByLabel(/^Student grade/).selectOption('12');
-        await page.getByLabel(/^Subject/).selectOption('Physics');
+        await page.getByLabel(/^Subject/).selectOption('English');
         await page.getByRole('button', { name: 'Continue with parent or guardian', exact: true }).click();
         await expect(page.getByTestId('assessment-grade-trigger')).toContainText('Grade 12');
-        await expect(page.locator('#subjectInterest')).toContainText('Physics');
+        await expect(page.locator('#subjectInterest')).toContainText('English');
       });
 
       test('summer program details have no empty claim items', async ({ page }) => {

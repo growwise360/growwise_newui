@@ -36,7 +36,7 @@ export function HomeworkIndependencePage() {
       ctaSubtext="Start with the GrowWise free diagnostic if you're unsure. It identifies whether the struggle is academic, habitual, or a combination of both."
       ctas={[
         { href: '/self-check', label: 'Take the Free Diagnostic →' },
-        { href: '/book-assessment', label: 'Book a Free Assessment →' },
+        { href: '/book-assessment', label: 'Request a Free Assessment →' },
       ]}
     >
       <p>It starts with good intentions.</p>
@@ -232,7 +232,7 @@ export function HomeworkIndependencePage() {
           href={bookAssessmentHref}
           className="font-semibold text-[#1F396D] underline-offset-2 hover:underline"
         >
-          book a free assessment
+          request a free assessment
         </Link>{' '}
         for a skill snapshot and clear plan.
       </p>

@@ -19,7 +19,7 @@ export const INTEGRATED_MATH_1_DUBLIN_CA_COPY = {
     phone: CONTACT_INFO.phone,
     locationLabel: 'Location',
     location: `GrowWise School, ${CONTACT_INFO.street}, ${CONTACT_INFO.city}`,
-    assessmentCta: 'Book a Free Assessment',
+    assessmentCta: 'Request a Free Assessment',
   },
   struggleSigns: {
     heading: 'Is your child struggling with Integrated Math 1?',
@@ -174,11 +174,11 @@ export const INTEGRATED_MATH_1_DUBLIN_CA_COPY = {
     program: 'Integrated Math 1 Tutoring / Math 1 Support',
     formatLabel: 'Format',
     format: 'Small-group or targeted academic support',
-    assessmentCta: 'Book a Free Assessment',
+    assessmentCta: 'Request a Free Assessment',
   },
 } as const
 
 export const INTEGRATED_MATH_1_DUBLIN_CA_PATH = '/courses/integrated-math-1-dublin-ca' as const
 
 export const INTEGRATED_MATH_1_DUBLIN_CA_DESCRIPTION =
-  'Integrated Math 1 tutoring in Dublin, CA. Algebra, functions, systems, and word problems. Small groups. Book a free assessment.'
+  'Integrated Math 1 tutoring in Dublin, CA. Algebra, functions, systems, and word problems. Small groups. Request a free assessment.'

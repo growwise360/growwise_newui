@@ -154,7 +154,7 @@
     { "label": "Grammar & Style", "color": "bg-[#29335C] text-white" }
   ],
   "testPrepPricing": {
-    "title": "SAT/ACT Test Prep Pricing",
+    "title": "SAT/PSAT Test Prep Pricing",
     "description": "Comprehensive test preparation with proven strategies",
     "pricing": [
       {
@@ -183,7 +183,7 @@
     "title": "Ready to Excel in Academics?",
     "subtitle": "Join 387+ students who have improved their academic performance with our personalized programs.",
     "primaryButton": {
-      "text": "Book Free Assessment",
+      "text": "Request Free Assessment",
       "url": "/enroll"
     },
     "secondaryButton": {

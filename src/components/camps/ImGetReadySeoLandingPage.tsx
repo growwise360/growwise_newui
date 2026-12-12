@@ -18,13 +18,12 @@ import {
 } from '@/components/camps/im-get-ready/im-get-ready-layout';
 import { createLocaleUrl } from '@/components/layout/Header/utils';
 import '@/components/camps/academic-summer-programs-page.global.css';
-import { ACADEMIC_SEO_HUB_PATH } from '@/lib/academic-seo-landing-config';
-import { ACADEMIC_HUB_FILTER_QUERY_VALUES } from '@/lib/academic-summer-program-filters';
 import { ACADEMIC_TRACK_BANNER_SRC } from '@/lib/academic-summer-programs-hub-data';
 import { getDefaultOpenFaqValues } from '@/lib/faq-accordion';
-import { getImGetReadySeoLandingCopy } from '@/lib/im-get-ready-seo-landing-copy';
+import { getImGetReadyReservePath, getImGetReadySeoLandingCopy } from '@/lib/im-get-ready-seo-landing-copy';
 import { getParentGuidesForLandingPage } from '@/lib/academic-seo-parent-guides';
 import { cn } from '@/lib/utils';
+import { SHOW_CAMP_PRICES } from '@/lib/camps/camp-price-visibility';
 
 type ImGetReadySeoLandingPageProps = {
   locale: string;
@@ -35,17 +34,14 @@ const TRACK_PAGES = {
   im2: '/camps/summer-im2-get-ready-dublin-ca',
 } as const;
 
+/** Booking grid while Summer 2026 is open; early-bird waitlist once it has ended. */
 function hubReserveHref(locale: string, trackId: 'im1' | 'im2'): string {
-  const query = ACADEMIC_HUB_FILTER_QUERY_VALUES.getReadyMath;
-  return createLocaleUrl(`${ACADEMIC_SEO_HUB_PATH}?filter=${query}#track-${trackId}`, locale);
+  return createLocaleUrl(getImGetReadyReservePath(trackId), locale);
 }
 
 export function ImGetReadySeoLandingPage({ locale }: ImGetReadySeoLandingPageProps) {
   const copy = getImGetReadySeoLandingCopy();
-  const hubCtaHref = createLocaleUrl(
-    `${ACADEMIC_SEO_HUB_PATH}?filter=${ACADEMIC_HUB_FILTER_QUERY_VALUES.getReadyMath}`,
-    locale,
-  );
+  const hubCtaHref = createLocaleUrl(getImGetReadyReservePath(), locale);
   const contactHref = createLocaleUrl('/contact', locale);
   const defaultOpenFaqs = getDefaultOpenFaqValues(copy.faq.length, (idx) => `faq-${idx}`);
   const parentGuides = getParentGuidesForLandingPage('imGetReady');
@@ -148,7 +144,9 @@ export function ImGetReadySeoLandingPage({ locale }: ImGetReadySeoLandingPagePro
                       <p className="mt-2 rounded-md bg-[#1F396D]/8 px-2 py-1 text-[11px] font-bold text-[#1F396D] sm:mt-3 sm:px-2.5 sm:py-1.5 sm:text-xs">
                         {card.scheduleLine}
                       </p>
-                      <p className="mt-2 text-sm font-semibold text-[#1F396D] sm:mt-3">{card.priceLabel}</p>
+                      {SHOW_CAMP_PRICES ? (
+                        <p className="mt-2 text-sm font-semibold text-[#1F396D] sm:mt-3">{card.priceLabel}</p>
+                      ) : null}
                       <div className="mt-4 flex flex-col gap-2 sm:mt-5">
                         <Link
                           href={pageHref}
@@ -171,13 +169,16 @@ export function ImGetReadySeoLandingPage({ locale }: ImGetReadySeoLandingPagePro
           </div>
         </ImGetReadySectionContainer>
 
-        <ImGetReadyThankYouBenefitBanner
-          title={copy.thankYouBenefit.title}
-          copy={copy.thankYouBenefit.copy}
-          note={copy.thankYouBenefit.importantNote}
-          ctaHref={contactHref}
-          ctaLabel={copy.thankYouBenefit.ctaLabel}
-        />
+        {/* "$120 savings" thank-you offer: hidden with camp prices (camp-price-visibility.ts). */}
+        {SHOW_CAMP_PRICES ? (
+          <ImGetReadyThankYouBenefitBanner
+            title={copy.thankYouBenefit.title}
+            copy={copy.thankYouBenefit.copy}
+            note={copy.thankYouBenefit.importantNote}
+            ctaHref={contactHref}
+            ctaLabel={copy.thankYouBenefit.ctaLabel}
+          />
+        ) : null}
 
         <ImGetReadySectionContainer className={cn('bg-slate-50/80', IM_GET_READY_SECTION_STACK)}>
           <div className="mx-auto max-w-[1100px]">

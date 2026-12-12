@@ -12,19 +12,20 @@
     "address": "4564 Dublin Blvd, Dublin, CA",
     "onlineNote": "🌐 Also available online — nationwide"
   },
-  "curriculumAlignment": "Curriculum aligned with: Common Core Math · Common Core ELA · Integrated Math 1/2/3 · SAT/ACT · College Board AP · NWEA MAP",
+  "curriculumAlignment": "Curriculum aligned with: Common Core Math · Common Core ELA · Integrated Math 1/2/3 · SAT/PSAT · ACT · College Board AP · NWEA MAP",
   "legalDisclaimer": "GrowWise School is a private supplemental tutoring and STEAM learning center serving Grades 3–12. We are not an accredited diploma-granting institution.",
   "sections": [
     {
       "title": "Programs",
       "links": [
         { "label": "Math Tutoring · Grades 3–12", "href": "/academic/math", "active": true },
-        { "label": "English & Writing", "href": "/academic/english", "active": true },
-        { "label": "SAT / ACT Prep", "href": "/courses/sat-prep", "active": true },
+        { "label": "English & Writing · Grades 3–12", "href": "/academic/english", "active": true },
+        { "label": "SAT / ACT Prep · Grades 9–12", "href": "/courses/sat-prep", "active": true },
+        { "label": "Online Tutoring · Grades 3–12", "href": "/online-tutoring", "active": true },
         { "label": "Future Ready Skills · Grades 6–12", "href": "/future-skills", "active": true },
         { "label": "Coding & AI · Ages 10–18", "href": "/steam/ml-ai-coding", "active": true },
         { "label": "Summer Camps", "href": "/camps/summer", "active": true },
-        { "label": "Robotics & STEAM", "href": "/steam", "active": true },
+        { "label": "Game Dev & AI · STEAM", "href": "/steam", "active": true },
         { "label": "Programs Overview", "href": "/programs", "active": true }
       ]
     },
@@ -36,14 +37,16 @@
         { "label": "Reading Fluency vs. Comprehension", "href": "/resources/reading-fluency-vs-comprehension", "active": true },
         { "label": "How to Build Homework Independence", "href": "/resources/homework-independence", "active": true },
         { "label": "Grades 3–12 Tutoring in Dublin, CA", "href": "/resources/tutoring-dublin-ca", "active": true },
-        { "label": "Summer Slide: Dublin Parent Guide", "href": "/resources/summer-slide-dublin-ca", "active": true }
+        { "label": "Summer Slide: Dublin Parent Guide", "href": "/resources/summer-slide-dublin-ca", "active": true },
+        { "label": "Free Resources & Courses", "href": "/resources/free-courses", "active": true }
       ]
     },
     {
       "title": "Company",
       "links": [
-        { "label": "Book Free Assessment →", "href": "/book-assessment", "active": true, "highlight": true },
-        { "label": "Free Diagnostic Tool →", "href": "/self-check", "active": true, "highlight": true },
+        { "label": "Request Free Assessment →", "href": "/book-assessment", "active": true, "highlight": true },
+        { "label": "Free Math Self-Check →", "href": "/self-check", "active": true, "highlight": true },
+        { "label": "Pricing", "href": "/pricing", "active": true },
         { "label": "About GrowWise", "href": "/about", "active": true },
         { "label": "Why GrowWise", "href": "/why-growwise", "active": true },
         { "label": "GrowWise Bulletin", "href": "/bulletin", "active": true },
@@ -53,7 +56,7 @@
         { "label": "Student Login", "href": "/student-login", "active": true },
         { "label": "Terms", "href": "/terms-conditions", "active": true },
         { "label": "Privacy", "href": "/privacy-policy", "active": true },
-        { "label": "General Enroll", "href": "/enroll", "active": true }
+        { "label": "Enroll", "href": "/enroll", "active": true }
       ]
     },
     {

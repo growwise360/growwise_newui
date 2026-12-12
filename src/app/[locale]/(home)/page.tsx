@@ -1,15 +1,18 @@
+import type { Metadata } from 'next';
 import { getValidLocale } from '@/i18n/localeConfig';
-import { getHomeDataServer } from '@/lib/homeDataServer';
 import HomeClient from '@/components/pages/HomeClient';
+import { generateMetadataFromPath } from '@/lib/seo/metadata';
 
-export default async function HomePage({
+export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
-}) {
+}): Promise<Metadata> {
   const { locale: rawLocale } = await params;
   const locale = getValidLocale(rawLocale);
-  const initialData = getHomeDataServer(locale);
+  return generateMetadataFromPath('/', locale) ?? {};
+}
 
-  return <HomeClient initialData={initialData} />;
+export default function HomePage() {
+  return <HomeClient />;
 }

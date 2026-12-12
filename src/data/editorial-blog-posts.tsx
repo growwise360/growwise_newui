@@ -20,10 +20,15 @@ export type EditorialBlogPost = {
   programLabel: string
   ctaHeadline: string
   ctaSubtext: string
+  resource?: { href: string; label: string; description: string; answerHref?: string }
+  assessmentHref?: string | false
+  assessmentLabel?: string
+  showEnrollment?: boolean
   body: ReactNode
 }
 
 import { SEO_MANAGER_BLOG_POSTS } from './seo-manager-blog-posts'
+import { DECEMBER_BLOG_POSTS } from './december-blog-posts'
 
 const AI_RELATED = [
   { title: 'Should Kids Use ChatGPT for Homework?', href: '/growwise-blogs/should-kids-use-chatgpt-for-homework', description: 'A practical framework for family AI rules.' },
@@ -148,7 +153,7 @@ const CORE_EDITORIAL_BLOG_POSTS: readonly EditorialBlogPost[] = [
       { question: 'How can AI help with writing without becoming the writer?', answer: 'AI can ask questions, identify unclear sentences, check whether paragraphs support a student-written thesis, flag repetition, or provide practice with a specific grammar skill.' },
       { question: 'How can parents tell whether an essay reflects the child’s own work?', answer: 'Ask the student to define the vocabulary, explain the argument and evidence, describe revisions, and write a short related passage without the tool.' },
     ],
-    relatedPosts: [{ title: 'Should Kids Use ChatGPT for Homework?', href: '/growwise-blogs/should-kids-use-chatgpt-for-homework', description: 'Set boundaries for responsible use.' }, { title: 'Reading Fluency vs. Comprehension', href: '/growwise-blogs/reading-fluency-vs-reading-comprehension', description: 'Build the meaning and evidence skills behind writing.' }, { title: 'English Programs', href: '/academic/english', description: 'Structured reading and writing instruction.' }],
+    relatedPosts: [{ title: 'Should Kids Use ChatGPT for Homework?', href: '/growwise-blogs/should-kids-use-chatgpt-for-homework', description: 'Set boundaries for responsible use.' }, { title: 'Reading Fluency vs. Comprehension', href: '/resources/reading-fluency-vs-comprehension', description: 'Build the meaning and evidence skills behind writing.' }, { title: 'English Programs', href: '/academic/english', description: 'Structured reading and writing instruction.' }],
     programHref: '/academic/english', programLabel: 'Explore English Programs', ctaHeadline: 'Polished homework should reflect growing skill', ctaSubtext: 'GrowWise builds vocabulary, comprehension, reasoning, organization, and authentic written expression.',
     body: <>
       <p className="lead">An AI tool can produce an introduction, organize body paragraphs, add transitions, and correct grammar in seconds. The student may be no better prepared to write the next essay alone.</p>
@@ -218,34 +223,32 @@ const CORE_EDITORIAL_BLOG_POSTS: readonly EditorialBlogPost[] = [
   },
   {
     slug: 'reading-fluency-vs-reading-comprehension',
-    headline: 'Reading the Words Is Not the Same as Understanding the Text',
-    seoTitle: 'Reading Fluency Is Not the Same as Reading Comprehension',
-    description: 'A child may read smoothly and still miss meaning. Learn the signs of weak comprehension and how inference, evidence, and vocabulary work together.',
-    dek: 'Reading the words is the doorway. Comprehension is what happens after the student walks through it.',
-    quickAnswer: 'Fluent oral reading does not guarantee comprehension. Understanding also requires tracking ideas, interpreting vocabulary, identifying main points, making evidence-based inferences, recognizing perspective, and noticing when meaning breaks down. Ask “why,” “how,” and “where is the evidence?” questions after reading.',
+    headline: 'Reading Fluency: Accuracy, Rate, and Expression Matter',
+    seoTitle: 'Reading Fluency for Kids: Accuracy, Rate & Expression',
+    description: 'Learn what reading fluency includes—accuracy, appropriate pace, phrasing, and expression—and how parents can notice when a child needs more supported practice.',
+    dek: 'Fluency is not a race. It is accurate reading at a pace that lets a child make sense of the words and phrases.',
+    quickAnswer: 'Reading fluency combines accurate word reading, an appropriate pace, and phrasing or expression that reflects the sentence. A timed reading alone cannot show the whole picture. Notice repeated word substitutions, effortful decoding, choppy phrasing, and whether the child can briefly explain what they read.',
     image: '/images/blogs/reading-fluency-comprehension-meaning.webp', imageAlt: 'Open book transforming isolated words into connected ideas, evidence, and meaning', publishedDate: DATE,
     faqs: [
-      { question: 'Can a child read fluently and still have weak comprehension?', answer: 'Yes. Accurate, expressive word reading is important, but comprehension also requires vocabulary, main-idea recognition, inference, evidence use, background knowledge, and monitoring for confusion.' },
-      { question: 'How can parents check reading comprehension at home?', answer: 'Ask for the main idea, a brief retelling, the meaning of important words in context, why a character acted, what the author implies, and which sentence supports the answer.' },
-      { question: 'Can reading comprehension be taught?', answer: 'Yes. Students can receive explicit instruction and guided practice in summarizing, vocabulary, inference, evidence, text structure, and monitoring when meaning breaks down.' },
+      { question: 'What does reading fluency include?', answer: 'Fluency includes reading words accurately, at an appropriate pace, and with phrasing that groups words into meaningful sentences. Expression can help show whether the reader is attending to punctuation and meaning.' },
+      { question: 'Should a parent time every reading?', answer: 'No. A short, consistent check can show change, but speed alone is not the goal. Track accuracy, effort, phrasing, and whether the student can explain the passage.' },
+      { question: 'Can a child read fluently and still have weak comprehension?', answer: 'Yes. Fluency supports comprehension but does not replace vocabulary, background knowledge, inference, main-idea recognition, or evidence-based reasoning.' },
     ],
-    relatedPosts: [{ title: 'My Child Reads but Misses Meaning', href: '/growwise-blogs/child-reads-but-doesnt-understand-passage', description: 'A detailed parent guide to comprehension gaps.' }, { title: 'Reading Help Checklist', href: '/growwise-blogs/does-my-child-need-reading-help-checklist', description: 'Check decoding, fluency, and comprehension signs.' }, { title: 'English Programs', href: '/academic/english', description: 'Build comprehension, vocabulary, and written response.' }],
-    programHref: '/academic/english', programLabel: 'Explore English Programs', ctaHeadline: 'Does fluent reading hide a comprehension gap?', ctaSubtext: 'GrowWise connects vocabulary, reasoning, evidence, and written response through structured instruction.',
+    relatedPosts: [{ title: 'Reading Fluency vs. Comprehension: Quick Comparison', href: '/resources/reading-fluency-vs-comprehension', description: 'Use the comparison guide to distinguish accurate, expressive reading from understanding and explaining a text.' }, { title: 'My Child Reads but Misses Meaning', href: '/growwise-blogs/child-reads-but-doesnt-understand-passage', description: 'A detailed parent guide to comprehension gaps.' }, { title: 'Reading Help Checklist', href: '/growwise-blogs/does-my-child-need-reading-help-checklist', description: 'Check decoding, fluency, and comprehension signs.' }],
+    programHref: '/academic/english', programLabel: 'Explore English Programs', ctaHeadline: 'Does reading take too much effort?', ctaSubtext: 'GrowWise teachers can check decoding accuracy, phrasing, and understanding before recommending next steps.',
     body: <>
-      <p className="lead">Some children read a passage aloud with accuracy and expression, then struggle to explain what it means.</p>
-      <p>Fluency matters, but students must also build meaning, connect details, understand vocabulary, make inferences, and support conclusions with evidence.</p>
-      <h2>What reading comprehension requires</h2><ul><li>Track what is happening</li><li>Identify important details</li><li>Connect ideas</li><li>Notice cause and effect</li><li>Interpret vocabulary in context</li><li>Make inferences</li><li>Separate main ideas from support</li><li>Evaluate evidence and point of view</li><li>Monitor when meaning breaks down</li></ul>
-      <h2>Retelling is only the beginning</h2><p>Literal recall matters, but deeper comprehension asks why a character acted, which details support a theme, what tone suggests, or how evidence supports a nonfiction claim.</p>
-      <h2>Vocabulary can quietly block meaning</h2><p>A child may skip unfamiliar words while reading smoothly. Ask for important meanings in context and look together for nearby clues, examples, contrasts, or word parts.</p>
-      <h2>Inference is evidence plus reasoning</h2><p>Inference is not guessing. Ask “What makes you think that?”, “Which sentence gave you that idea?”, and “What is the author expecting us to understand without stating directly?”</p>
-      <h2>Signs comprehension may need support</h2><ul><li>Vague summaries after smooth reading</li><li>Remembering facts but missing the main idea</li><li>Difficulty with why and how questions</li><li>Guessing instead of returning to the text</li><li>Weak vocabulary in context</li><li>Trouble with written directions</li><li>Avoiding longer texts</li><li>Doing better when someone explains aloud</li><li>Written responses much harder than multiple choice</li></ul>
-      <h2>How parents can strengthen comprehension</h2><p>Before reading, discuss the title and prior knowledge. During reading, predict, clarify, or summarize briefly. Afterward, ask for the main idea and one piece of evidence. Keep the conversation curious rather than turning every reading into a quiz.</p>
-      <h2>Comprehension can be taught</h2><p>“Read it again” is not always enough. Effective support identifies the specific breakdown, teaches a strategy, provides guided practice, and checks whether the student can use it with a new passage.</p>
+      <p className="lead">Reading fluency is how smoothly a student can recognize and read connected words. It is not a contest to finish first.</p>
+      <p>A useful fluency check considers accuracy, pace, and phrasing together. If a reader uses all their attention to sound out each word, there may be little attention left to hold the sentence in mind.</p>
+      <h2>Four parts to notice</h2><ul><li><strong>Accuracy:</strong> words are read as written, with self-correction when needed.</li><li><strong>Pace:</strong> reading is steady and appropriate to the text, not rushed or laboriously slow.</li><li><strong>Phrasing:</strong> words are grouped into meaningful phrases instead of read one at a time.</li><li><strong>Expression:</strong> the reader notices punctuation and uses voice to reflect sentence meaning.</li></ul>
+      <h2>How parents can check at home</h2><p>Choose a short passage the child can mostly read independently. Listen for repeated substitutions, skipped endings, long pauses, and places where phrasing breaks down. Then ask for a one- or two-sentence retell. A single timed score is not enough to diagnose a reading difficulty.</p>
+      <h2>When smooth reading still misses meaning</h2><p>A student may read accurately and expressively yet misunderstand vocabulary, miss the main idea, or struggle to support an inference. That points to a different skill need; the comparison guide below explains how to tell those patterns apart.</p>
+      <h2>Practice for accuracy and phrasing</h2><p>Use a short, manageable passage. Model one sentence with natural phrasing, then have the child reread it and explain what changed. Keep feedback specific and supportive; stop if repetition becomes frustrating. If difficulties persist across texts, ask the teacher to check decoding, vocabulary, and comprehension separately.</p>
     </>,
   },
 ] as const
 
 export const EDITORIAL_BLOG_POSTS: readonly EditorialBlogPost[] = [
+  ...DECEMBER_BLOG_POSTS,
   ...CORE_EDITORIAL_BLOG_POSTS,
   ...SEO_MANAGER_BLOG_POSTS,
 ]

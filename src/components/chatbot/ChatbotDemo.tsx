@@ -31,7 +31,7 @@ export default function ChatbotDemo({ onStartChat }: ChatbotDemoProps) {
       id: 'assessment',
       icon: Award,
       title: 'Free Assessment',
-      question: 'How do I book a free assessment?',
+      question: 'How do I request a free assessment?',
       color: 'from-[#F1894F] to-[#F16112]'
     },
     {

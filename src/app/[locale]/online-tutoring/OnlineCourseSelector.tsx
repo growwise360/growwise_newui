@@ -5,8 +5,9 @@ import { useRouter } from 'next/navigation';
 import { useLocale } from 'next-intl';
 import { useButtonTracking } from '@/lib/analytics/hooks';
 import { publicPath } from '@/lib/publicPath';
+import { ONLINE_SCIENCE_SUBJECTS } from '@/data/online-science-courses';
 
-const subjects = ['Math', 'English', 'Chemistry', 'Physics'] as const;
+const subjects: readonly ('Math' | 'English' | 'Chemistry' | 'Physics')[] = ['Math', 'English', ...ONLINE_SCIENCE_SUBJECTS];
 
 export default function OnlineCourseSelector() {
   const router = useRouter();

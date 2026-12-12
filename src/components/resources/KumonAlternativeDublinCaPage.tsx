@@ -32,7 +32,7 @@ export function KumonAlternativeDublinCaPage() {
       ctaHeading="See where your child actually stands first"
       ctaSubtext="A free GrowWise assessment identifies the specific gap before you commit to any program — ours or anyone else's."
       ctas={[
-        { href: '/book-assessment', label: 'Book Free Assessment' },
+        { href: '/book-assessment', label: 'Request Free Assessment' },
         { href: '/academic/math', label: 'View Math Programs' },
       ]}
     >
@@ -88,7 +88,7 @@ export function KumonAlternativeDublinCaPage() {
       <p>
         Whichever direction you choose, start with a diagnostic so you know what problem you are solving.{' '}
         <Link href={bookAssessmentHref} className="font-semibold text-[#1F396D] underline-offset-2 hover:underline">
-          Book a free GrowWise assessment
+          Request a free GrowWise assessment
         </Link>{' '}
         — you get a clear read on your child&apos;s gaps whether or not you enroll.
       </p>

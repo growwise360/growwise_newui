@@ -40,14 +40,6 @@ const PROGRAM_ID_TO_SEO: Partial<Record<string, AcademicProgramSeoLink | null>> 
     slug: 'summer-im2-get-ready-dublin-ca',
     labelKey: 'im2GetReady',
   },
-  'algebra-1': {
-    slug: 'summer-algebra-dublin-ca',
-    labelKey: 'algebra1GetReady',
-  },
-  geometry: {
-    slug: 'summer-geometry-precalculus-dublin-ca',
-    labelKey: 'geometryGetReady',
-  },
 };
 
 export function getAcademicProgramSeoLink(programId: string): AcademicProgramSeoLink | undefined {

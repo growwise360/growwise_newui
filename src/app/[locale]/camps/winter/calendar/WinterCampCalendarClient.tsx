@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { useLocale } from 'next-intl';
 import { getIconComponent } from '@/lib/iconMap';
 import { publicPath } from '@/lib/publicPath';
+import { SHOW_CAMP_PRICES } from '@/lib/camps/camp-price-visibility';
 
 interface DateSlot {
   date: string;
@@ -265,10 +266,12 @@ function WinterCampCalendarContent() {
                                   <div className="w-1 h-1 bg-orange-500 rounded-full"></div>
                                   <span className="font-medium">{slot.time}</span>
                                 </div>
-                                <div className="flex items-center justify-between pt-1.5 border-t border-gray-200">
-                                  <span className="text-xs text-gray-600">Price:</span>
-                                  <span className="text-sm font-bold text-gray-900">${workshop.price || 75}</span>
-                                </div>
+                                {SHOW_CAMP_PRICES ? (
+                                  <div className="flex items-center justify-between pt-1.5 border-t border-gray-200">
+                                    <span className="text-xs text-gray-600">Price:</span>
+                                    <span className="text-sm font-bold text-gray-900">${workshop.price || 75}</span>
+                                  </div>
+                                ) : null}
                               </div>
                               <Button
                                 size="sm"
@@ -342,10 +345,12 @@ function WinterCampCalendarContent() {
                                 <div className="w-1.5 h-1.5 bg-orange-500 rounded-full"></div>
                                 <span className="font-medium">{slot.time}</span>
                               </div>
-                              <div className="flex items-center justify-between pt-2 border-t border-gray-200">
-                                <span className="text-xs text-gray-600 font-medium">Price:</span>
-                                <span className="text-base lg:text-lg font-bold text-gray-900">${workshop.price || 75}</span>
-                              </div>
+                              {SHOW_CAMP_PRICES ? (
+                                <div className="flex items-center justify-between pt-2 border-t border-gray-200">
+                                  <span className="text-xs text-gray-600 font-medium">Price:</span>
+                                  <span className="text-base lg:text-lg font-bold text-gray-900">${workshop.price || 75}</span>
+                                </div>
+                              ) : null}
                             </div>
                             <Button
                               size="sm"

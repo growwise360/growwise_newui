@@ -30,7 +30,7 @@ export const ELEMENTARY_ENGLISH_COPY = {
       '2 sessions/week · 60 min · 3-month blocks',
       'Aligned to California Common Core ELA',
     ],
-    primaryCta: 'Book free 45-min assessment',
+    primaryCta: 'Request free 30-min assessment',
     secondaryCta: 'Take the free self-check',
     microCopy:
       'No charge. No commitment. Assessment places your child in the right level before the first paid session.',
@@ -213,7 +213,7 @@ export const ELEMENTARY_ENGLISH_COPY = {
     heading: 'Start with a free assessment.',
     body:
       'The assessment identifies pillar gaps, places your child in Beginner, Champ, or Pro, and outlines month one — before any paid session. No charge and no commitment.',
-    primaryLabel: 'Book free assessment',
+    primaryLabel: 'Request free assessment',
     primaryPath: '/book-assessment',
     secondaryLabel: 'Get More Information',
     secondaryPath: '/enroll-academic',

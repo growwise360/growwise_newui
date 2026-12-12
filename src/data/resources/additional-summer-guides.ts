@@ -115,7 +115,7 @@ export const READING_PROGRAM_GRADES_1_2_DUBLIN_CA_RELATED: readonly ResourceArti
     description: 'Structured summer support for reading and writing skills.',
   },
   {
-    title: 'Book a Free Assessment',
+    title: 'Request a Free Assessment',
     href: '/book-assessment',
     description: 'Get a clearer picture before choosing a program.',
   },
@@ -286,7 +286,7 @@ export const CHILD_STRUGGLES_WITH_WRITING_DUBLIN_CA_RELATED: readonly ResourceAr
     description: 'Current GrowWise reading and writing summer options.',
   },
   {
-    title: 'Book a Free Writing Assessment',
+    title: 'Request a Free Writing Assessment',
     href: '/book-assessment',
     description: 'Get a clearer read on skill gaps and confidence gaps.',
   },

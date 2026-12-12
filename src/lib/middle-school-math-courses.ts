@@ -98,7 +98,7 @@ export const MIDDLE_SCHOOL_COURSE_CLOSING = {
 export const MIDDLE_SCHOOL_COURSE_CTA = {
   heading: 'Not sure which course fits?',
   body: 'Start with a free assessment. We’ll review the student’s current curriculum, identify gaps, and recommend the right path.',
-  buttonLabel: 'Book free assessment',
+  buttonLabel: 'Request free assessment',
 } as const
 
 export const MIDDLE_SCHOOL_COURSE_BADGE_LABELS: Record<MiddleSchoolCourseBadge, string> = {

@@ -3,6 +3,11 @@ import {
   getIm2GetReadySeoLandingCopy,
   getImGetReadySeoLandingCopy,
 } from '@/lib/im-get-ready-seo-landing-copy';
+import { isSummerCamp2026Past } from '@/lib/camps/cohort-status';
+
+/** After Summer 2026 every Reserve CTA becomes the early-bird waitlist. */
+const reserveLabel = (track: 'IM1' | 'IM2') =>
+  isSummerCamp2026Past() ? 'Join Early-Bird Waitlist' : `Reserve ${track} Spot`;
 
 describe('im-get-ready-seo-landing-copy', () => {
   const copy = getImGetReadySeoLandingCopy();
@@ -25,7 +30,7 @@ describe('im-get-ready-seo-landing-copy', () => {
     );
     expect(copy.programCards.im1.subheadline).toContain('DUSD or PUSD Integrated Math 1');
     expect(copy.programCards.im1.positioningLines).toHaveLength(3);
-    expect(copy.programCards.im1.ctaLabel).toBe('Reserve IM1 Spot');
+    expect(copy.programCards.im1.ctaLabel).toBe(reserveLabel('IM1'));
   });
 
   it('defines IM1 detail modules, mistake patterns, and FAQ', () => {
@@ -43,7 +48,7 @@ describe('im-get-ready-seo-landing-copy', () => {
     );
     expect(copy.programCards.im2.subheadline).toContain('DUSD or PUSD Integrated Math 2');
     expect(copy.programCards.im2.positioningLines).toHaveLength(3);
-    expect(copy.programCards.im2.ctaLabel).toBe('Reserve IM2 Spot');
+    expect(copy.programCards.im2.ctaLabel).toBe(reserveLabel('IM2'));
   });
 
   it('defines IM2 detail modules, mistake patterns, and FAQ', () => {
@@ -58,10 +63,13 @@ describe('im-get-ready-seo-landing-copy', () => {
     expect(copy.im2Detail.whyThisMatters.habits).toHaveLength(9);
   });
 
-  it('includes seven combined FAQ entries from the cohort landing spec', () => {
-    expect(copy.faq).toHaveLength(7);
+  it('includes six combined FAQ entries with no camp prices or savings amounts', () => {
+    expect(copy.faq).toHaveLength(6);
     expect(copy.faq.some((item) => item.question.includes('Quarter 2'))).toBe(true);
-    expect(copy.faq.some((item) => item.question.includes('$120'))).toBe(true);
+    // The "$120 savings" FAQ was removed with camp prices (camp-price-visibility.ts).
+    for (const item of copy.faq) {
+      expect(`${item.question} ${item.answer}`).not.toMatch(/\$\s?\d/);
+    }
   });
 
   it('includes comparison, thank-you benefit, and how-it-works sections', () => {

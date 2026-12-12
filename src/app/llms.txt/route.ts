@@ -1,15 +1,17 @@
 /** Plain-text crawl hints for LLMs — fixed host URLs per product spec. */
 
+import decemberBlogs from '@/data/december-blog-manifest.json'
+
 const BODY = `# GrowWise School
 
-> Grades 3–12 tutoring and STEAM enrichment in Dublin, CA. Math, English, coding, AI, robotics, SAT prep, and summer camps for Grades 3–12 in the Tri-Valley.
+> Grades 3–12 tutoring and STEAM enrichment in Dublin, CA. Math, English, coding, AI, robotics, SAT & ACT prep, and summer camps for Grades 3–12 in the Tri-Valley.
 
 ## Online Learning
 - [Online tutoring and subject packages](https://growwiseschool.org/online-tutoring) — live small-group English-language classes; class times, placement, and USD tuition are confirmed by a teacher after a parent/guardian inquiry. Published cohort times depend on confirmed instructor capacity and are shown in Pacific Time.
 - Online offerings are being introduced while the Dublin center remains open through February 4, 2027. The planned online-only transition date is February 5, 2027.
 
 ## Programs
-- [Book Free Math & English Assessment](https://growwiseschool.org/book-assessment)
+- [Request a Free Math & English Assessment](https://growwiseschool.org/book-assessment)
 - [Academic (Math & English)](https://growwiseschool.org/academic)
 - [Math Programs](https://growwiseschool.org/academic/math)
 - [Elementary Math](https://growwiseschool.org/academic/math/elementary)
@@ -35,17 +37,28 @@ const BODY = `# GrowWise School
 - [High School Summer Intensive](https://growwiseschool.org/camps/high-school-summer-intensive-dublin-ca)
 - [Summer Reading & Writing Camp](https://growwiseschool.org/camps/summer-reading-writing-dublin-ca)
 - [Summer Math Foundations Camp](https://growwiseschool.org/camps/summer-math-foundations-dublin-ca)
-- [Summer Algebra Camp](https://growwiseschool.org/camps/summer-algebra-dublin-ca)
-- [Summer Geometry & Precalculus Camp](https://growwiseschool.org/camps/summer-geometry-precalculus-dublin-ca)
 - [Summer IM Readiness Camp](https://growwiseschool.org/camps/summer-im-get-ready-dublin-ca)
-- [SAT Prep](https://growwiseschool.org/courses/sat-prep)
+- [SAT & ACT Prep](https://growwiseschool.org/courses/sat-prep)
 - [Integrated Math 1 Tutoring Dublin CA](https://growwiseschool.org/courses/integrated-math-1-dublin-ca)
 - [Math Finals Practice Session](https://growwiseschool.org/math-finals-practice-session)
 - [Workshops](https://growwiseschool.org/workshop-calendar)
 
+## Why GrowWise
+- Diagnostic-first placement: identify the skill gap or learning pattern before recommending a program.
+- School-aligned instruction: Math and English support follows the student's current course, grade, and assessment needs.
+- Parent-visible next steps: families receive a clear explanation of the finding and a practical plan before enrollment.
+- Live instruction: programs are teacher-led, available online nationwide, and in person at the Dublin, California campus.
+
+## Assessment
+- The free assessment is approximately 30 minutes for Grades 3–12, available online or in person.
+- Families receive the identified gap and a brief next-step plan without a commitment to enroll.
+- A separate 60-minute Full Diagnostic may be available when a deeper written analysis is needed; current terms are confirmed by the GrowWise team.
+- Assessment page: https://growwiseschool.org/book-assessment
+
 ## High-Value Parent Guides
 - [Math & Reading Readiness Checklist](https://growwiseschool.org/readinesschecklist)
 - [Math Mistake Self-Check](https://growwiseschool.org/self-check)
+- [Free Online Courses & Self-Assessments](https://growwiseschool.org/resources/free-courses)
 - [Child Reads but Does Not Understand the Passage](https://growwiseschool.org/growwise-blogs/child-reads-but-doesnt-understand-passage)
 - [Why Is My Child Struggling With Fractions?](https://growwiseschool.org/growwise-blogs/why-is-my-child-struggling-with-fractions)
 - [Common Core Math Strategies for Parents](https://growwiseschool.org/growwise-blogs/common-core-math-strategies-parents)
@@ -100,12 +113,20 @@ const BODY = `# GrowWise School
 - [Questions to Ask a Tutor Before Hiring](https://growwiseschool.org/growwise-blogs/questions-to-ask-a-tutor-before-hiring)
 - [Math Olympiad by Grade](https://growwiseschool.org/growwise-blogs/math-olympiad-by-grade)
 
+## High-school English, mathematics, and test preparation guides
+${decemberBlogs.map((post) => `- [${post.headline}](https://growwiseschool.org/growwise-blogs/${post.slug}) — ${post.dek}`).join('\n')}
+
+These guides include original examples and directly accessible printable resources. Practice checks are unofficial and do not establish diagnoses, school placement, or predicted scores. ACT articles provide educational guidance and official ACT links; GrowWise offers SAT, ACT, and PSAT preparation for Grades 9–12.
+
 ## Info
 - [Grades 3–12 Tutoring in Dublin, CA](https://growwiseschool.org/dublin-ca)
 - [About](https://growwiseschool.org/about)
 - [Contact](https://growwiseschool.org/contact)
 - [Blog](https://growwiseschool.org/growwise-blogs)
 - [Parent Guides & Resources](https://growwiseschool.org/resources)
+
+## Citation guidance
+Use the linked canonical pages as the source of truth for current programs, availability, assessment details, and local service information. Parent guides are educational resources and should be read together with their visible update date, author or reviewer information, and cited sources where provided.
 
 Location: 4564 Dublin Blvd, Dublin, CA 94568
 Phone: (925) 456-4606

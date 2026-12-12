@@ -24,7 +24,7 @@ export const HIGH_SCHOOL_JTBD_SITUATIONS: readonly HighSchoolJtbdSituation[] = [
     panelBody:
       'When a student is lost in Algebra 1, Algebra 2, Precalculus, or Calculus, the issue is often a concept from an earlier unit or course — not tonight\'s problem set. We are designed to find that gap in a free assessment and build a school-aligned plan before the next test cycle.',
     primaryCta: 'assessment',
-    primaryLabel: 'Book free assessment',
+    primaryLabel: 'Request free assessment',
   },
   {
     id: 'course-prep',
@@ -34,7 +34,7 @@ export const HIGH_SCHOOL_JTBD_SITUATIONS: readonly HighSchoolJtbdSituation[] = [
     panelBody:
       'Students entering Algebra 2, Precalculus, AP Precalculus, or Calculus are often expected to know skills from prior courses on day one. We align prep to the syllabus and pacing guide your school is using — focused on improvement, not a generic review.',
     primaryCta: 'assessment',
-    primaryLabel: 'Book free assessment',
+    primaryLabel: 'Request free assessment',
     secondaryHref: '/academic/math',
     secondaryLabel: 'See all math programs',
   },
@@ -46,7 +46,7 @@ export const HIGH_SCHOOL_JTBD_SITUATIONS: readonly HighSchoolJtbdSituation[] = [
     panelBody:
       'Students who understand lessons but lose points on tests often have mistake patterns under time pressure or gaps in the reasoning type the assessment requires. Targeted instruction is designed to build test-readiness between paid sessions.',
     primaryCta: 'assessment',
-    primaryLabel: 'Book free assessment',
+    primaryLabel: 'Request free assessment',
   },
   {
     id: 'honors-ap',
@@ -56,7 +56,7 @@ export const HIGH_SCHOOL_JTBD_SITUATIONS: readonly HighSchoolJtbdSituation[] = [
     panelBody:
       'Honors, AP Precalculus, and Calculus courses move quickly. Focused small-group time on the exact concepts the class is covering — aligned after curriculum review — is designed to help students keep up without skipping foundational understanding.',
     primaryCta: 'assessment',
-    primaryLabel: 'Book free assessment',
+    primaryLabel: 'Request free assessment',
   },
   {
     id: 'year-round',
@@ -66,7 +66,7 @@ export const HIGH_SCHOOL_JTBD_SITUATIONS: readonly HighSchoolJtbdSituation[] = [
     panelBody:
       'Monthly programs are built around the student\'s current course sequence. Bring syllabus topics, portal units, homework, and upcoming tests — we personalize lessons around that sequence and report progress monthly.',
     primaryCta: 'assessment',
-    primaryLabel: 'Book free assessment',
+    primaryLabel: 'Request free assessment',
     secondaryHref: '/book-assessment',
     secondaryLabel: 'Schedule free assessment',
   },

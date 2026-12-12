@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Card, CardContent } from "./ui/card";
@@ -12,6 +14,13 @@ import { AcademicSeoParentGuidesBlock } from '@/components/camps/AcademicSeoPare
 import { getParentGuidesForSatPrepPage } from '@/lib/academic-seo-parent-guides';
 import { useLocale } from 'next-intl';
 import { publicPath } from '@/lib/publicPath';
+
+// Single SAT & ACT readiness CTA: the assessment intake prefills the SAT/PSAT subject;
+// the teacher recommends SAT or ACT after the readiness assessment.
+const SAT_READINESS_CTA_LABEL = 'Request a free SAT or ACT readiness assessment';
+const SAT_READINESS_ASSESSMENT_PATH = '/book-assessment?subject=SAT%2FPSAT';
+const SAT_READINESS_NEXT_STEP =
+  "SAT, ACT & PSAT · Grades 9–12 · Dublin, CA and online · 2-hour sessions · We'll contact you to confirm a time";
 
 const SAT_FLOATING_SYMBOLS = [
   { symbol: 'SAT', left: 8, top: 12, duration: 8 },
@@ -28,7 +37,7 @@ const SAT_FLOATING_SYMBOLS = [
   { symbol: 'Growth', left: 92, top: 82, duration: 12 },
 ] as const;
 
-const SATPage: React.FC = () => {
+const SATPage: React.FC<{ learningGuides?: React.ReactNode }> = ({ learningGuides }) => {
   const locale = useLocale();
   const [isAssessmentModalOpen, setIsAssessmentModalOpen] = useState(false);
   const [scrollY, setScrollY] = useState(0);
@@ -236,18 +245,22 @@ const SATPage: React.FC = () => {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Button 
-                onClick={() => setIsAssessmentModalOpen(true)}
-                className="bg-gradient-to-r from-[#F16112] to-[#F1894F] hover:from-[#d54f0a] hover:to-[#F16112] text-white rounded-full px-8 py-4 text-lg shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-105"
+              <Link
+                href={publicPath(SAT_READINESS_ASSESSMENT_PATH, locale)}
+                className="inline-flex items-center bg-gradient-to-r from-[#F16112] to-[#F1894F] hover:from-[#d54f0a] hover:to-[#F16112] text-white rounded-full px-8 py-4 text-lg shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F396D] focus-visible:ring-offset-2"
               >
-                <Target className="mr-2 w-5 h-5" />
-                Get More Information
-              </Button>
-              <Button variant="outline" className="border-2 border-gray-400 text-gray-700 bg-white/60 hover:bg-white hover:text-[#1F396D] rounded-full px-8 py-4 text-lg backdrop-blur-sm transition-all duration-300 shadow-lg">
-                <Eye className="mr-2 w-5 h-5" />
+                <Target className="mr-2 w-5 h-5" aria-hidden />
+                {SAT_READINESS_CTA_LABEL}
+              </Link>
+              <a
+                href="#sat-programs"
+                className="inline-flex min-h-[44px] items-center border-2 border-gray-400 text-gray-700 bg-white/60 hover:bg-white hover:text-[#1F396D] rounded-full px-8 py-4 text-lg backdrop-blur-sm transition-all duration-300 shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F396D] focus-visible:ring-offset-2"
+              >
+                <Eye className="mr-2 w-5 h-5" aria-hidden />
                 View Programs
-              </Button>
+              </a>
             </div>
+            <p className="mt-4 text-sm text-gray-600">{SAT_READINESS_NEXT_STEP}</p>
           </div>
 
           {/* Integrated "Why Choose Our SAT Programs" */}
@@ -296,7 +309,7 @@ const SATPage: React.FC = () => {
         <p className="text-center text-sm sm:text-base text-amber-900 max-w-3xl mx-auto">
           Not sure which program fits your child?{' '}
           <Link
-            href={publicPath('/book-assessment', locale)}
+            href={publicPath(SAT_READINESS_ASSESSMENT_PATH, locale)}
             className="font-semibold text-[#1F396D] underline hover:text-[#F16112]"
           >
             Get a free academic assessment
@@ -306,7 +319,7 @@ const SATPage: React.FC = () => {
       </div>
 
       {/* SAT Courses Section - Matching English Courses Style */}
-      <section className="py-16 px-4 lg:px-8" style={{
+      <section id="sat-programs" className="scroll-mt-[180px] py-16 px-4 lg:px-8" style={{
         background: `
           radial-gradient(circle at 20% 25%, rgba(31, 57, 109, 0.08) 0%, transparent 15%),
           radial-gradient(circle at 80% 35%, rgba(241, 137, 79, 0.1) 0%, transparent 20%),
@@ -371,7 +384,7 @@ const SATPage: React.FC = () => {
                               <IconComponent className="w-5 h-5 text-white" />
                             </div>
                             <div className="flex-1">
-                              <h4 className={`font-bold text-base ${courseGradients.iconColor} leading-tight`}>{course.name}</h4>
+                              <h3 className={`font-bold text-base ${courseGradients.iconColor} leading-tight`}>{course.name}</h3>
                               <Badge className="bg-white/80 text-gray-700 text-xs mt-1">
                                 {course.level}
                               </Badge>
@@ -460,7 +473,7 @@ const SATPage: React.FC = () => {
                                 <IconComponent className="w-4 h-4 text-white" />
                               </div>
                               <div className="flex-1 min-w-0">
-                                <h4 className={`font-bold text-sm ${courseGradients.iconColor} leading-tight`}>{course.name}</h4>
+                                <h3 className={`font-bold text-sm ${courseGradients.iconColor} leading-tight`}>{course.name}</h3>
                                 <Badge className="bg-white/80 text-gray-700 text-xs mt-1">{course.level}</Badge>
                               </div>
                             </div>
@@ -478,7 +491,7 @@ const SATPage: React.FC = () => {
 
                             {/* What's Included Section */}
                             <div className="mb-3 p-3 bg-white/60 backdrop-blur-sm border border-white/50 rounded-xl">
-                              <h5 className="text-xs font-semibold text-gray-700 mb-2">What's Included:</h5>
+                              <h4 className="text-xs font-semibold text-gray-700 mb-2">What's Included:</h4>
                               <ul className="space-y-2">
                                 {course.hoverContent.map((item, idx) => (
                                   <li key={idx} className="flex items-start gap-2">
@@ -580,7 +593,7 @@ const SATPage: React.FC = () => {
               },
               {
                 q: 'Does GrowWise offer ACT prep as well?',
-                a: 'Our primary focus is SAT and PSAT preparation, which aligns with the current testing landscape in the Tri-Valley. If your student is specifically preparing for the ACT, contact us to discuss options — many of the core skills and strategies overlap significantly between the two tests.',
+                a: 'Yes. GrowWise offers ACT prep alongside SAT and PSAT prep for Grades 9–12, in person in Dublin, CA and online. After the readiness assessment, a teacher recommends whether the SAT or ACT is the better fit, and our team confirms the schedule and pricing.',
               },
             ].map((faq, i) => (
               <AccordionItem key={i} value={`faq-${i}`} className="bg-white border border-gray-200 rounded-xl shadow-sm">
@@ -609,16 +622,18 @@ const SATPage: React.FC = () => {
             Start your SAT preparation journey with GrowWise's proven methods
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href={publicPath('/book-assessment', locale)} className="inline-flex items-center rounded-full bg-gradient-to-r from-[#F16112] to-[#F1894F] px-10 py-4 text-white shadow-xl transition-all duration-300 hover:scale-105 hover:from-[#F1894F] hover:to-[#F16112] hover:shadow-2xl">
-              Free Assessment
-              <ChevronRight className="ml-2 w-5 h-5" />
+            <Link href={publicPath(SAT_READINESS_ASSESSMENT_PATH, locale)} className="inline-flex items-center rounded-full bg-gradient-to-r from-[#F16112] to-[#F1894F] px-10 py-4 text-white shadow-xl transition-all duration-300 hover:scale-105 hover:from-[#F1894F] hover:to-[#F16112] hover:shadow-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1F396D]">
+              {SAT_READINESS_CTA_LABEL}
+              <ChevronRight className="ml-2 w-5 h-5" aria-hidden />
             </Link>
-            <Button
-              className="bg-white/10 backdrop-blur-sm border-2 border-white text-white hover:bg-white hover:text-[#1F396D] px-10 py-4 rounded-full transition-all duration-300 transform hover:scale-105"
+            <Link
+              href={publicPath('/contact', locale)}
+              className="inline-flex items-center bg-white/10 backdrop-blur-sm border-2 border-white text-white hover:bg-white hover:text-[#1F396D] px-10 py-4 rounded-full transition-all duration-300 transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1F396D]"
             >
               Contact Us
-            </Button>
+            </Link>
           </div>
+          <p className="mt-6 text-sm text-white/80">{SAT_READINESS_NEXT_STEP}</p>
         </div>
       </section>
 
@@ -629,6 +644,7 @@ const SATPage: React.FC = () => {
         </div>
       </section>
 
+      {learningGuides}
       <RelatedContent locale={locale} currentPage="sat-prep" />
 
       {/* Free Assessment Modal */}
