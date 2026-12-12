@@ -258,6 +258,15 @@ export const FALLBACK_MENU_ITEMS: MenuItem[] = [
           badge: 'Free',
         },
         {
+          key: 'freeCourses',
+          title: 'Free Resources & Courses',
+          description: 'Free online math self-checks, practice sets, and a beginner Python course.',
+          icon: 'GraduationCap',
+          href: '/resources/free-courses',
+          gradient: 'from-[#1F396D] to-[#F16112]',
+          badge: 'Free',
+        },
+        {
           key: 'blogs',
           title: 'Blogs',
           description: 'GrowWise articles on learning, confidence, coding, and school support.',

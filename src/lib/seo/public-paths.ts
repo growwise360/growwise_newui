@@ -24,6 +24,7 @@ const CORE_PAGE_PATHS = [
   '/programs',
   '/growwise-blogs',
   '/resources',
+  '/resources/free-courses',
   '/resources/student-corner',
   '/resources/student-corner/submit',
   '/resources/student-articles',

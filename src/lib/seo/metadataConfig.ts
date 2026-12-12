@@ -77,6 +77,15 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
     path: '/resources/downloads',
   },
 
+  '/resources/free-courses': {
+    title: 'Free Online Courses & Self-Assessments | GrowWise',
+    description:
+      'Free self-paced math self-checks, practice sets, and a beginner Python course on the GrowWise course site, plus free parent resources.',
+    keywords:
+      'free online math courses, free math self-assessment, free math practice, free Python course for kids, GrowWise free resources',
+    path: '/resources/free-courses',
+  },
+
   '/resources/student-corner': {
     title: 'Student Corner — Writing & Project Showcase | GrowWise',
     description:

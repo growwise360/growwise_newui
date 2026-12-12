@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, BookOpen, Code2, PenLine, Sparkles, UploadCloud } from 'lucide-react'
+import { ArrowRight, BookOpen, Code2, GraduationCap, PenLine, Sparkles, UploadCloud } from 'lucide-react'
 
 const showcaseSections = [
   {
@@ -31,6 +31,16 @@ const showcaseSections = [
     examples: ['Coding projects', 'AI projects', 'Digital portfolios'],
     href: '/resources/student-projects',
     cta: 'View Projects',
+  },
+  {
+    id: 'free-courses',
+    title: 'Free Resources & Courses',
+    description:
+      'Free self-paced math self-checks, practice sets, and a beginner Python course students can start on their own.',
+    icon: GraduationCap,
+    examples: ['Math self-checks', 'Practice sets', 'Python for beginners'],
+    href: '/resources/free-courses',
+    cta: 'View Courses',
   },
 ] as const
 
@@ -68,7 +78,7 @@ export default function StudentCornerPage() {
             </p>
           </div>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {showcaseSections.map((section) => {
               const Icon = section.icon
               return (
