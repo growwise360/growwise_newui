@@ -168,8 +168,8 @@ export const FALLBACK_MENU_ITEMS: MenuItem[] = [
         },
         {
           key: 'satPrep',
-          title: 'SAT Prep',
-          description: 'Comprehensive SAT test preparation',
+          title: 'SAT & ACT Prep',
+          description: 'SAT, ACT, and PSAT preparation for Grades 9–12',
           icon: 'Target',
           href: '/courses/sat-prep',
           gradient: 'from-[#29335C] to-[#F16112]',
@@ -255,6 +255,15 @@ export const FALLBACK_MENU_ITEMS: MenuItem[] = [
           icon: 'Download',
           href: '/resources/downloads',
           gradient: 'from-[#F16112] to-[#F1894F]',
+          badge: 'Free',
+        },
+        {
+          key: 'freeCourses',
+          title: 'Free Resources & Courses',
+          description: 'Free online math self-checks, practice sets, and a beginner Python course.',
+          icon: 'GraduationCap',
+          href: '/resources/free-courses',
+          gradient: 'from-[#1F396D] to-[#F16112]',
           badge: 'Free',
         },
         {

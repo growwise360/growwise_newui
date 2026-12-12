@@ -58,7 +58,7 @@ export function BlogPostConversionSection({
       <section className="bg-white px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="related-guides-heading">
         <div className="mx-auto max-w-5xl">
           <h2 id="related-guides-heading" className="text-2xl font-bold text-[#1F396D]">
-            Related parent guides
+            Related guides
           </h2>
           <div className="mt-5 grid gap-4 md:grid-cols-3">
             {relatedPosts.map((post) => (
@@ -78,21 +78,21 @@ export function BlogPostConversionSection({
         </div>
       </section>
 
-      <section data-testid="blog-conversion" className="bg-gradient-to-r from-[#1F396D] to-[#F16112] text-white py-16 px-4 sm:px-6 lg:px-8">
+      <section data-testid="blog-conversion" className="bg-gradient-to-r from-[#1F396D] to-[#A83E05] text-white py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">{headline}</h2>
           <p className="text-white/90 text-lg mb-8 max-w-2xl mx-auto">{subtext}</p>
           <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap">
             <Link
               href={programUrl}
-              className="inline-flex items-center gap-2 px-8 py-4 bg-white text-[#1F396D] rounded-xl font-bold text-lg hover:bg-gray-100 transition-colors shadow-lg"
+              className="inline-flex max-w-full items-center justify-center gap-2 px-8 py-4 bg-white text-[#1F396D] rounded-xl font-bold text-lg hover:bg-gray-100 transition-colors shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               {programLabel}
               <ArrowLeft className="w-5 h-5 rotate-180" aria-hidden />
             </Link>
             {assessmentUrl && assessmentUrl !== programUrl ? <Link
               href={assessmentUrl}
-              className="inline-flex items-center gap-2 px-8 py-4 border-2 border-white text-white rounded-xl font-bold text-lg hover:bg-white/10 transition-colors"
+              className="inline-flex max-w-full items-center justify-center gap-2 px-8 py-4 border-2 border-white text-white rounded-xl font-bold text-lg hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               {assessmentLabel}
             </Link> : null}

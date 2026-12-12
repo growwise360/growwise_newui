@@ -4,34 +4,34 @@ import path from 'node:path'
 import { SAT_PREP_FAQ_JSONLD } from '@/lib/schema/course-hub-jsonld-faqs'
 
 /**
- * P1-09: GrowWise offers SAT/PSAT prep only (no ACT offer). Every visible
- * test-prep label must match its SAT/PSAT destination, and ACT must never be
- * presented as an offer that silently routes to the SAT path.
+ * Test-prep offer (owner decision 2026-12-12): GrowWise offers SAT, ACT, and PSAT
+ * prep for Grades 9–12 through one program at /courses/sat-prep. Every visible
+ * test-prep label must name ACT consistently, and nothing may still say ACT is
+ * not offered.
  */
 const ROOT = process.cwd()
 const read = (rel: string): string => fs.readFileSync(path.join(ROOT, rel), 'utf8')
 const readJson = <T>(rel: string): T => JSON.parse(read(rel)) as T
 
-/** Offer-style ACT labels: "SAT/ACT", "SAT / ACT Prep", "ACT Test Prep", "ACT Support". */
-const ACT_OFFER_LABEL = /SAT\s*\/\s*ACT|\bACT (Test )?Prep\b|\bACT Support\b|\bACT-focused\b/
+/** Old "no ACT" statements that must not come back. */
+const ACT_NOT_OFFERED = /does not offer ACT|ACT prep is not offered|not an ACT-specific|not ACT-specific|SAT and PSAT preparation only/i
 
 const OFFER_SURFACES = [
   'public/api/mock/en/footer.json',
   'public/api/mock/en/contact.json',
   'public/api/mock/en/home.json',
-  'public/api/mock/en/academic.json',
-  'public/api/mock/en/english-courses.json',
+  'public/api/mock/en/header.json',
   'src/i18n/messages/en.json',
   'src/app/[locale]/enroll/EnrollPageClient.tsx',
-  'src/components/sections/Features.tsx',
   'src/components/referrals/ReferralForm.tsx',
   'src/app/api/knowledge-base/route.ts',
   'src/lib/llm.ts',
   'src/lib/growvyGuardrails.ts',
   'src/components/SATPage.tsx',
-  'src/components/sections/home/HomeAcademicSection.tsx',
-  'src/lib/patterns.ts',
-  'src/app/[locale]/growwise-blogs/how-to-identify-learning-gaps-in-your-childs-education-at-home-parent-guide/page.tsx',
+  'src/lib/schema/course-hub-jsonld-faqs.ts',
+  'src/app/llms.txt/route.ts',
+  'src/data/december-blog-manifest.json',
+  'src/data/december-blog-bodies.json',
 ]
 
 interface FooterLink {
@@ -52,54 +52,45 @@ function collectLinks(node: unknown, out: FooterLink[] = []): FooterLink[] {
   return out
 }
 
-describe('SAT/PSAT test-prep routing (P1-09)', () => {
-  it.each(OFFER_SURFACES)('%s has no ACT offer label', (rel) => {
-    // Includes the footer "Curriculum aligned with" line: no ACT anywhere (owner decision).
-    expect(read(rel)).not.toMatch(ACT_OFFER_LABEL)
+describe('SAT, ACT & PSAT test-prep offer', () => {
+  it.each(OFFER_SURFACES)('%s does not say ACT is not offered', (rel) => {
+    expect(read(rel)).not.toMatch(ACT_NOT_OFFERED)
   })
 
-  it('every footer/header link to /courses/sat-prep is labeled SAT (no ACT)', () => {
-    const links = [
-      ...collectLinks(readJson('public/api/mock/en/footer.json')),
-      ...collectLinks(readJson('public/api/mock/en/header.json')),
-    ].filter((link) => link.href === '/courses/sat-prep')
-
+  it('labels every footer/header link to /courses/sat-prep with SAT and ACT', () => {
+    const links = collectLinks(readJson('public/api/mock/en/footer.json')).filter((link) => link.href === '/courses/sat-prep')
     expect(links.length).toBeGreaterThan(0)
-    for (const link of links) {
-      expect(link.label).toMatch(/SAT/)
-      expect(link.label).not.toMatch(/\bACT\b/)
-    }
+    for (const link of links) expect(link.label).toMatch(/SAT \/ ACT/)
+    expect(read('public/api/mock/en/header.json')).not.toMatch(/"title": "SAT Prep"/)
+    expect(read('src/components/layout/Header/constants.ts')).toContain("title: 'SAT & ACT Prep'")
   })
 
-  it('labels the intake test-prep choices SAT/PSAT', () => {
+  it('offers ACT in the intake and assessment choices', () => {
     expect(read('src/app/[locale]/enroll/EnrollPageClient.tsx')).toContain(
-      '<SelectItem value="sat-act">SAT / PSAT Prep</SelectItem>',
+      '<SelectItem value="sat-act">SAT / ACT / PSAT Prep</SelectItem>',
     )
-    expect(read('src/i18n/messages/en.json')).toContain('"sat": "SAT/PSAT"')
-    expect(read('public/api/mock/en/contact.json')).toContain('"label": "SAT/PSAT Test Prep"')
-    expect(read('src/app/[locale]/book-assessment/BookAssessmentPageClient.tsx')).toContain("'SAT/PSAT'")
+    expect(read('src/i18n/messages/en.json')).toContain('"sat": "SAT/ACT/PSAT"')
+    expect(read('public/api/mock/en/contact.json')).toContain('"label": "SAT/ACT/PSAT Test Prep"')
+    const assessment = read('src/app/[locale]/book-assessment/BookAssessmentPageClient.tsx')
+    expect(assessment).toContain("'SAT/PSAT', 'ACT'")
+    expect(assessment).toContain('<SelectItem value="ACT"')
   })
 
-  it('uses one SAT readiness CTA that prefills the SAT/PSAT assessment subject', () => {
+  it('uses one SAT or ACT readiness CTA that prefills the SAT/PSAT assessment subject', () => {
     const satPage = read('src/components/SATPage.tsx')
-    expect(satPage).toContain("const SAT_READINESS_CTA_LABEL = 'Request a free SAT readiness assessment';")
+    expect(satPage).toContain("const SAT_READINESS_CTA_LABEL = 'Request a free SAT or ACT readiness assessment';")
     expect(satPage).toContain("const SAT_READINESS_ASSESSMENT_PATH = '/book-assessment?subject=SAT%2FPSAT';")
-    expect(decodeURIComponent('SAT%2FPSAT')).toBe('SAT/PSAT')
-
-    // Hero and closing CTA both use the shared label and path, each next to the format/next-step line.
-    const ctaUses = satPage.split('{SAT_READINESS_CTA_LABEL}').length - 1
-    expect(ctaUses).toBe(2)
+    expect(satPage.split('{SAT_READINESS_CTA_LABEL}').length - 1).toBe(2)
     expect(satPage.split('{SAT_READINESS_NEXT_STEP}').length - 1).toBe(2)
-    expect(satPage).not.toContain("publicPath('/book-assessment', locale)")
     expect(satPage).not.toContain('Get More Information</Button>')
   })
 
-  it('answers the ACT FAQ with a clear no, identically in visible copy and JSON-LD', () => {
+  it('answers the ACT FAQ with a clear yes, identically in visible copy and JSON-LD', () => {
     const satPage = read('src/components/SATPage.tsx')
     const faq = SAT_PREP_FAQ_JSONLD.find((item) => /ACT prep/.test(item.question))
     expect(faq).toBeDefined()
-    expect(faq?.answer).toMatch(/^No\. GrowWise offers SAT and PSAT preparation only/)
-    expect(faq?.answer).not.toMatch(/contact us to discuss/i)
+    expect(faq?.answer).toMatch(/^Yes\. GrowWise offers ACT prep alongside SAT and PSAT prep for Grades 9–12/)
+    expect(faq?.answer).not.toMatch(/\$\d/)
     expect(satPage).toContain(`a: '${faq?.answer ?? ''}'`)
   })
 })

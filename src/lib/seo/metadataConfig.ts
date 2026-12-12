@@ -77,6 +77,15 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
     path: '/resources/downloads',
   },
 
+  '/resources/free-courses': {
+    title: 'Free Online Courses & Self-Assessments | GrowWise',
+    description:
+      'Free self-paced math self-checks, practice sets, and a beginner Python course on the GrowWise course site, plus free parent resources.',
+    keywords:
+      'free online math courses, free math self-assessment, free math practice, free Python course for kids, GrowWise free resources',
+    path: '/resources/free-courses',
+  },
+
   '/resources/student-corner': {
     title: 'Student Corner — Writing & Project Showcase | GrowWise',
     description:
@@ -206,9 +215,9 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   '/academic/english': {
     title: 'English Tutoring Dublin CA | Reading & Writing',
     description:
-      'Find whether comprehension, grammar, vocabulary, or writing needs attention first. Get a personalized plan after a free Dublin assessment.',
+      'Small-group reading and writing classes for Grades 3-12 in Dublin, CA. Comprehension, writing, grammar, vocabulary, and essays. Request a free assessment.',
     keywords:
-      'English tutoring Dublin CA, English tutor near me, reading tutor near me, writing tutor near me, back to school English tutoring, reading comprehension tutoring, essay writing help, grammar tutoring, vocabulary development, English Language Arts, ELA tutoring, English classes Dublin CA, Pleasanton English tutor, San Ramon English tutor, Tri-Valley reading and writing tutoring, Grades 3-12 English programs, high school English tutoring',
+      'English tutoring Dublin CA, English tutor near me, reading tutor near me, writing tutor near me, back to school English tutoring, reading comprehension tutoring, essay writing help, grammar tutoring, vocabulary development, English Language Arts, ELA tutoring, English classes Dublin CA, Pleasanton English tutor, San Ramon English tutor, Tri-Valley reading and writing tutoring, Grades 3-12 English programs',
     path: '/academic/english',
   },
 
@@ -222,11 +231,11 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   },
 
   '/courses/sat-prep': {
-    title: 'SAT Prep Dublin CA | Small Groups & Practice Tests',
+    title: 'SAT & ACT Prep Dublin CA | Small Groups & Practice Tests',
     description:
-      'Build an SAT plan from diagnostic results, then improve with small groups, full practice tests, and Math and Reading/Writing strategy in Dublin.',
+      'Build an SAT or ACT plan from diagnostic results, then improve with small groups, full practice tests, and test strategy in Dublin, CA and online.',
     keywords:
-      'SAT prep Dublin CA, SAT preparation, SAT course, SAT tutoring Dublin, SAT test prep, SAT strategies, SAT practice tests, SAT classes Dublin CA, SAT help, SAT tutor near me, SAT prep course, SAT score improvement, college entrance exam prep',
+      'SAT prep Dublin CA, ACT prep Dublin CA, ACT prep online, SAT preparation, SAT course, SAT tutoring Dublin, SAT test prep, SAT strategies, SAT practice tests, SAT classes Dublin CA, SAT help, SAT tutor near me, SAT prep course, SAT score improvement, college entrance exam prep',
     path: '/courses/sat-prep',
   },
 

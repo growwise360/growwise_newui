@@ -10,6 +10,7 @@
  */
 
 import { PARENT_PAIN_GUIDE_SLUGS } from '@/data/parent-pain-guides'
+import { PUBLISHED_ONLINE_SCIENCE_COURSES } from '@/data/online-science-courses';
 import { EDITORIAL_BLOG_POSTS } from '@/data/editorial-blog-posts'
 import { RESOURCE_ARTICLE_PATHS } from '@/data/resources'
 import { RESOURCES_PATH } from '@/data/resources-hub'
@@ -91,6 +92,7 @@ const corePages: SitemapEntry[] = [
   { path: '/programs', priority: 0.8, changefreq: 'monthly' },
   { path: '/growwise-blogs', priority: 0.85, changefreq: 'weekly' },
   { path: '/resources', priority: 0.85, changefreq: 'weekly' },
+  { path: '/resources/free-courses', priority: 0.75, changefreq: 'monthly' },
   { path: '/resources/student-corner', priority: 0.75, changefreq: 'monthly' },
   { path: '/resources/student-corner/submit', priority: 0.65, changefreq: 'monthly' },
   { path: '/resources/student-articles', priority: 0.7, changefreq: 'monthly', lastmod: '2026-07-16' },
@@ -117,15 +119,7 @@ const coursePages: SitemapEntry[] = [
   { path: '/academic/math/high-school', priority: 0.9, changefreq: 'monthly' },
   { path: '/academic/english', priority: 0.95, changefreq: 'weekly' },
   { path: '/academic/english/elementary', priority: 0.92, changefreq: 'weekly' },
-  ...[
-    '/academic/science/chemistry',
-    '/academic/science/physics',
-    '/academic/science/ap-chemistry',
-    '/academic/science/ap-physics-1',
-    '/academic/science/ap-physics-2',
-    '/academic/science/ap-physics-c-mechanics',
-    '/academic/science/ap-physics-c-electricity-and-magnetism',
-  ].map((path) => ({ path, priority: 0.88, changefreq: 'monthly' as const })),
+  ...PUBLISHED_ONLINE_SCIENCE_COURSES.map(({ slug }) => ({ path: `/academic/science/${slug}`, priority: 0.88, changefreq: 'monthly' as const })),
   { path: '/courses/sat-prep', priority: 0.9, changefreq: 'weekly' },
   { path: '/courses/integrated-math-1-dublin-ca', priority: 0.85, changefreq: 'monthly' },
 ]

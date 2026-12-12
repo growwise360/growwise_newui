@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 function escapeHtml(value: string) {
-  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
 }
 
 function inlineMarkdown(value: string) {
@@ -25,7 +25,7 @@ function isTableSeparator(line: string) {
 function renderTable(lines: string[]) {
   const rows = lines.map((line) => line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((cell) => cell.trim()))
   const [header, ...body] = rows
-  return `<div class="overflow-x-auto"><table><thead><tr>${header.map((cell) => `<th>${inlineMarkdown(cell)}</th>`).join('')}</tr></thead><tbody>${body.map((row) => `<tr>${row.map((cell) => `<td>${inlineMarkdown(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+  return `<div class="overflow-x-auto rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F396D]" tabindex="0" role="region" aria-label="Scrollable comparison table" data-scrollable-table><table><thead><tr>${header.map((cell) => `<th scope="col">${inlineMarkdown(cell)}</th>`).join('')}</tr></thead><tbody>${body.map((row) => `<tr>${row.map((cell) => `<td>${inlineMarkdown(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
 }
 
 /**
@@ -87,5 +87,5 @@ export function MarkdownBlogBody({ markdown }: { markdown: string }): ReactNode 
     blocks.push(`<p>${inlineMarkdown(paragraph.join(' '))}</p>`)
   }
 
-  return <div className="space-y-5 text-base leading-8 [&_h2]:pt-6 [&_h2]:text-2xl [&_h2]:font-bold [&_h3]:mt-6 [&_h3]:text-lg [&_h3]:font-bold [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:my-2 [&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-2 [&_blockquote]:border-l-4 [&_blockquote]:border-[#C44B0A] [&_blockquote]:bg-slate-50 [&_blockquote]:p-5 [&_table]:w-full [&_table]:border-collapse [&_th]:border [&_th]:border-slate-200 [&_th]:bg-slate-100 [&_th]:p-3 [&_th]:text-left [&_td]:min-w-[9rem] [&_td]:border [&_td]:border-slate-200 [&_td]:p-3 [&_td]:align-top" dangerouslySetInnerHTML={{ __html: blocks.join('') }} />
+  return <div className="space-y-5 text-[length:max(1rem,16px)] leading-[1.75] [&_h2]:pt-6 [&_h2]:text-2xl [&_h2]:font-bold [&_h3]:mt-6 [&_h3]:text-lg [&_h3]:font-bold [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:my-2 [&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-2 [&_blockquote]:border-l-4 [&_blockquote]:border-[#C44B0A] [&_blockquote]:bg-slate-50 [&_blockquote]:p-5 [&_table]:w-full [&_table]:border-collapse [&_th]:border [&_th]:border-slate-200 [&_th]:bg-slate-100 [&_th]:p-3 [&_th]:text-left [&_td]:min-w-[9rem] [&_td]:border [&_td]:border-slate-200 [&_td]:p-3 [&_td]:align-top" dangerouslySetInnerHTML={{ __html: blocks.join('') }} />
 }

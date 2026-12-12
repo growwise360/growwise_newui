@@ -1,3 +1,5 @@
+import { ONLINE_SCIENCE_ENABLED, ONLINE_SCIENCE_SUBJECTS } from '@/data/online-science-courses'
+
 export const ONLINE_ONLY_SWITCH = false
 export const ONLINE_ONLY_SWITCH_DATE = '[OPEN: confirm online-only transition date]'
 
@@ -46,7 +48,7 @@ export const ONLINE_CATALOG_CONFIG = {
       id: 'high-school',
       label: 'High school',
       grades: 'Grades 9–12',
-      subjects: ['Math', 'English', 'Chemistry', 'Physics'],
+      subjects: ['Math', 'English', ...ONLINE_SCIENCE_SUBJECTS],
       trial: 237,
       core: 387,
       advanced: 437,
@@ -102,10 +104,12 @@ export const ONLINE_CATALOG_CONFIG = {
       question: 'How do I know which subject and level to choose?',
       answer: 'A parent completes the assessment, then a GrowWise teacher confirms the recommended subject, level, available schedule, and price before enrollment.',
     },
-    {
-      question: 'Are Chemistry and Physics classes online?',
-      answer: 'Online science classes use simulations. Hands-on labs remain with the student’s school.',
-    },
+    ...(ONLINE_SCIENCE_ENABLED ? [
+      {
+        question: 'Are Chemistry and Physics classes online?',
+        answer: 'Online science classes use simulations. Hands-on labs remain with the student’s school.',
+      }
+    ] : []),
     {
       question: 'What currency are the prices in?',
       answer: 'All prices are in US dollars.',

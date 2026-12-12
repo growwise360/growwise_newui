@@ -15,6 +15,7 @@ describe('header resources dropdown menu', () => {
     expect(items.map((item) => item.key)).toEqual([
       'parentsCorner',
       'parentDownloads',
+      'freeCourses',
       'blogs',
       'readinessCheck',
       'mathMistakeSelfCheck',
@@ -26,6 +27,7 @@ describe('header resources dropdown menu', () => {
     expect(items.map((item) => item.href)).toEqual([
       '/resources',
       '/resources/downloads',
+      '/resources/free-courses',
       '/growwise-blogs',
       '/readinesschecklist',
       '/self-check',

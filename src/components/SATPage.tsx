@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Card, CardContent } from "./ui/card";
@@ -10,16 +12,15 @@ import ProgramRecommendationModal from './ProgramRecommendationModal';
 import { RelatedContent } from './seo/RelatedContent';
 import { AcademicSeoParentGuidesBlock } from '@/components/camps/AcademicSeoParentGuidesBlock';
 import { getParentGuidesForSatPrepPage } from '@/lib/academic-seo-parent-guides';
-import { DecemberLearningGuides } from '@/components/blogs/DecemberLearningGuides';
 import { useLocale } from 'next-intl';
 import { publicPath } from '@/lib/publicPath';
 
-// Single SAT readiness CTA: the assessment intake prefills the SAT/PSAT subject.
-// GrowWise does not offer ACT prep, so nothing here should route ACT to SAT.
-const SAT_READINESS_CTA_LABEL = 'Request a free SAT readiness assessment';
+// Single SAT & ACT readiness CTA: the assessment intake prefills the SAT/PSAT subject;
+// the teacher recommends SAT or ACT after the readiness assessment.
+const SAT_READINESS_CTA_LABEL = 'Request a free SAT or ACT readiness assessment';
 const SAT_READINESS_ASSESSMENT_PATH = '/book-assessment?subject=SAT%2FPSAT';
 const SAT_READINESS_NEXT_STEP =
-  "SAT & PSAT · Grades 9–12 · Dublin, CA · 2-hour sessions · We'll contact you to confirm a time";
+  "SAT, ACT & PSAT · Grades 9–12 · Dublin, CA and online · 2-hour sessions · We'll contact you to confirm a time";
 
 const SAT_FLOATING_SYMBOLS = [
   { symbol: 'SAT', left: 8, top: 12, duration: 8 },
@@ -36,7 +37,7 @@ const SAT_FLOATING_SYMBOLS = [
   { symbol: 'Growth', left: 92, top: 82, duration: 12 },
 ] as const;
 
-const SATPage: React.FC = () => {
+const SATPage: React.FC<{ learningGuides?: React.ReactNode }> = ({ learningGuides }) => {
   const locale = useLocale();
   const [isAssessmentModalOpen, setIsAssessmentModalOpen] = useState(false);
   const [scrollY, setScrollY] = useState(0);
@@ -253,7 +254,7 @@ const SATPage: React.FC = () => {
               </Link>
               <a
                 href="#sat-programs"
-                className="inline-flex items-center border-2 border-gray-400 text-gray-700 bg-white/60 hover:bg-white hover:text-[#1F396D] rounded-full px-8 py-4 text-lg backdrop-blur-sm transition-all duration-300 shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F396D] focus-visible:ring-offset-2"
+                className="inline-flex min-h-[44px] items-center border-2 border-gray-400 text-gray-700 bg-white/60 hover:bg-white hover:text-[#1F396D] rounded-full px-8 py-4 text-lg backdrop-blur-sm transition-all duration-300 shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F396D] focus-visible:ring-offset-2"
               >
                 <Eye className="mr-2 w-5 h-5" aria-hidden />
                 View Programs
@@ -318,7 +319,7 @@ const SATPage: React.FC = () => {
       </div>
 
       {/* SAT Courses Section - Matching English Courses Style */}
-      <section id="sat-programs" className="scroll-mt-24 py-16 px-4 lg:px-8" style={{
+      <section id="sat-programs" className="scroll-mt-[180px] py-16 px-4 lg:px-8" style={{
         background: `
           radial-gradient(circle at 20% 25%, rgba(31, 57, 109, 0.08) 0%, transparent 15%),
           radial-gradient(circle at 80% 35%, rgba(241, 137, 79, 0.1) 0%, transparent 20%),
@@ -592,7 +593,7 @@ const SATPage: React.FC = () => {
               },
               {
                 q: 'Does GrowWise offer ACT prep as well?',
-                a: 'No. GrowWise offers SAT and PSAT preparation only, which aligns with the current testing landscape in the Tri-Valley. Many core math and reading skills overlap between the tests, but we do not run ACT-specific prep.',
+                a: 'Yes. GrowWise offers ACT prep alongside SAT and PSAT prep for Grades 9–12, in person in Dublin, CA and online. After the readiness assessment, a teacher recommends whether the SAT or ACT is the better fit, and our team confirms the schedule and pricing.',
               },
             ].map((faq, i) => (
               <AccordionItem key={i} value={`faq-${i}`} className="bg-white border border-gray-200 rounded-xl shadow-sm">
@@ -643,7 +644,7 @@ const SATPage: React.FC = () => {
         </div>
       </section>
 
-      <DecemberLearningGuides locale={locale} group="tests" />
+      {learningGuides}
       <RelatedContent locale={locale} currentPage="sat-prep" />
 
       {/* Free Assessment Modal */}

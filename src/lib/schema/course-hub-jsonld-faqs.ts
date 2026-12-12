@@ -176,7 +176,7 @@ export const SAT_PREP_FAQ_JSONLD: FAQItem[] = [
   {
     question: 'Does GrowWise offer ACT prep as well?',
     answer:
-      'No. GrowWise offers SAT and PSAT preparation only, which aligns with the current testing landscape in the Tri-Valley. Many core math and reading skills overlap between the tests, but we do not run ACT-specific prep.',
+      'Yes. GrowWise offers ACT prep alongside SAT and PSAT prep for Grades 9–12, in person in Dublin, CA and online. After the readiness assessment, a teacher recommends whether the SAT or ACT is the better fit, and our team confirms the schedule and pricing.',
   },
   {
     question: 'What SAT score improvements do students typically see?',

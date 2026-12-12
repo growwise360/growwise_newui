@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { ONLINE_SCIENCE_SUBJECTS } from '@/data/online-science-courses';
 import Image from 'next/image';
-import { useTranslations } from 'next-intl';
 import { useLocale } from 'next-intl';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -121,7 +121,7 @@ const FULL_DIAGNOSTIC_TYPE = 'Full Diagnostic';
 const FREE_ASSESSMENT_CTA_LABEL = 'Request a free 30-minute assessment';
 const ASSESSMENT_ELIGIBILITY_LINE =
   "Math & English, grades 3–12 · Dublin or online · We'll contact you to confirm";
-const VALID_ASSESSMENT_SUBJECTS = ['Math', 'English', 'Chemistry', 'Physics', 'Both', 'SAT/PSAT', 'Coding / AI / Game Development', 'Robotics'];
+const VALID_ASSESSMENT_SUBJECTS = ['Math', 'English', ...ONLINE_SCIENCE_SUBJECTS, 'Both', 'SAT/PSAT', 'ACT', 'Coding / AI / Game Development', 'Robotics'];
 const VALID_ASSESSMENT_GRADES = Array.from({ length: 10 }, (_, i) => `Grade ${i + 3}`);
 
 const ASSESSMENT_PROCESS_STEPS = [
@@ -150,7 +150,6 @@ const CALENDLY_NEIGHBORHOOD_PARAM =
   process.env.NEXT_PUBLIC_CALENDLY_NEIGHBORHOOD_PARAM || 'a1';
 
 export default function BookAssessmentPageClient() {
-  const t = useTranslations();
   const locale = useLocale();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -838,7 +837,8 @@ export default function BookAssessmentPageClient() {
           <div id="assessment-booking-form" suppressHydrationWarning>
             <Card className="bg-white/95 backdrop-blur-xl border-2 border-white/60 shadow-2xl rounded-xl md:rounded-3xl overflow-hidden" suppressHydrationWarning>
               <CardContent className="p-4 sm:p-6 md:p-8" suppressHydrationWarning>
-                  <form id="parent-enrollment-form" onSubmit={handleSubmit} className="space-y-5 md:space-y-6" suppressHydrationWarning noValidate>
+                  <form id="parent-enrollment-form" onSubmit={handleSubmit} aria-busy={!hasMounted} suppressHydrationWarning noValidate>
+                    <fieldset disabled={!hasMounted} aria-label="Assessment request details" className="min-w-0 space-y-5 border-0 p-0 md:space-y-6">
                     <div className="rounded-2xl border border-[#F16112]/20 bg-[#FFF7ED] px-4 py-3">
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <div>
@@ -926,7 +926,7 @@ export default function BookAssessmentPageClient() {
                         <Label htmlFor="grade" className="text-gray-700 font-medium text-sm flex items-center gap-2"><BookOpen className="w-4 h-4 text-[#1F396D]" />Child&apos;s Current Grade <span className="text-red-500">*</span></Label>
                         <Select
                           onValueChange={(value) => handleInputChange('grade', value)}
-                          value={formData.grade || undefined}
+                          value={formData.grade}
                           required
                         >
                           <SelectTrigger
@@ -949,7 +949,7 @@ export default function BookAssessmentPageClient() {
                         <Label htmlFor="subjectInterest" className="text-gray-700 font-medium text-sm flex items-center gap-2"><Calculator className="w-4 h-4 text-[#F16112]" />Subject Interest <span className="text-red-500">*</span></Label>
                         <Select
                           onValueChange={(value) => handleInputChange('subjectInterest', value)}
-                          value={formData.subjectInterest || undefined}
+                          value={formData.subjectInterest}
                           required
                         >
                           <SelectTrigger
@@ -962,10 +962,12 @@ export default function BookAssessmentPageClient() {
                           <SelectContent className="bg-white/95 backdrop-blur-xl border-2 border-white/60 rounded-xl shadow-2xl">
                             <SelectItem value="Math" className="hover:bg-[#F16112]/10 py-3">Math</SelectItem>
                             <SelectItem value="English" className="hover:bg-[#F16112]/10 py-3">English</SelectItem>
-                            <SelectItem value="Chemistry" className="hover:bg-[#F16112]/10 py-3">Chemistry</SelectItem>
-                            <SelectItem value="Physics" className="hover:bg-[#F16112]/10 py-3">Physics</SelectItem>
+                            {ONLINE_SCIENCE_SUBJECTS.map((science) => (
+                              <SelectItem key={science} value={science} className="hover:bg-[#F16112]/10 py-3">{science}</SelectItem>
+                            ))}
                             <SelectItem value="Both" className="hover:bg-[#F16112]/10 py-3">Both</SelectItem>
                             <SelectItem value="SAT/PSAT" className="hover:bg-[#F16112]/10 py-3">SAT / PSAT</SelectItem>
+                            <SelectItem value="ACT" className="hover:bg-[#F16112]/10 py-3">ACT</SelectItem>
                             <SelectItem value="Coding / AI / Game Development" className="hover:bg-[#F16112]/10 py-3">Coding / AI / Game Development</SelectItem>
                             <SelectItem value="Robotics" className="hover:bg-[#F16112]/10 py-3">Robotics</SelectItem>
                           </SelectContent>
@@ -1138,6 +1140,7 @@ export default function BookAssessmentPageClient() {
                         </div>
                       )}
                     </div>
+                    </fieldset>
                   </form>
               </CardContent>
             </Card>

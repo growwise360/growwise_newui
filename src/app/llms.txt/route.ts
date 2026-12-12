@@ -4,7 +4,7 @@ import decemberBlogs from '@/data/december-blog-manifest.json'
 
 const BODY = `# GrowWise School
 
-> Grades 3–12 tutoring and STEAM enrichment in Dublin, CA. Math, English, coding, AI, robotics, SAT prep, and summer camps for Grades 3–12 in the Tri-Valley.
+> Grades 3–12 tutoring and STEAM enrichment in Dublin, CA. Math, English, coding, AI, robotics, SAT & ACT prep, and summer camps for Grades 3–12 in the Tri-Valley.
 
 ## Online Learning
 - [Online tutoring and subject packages](https://growwiseschool.org/online-tutoring) — live small-group English-language classes; class times, placement, and USD tuition are confirmed by a teacher after a parent/guardian inquiry. Published cohort times depend on confirmed instructor capacity and are shown in Pacific Time.
@@ -38,7 +38,7 @@ const BODY = `# GrowWise School
 - [Summer Reading & Writing Camp](https://growwiseschool.org/camps/summer-reading-writing-dublin-ca)
 - [Summer Math Foundations Camp](https://growwiseschool.org/camps/summer-math-foundations-dublin-ca)
 - [Summer IM Readiness Camp](https://growwiseschool.org/camps/summer-im-get-ready-dublin-ca)
-- [SAT Prep](https://growwiseschool.org/courses/sat-prep)
+- [SAT & ACT Prep](https://growwiseschool.org/courses/sat-prep)
 - [Integrated Math 1 Tutoring Dublin CA](https://growwiseschool.org/courses/integrated-math-1-dublin-ca)
 - [Math Finals Practice Session](https://growwiseschool.org/math-finals-practice-session)
 - [Workshops](https://growwiseschool.org/workshop-calendar)
@@ -58,6 +58,7 @@ const BODY = `# GrowWise School
 ## High-Value Parent Guides
 - [Math & Reading Readiness Checklist](https://growwiseschool.org/readinesschecklist)
 - [Math Mistake Self-Check](https://growwiseschool.org/self-check)
+- [Free Online Courses & Self-Assessments](https://growwiseschool.org/resources/free-courses)
 - [Child Reads but Does Not Understand the Passage](https://growwiseschool.org/growwise-blogs/child-reads-but-doesnt-understand-passage)
 - [Why Is My Child Struggling With Fractions?](https://growwiseschool.org/growwise-blogs/why-is-my-child-struggling-with-fractions)
 - [Common Core Math Strategies for Parents](https://growwiseschool.org/growwise-blogs/common-core-math-strategies-parents)
@@ -115,7 +116,7 @@ const BODY = `# GrowWise School
 ## High-school English, mathematics, and test preparation guides
 ${decemberBlogs.map((post) => `- [${post.headline}](https://growwiseschool.org/growwise-blogs/${post.slug}) — ${post.dek}`).join('\n')}
 
-These guides include original examples and directly accessible printable resources. Practice checks are unofficial and do not establish diagnoses, school placement, or predicted scores. ACT articles provide educational guidance and official ACT links; GrowWise currently offers SAT/PSAT preparation, not ACT-specific courses.
+These guides include original examples and directly accessible printable resources. Practice checks are unofficial and do not establish diagnoses, school placement, or predicted scores. ACT articles provide educational guidance and official ACT links; GrowWise offers SAT, ACT, and PSAT preparation for Grades 9–12.
 
 ## Info
 - [Grades 3–12 Tutoring in Dublin, CA](https://growwiseschool.org/dublin-ca)

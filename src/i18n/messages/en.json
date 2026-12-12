@@ -112,7 +112,7 @@
     "subjects": {
       "math": "Math",
       "english": "English",
-      "sat": "SAT/PSAT"
+      "sat": "SAT/ACT/PSAT"
     },
     "days": {
       "mon": "Monday",

@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { CONTACT_INFO } from '@/lib/constants';
@@ -33,7 +35,6 @@ import ProgramRecommendationModal from './ProgramRecommendationModal';
 import { getIconComponent } from '@/lib/iconMap';
 import { RelatedContent } from './seo/RelatedContent';
 import { MathParentGuidesSection } from '@/components/courses/MathParentGuidesSection';
-import { DecemberLearningGuides } from '@/components/blogs/DecemberLearningGuides';
 import { useLocale } from 'next-intl';
 import { publicPath } from '@/lib/publicPath';
 import { siteGoogleTrustReviewCards } from '@/lib/siteGoogleTrustReviews';
@@ -87,7 +88,7 @@ const augustHighSchoolReadiness = [
   },
 ] as const;
 
-const HighSchoolMathPage: React.FC = () => {
+const HighSchoolMathPage: React.FC<{ learningGuides?: React.ReactNode }> = ({ learningGuides }) => {
   const locale = useLocale();
   const { openChatbot } = useChatbot();
   const [isAssessmentModalOpen, setIsAssessmentModalOpen] = useState(false);
@@ -1164,7 +1165,7 @@ const HighSchoolMathPage: React.FC = () => {
       </section>
 
       {/* Related Content Section */}
-      <DecemberLearningGuides locale={locale} group="math" />
+      {learningGuides}
       <MathParentGuidesSection locale={locale} pageId="high-school-math" />
       <RelatedContent locale={locale} currentPage="high-school-math" />
 

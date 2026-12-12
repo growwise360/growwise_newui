@@ -45,4 +45,4 @@ Keep an error log with the question identifier, original reasoning, first incorr
 
 Consider support when the student needs instruction on recurring skills, cannot explain corrections, or struggles to organize a useful practice routine. Ask a provider how it uses work samples, teaches the concept, and checks independent transfer. No particular score increase is promised by this planner.
 
-If you are still choosing a test, use the [SAT/ACT comparison](/growwise-blogs/sat-vs-act-which-one-to-take). SAT readers can use the separate [Bluebook practice planner](/growwise-blogs/sat-study-plan-pdf). GrowWise currently describes SAT/PSAT preparation, not an ACT-specific course; ACT readers should use the official tools linked here and verify any outside provider independently.
+If you are still choosing a test, use the [SAT/ACT comparison](/growwise-blogs/sat-vs-act-which-one-to-take). SAT readers can use the separate [Bluebook practice planner](/growwise-blogs/sat-study-plan-pdf). GrowWise offers ACT preparation for Grades 9–12, in person in Dublin, CA and online; the official tools linked here work whether or not you enroll.

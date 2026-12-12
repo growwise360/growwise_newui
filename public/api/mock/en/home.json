@@ -3,7 +3,7 @@
     {
       "id": 1,
       "title": "Elite Grades 3–12 Academic Training\nin Dublin, CA",
-      "subtitle": "Readiness Assessment. Personalized Mastery Plan. Math, English, coding, and SAT prep for ambitious Tri-Valley students.",
+      "subtitle": "Readiness Assessment. Personalized Mastery Plan. Math, English, coding, and SAT & ACT prep for ambitious Tri-Valley students.",
       "description": "",
       "cta": "Request Readiness Assessment",
       "secondaryCta": "Explore Academic Programs",
@@ -70,7 +70,7 @@
       { "name": "Essay Writing", "icon": "📝", "description": "Academic and persuasive writing" },
       { "name": "Foundations of Writing", "icon": "🤔", "description": "Develop critical thinking skills" }
     ] },
-    { "id": 4, "title": "SAT/PSAT", "description": "Achieve your best scores with comprehensive test preparation", "icon": "Award", "gradient": "from-[#1F396D] to-[#F16112]", "bgGradient": "bg-gradient-to-br from-gray-50 to-gray-100", "iconColor": "text-[#1F396D]", "ctaText": "Explore Test Prep", "ctaUrl": "/courses/sat-prep", "subItems": [
+    { "id": 4, "title": "SAT/ACT/PSAT", "description": "Achieve your best scores with comprehensive test preparation", "icon": "Award", "gradient": "from-[#1F396D] to-[#F16112]", "bgGradient": "bg-gradient-to-br from-gray-50 to-gray-100", "iconColor": "text-[#1F396D]", "ctaText": "Explore Test Prep", "ctaUrl": "/courses/sat-prep", "subItems": [
       { "name": "Math Test Prep", "icon": "🧮", "description": "Master SAT/PSAT math sections" },
       { "name": "Online SAT Test Prep", "icon": "💻", "description": "Comprehensive SAT preparation" },
       { "name": "PSAT Prep", "icon": "🎯", "description": "PSAT readiness and test strategy" }

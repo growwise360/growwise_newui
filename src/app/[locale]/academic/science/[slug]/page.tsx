@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ONLINE_SCIENCE_COURSES, getOnlineScienceCourse } from '@/data/online-science-courses'
+import { PUBLISHED_ONLINE_SCIENCE_COURSES, getOnlineScienceCourse } from '@/data/online-science-courses'
 import { absoluteSiteUrl, publicPath } from '@/lib/publicPath'
 import { getCanonicalSiteUrl } from '@/lib/seo/siteUrl'
 import { generateBreadcrumbSchema, generateCourseSchema } from '@/lib/seo/structuredData'
 
 export function generateStaticParams() {
-  return ONLINE_SCIENCE_COURSES.map(({ slug }) => ({ slug }))
+  return PUBLISHED_ONLINE_SCIENCE_COURSES.map(({ slug }) => ({ slug }))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
@@ -63,7 +63,7 @@ export default async function OnlineScienceCoursePage({ params }: { params: Prom
         <section className="mt-8 rounded-2xl bg-slate-50 p-6" aria-labelledby="related-science-pathways">
           <h2 id="related-science-pathways" className="text-xl font-bold text-[#1F396D]">Related science pathways</h2>
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
-            {ONLINE_SCIENCE_COURSES.filter((related) => related.subject === course.subject && related.slug !== course.slug).map((related) => <li key={related.slug}><Link href={publicPath(`/academic/science/${related.slug}`, locale)} className="font-semibold text-[#A83E05] underline">{related.name}</Link></li>)}
+            {PUBLISHED_ONLINE_SCIENCE_COURSES.filter((related) => related.subject === course.subject && related.slug !== course.slug).map((related) => <li key={related.slug}><Link href={publicPath(`/academic/science/${related.slug}`, locale)} className="font-semibold text-[#A83E05] underline">{related.name}</Link></li>)}
           </ul>
         </section>
         <div className="mt-8 flex flex-wrap gap-4">

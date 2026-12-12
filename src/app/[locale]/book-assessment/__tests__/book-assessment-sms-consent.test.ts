@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { describe, it, expect } from '@jest/globals';
 import path from 'node:path';
 
 const source = fs.readFileSync(

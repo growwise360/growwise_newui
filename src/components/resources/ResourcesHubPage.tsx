@@ -97,6 +97,11 @@ const hubSections = [
         description: 'Showcase coding, AI, media, and problem-solving work students are proud of.',
         href: '/resources/student-corner#project-showcase',
       },
+      {
+        title: 'Free resources and courses',
+        description: 'Free online math self-checks, practice sets, and a beginner Python course.',
+        href: '/resources/free-courses',
+      },
     ],
   },
 ] as const

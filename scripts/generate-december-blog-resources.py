@@ -6,14 +6,14 @@ The website itself needs no new runtime dependency.
 """
 import html
 import json
+import os
+import tempfile
 import re
-import textwrap
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 from pypdf import PdfReader
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.pagesizes import letter
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak, KeepTogether, Table, TableStyle
@@ -101,8 +101,14 @@ def make_pdf(post, resource, answer_key=False):
 
 
 def font(size, bold=False):
-    name = '/System/Library/Fonts/Supplemental/Arial Bold.ttf' if bold else '/System/Library/Fonts/Supplemental/Arial.ttf'
-    return ImageFont.truetype(name, size)
+    candidates = [
+        '/System/Library/Fonts/Supplemental/Arial Bold.ttf' if bold else '/System/Library/Fonts/Supplemental/Arial.ttf',
+        '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf' if bold else '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
+    ]
+    for name in candidates:
+        if Path(name).exists():
+            return ImageFont.truetype(name, size)
+    return ImageFont.load_default(size=size)
 
 
 def cover(post):
@@ -164,7 +170,7 @@ def main():
             pdfs.append(make_pdf(post, resources[slug], True))
     MANIFEST.write_text(json.dumps(posts, ensure_ascii=False, indent=2) + '\n')
     (ROOT / 'src/data/december-blog-bodies.json').write_text(json.dumps(body, ensure_ascii=False, indent=2) + '\n')
-    evidence = ROOT.parent / 'docs/editorial/evidence/december-implementation'
+    evidence = Path(os.environ.get('BLOG_AUDIT_OUTPUT', str(Path(tempfile.gettempdir()) / 'growwise-blog-audit')))
     evidence.mkdir(parents=True, exist_ok=True)
     (evidence / 'pdf-inventory.json').write_text(json.dumps(pdfs, indent=2) + '\n')
     print(json.dumps({'articles': len(posts), 'pdfs': len(pdfs), 'pages': sum(p['pages'] for p in pdfs), 'images': len(posts)}))
