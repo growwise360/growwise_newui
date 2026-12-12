@@ -55,7 +55,7 @@ jobs:
       - run: npx playwright install --with-deps chromium firefox webkit
       - name: Start local production preview
         run: |
-          npm run start -- --port 3017 --hostname 127.0.0.1 > "$BLOG_AUDIT_OUTPUT/server.log" 2>&1 &
+          npm run start -- --port 3017 > "$BLOG_AUDIT_OUTPUT/server.log" 2>&1 &
           node - <<'JS'
           (async () => {
             for (let i = 0; i < 120; i++) {
