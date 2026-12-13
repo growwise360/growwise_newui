@@ -196,11 +196,6 @@
       "title": "After the cohort",
       "copy": "The Get Ready Cohort is designed for first-quarter readiness. Students who want continued support for Quarter 2, homework, quizzes, tests, and long-term gap repair can continue into regular DUSD and PUSD-aligned tutoring."
     },
-    "thankYouBenefit": {
-      "title": "Summer Cohort Thank-You Benefit",
-      "copy": "As a thank-you for trusting GrowWise with summer preparation, families who enroll in the Summer Get Ready Cohort and continue into a 6-month regular tutoring plan are eligible for up to $120 total savings.",
-      "eligibilityNote": "This thank-you benefit is reserved for Summer Get Ready Cohort families only."
-    },
     "faq": [
       {
         "question": "Is this a full IM1 course?",
@@ -403,11 +398,6 @@
         "Later IM2 cumulative review"
       ]
     },
-    "thankYouBenefit": {
-      "title": "Summer Cohort Thank-You Benefit",
-      "copy": "As a thank-you for trusting GrowWise with summer preparation, families who enroll in the Summer Get Ready Cohort and continue into a 6-month regular tutoring plan are eligible for up to $120 total savings.",
-      "eligibilityNote": "This thank-you benefit is reserved for Summer Get Ready Cohort families only."
-    },
     "faq": [
       {
         "question": "Is this a full IM2 course?",
@@ -565,12 +555,6 @@
       "Cumulative exam preparation",
       "Ongoing DUSD and PUSD course alignment"
     ]
-  },
-  "thankYouBenefit": {
-    "title": "Summer Cohort Thank-You Benefit",
-    "copy": "As a thank-you for trusting GrowWise with summer preparation, families who enroll in the Summer Get Ready Cohort and continue into a 6-month regular tutoring plan are eligible for up to $120 total savings.",
-    "importantNote": "This thank-you benefit is reserved for Summer Get Ready Cohort families only.",
-    "ctaLabel": "Ask About the Cohort Family Benefit"
   },
   "comparison": {
     "title": "Get Ready Cohort vs. Regular Tutoring",

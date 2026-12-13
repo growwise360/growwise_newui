@@ -52,15 +52,13 @@ describe('camp prices are hidden', () => {
     expect(imGetReadyEn.programCards.im2.priceLabel).not.toMatch(DOLLAR_AMOUNT);
   });
 
-  // This copy ships in client JS even when not rendered, so it must hold no program prices.
-  // The "$120 total savings" continuation offer is a separate open question, not a price.
-  const PRICE_EXCEPT_SAVINGS_OFFER = /\$(?!120 total savings)\s?\d/;
+  // This copy ships in client JS even when not rendered, so it must hold no prices or savings amounts.
   it.each([
     ['Algebra 1 Get Ready', algebraGetReadyEn.faq],
     ['Geometry Get Ready', geometryGetReadyEn.faq],
-  ] as const)('%s FAQs have no program prices', (_name, faqs) => {
+  ] as const)('%s FAQs have no prices or savings amounts', (_name, faqs) => {
     for (const faq of faqs) {
-      expect(`${faq.question} ${faq.answer}`).not.toMatch(PRICE_EXCEPT_SAVINGS_OFFER);
+      expect(`${faq.question} ${faq.answer}`).not.toMatch(DOLLAR_AMOUNT);
     }
   });
 
