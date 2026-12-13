@@ -35,7 +35,7 @@ export const WHY_GROWWISE_SECTIONS: readonly WhyGrowWiseSection[] = [
     h2: 'Three levels. Clear milestones. Earned progression.',
     body: [
       'For Grades 1–5, every student enters one of three structured levels: **Beginner → Champ → Pro**',
-      'Advancement is earned, not assumed. A student moves to the next level only after reaching 90% or above on a structured 3-month assessment. Students who reach that threshold receive a certificate and a milestone reward — a recognition system that builds genuine confidence, not participation trophies.',
+      'Advancement is earned, not assumed. A student moves to the next level when their teacher sees they have mastered the current one, and receives a certificate and a milestone reward — a recognition system that builds genuine confidence, not participation trophies.',
       'Every level is also personalized to your child\'s learning style. Two students at the Champ level in the same class will receive instruction adapted to how they individually process and retain information.',
       '**What this means for parents:** You receive a monthly progress report showing exactly which skills were covered, which patterns were corrected, and what the next 30 days will focus on. No guessing. No waiting for the next report card.',
     ],
@@ -77,7 +77,7 @@ export const WHY_GROWWISE_COMPARISON_ROWS: readonly ComparisonRow[] = [
     label: 'Progression',
     worksheetPrograms: 'Timed packet completion',
     dropInCenters: 'No defined levels',
-    growwise: '90% mastery required',
+    growwise: 'Move up on demonstrated mastery',
   },
   {
     label: 'Milestones',
@@ -129,7 +129,7 @@ export const WHY_GROWWISE_FAQS: readonly WhyGrowWiseFaq[] = [
   {
     question: 'How is GrowWise different from worksheet-based tutoring programs?',
     answer:
-      'GrowWise does not use fixed packet progressions or timed worksheets. Every student starts with a diagnostic assessment, is placed in one of three structured levels (Beginner, Champ, or Pro), and advances only after reaching 90% mastery on a 3-month assessment. Instruction is personalized to each student\'s learning style within each level.',
+      'GrowWise does not use fixed packet progressions or timed worksheets. Every student starts with a diagnostic assessment, is placed in one of three structured levels (Beginner, Champ, or Pro), and moves up when their teacher sees they have mastered the level. Instruction is personalized to each student\'s learning style within each level.',
   },
   {
     question: 'How many students are in a GrowWise class?',
@@ -139,7 +139,7 @@ export const WHY_GROWWISE_FAQS: readonly WhyGrowWiseFaq[] = [
   {
     question: 'Does GrowWise provide progress reports?',
     answer:
-      'Yes. Parents receive a written monthly progress report detailing which skills were covered, which mistake patterns were corrected, and what the next 30 days will focus on — a clear breakdown of what your child has mastered, not a status label like "on track." At the end of every 3-month cycle, your child completes a level assessment with an objective threshold: 90% or above advances to the next level, and scores between 80 and 89 percent trigger a one-month prep plan and reassessment. You always know exactly where your child stands and what happens next.',
+      'Yes. Parents receive a written monthly progress report detailing which skills were covered, which mistake patterns were corrected, and what the next 30 days will focus on — a clear breakdown of what your child has mastered, not a status label like "on track." You always know exactly where your child stands and what happens next.',
   },
   {
     question: 'How does GrowWise align to my child\'s school curriculum?',
@@ -147,9 +147,9 @@ export const WHY_GROWWISE_FAQS: readonly WhyGrowWiseFaq[] = [
       'For Grade 6 and above, GrowWise math programs are 95% aligned to the Integrated Math sequence used by DUSD and PUSD schools. English programs at this level focus on analytical writing and essay structure — the skills graded at the middle and high school level.',
   },
   {
-    question: 'What happens when my child reaches 90% in their GrowWise level?',
+    question: 'What happens when my child is ready for the next GrowWise level?',
     answer:
-      'Students who reach 90% or above on their 3-month assessment advance to the next program level and receive a certificate and milestone reward. Advancement is earned through demonstrated mastery, not time spent in the program.',
+      'Students who have mastered their level advance to the next program level and receive a certificate and milestone reward. Advancement is earned through demonstrated mastery, not time spent in the program.',
   },
   {
     question: 'How does GrowWise personalize instruction?',

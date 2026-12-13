@@ -364,7 +364,7 @@ const ElementaryMathPage: React.FC = () => {
             A structured progression — not open-ended tutoring.
           </h2>
           <p className="text-gray-600 leading-relaxed mb-10 max-w-2xl">
-            Most tutoring programs run indefinitely with no defined milestones. GrowWise Elementary works differently. Every student is placed in one of three levels based on their assessment. Every 3 months, they are re-assessed. Advance to the next level only happens at 90% or above — not before.
+            Most tutoring programs run indefinitely with no defined milestones. GrowWise Elementary works differently. Every student is placed in one of three levels based on their assessment, and moves up when their teacher sees they're ready.
           </p>
 
           {/* Stepper — 3 level boxes + assessment checkpoints */}
@@ -380,7 +380,7 @@ const ElementaryMathPage: React.FC = () => {
             <div className="flex flex-col md:flex-row items-center justify-center gap-1 px-2 py-3 md:py-0 shrink-0">
               <div className="flex flex-col items-center gap-1">
                 <ArrowRight className="h-5 w-5 text-gray-400 hidden md:block" aria-hidden />
-                <span className="text-[10px] font-semibold text-gray-500 text-center bg-gray-100 rounded-full px-2 py-0.5 whitespace-nowrap">3-month assessment · 90% to advance</span>
+                <span className="text-[10px] font-semibold text-gray-500 text-center bg-gray-100 rounded-full px-2 py-0.5 whitespace-nowrap">Moves up when ready</span>
                 <ArrowRight className="h-5 w-5 text-gray-400 hidden md:block" aria-hidden />
               </div>
             </div>
@@ -396,7 +396,7 @@ const ElementaryMathPage: React.FC = () => {
             <div className="flex flex-col md:flex-row items-center justify-center gap-1 px-2 py-3 md:py-0 shrink-0">
               <div className="flex flex-col items-center gap-1">
                 <ArrowRight className="h-5 w-5 text-gray-400 hidden md:block" aria-hidden />
-                <span className="text-[10px] font-semibold text-gray-500 text-center bg-gray-100 rounded-full px-2 py-0.5 whitespace-nowrap">3-month assessment · 90% to advance</span>
+                <span className="text-[10px] font-semibold text-gray-500 text-center bg-gray-100 rounded-full px-2 py-0.5 whitespace-nowrap">Moves up when ready</span>
                 <ArrowRight className="h-5 w-5 text-gray-400 hidden md:block" aria-hidden />
               </div>
             </div>
@@ -410,7 +410,7 @@ const ElementaryMathPage: React.FC = () => {
           </div>
 
           <p className="text-gray-600 mb-3 leading-relaxed">
-            Students who score below 90% stay at their current level and continue building — no rushing, no skipping steps.
+            Students keep building at their current level until they're ready — no rushing, no skipping steps.
           </p>
           <p className="font-semibold text-gray-800 mb-6">
             The assessment is free, takes 30 minutes, and places your child in the right level before the first paid session.

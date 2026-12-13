@@ -70,8 +70,7 @@ export function MathnasiumAlternativeDublinPleasantonPage() {
           Grades 3–12 math programs
         </Link>
         . Sessions are teacher-led in small groups (typically 6–10 students), and middle and high school sessions run
-        150 minutes each, ending with a guided practice block. Progress reports break down specific skills and recurring mistake patterns, with an objective
-        assessment every three months.
+        150 minutes each, ending with a guided practice block. Progress reports break down specific skills and recurring mistake patterns.
       </p>
 
       <h2>When Mathnasium is still the better fit</h2>

@@ -89,7 +89,7 @@ export const MATH_HUB_COPY = {
         tagline: 'Number sense, fractions, and reasoning — before the gaps compound.',
         description:
           'Most elementary math struggles trace back to one unaddressed concept from 6–12 months ago. We find it before it becomes a pattern.',
-        masteryLine: '3 levels: Beginner · Champ · Pro · 90% mastery to advance',
+        masteryLine: '3 levels: Beginner · Champ · Pro · move up when ready',
         coursesIncluded: [
           'Place value',
           'Operations fluency',
@@ -322,7 +322,7 @@ export const MATH_HUB_COPY = {
       {
         question: 'How does the GrowWise level system work for math?',
         answer:
-          'Every student starts at Beginner regardless of grade or prior experience. Every 3 months, students take a Mastery Assessment: scoring 90% or above advances them to Champ level (and Champ to Pro on the same threshold), while students scoring between 80 and 89 percent receive a one-month targeted prep plan and are then reassessed. Placement is based on assessment scores — not grade or parent preference — so every group works at a consistent readiness level.',
+          'Every student starts at Beginner regardless of grade or prior experience, then moves up to Champ and Pro when their teacher sees they are ready. Placement is based on the assessment — not grade or parent preference — so every group works at a consistent readiness level.',
       },
       {
         question: 'Do I have to commit to 3 months upfront?',

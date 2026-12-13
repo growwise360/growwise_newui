@@ -17,9 +17,9 @@ export const ELEMENTARY_ENGLISH_VISIBLE_FAQS: FAQItem[] = [
       'No. Grades 4–5 gaps are often fixable in a structured 3-month block once the root pillar is identified. The diagnostic shows where to start; Beginner level closes foundational gaps before middle school ELA demands increase.',
   },
   {
-    question: 'How does the 90% threshold work across four pillars?',
+    question: 'How does my child move up a level?',
     answer:
-      'Every three months students take a GrowWise mastery check on reading fluency, vocabulary, grammar, and writing. They advance only at 90% or above on all four — not one pillar alone. Below 90%, they stay at the current level and keep building.',
+      'Students move up when their teacher sees they are ready on all four pillars — reading fluency, vocabulary, grammar, and writing — not one pillar alone. Until then, they stay at the current level and keep building.',
   },
   {
     question: 'Is this aligned to California Common Core ELA?',

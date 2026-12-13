@@ -45,7 +45,7 @@ export const ELEMENTARY_MATH_VISIBLE_FAQS: FAQItem[] = [
   {
     question: 'How does a student move from one level to the next?',
     answer:
-      'Every 3 months, students take a GrowWise Mastery Assessment. Students who score 90% or above advance to the next level. Students who score below 90% continue at their current level and keep building. There is no penalty for staying — the 90% threshold ensures students are genuinely ready before moving forward, not just ready on paper.',
+      'Students move to the next level when their teacher sees they have mastered the current one. Until then, they keep building at their current level. There is no penalty for staying — the goal is that students are genuinely ready before moving forward, not just ready on paper.',
   },
   {
     question: 'What is the paid trial session?',

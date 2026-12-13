@@ -25,7 +25,7 @@ export const MIDDLE_SCHOOL_MATH_VISIBLE_FAQS: FAQItem[] = [
   {
     question: 'How does a student advance from one course to the next?',
     answer:
-      'At school, placement tests and grade-level progression decide whether a student moves from Course 1 to 2, into Course 3 or IM1, and along the accelerated sequence. In GrowWise programs, we align to that school placement and build mastery in the course they are in. Every 3 months, enrolled students take the GrowWise Mastery Assessment; scoring 90% or above means advancing within your GrowWise program at the next course level — staying longer is always fine when more building is needed.',
+      'At school, placement tests and grade-level progression decide whether a student moves from Course 1 to 2, into Course 3 or IM1, and along the accelerated sequence. In GrowWise programs, we align to that school placement and build mastery in the course they are in. Students move to the next course level within their GrowWise program when their teacher sees they are ready — staying longer is always fine when more building is needed.',
   },
   {
     question: 'What is the paid trial session?',
