@@ -143,12 +143,6 @@ const ASSESSMENT_PROCESS_STEPS = [
   },
 ] as const;
 
-const ASSESSMENT_CALENDLY_URL =
-  process.env.NEXT_PUBLIC_ASSESSMENT_CALENDLY_URL ||
-  'https://calendly.com/connect-thegrowwise/new-meeting';
-const CALENDLY_NEIGHBORHOOD_PARAM =
-  process.env.NEXT_PUBLIC_CALENDLY_NEIGHBORHOOD_PARAM || 'a1';
-
 export default function BookAssessmentPageClient() {
   const locale = useLocale();
   const router = useRouter();
@@ -165,16 +159,6 @@ export default function BookAssessmentPageClient() {
     name: 'Dublin',
     headline: DEFAULT_ASSESSMENT_HEADLINE,
   };
-  const calendlyUrl = useMemo(() => {
-    const url = new URL(ASSESSMENT_CALENDLY_URL);
-    if (communitySlug) {
-      url.searchParams.set('utm_source', 'door-hanger');
-      url.searchParams.set('utm_medium', 'physical-drop');
-      url.searchParams.set('utm_campaign', communitySlug);
-      url.searchParams.set(CALENDLY_NEIGHBORHOOD_PARAM, neighborhood.name);
-    }
-    return url.toString();
-  }, [communitySlug, neighborhood.name]);
   const [scrollY, setScrollY] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
