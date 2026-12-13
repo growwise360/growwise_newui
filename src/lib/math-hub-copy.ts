@@ -119,7 +119,7 @@ export const MATH_HUB_COPY = {
           'Proportional reasoning',
           'Linear functions',
         ],
-        packageLine: '150 minutes per week · 3-month program · Current pricing available on request',
+        packageLine: '150 minutes per week · 3, 6 or 9-month packages · Pricing shared after the free assessment',
         ctaLabel: 'See middle school programs',
         imageSrc: '/assets/courses/math-band-middle-school.webp',
         imageAlt:
@@ -142,7 +142,7 @@ export const MATH_HUB_COPY = {
           'AP Precalculus',
           'Calculus',
         ],
-        packageLine: '150 minutes per week · 3-month program · Current pricing available on request',
+        packageLine: '150 minutes per week · 3, 6 or 9-month packages · Pricing shared after the free assessment',
         ctaLabel: 'See high school programs',
         imageSrc: '/assets/courses/math-band-high-school.webp',
         imageAlt:
@@ -171,7 +171,7 @@ export const MATH_HUB_COPY = {
         resolution:
           "Placement doesn't guarantee readiness. We prep for the specific concepts the course assumes on week one.",
         primaryCta: { label: 'See Math Get Ready programs', href: '/camps/academic-summer-programs-dublin-ca' },
-        secondaryCta: { label: 'View 3-month packages', href: '/academic/math#packages' },
+        secondaryCta: { label: 'View packages', href: '/academic/math#packages' },
       },
       {
         id: 'gaps-unclear',
@@ -225,9 +225,9 @@ export const MATH_HUB_COPY = {
     ] as const,
   },
   programOptions: {
-    sectionLabel: 'Programs · 3-month commitment',
+    sectionLabel: 'Programs · 3, 6 or 9-month packages',
     heading: 'Defined programs. Not open-ended tutoring.',
-    body: "Each package has a fixed curriculum scope, a start-point diagnostic, and a clear outcome by the end of three months. You know what's covered before you enroll.",
+    body: "Each package has a fixed curriculum scope, a start-point diagnostic, and a clear outcome by the end of each package. You know what's covered before you enroll.",
     footnote: 'Current pricing is shared with each family before enrollment.',
     cards: [
       {
@@ -307,7 +307,7 @@ export const MATH_HUB_COPY = {
   },
   faq: {
     title: 'Math program FAQs',
-    subtitle: 'Common questions about our 3-month math programs',
+    subtitle: 'Common questions about our math program packages',
     items: [
       {
         question: 'What math tutoring programs does GrowWise offer in Dublin, CA?',
@@ -327,7 +327,7 @@ export const MATH_HUB_COPY = {
       {
         question: 'Do I have to commit to 3 months upfront?',
         answer:
-          "Yes. The 3-month minimum is what makes these programs work — it's enough time to run a diagnostic, close the primary gap, and verify the fix held. One-off sessions don't produce the same outcome.",
+          "Yes. The shortest package is 3 months, with 6 and 9-month options. Three months is enough time to run a diagnostic, close the main gap, and check that the fix held. One-off sessions don't produce the same outcome.",
       },
       {
         question: 'Can my child join mid-year?',
@@ -341,9 +341,9 @@ export const MATH_HUB_COPY = {
           'Placement is based on the diagnostic, not grade level. A 6th grader doing accelerated 7th grade math would be placed in the middle school accelerated track at the correct entry point.',
       },
       {
-        question: "What's the difference between a 3-month program and regular tutoring?",
+        question: "What's the difference between a structured package and regular tutoring?",
         answer:
-          "Regular tutoring is reactive — homework help, test prep session by session. A 3-month program has a defined curriculum scope, a diagnostic at the start, and a clear outcome by the end. You know what's covered before you pay.",
+          "Regular tutoring is reactive — homework help, test prep session by session. A structured package has a defined curriculum scope, a diagnostic at the start, and a clear outcome by the end. You know what's covered before you pay.",
       },
       {
         question: 'Is this in-person or online?',
@@ -392,12 +392,12 @@ export const MATH_GRADE_BAND_STUBS: Record<MathGradeBandId, MathGradeBandStubCop
     h1: 'Elementary math programs — Grades 1–5',
     intro:
       'Number sense, fractions, and reasoning — before the gaps compound.',
-    body: 'Most elementary math struggles trace back to one unaddressed concept from 6–12 months ago. We find it before it becomes a pattern. Live online small groups with a defined 3-month curriculum.',
+    body: 'Most elementary math struggles trace back to one unaddressed concept from 6–12 months ago. We find it before it becomes a pattern. Live online small groups with a defined curriculum in 3, 6 or 9-month packages.',
     coursesIncluded: MATH_HUB_COPY.gradeBands.cards[0].coursesIncluded,
     packageLine: 'Grade 1–2 Math · 75 minutes per week · Current pricing available on request',
     schemaCourseName: 'Elementary Math Program — Grades 1–5',
     schemaDescription:
-      '3-month structured math program for Grades 1–5. Covers number sense, fractions, operations, and word problem reasoning. Live online small groups.',
+      'Structured math program for Grades 1–5. Covers number sense, fractions, operations, and word problem reasoning. Live online small groups.',
   },
   'middle-school': {
     id: 'middle-school',
@@ -407,10 +407,10 @@ export const MATH_GRADE_BAND_STUBS: Record<MathGradeBandId, MathGradeBandStubCop
     intro: 'Pre-Algebra, IM1, IM2 — including accelerated curriculum tracks.',
     body: 'The jump into Integrated Math catches many students off guard. We close the gaps before they compound across the year. Programs align with Common Core and local IM sequences.',
     coursesIncluded: MATH_HUB_COPY.gradeBands.cards[1].coursesIncluded,
-    packageLine: '150 minutes per week · 3-month program · Current pricing available on request',
+    packageLine: '150 minutes per week · 3, 6 or 9-month packages · Pricing shared after the free assessment',
     schemaCourseName: 'Middle School Math Program — Grades 6–8',
     schemaDescription:
-      '3-month structured math program for Grades 6–8. Covers Pre-Algebra, Integrated Math 1, and Integrated Math 2. Live online small groups.',
+      'Structured math program for Grades 6–8. Covers Pre-Algebra, Integrated Math 1, and Integrated Math 2. Live online small groups.',
   },
   'high-school': {
     id: 'high-school',
@@ -420,10 +420,10 @@ export const MATH_GRADE_BAND_STUBS: Record<MathGradeBandId, MathGradeBandStubCop
     intro: 'Algebra 1 through Calculus — course-specific, not general review.',
     body: 'High school math moves at pace. Our programs are built around the course your child is actually in — not a broad review of everything.',
     coursesIncluded: MATH_HUB_COPY.gradeBands.cards[2].coursesIncluded,
-    packageLine: '150 minutes per week · 3-month program · Current pricing available on request',
+    packageLine: '150 minutes per week · 3, 6 or 9-month packages · Pricing shared after the free assessment',
     schemaCourseName: 'High School Math Program — Grades 9–12',
     schemaDescription:
-      '3-month structured math program for Grades 9–12. Covers Algebra 1, Algebra 2, Advanced Algebra 2, Precalculus, AP Precalculus, and Calculus. Live online small groups.',
+      'Structured math program for Grades 9–12. Covers Algebra 1, Algebra 2, Advanced Algebra 2, Precalculus, AP Precalculus, and Calculus. Live online small groups.',
   },
 };
 
@@ -431,28 +431,28 @@ export const MATH_HUB_METADATA = {
   '/academic/math': {
     title: 'Math Tutoring Programs Online — Grades 3–12 | GrowWise',
     description:
-      'Structured math programs for Grades 3–12. Live online small groups. Elementary, middle school, and high school tracks. 3-month curriculum packages. Request a free assessment.',
+      'Structured math programs for Grades 3–12. Live online small groups. Elementary, middle school, and high school tracks. 3, 6 or 9-month packages. Request a free assessment.',
     keywords:
-      'math tutoring online, online math program grades 3–12, elementary math tutoring, middle school math help, IM1 tutoring, high school math tutoring, AP calculus tutoring online, math small group online, 3-month math program, math tutoring small group',
+      'math tutoring online, online math program grades 3–12, elementary math tutoring, middle school math help, IM1 tutoring, high school math tutoring, AP calculus tutoring online, math small group online, structured math program, math tutoring small group',
   },
   '/academic/math/elementary': {
     title: 'Elementary Math Tutoring Online — Grades 1–5 | GrowWise',
     description:
-      '3-month elementary math program for Grades 1–5. Number sense, fractions, operations, and word problems. Live online small groups. Request a free assessment.',
+      'Elementary math program for Grades 1–5, in 3, 6 or 9-month packages. Number sense, fractions, operations, and word problems. Live online small groups. Request a free assessment.',
     keywords:
       'elementary math tutoring online, grades 1-5 math program, number sense tutoring, fractions tutoring online',
   },
   '/academic/math/middle-school': {
     title: 'Middle School Math Tutoring — Grades 6–8 | GrowWise',
     description:
-      'Middle school math programs for Grades 6–8. Pre-Algebra, Integrated Math 1 & 2. Live online small groups. 3-month curriculum. Request a free assessment.',
+      'Middle school math programs for Grades 6–8. Pre-Algebra, Integrated Math 1 & 2. Live online small groups. 3, 6 or 9-month packages. Request a free assessment.',
     keywords:
       'middle school math tutoring, IM1 tutoring, IM2 tutoring, pre-algebra tutoring online, grades 6-8 math program',
   },
   '/academic/math/high-school': {
     title: 'High School Math Tutoring Online — Grades 9–12 | GrowWise',
     description:
-      'High school math programs: Algebra 1, Algebra 2, Advanced Algebra 2, Precalculus, AP Precalculus, and Calculus. Course-specific 3-month programs. Request a free assessment.',
+      'High school math programs: Algebra 1, Algebra 2, Advanced Algebra 2, Precalculus, AP Precalculus, and Calculus. Course-specific programs in 3, 6 or 9-month packages. Request a free assessment.',
     keywords:
       'high school math tutoring online, algebra 1 tutoring, algebra 2 tutoring, advanced algebra 2 tutoring, precalculus tutoring, AP precalculus tutoring, calculus tutoring, grades 9-12 math program',
   },

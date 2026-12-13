@@ -51,7 +51,7 @@ const programCards = [
       'Literary analysis and inference',
       'Argumentative writing with evidence',
     ],
-    detail: '120 min/week - 3-month program',
+    detail: '120 min/week - 3, 6 or 9-month packages',
     featured: true,
   },
   {
@@ -113,7 +113,7 @@ const situations = [
     title: 'Needs year-round structure',
     symptom: 'Does well with support, slips without a routine',
     body:
-      'A defined 3-month program gives students a weekly rhythm, measurable skills, and parent progress updates without turning English into open-ended tutoring.',
+      'Structured 3, 6 or 9-month packages give students a weekly rhythm, measurable skills, and parent progress updates without turning English into open-ended tutoring.',
   },
 ]
 
@@ -189,7 +189,7 @@ const steps = [
       'Assessment results help clarify current reading and writing level, so families can choose the right program and start at an appropriate skill entry point.',
   },
   {
-    eyebrow: '3-month program',
+    eyebrow: '3, 6 or 9-month packages',
     title: 'Defined curriculum and progress updates',
     body:
       'Students attend 120 minutes per week. Families receive progress updates on skills covered, writing growth, and recommended next steps.',
@@ -230,7 +230,7 @@ const pricingOptions = [
     name: 'English Mastery',
     grade: 'Grades 3–12',
     track: 'Reading - Writing - Grammar - Vocabulary - Essay Writing',
-    schedule: '120 min/week - 3-month program',
+    schedule: '120 min/week - 3, 6 or 9-month packages',
     note: 'Best for students who need a complete English foundation or consistent ELA support.',
     featured: true,
   },
@@ -239,7 +239,7 @@ const pricingOptions = [
     name: 'Essay Writing Focus',
     grade: 'Grades 4-8',
     track: 'Paragraphs - Essays - Evidence - Revision',
-    schedule: '120 min/week - 3-month program',
+    schedule: '120 min/week - 3, 6 or 9-month packages',
     note: 'Best when reading is steady but written responses, paragraphs, or essays need direct structure.',
     featured: false,
   },
@@ -604,7 +604,7 @@ export function EnglishHubPage({ locale }: EnglishHubPageProps) {
         <section id="programs" className="px-5 py-14 md:px-12 md:py-20">
           <div className="mx-auto max-w-6xl">
             <SectionIntro
-              eyebrow="Programs - 3-month commitment"
+              eyebrow="Programs - 3, 6 or 9-month packages"
               title="Defined programs. Not open-ended tutoring."
               body="Each program has a diagnostic, a clear curriculum scope, and a defined outcome. Current pricing is available on request before enrollment."
             />

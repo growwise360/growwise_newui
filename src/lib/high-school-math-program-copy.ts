@@ -1,6 +1,6 @@
 export const HIGH_SCHOOL_MATH_PROGRAM_DETAILS = {
   sectionLabel: 'Program details',
-  heading: 'High School Math — 3-Month Program',
+  heading: 'High School Math Program: 3, 6 or 9-month packages',
 } as const;
 
 export const HIGH_SCHOOL_PROGRAM_INCLUDES = [

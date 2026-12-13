@@ -17,8 +17,8 @@ test.describe('High school math (canonical page)', { tag: '@critical' }, () => {
       }),
     ).toBeVisible();
 
-    await expect(page.getByText('150 minutes per week · 3-month program · Current pricing available on request').first()).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'High School Math — 3-Month Program' }).first()).toBeVisible();
+    await expect(page.getByText('150 minutes per week · 3, 6 or 9-month packages · Pricing shared after the free assessment').first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'High School Math Program: 3, 6 or 9-month packages' }).first()).toBeVisible();
     await expect(page.getByText('From $369/month', { exact: true })).toHaveCount(0);
     await expect(page.getByText('$369/mo', { exact: true })).toHaveCount(0);
     await expect(page.getByText('2 Subject', { exact: true })).toHaveCount(0);

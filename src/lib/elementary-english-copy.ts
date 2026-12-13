@@ -27,7 +27,7 @@ export const ELEMENTARY_ENGLISH_COPY = {
     trustChips: [
       'Groups of 6–10 at the same skill profile',
       '4564 Dublin Blvd, Dublin, CA · live online nationwide',
-      '2 sessions/week · 60 min · 3-month blocks',
+      '2 sessions/week · 60 min · 3, 6 or 9-month packages',
       'Aligned to California Common Core ELA',
     ],
     primaryCta: 'Request free 30-min assessment',
@@ -186,10 +186,10 @@ export const ELEMENTARY_ENGLISH_COPY = {
   },
   program: {
     sectionLabel: 'Program details',
-    heading: 'Elementary English — structured 3-month program',
+    heading: 'Elementary English: structured 3, 6 or 9-month packages',
     includes: [
       'Free assessment before session 1 — places Beginner, Champ, or Pro',
-      '2 sessions per week · 60 minutes each · 24 sessions per 3-month block',
+      '2 sessions per week · 60 minutes each · 24 sessions every 3 months',
       'Groups of 6–10 students at the same skill profile (not necessarily the same grade)',
       'All four pillars every session — reading fluency, vocabulary, grammar, writing',
       'Monthly parent progress report',

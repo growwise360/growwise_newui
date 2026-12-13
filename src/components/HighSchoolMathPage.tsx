@@ -200,7 +200,7 @@ const HighSchoolMathPage: React.FC<{ learningGuides?: React.ReactNode }> = ({ le
       iconColor: 'text-[#1F396D]',
       hoverBorder: 'border-[#1F396D]/30',
       duration: '150-minute weekly small group or custom 1-on-1 schedule',
-      campDuration: 'Minimum 3-month enrollment',
+      campDuration: '3, 6 or 9-month packages',
       sessions: '150 minutes',
       topics: [
         'Linear equations & inequalities',
@@ -236,7 +236,7 @@ const HighSchoolMathPage: React.FC<{ learningGuides?: React.ReactNode }> = ({ le
       iconColor: 'text-[#F16112]',
       hoverBorder: 'border-[#F16112]/30',
       duration: '150-minute weekly small group or custom 1-on-1 schedule',
-      campDuration: 'Minimum 3-month enrollment',
+      campDuration: '3, 6 or 9-month packages',
       sessions: '150 minutes',
       topics: [
         'Polynomial functions',
@@ -268,7 +268,7 @@ const HighSchoolMathPage: React.FC<{ learningGuides?: React.ReactNode }> = ({ le
       iconColor: 'text-[#1F396D]',
       hoverBorder: 'border-[#1F396D]/30',
       duration: '150-minute weekly small group or custom 1-on-1 schedule',
-      campDuration: 'Minimum 3-month enrollment',
+      campDuration: '3, 6 or 9-month packages',
       sessions: '150 minutes',
       topics: [
         'Advanced polynomial functions',
@@ -300,7 +300,7 @@ const HighSchoolMathPage: React.FC<{ learningGuides?: React.ReactNode }> = ({ le
       iconColor: 'text-[#F16112]',
       hoverBorder: 'border-[#F16112]/30',
       duration: '150-minute weekly small group or custom 1-on-1 schedule',
-      campDuration: 'Minimum 3-month enrollment',
+      campDuration: '3, 6 or 9-month packages',
       sessions: '150 minutes',
       topics: [
         'Advanced functions & composition',
@@ -332,7 +332,7 @@ const HighSchoolMathPage: React.FC<{ learningGuides?: React.ReactNode }> = ({ le
       iconColor: 'text-[#1F396D]',
       hoverBorder: 'border-[#1F396D]/30',
       duration: '150-minute weekly small group or custom 1-on-1 schedule',
-      campDuration: 'Minimum 3-month enrollment',
+      campDuration: '3, 6 or 9-month packages',
       sessions: '150 minutes',
       topics: [
         'AP Precalculus curriculum',
@@ -364,7 +364,7 @@ const HighSchoolMathPage: React.FC<{ learningGuides?: React.ReactNode }> = ({ le
       iconColor: 'text-[#F16112]',
       hoverBorder: 'border-[#F16112]/30',
       duration: '150-minute weekly small group or custom 1-on-1 schedule',
-      campDuration: 'Minimum 3-month enrollment',
+      campDuration: '3, 6 or 9-month packages',
       sessions: '150 minutes',
       topics: [
         'Limits & continuity',

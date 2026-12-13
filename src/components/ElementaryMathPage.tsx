@@ -539,7 +539,7 @@ const ElementaryMathPage: React.FC = () => {
 
       <MathProgramDetailsSection
         sectionLabel="Program details"
-        heading="Elementary Math Foundation — 3-Month Program"
+        heading="Elementary Math Foundation: 3, 6 or 9-month packages"
         includes={PROGRAM_INCLUDES}
         outcomes={PROGRAM_OUTCOMES}
         onBookAssessment={openAssessment}

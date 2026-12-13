@@ -38,7 +38,7 @@ test.describe('Middle school math page', { tag: '@critical' }, () => {
     ).toBeVisible();
     await expect(page.getByText('This is usually a gap from 1–2 years back')).toBeVisible();
 
-    await expect(page.getByRole('heading', { name: 'Middle School Math — 3-Month Program' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Middle School Math Program: 3, 6 or 9-month packages' })).toBeVisible();
     await expect(page.getByText('From $289/month', { exact: true })).toHaveCount(0);
     await expect(page.getByText('$289/mo', { exact: true })).toHaveCount(0);
     await expect(page.getByText('$295/mo', { exact: true })).toHaveCount(0);

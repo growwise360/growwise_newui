@@ -80,7 +80,7 @@ export const ENGLISH_COURSE_VISIBLE_FAQS: FAQItem[] = [
   {
     question: 'Do I have to commit to 3 months upfront?',
     answer:
-      'English Mastery and Essay Writing Focus use a 3-month program structure. That gives enough time to assess, teach the primary gap, build consistent habits, and verify progress. Young Authors is a separate fixed 12-session cohort.',
+      'Yes. English Mastery and Essay Writing Focus run in 3, 6 or 9-month packages, and the shortest is 3 months. That gives enough time to assess, teach the primary gap, build consistent habits, and verify progress. Young Authors is a separate fixed 12-session cohort.',
   },
   {
     question: 'Is Young Authors the same as English Mastery?',
