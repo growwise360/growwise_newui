@@ -2,6 +2,8 @@ import { SHOW_CAMP_PRICES } from '@/lib/camps/camp-price-visibility';
 import canonicalSummerCampEn from '@/i18n/messages/summer-camp-canonical-en.json';
 import academicSummerProgramsEn from '@/i18n/messages/academic-summer-programs-en.json';
 import imGetReadyEn from '@/i18n/messages/summer-im-get-ready-dublin-ca-en.json';
+import algebraGetReadyEn from '@/i18n/messages/summer-algebra-dublin-ca-en.json';
+import geometryGetReadyEn from '@/i18n/messages/summer-geometry-precalculus-dublin-ca-en.json';
 import { getMetadataConfig } from '@/lib/seo/metadataConfig';
 import { getSummerHubVisibleFaqs } from '@/lib/schema/summer-hub-jsonld-faqs';
 
@@ -42,6 +44,23 @@ describe('camp prices are hidden', () => {
     expect(faqs.length).toBeGreaterThan(0);
     for (const faq of faqs) {
       expect(`${faq.question} ${faq.answer}`).not.toMatch(DOLLAR_AMOUNT);
+    }
+  });
+
+  it('IM Get Ready program cards carry no price label', () => {
+    expect(imGetReadyEn.programCards.im1.priceLabel).not.toMatch(DOLLAR_AMOUNT);
+    expect(imGetReadyEn.programCards.im2.priceLabel).not.toMatch(DOLLAR_AMOUNT);
+  });
+
+  // This copy ships in client JS even when not rendered, so it must hold no program prices.
+  // The "$120 total savings" continuation offer is a separate open question, not a price.
+  const PRICE_EXCEPT_SAVINGS_OFFER = /\$(?!120 total savings)\s?\d/;
+  it.each([
+    ['Algebra 1 Get Ready', algebraGetReadyEn.faq],
+    ['Geometry Get Ready', geometryGetReadyEn.faq],
+  ] as const)('%s FAQs have no program prices', (_name, faqs) => {
+    for (const faq of faqs) {
+      expect(`${faq.question} ${faq.answer}`).not.toMatch(PRICE_EXCEPT_SAVINGS_OFFER);
     }
   });
 
