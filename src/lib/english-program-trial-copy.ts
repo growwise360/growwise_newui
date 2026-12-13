@@ -16,7 +16,7 @@ export const ELEMENTARY_ENGLISH_TRIAL: MathTrialBandConfig = {
     'Parent debrief — recommended level and monthly program fit',
     'No pressure to enroll',
   ],
-  feeNote: `The ${TRIAL_FEE} trial fee is credited in full if you enroll within 7 days.`,
-  footnote: 'Trial fee applies to Grades 1–5. Fee credited upon enrollment within 7 days of trial session.',
+  feeNote: `This is a real instructional session, not a demo. The ${TRIAL_FEE} covers this one session.`,
+  footnote: 'Trial fee applies to Grades 1–5.',
   enrollPath: '/enroll-academic',
 }

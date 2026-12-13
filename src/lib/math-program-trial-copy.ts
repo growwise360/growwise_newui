@@ -28,8 +28,8 @@ export const ELEMENTARY_TRIAL: MathTrialBandConfig = {
     'Parent debrief at the end — what we found, what we would focus on, which program fits',
     'No pressure, no obligation',
   ],
-  feeNote: `The ${TRIAL_FEE} is not a deposit. It is a session fee — for a real session, with a real instructor, producing a real result. If you enroll within 7 days, it is credited in full toward your first month.`,
-  footnote: 'Trial fee applies to Grades 1–8. Fee waived upon enrollment within 7 days of trial session.',
+  feeNote: `This is a real instructional session, not a demo. The ${TRIAL_FEE} covers this one session.`,
+  footnote: 'Trial fee applies to Grades 1–5.',
   enrollPath: '/enroll-academic',
 }
 
@@ -46,8 +46,8 @@ export const MIDDLE_SCHOOL_TRIAL: MathTrialBandConfig = {
     'Determines which track and course level fits: standard or accelerated',
     'Parent debrief: what the trial showed, which program type fits, what month one would focus on',
   ],
-  feeNote: `This is a real instructional session — not a demo. The ${TRIAL_FEE} is credited toward your first month if you enroll within 7 days.`,
-  footnote: 'Trial fee applies to Grades 6–8. Fee waived upon enrollment within 7 days.',
+  feeNote: `This is a real instructional session, not a demo. The ${TRIAL_FEE} covers this one session.`,
+  footnote: 'Trial fee applies to Grades 6–8.',
   enrollPath: '/enroll-academic',
 }
 
@@ -64,7 +64,7 @@ export const HIGH_SCHOOL_TRIAL: MathTrialBandConfig = {
     'Parent debrief on course fit, monthly program type, and what the first month would focus on',
     'No pressure, no obligation',
   ],
-  feeNote: `The ${TRIAL_FEE} is a session fee for a real instructional session — not a demo. If you enroll in a monthly program within 7 days, it is credited toward your first month.`,
-  footnote: 'Trial fee applies to Grades 9–12. Fee waived upon enrollment within 7 days.',
+  feeNote: `This is a real instructional session, not a demo. The ${TRIAL_FEE} covers this one session.`,
+  footnote: 'Trial fee applies to Grades 9–12.',
   enrollPath: '/enroll-academic',
 }

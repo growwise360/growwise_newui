@@ -1102,7 +1102,7 @@
           "fee_type": "enrollment",
           "name": "Trial session",
           "amount": 45,
-          "description": "Credited in full if enrolled within 7 days"
+          "description": "Single trial session"
         }
       ],
       "program_addons": []

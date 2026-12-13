@@ -64,12 +64,12 @@ export function buildHighSchoolTrialFaqAnswer(): string {
 
 export function buildMiddleSchoolTrialFaqAnswer(): string {
   const trial = formatTrialSessionFeeLabel();
-  return `A single 90-minute instructional session where your child works with a GrowWise instructor on real course-level problems. At the end, we give you a debrief on what we found, which track fits, and which course level to start at. The ${trial} fee is fully waived if you enroll within 7 days.`;
+  return `A single 90-minute, ${trial} instructional session where your child works with a GrowWise instructor on real course-level problems. At the end, we give you a debrief on what we found, which track fits, and which course level to start at.`;
 }
 
 export function buildMiddleSchoolTrialVsMonthlyFaqAnswer(): string {
   const trial = formatTrialSessionFeeLabel();
-  return `The ${trial} trial is a single 90-minute instructional session to try GrowWise before committing. Monthly programs are structured enrollments with a fixed curriculum scope, live small groups, and ongoing progress. The trial fee is waived if you enroll within 7 days.`;
+  return `The ${trial} trial is a single 90-minute instructional session to try GrowWise before committing. Monthly programs are structured enrollments with a fixed curriculum scope, live small groups, and ongoing progress.`;
 }
 
 export function buildHighSchoolMonthlyVsDropInFaqAnswer(): string {
