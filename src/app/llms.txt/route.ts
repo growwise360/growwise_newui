@@ -50,7 +50,7 @@ const BODY = `# GrowWise School
 - Live instruction: programs are teacher-led, available online nationwide, and in person at the Dublin, California campus.
 
 ## Assessment
-- The free assessment is approximately 30 minutes for Grades 3–12, available online or in person.
+- The free assessment is approximately 40 minutes for Grades 3–12, available online or in person.
 - Families receive the identified gap and a brief next-step plan without a commitment to enroll.
 - A separate 60-minute Full Diagnostic may be available when a deeper written analysis is needed; current terms are confirmed by the GrowWise team.
 - Assessment page: https://growwiseschool.org/book-assessment

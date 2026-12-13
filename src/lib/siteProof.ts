@@ -47,7 +47,7 @@ export const COMMERCIAL_VALUE_ROUTES = {
   },
   '/academic/english/elementary': {
     outcome: 'Identify whether fluency, comprehension, grammar, or writing structure needs attention first.',
-    firstResult: 'Written next-step plan after a 30-minute assessment',
+    firstResult: 'Written next-step plan after a 40-minute assessment',
     actionLabel: 'Find the English Gap',
     actionHref: '/book-assessment',
   },
@@ -113,7 +113,7 @@ export const COMMERCIAL_VALUE_ROUTES = {
   },
   '/courses/integrated-math-1-dublin-ca': {
     outcome: 'Find the algebra, functions, or problem-solving gap lowering Integrated Math 1 confidence.',
-    firstResult: 'Written next-step plan after a 30-minute assessment',
+    firstResult: 'Written next-step plan after a 40-minute assessment',
     actionLabel: 'Find the IM1 Gap',
     actionHref: '/book-assessment',
   },

@@ -39,7 +39,7 @@ describe('book assessment request promise (P0-02)', () => {
   });
 
   it('uses request wording for the primary CTA, with the eligibility/confirm line near it', () => {
-    expect(pageClient).toContain("const FREE_ASSESSMENT_CTA_LABEL = 'Request a free 30-minute assessment';");
+    expect(pageClient).toContain("const FREE_ASSESSMENT_CTA_LABEL = 'Request a free 40-minute assessment';");
     expect(pageClient).toContain(
       "\"Math & English, grades 3–12 · Dublin or online · We'll contact you to confirm\"",
     );

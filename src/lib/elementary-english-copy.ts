@@ -30,7 +30,7 @@ export const ELEMENTARY_ENGLISH_COPY = {
       '2 sessions/week · 60 min · 3, 6 or 9-month packages',
       'Aligned to California Common Core ELA',
     ],
-    primaryCta: 'Request free 30-min assessment',
+    primaryCta: 'Request free 40-min assessment',
     secondaryCta: 'Take the free self-check',
     microCopy:
       'No charge. No commitment. Assessment places your child in the right level before the first paid session.',

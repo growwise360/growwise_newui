@@ -85,7 +85,9 @@ test.describe('Book assessment form', { tag: '@critical' }, () => {
     // No visible field-level validation errors before submit
     await expect(page.getByText(/Parent name is required|Email address is required|Phone number is invalid|Grade level is required|Subject interest is required|Consent is required/i)).toHaveCount(0);
 
-    const submitBtn = page.getByTestId('assessment-submit');
+    // Scope to the hydrated form: while the page streams in, a second copy of the
+    // submit button can exist for a moment, which breaks a page-wide locator.
+    const submitBtn = form.getByTestId('assessment-submit');
     await expect(submitBtn).toBeEnabled({ timeout: 15000 });
     await submitBtn.scrollIntoViewIfNeeded();
 
@@ -109,7 +111,7 @@ test.describe('Book assessment form', { tag: '@critical' }, () => {
   test('shows updated assessment positioning and Growy intake helper', async ({ page }) => {
     await page.goto(localePath('/book-assessment'));
 
-    await expect(page.getByRole('heading', { level: 1, name: /Free 30-Minute Assessment/i })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /Free 40-Minute Assessment/i })).toBeVisible();
     await expect(page.getByText(/Find the exact gap\. Leave with a brief written next-step plan\. No cost, no pressure\./i).first()).toBeVisible();
     await expect(page.getByText(/Leave knowing the exact skill gap\. If we cannot identify it, we.ll run a second session free\./i).first()).toBeVisible();
     await expect(page.getByText(/60-Minute Full Diagnostic · \$49/i).first()).toBeVisible();

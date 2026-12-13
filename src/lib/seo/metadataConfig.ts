@@ -422,7 +422,7 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   '/book-assessment': {
     title: 'Free Math & English Assessment Dublin CA | GrowWise',
     description:
-      'Find the exact Math or English gap in 30 minutes and leave with a written next-step plan. Free for Grades 3–12 in Dublin, CA or live online.',
+      'Find the exact Math or English gap in 40 minutes and leave with a written next-step plan. Free for Grades 3–12 in Dublin, CA or live online.',
     keywords:
       'free academic assessment Dublin CA, math assessment, English assessment, Grades 3-12 assessment, math English evaluation, diagnostic learning plan',
     path: '/book-assessment',

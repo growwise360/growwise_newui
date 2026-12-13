@@ -36,7 +36,7 @@ export function HomeHero() {
 
         <div className="hero-sub-wrap hero-sub-wrap-static">
           <p className="hero-sub hero-assessment-line">
-            Start with a free 30-minute assessment and a written next-step plan.
+            Start with a free 40-minute assessment and a written next-step plan.
           </p>
           <p className="hero-outcome-line">
             Find the learning gap. Build the skill. See measurable progress.
@@ -60,7 +60,7 @@ export function HomeHero() {
             className="hero-btn-orange hero-btn-primary"
             onClick={() => trackCTAClick('hero_cta_assessment_click', 'homepage_hero')}
           >
-            Request a free 30-minute assessment
+            Request a free 40-minute assessment
           </Link>
           <div className="hero-secondary-block">
             <Link

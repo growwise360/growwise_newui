@@ -15,11 +15,11 @@ const source = fs.readFileSync(
 
 describe('book assessment Hormozi redesign', () => {
   it('keeps the free offer primary with verified proof, guarantee, and value CTA', () => {
-    expect(source).toContain('Free 30-Minute Assessments · Grades 3–12 · In Person or Online');
-    expect(source).toContain('Free 30-Minute Assessment');
+    expect(source).toContain('Free 40-Minute Assessments · Grades 3–12 · In Person or Online');
+    expect(source).toContain('Free 40-Minute Assessment');
     expect(source).toContain('Find the exact gap. Leave with a brief written next-step plan. No cost, no pressure.');
     expect(source).toContain("we&apos;ll run a second session free");
-    expect(source).toContain("const FREE_ASSESSMENT_CTA_LABEL = 'Request a free 30-minute assessment';");
+    expect(source).toContain("const FREE_ASSESSMENT_CTA_LABEL = 'Request a free 40-minute assessment';");
     expect(source).toContain('`${FREE_ASSESSMENT_CTA_LABEL} →`');
     expect(source).toContain('24-hour response · SSL secure · No credit card');
     expect(source).not.toContain('12 spots left');

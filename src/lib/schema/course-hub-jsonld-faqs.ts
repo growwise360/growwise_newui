@@ -42,7 +42,7 @@ export const MATH_COURSE_VISIBLE_FAQS: FAQItem[] = [
   {
     question: 'How do I know which math course is right for my child?',
     answer:
-      "We offer a free 30-minute placement assessment to evaluate your child's current math level and identify strengths and areas for improvement. Our education experts will recommend the perfect math program based on the assessment results, your child's grade level, and learning goals.",
+      "We offer a free 40-minute placement assessment to evaluate your child's current math level and identify strengths and areas for improvement. Our education experts will recommend the perfect math program based on the assessment results, your child's grade level, and learning goals.",
   },
   {
     question: 'Are your math courses aligned with school curriculum?',
@@ -143,7 +143,7 @@ export const BOOK_ASSESSMENT_FAQ_JSONLD: FAQItem[] = [
   {
     question: 'How long does a GrowWise assessment take?',
     answer:
-      'The free assessment takes about 30 minutes and is available for students in Grades 3–12. The separate 60-minute Full Diagnostic is a deeper review with gap analysis, mistake-pattern review, and a comprehensive written learning plan.',
+      'The free assessment takes about 40 minutes and is available for students in Grades 3–12. The separate 60-minute Full Diagnostic is a deeper review with gap analysis, mistake-pattern review, and a comprehensive written learning plan.',
   },
   {
     question: 'What subjects does the GrowWise assessment cover?',

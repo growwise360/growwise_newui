@@ -115,10 +115,10 @@ const NEIGHBORHOODS: Record<string, { name: string; headline: string }> = {
 const DEFAULT_ASSESSMENT_HEADLINE =
   'Advanced Math & English Readiness Assessment for Grades 3–12.';
 
-const DEFAULT_ASSESSMENT_TYPE = 'Free 30-Minute Assessment';
+const DEFAULT_ASSESSMENT_TYPE = 'Free 40-Minute Assessment';
 const FULL_DIAGNOSTIC_TYPE = 'Full Diagnostic';
 // The form sends a request; staff confirm the time. Do not use "booked/confirmed" copy here.
-const FREE_ASSESSMENT_CTA_LABEL = 'Request a free 30-minute assessment';
+const FREE_ASSESSMENT_CTA_LABEL = 'Request a free 40-minute assessment';
 const ASSESSMENT_ELIGIBILITY_LINE =
   "Math & English, grades 3–12 · Dublin or online · We'll contact you to confirm";
 const VALID_ASSESSMENT_SUBJECTS = ['Math', 'English', ...ONLINE_SCIENCE_SUBJECTS, 'Both', 'SAT/PSAT', 'ACT', 'Coding / AI / Game Development', 'Robotics'];
@@ -644,7 +644,7 @@ export default function BookAssessmentPageClient() {
           role="status"
           aria-label="Assessment availability"
         >
-          Free 30-Minute Assessments · Grades 3–12 · In Person or Online
+          Free 40-Minute Assessments · Grades 3–12 · In Person or Online
         </div>
         <div className="relative isolate min-h-[24rem] overflow-hidden bg-[#1F396D] md:min-h-[26rem]" aria-labelledby="book-assessment-hero-h1">
           <div className="absolute inset-0">
@@ -667,13 +667,13 @@ export default function BookAssessmentPageClient() {
           </div>
           <div className="relative z-10 mx-auto max-w-6xl px-5 py-10 md:px-12 md:py-12 lg:py-14">
             <p className="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#FED7AA]">
-              Free · 30 minutes · Grades 3–12
+              Free · 40 minutes · Grades 3–12
             </p>
             <h1
               id="book-assessment-hero-h1"
               className="font-heading mt-6 max-w-3xl text-3xl font-black leading-tight text-white md:text-5xl"
             >
-              Free 30-Minute Assessment
+              Free 40-Minute Assessment
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/90 md:text-lg">
               Find the exact gap. Leave with a brief written next-step plan. No cost, no pressure.
@@ -832,7 +832,7 @@ export default function BookAssessmentPageClient() {
                           <p className="mt-1 text-sm font-bold text-[#1F396D] sm:text-base">
                             {isFullDiagnosticSelected
                               ? '60-Minute Full Diagnostic · $49'
-                              : 'Free 30-Minute Assessment'}
+                              : 'Free 40-Minute Assessment'}
                           </p>
                           <p id="selectedAssessmentType-help" className="mt-1 text-xs leading-relaxed text-slate-600">
                             {isFullDiagnosticSelected

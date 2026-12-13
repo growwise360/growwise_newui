@@ -8,7 +8,7 @@ import { sendFormSms } from '@/lib/twilioSms'
 import { CONTACT_INFO } from '@/lib/constants'
 
 /**
- * Server side of "Request a free 30-minute assessment" (/book-assessment → POST /api/assessment).
+ * Server side of "Request a free 40-minute assessment" (/book-assessment → POST /api/assessment).
  * Email, SMS, HubSpot and visitor logging are mocked: no real lead is ever sent from tests.
  */
 
@@ -43,7 +43,7 @@ const FORM_PAYLOAD = {
   studentName: 'Not provided yet',
   grade: 'Grade 7',
   subjects: ['Math'],
-  assessmentType: 'Free 30-Minute Assessment',
+  assessmentType: 'Free 40-Minute Assessment',
   mode: 'Flexible',
   schedule: 'Flexible - discuss during callback',
   hearAboutUs: '',

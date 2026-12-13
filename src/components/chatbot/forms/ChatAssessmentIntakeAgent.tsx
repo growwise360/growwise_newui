@@ -87,7 +87,7 @@ const QUESTIONS: Array<{
   {
     field: "assessmentType",
     question: "How would you like to start?",
-    options: ["Free 30-Minute Assessment", "Full Diagnostic"],
+    options: ["Free 40-Minute Assessment", "Full Diagnostic"],
   },
   {
     field: "grade",
