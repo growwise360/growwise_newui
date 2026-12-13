@@ -198,7 +198,7 @@ export const MATH_HUB_COPY = {
         label: 'They need consistent support through the school year',
         symptoms: 'Weekly instruction that tracks school, progress updates, continuity',
         resolution:
-          '3-month rolling programs with monthly parent reports. Renew by quarter.',
+          '3, 6 or 9-month programs with monthly parent reports.',
         primaryCta: { label: 'Request free assessment', href: '/book-assessment' },
         secondaryCta: { label: 'See year-round packages', href: '/academic/math#packages' },
       },
@@ -219,9 +219,9 @@ export const MATH_HUB_COPY = {
           'Based on assessment results, we place your child in the right grade band and curriculum track — standard or accelerated. Group size: 6–10 students.',
       },
       {
-        title: '3-month program',
+        title: '3, 6 or 9-month program',
         description:
-          'Defined curriculum scope. Sessions twice per week. Monthly parent progress report showing skills covered, patterns corrected, and next steps. Renew by quarter.',
+          'Defined curriculum scope. Sessions twice per week. Monthly parent progress report showing skills covered, patterns corrected, and next steps.',
       },
     ] as const,
   },

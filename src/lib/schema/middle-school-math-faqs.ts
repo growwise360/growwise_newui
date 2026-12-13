@@ -32,9 +32,9 @@ export const MIDDLE_SCHOOL_MATH_VISIBLE_FAQS: FAQItem[] = [
     answer: buildMiddleSchoolTrialFaqAnswer(),
   },
   {
-    question: 'Is there a registration fee?',
+    question: 'Is there an enrollment fee?',
     answer:
-      'No registration fee through July 2026. Enroll before then to lock in fee-free enrollment.',
+      'Package pricing, including the enrollment fee, is shared in your private offer after the free assessment. The enrollment fee is waived when you pay for a package in full upfront.',
   },
   {
     question: 'How does GrowWise support students on the Integrated Math pathway?',
@@ -47,7 +47,7 @@ export const MIDDLE_SCHOOL_MATH_VISIBLE_FAQS: FAQItem[] = [
       'Students share their syllabus, pacing guide, portal topics, or current unit plan. After curriculum review, lessons are personalized around that school sequence — designed to stay closely aligned (95% school-aligned after review) to what the student is learning in class.',
   },
   {
-    question: `What is the difference between the ${formatTrialSessionFeeLabel()} trial and monthly enrollment?`,
+    question: `What is the difference between the ${formatTrialSessionFeeLabel()} trial and a class package?`,
     answer: buildMiddleSchoolTrialVsMonthlyFaqAnswer(),
   },
 ]

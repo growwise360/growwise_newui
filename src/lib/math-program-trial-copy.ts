@@ -55,13 +55,13 @@ export const HIGH_SCHOOL_TRIAL: MathTrialBandConfig = {
   gradeLabel: 'Grades 9–12',
   durationLabel: 'One session · 90 minutes',
   sessionTitle: 'Trial session — Grades 9–12',
-  introHeading: 'Try one session before choosing a monthly program.',
+  introHeading: 'Try one session before choosing a package.',
   introBody:
-    `High school math support is course-specific. A ${TRIAL_FEE} trial session is designed to show how we align to your student's current class — syllabus, unit, and test schedule — separate from monthly enrollment or per-session drop-in catalog options below.`,
+    `High school math support is course-specific. A ${TRIAL_FEE} trial session is designed to show how we align to your student's current class — syllabus, unit, and test schedule — separate from class packages or per-session drop-in catalog options below.`,
   bullets: [
     'Instructor works through problems aligned to the student\'s current high school course',
     'Identifies whether the gap is in the current unit, a prior course, or a prerequisite skill',
-    'Parent debrief on course fit, monthly program type, and what the first month would focus on',
+    'Parent debrief on course fit, program type, and what the first weeks would focus on',
     'No pressure, no obligation',
   ],
   feeNote: `This is a real instructional session, not a demo. The ${TRIAL_FEE} covers this one session.`,

@@ -53,8 +53,8 @@ export const ELEMENTARY_MATH_VISIBLE_FAQS: FAQItem[] = [
       'A single 60-minute instructional session where your child works with a GrowWise instructor on real grade-level problems. At the end we give you a debrief on what we found and which program fits. Current session and program pricing is shared before enrollment.',
   },
   {
-    question: 'Is there a registration fee?',
+    question: 'Is there an enrollment fee?',
     answer:
-      'No registration fee through July 2026. After that a one-time registration fee applies. Enroll before July 2026 to lock in fee-free enrollment.',
+      'Package pricing, including the enrollment fee, is shared in your private offer after the free assessment. The enrollment fee is waived when you pay for a package in full upfront.',
   },
 ]

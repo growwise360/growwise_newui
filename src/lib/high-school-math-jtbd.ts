@@ -61,10 +61,10 @@ export const HIGH_SCHOOL_JTBD_SITUATIONS: readonly HighSchoolJtbdSituation[] = [
   {
     id: 'year-round',
     leftLabel: 'We need consistent, school-aligned support all year',
-    tagPill: '→ Monthly program',
+    tagPill: '→ 3, 6 or 9-month program',
     panelHeading: 'Year-round support tracks what school is teaching now',
     panelBody:
-      'Monthly programs are built around the student\'s current course sequence. Bring syllabus topics, portal units, homework, and upcoming tests — we personalize lessons around that sequence and report progress monthly.',
+      'Programs are built around the student\'s current course sequence. Bring syllabus topics, portal units, homework, and upcoming tests — we personalize lessons around that sequence and report progress monthly.',
     primaryCta: 'assessment',
     primaryLabel: 'Request free assessment',
     secondaryHref: '/book-assessment',

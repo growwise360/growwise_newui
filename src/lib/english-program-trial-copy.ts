@@ -9,11 +9,11 @@ export const ELEMENTARY_ENGLISH_TRIAL: MathTrialBandConfig = {
   sessionTitle: 'Trial session — Elementary English',
   introHeading: 'Prefer to try one session first?',
   introBody:
-    'Your child works on real reading and writing tasks with a GrowWise instructor. We identify pillar gaps and explain which level fits. You leave with a clear picture before committing to a monthly program.',
+    'Your child works on real reading and writing tasks with a GrowWise instructor. We identify pillar gaps and explain which level fits. You leave with a clear picture before committing to a package.',
   bullets: [
     'Instructor-led work on grade-appropriate reading and writing',
     'Identifies fluency, vocabulary, grammar, and writing gaps',
-    'Parent debrief — recommended level and monthly program fit',
+    'Parent debrief — recommended level and package fit',
     'No pressure to enroll',
   ],
   feeNote: `This is a real instructional session, not a demo. The ${TRIAL_FEE} covers this one session.`,

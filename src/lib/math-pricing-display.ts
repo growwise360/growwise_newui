@@ -69,9 +69,9 @@ export function buildMiddleSchoolTrialFaqAnswer(): string {
 
 export function buildMiddleSchoolTrialVsMonthlyFaqAnswer(): string {
   const trial = formatTrialSessionFeeLabel();
-  return `The ${trial} trial is a single 90-minute instructional session to try GrowWise before committing. Monthly programs are structured enrollments with a fixed curriculum scope, live small groups, and ongoing progress.`;
+  return `The ${trial} trial is a single 90-minute instructional session to try GrowWise before committing. Class packages run 3, 6 or 9 months and are structured enrollments with a fixed curriculum scope, live small groups, and ongoing progress.`;
 }
 
 export function buildHighSchoolMonthlyVsDropInFaqAnswer(): string {
-  return 'Monthly high school math programs are structured enrollments with a defined course focus, weekly small-group instruction, curriculum alignment, and parent progress updates. Drop-in help is less structured and is better for one-off questions than long-term course improvement.';
+  return 'High school math packages run 3, 6 or 9 months and are structured enrollments with a defined course focus, weekly small-group instruction, curriculum alignment, and parent progress updates. Drop-in help is less structured and is better for one-off questions than long-term course improvement.';
 }
