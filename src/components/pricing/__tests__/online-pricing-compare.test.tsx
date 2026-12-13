@@ -116,16 +116,13 @@ describe('/pricing page structure', () => {
     expect(tablist.compareDocumentPosition(processHeading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
-  it('keeps unconfirmed credits and upfront discount out of the active "Ways to save" offers', async () => {
-    await renderPage()
-    const savings = screen.getByRole('heading', { level: 2, name: 'Ways to save' }).closest('section')
-    const pending = screen.getByRole('heading', { level: 2, name: /not yet available/i }).closest('section')
-    expect(savings).not.toBeNull()
-    expect(pending).not.toBeNull()
-    expect(within(savings as HTMLElement).queryByRole('heading', { name: 'Purchase credits' })).toBeNull()
-    expect(within(savings as HTMLElement).queryByRole('heading', { name: 'Pay the term upfront' })).toBeNull()
-    expect(within(pending as HTMLElement).getByRole('heading', { name: 'Purchase credits' })).toBeInTheDocument()
-    expect(within(pending as HTMLElement).getByRole('heading', { name: 'Pay the term upfront' })).toBeInTheDocument()
+  it('does not show credits or the upfront-term discount anywhere on the page (GGW-53)', async () => {
+    const { container } = await renderPage()
+    expect(screen.getByRole('heading', { level: 2, name: 'Ways to save' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Purchase credits' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Pay the term upfront' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: /not yet available/i })).toBeNull()
+    expect(container.textContent ?? '').not.toMatch(/purchase credits|upfront|discount/i)
   })
 
   it('keeps the bottom inquiry CTA intact', async () => {

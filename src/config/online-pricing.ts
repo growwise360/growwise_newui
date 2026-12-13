@@ -79,6 +79,7 @@ export const ONLINE_CATALOG_CONFIG = {
     { id: 'high-four-mixed-advanced', label: 'High school, 1 Core + 3 Advanced', core: 1447, advanced: null },
     { id: 'high-four-mixed-even', label: 'High school, 2 Core + 2 Advanced', core: 1397, advanced: null },
   ],
+  // Not shown publicly (GGW-53: no credits or upfront discount on public pages). Kept for internal use only.
   singlePurchaseCredit: 50,
   bundlePurchaseCredit: 65,
   upfrontDiscountPercent: 5,
