@@ -43,7 +43,6 @@ export type MathHubGradeBandCard = {
 export type MathHubProgramOption = {
   readonly name: string;
   readonly schedule: string;
-  readonly price: string;
   readonly subtitle?: string;
   readonly bestFor?: string;
   readonly featured?: boolean;
@@ -239,12 +238,11 @@ export const MATH_HUB_COPY = {
         tracks: 'Beginner · Champ · Pro',
         ctaLabel: 'See full program',
         options: [
-          { name: 'Grade 1&2 Math', schedule: '75 minutes per week', price: '$169/mo' },
-          { name: 'Grade 3-5 Math', schedule: '2 × 60 min/week', price: '$289/mo' },
+          { name: 'Grade 1&2 Math', schedule: '75 minutes per week' },
+          { name: 'Grade 3-5 Math', schedule: '2 × 60 min/week' },
           {
             name: 'Math + Coding',
             schedule: '2 × 60 min/week',
-            price: '$295/mo',
             bestFor: 'Scratch or Roblox',
           },
         ],
@@ -260,14 +258,12 @@ export const MATH_HUB_COPY = {
           {
             name: 'Regular Math Program',
             schedule: '150 minutes per week',
-            price: '$289/mo',
             bestFor: 'Small-group math support for the current course sequence',
             featured: true,
           },
           {
             name: 'Advanced Math',
             schedule: '150 minutes per week',
-            price: '$295/mo',
             bestFor:
               '4–6 students per group · Quarterly tests on all topics taught that quarter',
           },
@@ -283,12 +279,11 @@ export const MATH_HUB_COPY = {
         tracks: 'Algebra 1 · Algebra 2 · Calculus',
         ctaLabel: 'See full program',
         options: [
-          { name: '1 Subject', schedule: '150 min/week', price: '$369/mo' },
+          { name: '1 Subject', schedule: '150 min/week' },
           {
             name: 'AP Math',
             subtitle: '(100% School Aligned)',
             schedule: '150 min/week',
-            price: '$376/mo',
           },
         ],
       },

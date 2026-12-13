@@ -19,11 +19,13 @@ describe('MATH_HUB_COPY pricing', () => {
     ]);
   });
 
-  it('program option cards list real prices per band', () => {
-    const entryPrices = MATH_HUB_COPY.programOptions.cards.map(
-      (c) => c.options[0]?.price,
-    );
-    expect(entryPrices).toEqual(['$169/mo', '$289/mo', '$369/mo']);
+  // GGW-53: prices are shared only in private offers, so the hub options carry none.
+  it('program option cards list options per band with no prices', () => {
+    for (const card of MATH_HUB_COPY.programOptions.cards) {
+      for (const option of card.options) {
+        expect(option).not.toHaveProperty('price');
+      }
+    }
 
     const elementary = MATH_HUB_COPY.programOptions.cards.find(
       (c) => c.id === 'elementary',
@@ -33,20 +35,11 @@ describe('MATH_HUB_COPY pricing', () => {
       'Grade 3-5 Math',
       'Math + Coding',
     ]);
-    expect(elementary?.options.map((o) => o.price)).toEqual([
-      '$169/mo',
-      '$289/mo',
-      '$295/mo',
-    ]);
     expect(elementary?.options[2]?.bestFor).toBe('Scratch or Roblox');
 
     const middle = MATH_HUB_COPY.programOptions.cards.find(
       (c) => c.id === 'middle-school',
     );
-    expect(middle?.options.map((o) => o.price)).toEqual([
-      '$289/mo',
-      '$295/mo',
-    ]);
     expect(middle?.options.map((o) => o.name)).toEqual([
       'Regular Math Program',
       'Advanced Math',
@@ -59,7 +52,6 @@ describe('MATH_HUB_COPY pricing', () => {
       (c) => c.id === 'high-school',
     );
     expect(high?.options.map((o) => o.name)).toEqual(['1 Subject', 'AP Math']);
-    expect(high?.options.map((o) => o.price)).toEqual(['$369/mo', '$376/mo']);
   });
 
   it('middle program card includes current included benefit', () => {

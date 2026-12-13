@@ -32,7 +32,7 @@ export const RSM_ALTERNATIVE_DUBLIN_CA_FAQS: readonly ResourceArticleFaq[] = [
   {
     question: 'How much does GrowWise cost compared to RSM?',
     answer:
-      'GrowWise monthly tuition is $289 for middle school math, $295 for advanced middle school math, and from $369 for high school. Publicly listed RSM rates typically fall in the $350–$500+ per month range depending on grade and location — verify current pricing with the specific branch. If your goal is school performance in the DUSD, PUSD, or SRVUSD sequence, the alignment difference usually matters more than the price difference.',
+      'GrowWise classes are 3, 6 or 9-month packages, and pricing is shared in a private offer after the free assessment. Publicly listed RSM rates typically fall in the $350–$500+ per month range depending on grade and location — verify current pricing with the specific branch. If your goal is school performance in the DUSD, PUSD, or SRVUSD sequence, the alignment difference usually matters more than the price difference.',
   },
 ] as const
 

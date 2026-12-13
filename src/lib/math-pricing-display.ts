@@ -7,43 +7,12 @@ export function formatTrialSessionFeeLabel(): string {
   return `$${MATH_TRIAL_SESSION_FEE_USD}`;
 }
 
-/** Parse first dollar amount from strings like "$189/mo" or "From $189/month". */
-export function parseMonthlyUsdFromLabel(label: string): number | null {
-  const match = label.match(/\$(\d+)/);
-  if (!match) return null;
-  return Number.parseInt(match[1], 10);
-}
-
 export function getMathHubProgramCard(bandId: MathGradeBandId) {
   return MATH_HUB_COPY.programOptions.cards.find((card) => card.id === bandId);
 }
 
 export function getMathHubGradeBandCard(bandId: MathGradeBandId) {
   return MATH_HUB_COPY.gradeBands.cards.find((card) => card.id === bandId);
-}
-
-/** Lowest monthly program tier (first option) for a grade band. */
-export function getMathHubMinMonthlyUsd(bandId: MathGradeBandId): number {
-  const card = getMathHubProgramCard(bandId);
-  const firstPrice = card?.options[0]?.price;
-  const parsed = firstPrice ? parseMonthlyUsdFromLabel(firstPrice) : null;
-  if (parsed == null) {
-    throw new Error(`Missing monthly price for math band: ${bandId}`);
-  }
-  return parsed;
-}
-
-export function formatFromMonthlyPhrase(bandId: MathGradeBandId): string {
-  return `from $${getMathHubMinMonthlyUsd(bandId)}/month`;
-}
-
-export function formatUsdPerMonth(amount: number): string {
-  return `$${amount}/mo`;
-}
-
-/** Schema.org offer price string (no currency symbol). */
-export function getMathHubSchemaOfferPrice(bandId: MathGradeBandId): string {
-  return String(getMathHubMinMonthlyUsd(bandId));
 }
 
 export function buildMiddleSchoolMetaDescription(): string {
