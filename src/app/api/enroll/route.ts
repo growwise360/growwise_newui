@@ -6,6 +6,7 @@ import { CONTACT_INFO } from '@/lib/constants';
 import {
   isBrevoTransactionalReady,
   sendBrevoTransactionalEmail,
+  upsertWebsiteLeadInBrevo,
 } from '@/lib/brevo';
 import { splitFullName, syncHubSpotLeadIfConfigured } from '@/lib/hubspot/submitForm';
 import { clientIpFrom, isAllowed } from '@/lib/chatRateLimit';
@@ -225,6 +226,18 @@ export async function POST(request: Request) {
       timestamp: new Date().toISOString(),
       ip: clientIpFrom(request),
     };
+
+    // Save the lead in Brevo first so an email problem cannot lose it.
+    const brevoLead = await upsertWebsiteLeadInBrevo({
+      source: 'enroll',
+      email: enrollmentData.email,
+      fullName: enrollmentData.fullName,
+      phone: enrollmentData.mobile,
+      subjectInterest: [enrollmentData.course, enrollmentData.bootcamp].filter((v) => v && v !== 'None').join(', '),
+    });
+    if (!brevoLead.success && !brevoLead.skipped) {
+      console.error('[enroll] Brevo lead save failed:', brevoLead.error);
+    }
 
     const emailResult = await sendEnrollmentEmails(enrollmentData);
 

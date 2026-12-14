@@ -1,9 +1,13 @@
 /** @jest-environment node */
 
 import {
+  addBulletinContactToBrevoList,
   upsertAssessmentLeadInBrevo,
+  upsertMathFinalsLeadInBrevo,
   upsertSummerWaitlistLeadInBrevo,
+  upsertWebsiteLeadInBrevo,
   type AssessmentLeadBrevoInput,
+  type MathFinalsLeadBrevoInput,
 } from '@/lib/brevo'
 
 /** Test fixture only: fetch is mocked, nothing reaches Brevo. */
@@ -150,5 +154,82 @@ describe('upsertSummerWaitlistLeadInBrevo (Summer 2027 Waitlist, #38)', () => {
     })
     expect(result.skipped).toBe(true)
     expect(fetchMock).not.toHaveBeenCalled()
+  })
+})
+
+describe('all website leads → list #8, summer leads → summer list (owner, 2026-12-13)', () => {
+  const env = { ...process.env }
+  const fetchMock = jest.fn()
+  const sent = (): SentBody[] =>
+    fetchMock.mock.calls.map(([, init]) => JSON.parse((init as RequestInit).body as string) as SentBody)
+
+  beforeEach(() => {
+    process.env.BREVO_API_KEY = 'test-key'
+    process.env.BREVO_LIST_ASSESSMENT = '8'
+    process.env.BREVO_LIST_SUMMER_WAITLIST = '38'
+    process.env.BREVO_LIST_BULLETIN = '25'
+    delete process.env.BREVO_LIST_MATH_FINALS
+    fetchMock.mockReset()
+    fetchMock.mockImplementation(async () => new Response('{"id":1}', { status: 201 }))
+    global.fetch = fetchMock as unknown as typeof fetch
+  })
+
+  afterAll(() => {
+    process.env = env
+  })
+
+  it.each([
+    ['enroll', 8],
+    ['self_check', 8],
+    ['workshop', 8],
+    ['chatbot-contact', 8],
+    ['book-trial-modal', 8],
+    ['program_recommendation:/academic/english', 8],
+    ['summer_math_enroll', 38],
+    ['academic-summer-programs', 38],
+    ['program_recommendation:/camps/summer', 38],
+  ])('%s → list %i', async (source, list) => {
+    const result = await upsertWebsiteLeadInBrevo({ source, email: 'Lead@Example.com', fullName: 'Test Parent' })
+    expect(result).toEqual({ success: true })
+    expect(sent()[0].listIds).toEqual([list])
+    expect(sent()[0].email).toBe('lead@example.com')
+    expect(sent()[0].attributes.SOURCE).toBe(source)
+  })
+
+  it('sends only attributes that exist in Brevo, skipping empty ones', async () => {
+    await upsertWebsiteLeadInBrevo({ source: 'enroll', email: 'a@example.com', fullName: 'Test Parent', phone: '9255550142', grade: '', subjectInterest: 'Math' })
+    const { attributes } = sent()[0]
+    expect(Object.keys(attributes).sort()).toEqual(['FIRSTNAME', 'LASTNAME', 'PHONE', 'SOURCE', 'SUBJECT_INTEREST', 'SUBMITTED_AT'])
+  })
+
+  it('is skipped, not failed, when list #8 is not configured', async () => {
+    delete process.env.BREVO_LIST_ASSESSMENT
+    const result = await upsertWebsiteLeadInBrevo({ source: 'enroll', email: 'a@example.com' })
+    expect(result).toMatchObject({ success: false, skipped: true })
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it('math finals leads go on #8 even without their own list', async () => {
+    const lead: MathFinalsLeadBrevoInput = {
+      email: 'a@example.com',
+      interestKey: 'algebra-1',
+      interestLabel: 'Algebra 1',
+      parentName: 'Test Parent',
+      studentName: 'Test Student',
+      grade: 'Grade 9',
+      school: '',
+      subject: 'Math',
+      phone: '',
+      notes: '',
+      q4AgendaUploaded: false,
+      submittedAtIso: '2026-12-13T18:00:00.000Z',
+    }
+    await upsertMathFinalsLeadInBrevo(lead)
+    expect(sent()[0].listIds).toEqual([8])
+  })
+
+  it('bulletin sign-ups go on the bulletin list and #8', async () => {
+    await addBulletinContactToBrevoList('a@example.com')
+    expect(sent()[0].listIds).toEqual([25, 8])
   })
 })

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { CONTACT_INFO } from '@/lib/constants';
 import { sendEmail } from '@/lib/email';
+import { upsertWebsiteLeadInBrevo } from '@/lib/brevo';
 import { splitFullName, syncHubSpotLeadIfConfigured } from '@/lib/hubspot/submitForm';
 
 export interface WebinarWorkshopFormData {
@@ -87,6 +88,17 @@ export async function POST(request: Request) {
     };
 
     console.log('Workshop/Webinar registration:', { ...payload, email: payload.email });
+
+    const brevoLead = await upsertWebsiteLeadInBrevo({
+      source: payload.eventType,
+      email: payload.email,
+      fullName: payload.parentName,
+      phone: payload.phone,
+      grade: payload.grade,
+    });
+    if (!brevoLead.success && !brevoLead.skipped) {
+      console.error('[webinar-workshop] Brevo lead save failed:', brevoLead.error);
+    }
 
     const eventLabel = payload.eventTitle ?? `${payload.eventType === 'workshop' ? 'Workshop' : 'Webinar'}`;
     const eventDetail =
