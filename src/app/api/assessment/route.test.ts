@@ -2,7 +2,7 @@
 
 import { POST } from '@/app/api/assessment/route'
 import { __resetForTests } from '@/lib/chatRateLimit'
-import { sendBrevoTransactionalEmail } from '@/lib/brevo'
+import { sendBrevoTransactionalEmail, upsertAssessmentLeadInBrevo } from '@/lib/brevo'
 import { syncHubSpotLeadIfConfigured } from '@/lib/hubspot/submitForm'
 import { sendFormSms } from '@/lib/twilioSms'
 import { CONTACT_INFO } from '@/lib/constants'
@@ -15,6 +15,7 @@ import { CONTACT_INFO } from '@/lib/constants'
 jest.mock('@/lib/brevo', () => ({
   isBrevoTransactionalReady: jest.fn(() => true),
   sendBrevoTransactionalEmail: jest.fn(async () => ({ success: true, messageId: 'test-message' })),
+  upsertAssessmentLeadInBrevo: jest.fn(async () => ({ success: true })),
 }))
 jest.mock('@/lib/hubspot/submitForm', () => ({
   splitFullName: (name: string) => {
@@ -30,6 +31,7 @@ jest.mock('@/lib/analytics/visitorEventLogger', () => ({ logVisitorEvent: jest.f
 const mockedSendEmail = sendBrevoTransactionalEmail as jest.MockedFunction<typeof sendBrevoTransactionalEmail>
 const mockedHubSpot = syncHubSpotLeadIfConfigured as jest.MockedFunction<typeof syncHubSpotLeadIfConfigured>
 const mockedSms = sendFormSms as jest.MockedFunction<typeof sendFormSms>
+const mockedBrevoLead = upsertAssessmentLeadInBrevo as jest.MockedFunction<typeof upsertAssessmentLeadInBrevo>
 
 /**
  * Test fixture only — never a production lead. Captured from the real /book-assessment form
@@ -127,7 +129,19 @@ describe('POST /api/assessment (Request a free assessment)', () => {
     expect(mockedSendEmail).not.toHaveBeenCalled()
   })
 
-  it('returns a clear error (not a false success) when the email cannot be sent', async () => {
+  it('keeps the parent moving (success) when the email fails but Brevo saved the lead', async () => {
+    mockedSendEmail.mockResolvedValue({ success: false, error: 'brevo down' } as Awaited<
+      ReturnType<typeof sendBrevoTransactionalEmail>
+    >)
+    const response = await POST(assessmentRequest(FORM_PAYLOAD))
+    const json = (await response.json()) as { success?: boolean; message?: string }
+    expect(response.status).toBe(200)
+    expect(json.success).toBe(true)
+    expect(mockedBrevoLead).toHaveBeenCalledTimes(1)
+  })
+
+  it('returns a clear error (not a false success) when both Brevo and the email fail', async () => {
+    mockedBrevoLead.mockResolvedValueOnce({ success: false, error: 'brevo api down' })
     mockedSendEmail.mockResolvedValue({ success: false, error: 'brevo down' } as Awaited<
       ReturnType<typeof sendBrevoTransactionalEmail>
     >)
@@ -137,5 +151,50 @@ describe('POST /api/assessment (Request a free assessment)', () => {
     expect(json.success).toBe(false)
     expect(json.message).toMatch(/could not send your assessment request/i)
     expect(mockedHubSpot).not.toHaveBeenCalled()
+  })
+
+  describe('Brevo lead (CRM, list #8)', () => {
+    beforeEach(() => {
+      mockedSendEmail.mockResolvedValue({ success: true, messageId: 'test-message' } as Awaited<
+        ReturnType<typeof sendBrevoTransactionalEmail>
+      >)
+    })
+
+    it('saves the lead in Brevo before any email is sent, with the form details', async () => {
+      await POST(assessmentRequest(FORM_PAYLOAD))
+      expect(mockedBrevoLead).toHaveBeenCalledTimes(1)
+      expect(mockedBrevoLead).toHaveBeenCalledWith(
+        expect.objectContaining({
+          email: 'test.parent@example.com',
+          firstName: 'Test',
+          lastName: 'Parent',
+          phone: '+19255550142',
+          grade: 'Grade 7',
+          subjectInterest: 'Math',
+          assessmentType: 'Free 40-Minute Assessment',
+        }),
+      )
+      expect(mockedBrevoLead.mock.invocationCallOrder[0]).toBeLessThan(
+        mockedSendEmail.mock.invocationCallOrder[0],
+      )
+    })
+
+    it('still succeeds when Brevo fails, and tells the team in their email', async () => {
+      mockedBrevoLead.mockResolvedValueOnce({ success: false, error: 'brevo api down' })
+      const response = await POST(assessmentRequest(FORM_PAYLOAD))
+      expect(response.status).toBe(200)
+      const business = sentEmails().find((e) => e.to === CONTACT_INFO.businessEmail)
+      expect(business?.html).toContain('Brevo save FAILED')
+      expect(business?.text).toContain('Brevo save FAILED')
+      const parent = sentEmails().find((e) => e.to === FORM_PAYLOAD.email)
+      expect(`${parent?.html}${parent?.text}`).not.toContain('Brevo')
+    })
+
+    it('adds no warning when the Brevo list is simply not configured', async () => {
+      mockedBrevoLead.mockResolvedValueOnce({ success: false, skipped: true, error: 'not configured' })
+      await POST(assessmentRequest(FORM_PAYLOAD))
+      const business = sentEmails().find((e) => e.to === CONTACT_INFO.businessEmail)
+      expect(business?.html).not.toContain('Brevo save FAILED')
+    })
   })
 })
