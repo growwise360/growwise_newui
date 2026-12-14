@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { validatePhoneSimple } from '@/lib/phoneValidation';
+import { renderAssessmentConfirmationEmail } from '@/lib/assessmentConfirmationEmail';
 import { sendEmail, type SendEmailResult } from '@/lib/email';
 import { CONTACT_INFO } from '@/lib/constants';
 import {
@@ -442,9 +443,17 @@ async function sendUserAssessmentConfirmationEmail(
 ): Promise<{ success: boolean; emailId?: string; error?: string }> {
   const result = await deliverAssessmentEmail({
     to: assessmentData.email,
-    subject: 'Thank you for requesting an assessment with GrowWise!',
-    html: generateUserAssessmentConfirmationEmailHTML(assessmentData),
-    text: generateUserAssessmentConfirmationEmailText(assessmentData),
+    ...renderAssessmentConfirmationEmail({
+      studentName: assessmentData.studentName,
+      grade: assessmentData.grade,
+      subject: assessmentData.subjects[0] ?? '',
+      assessmentType: assessmentData.assessmentType,
+      mode: assessmentData.mode,
+      schedule: assessmentData.schedule,
+      hearAboutUs: assessmentData.hearAboutUs,
+      // Sent on form submit, before the parent picks a time on Cal.com.
+      booked: false,
+    }),
   });
   if (result.success) {
     console.log('[assessment] user confirmation sent', { messageId: result.messageId });
@@ -538,73 +547,3 @@ Next Steps:
   `;
 }
 
-function generateUserAssessmentConfirmationEmailHTML(data: AssessmentPayload) {
-  return `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-      <div style="text-align: center; margin-bottom: 30px;">
-        <h1 style="color: #1F396D; margin: 0;">Thanks for Your Request!</h1>
-        <p style="color: #F16112; font-size: 18px; margin: 10px 0;">Your assessment request has been received</p>
-      </div>
-      
-      <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
-        <h3 style="color: #1F396D; margin-top: 0;">Request Details</h3>
-        <p><strong>Student Name:</strong> ${escapeHtml(data.studentName)}</p>
-        <p><strong>Grade:</strong> ${escapeHtml(data.grade)}</p>
-        <p><strong>Assessment Type:</strong> ${escapeHtml(data.assessmentType)}</p>
-        <p><strong>Mode:</strong> ${escapeHtml(data.mode)}</p>
-        <p><strong>Preferred Schedule:</strong> ${escapeHtml(data.schedule)}</p>
-        ${data.hearAboutUs ? `<p><strong>How you heard about us:</strong> ${escapeHtml(data.hearAboutUs)}</p>` : ''}
-      </div>
-
-      <div style="background-color: #fff; padding: 20px; border-radius: 8px; border-left: 4px solid #F16112; margin: 20px 0;">
-        <h3 style="color: #1F396D; margin-top: 0;">What Happens Next?</h3>
-        <ul>
-          <li>Our team will contact you within 24 hours to confirm your assessment appointment</li>
-          <li>We'll send you assessment preparation materials</li>
-          <li>You'll receive a calendar invitation with the confirmed date and time</li>
-          <li>We'll send a reminder email 24 hours before your assessment</li>
-          <li>After the assessment, we'll provide detailed feedback and recommendations</li>
-        </ul>
-      </div>
-
-      <div style="text-align: center; margin: 30px 0;">
-        <a href="https://growwiseschool.org" style="background-color: #1F396D; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">
-          Visit Our Website
-        </a>
-      </div>
-
-      <hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">
-      <p style="color: #666; font-size: 12px; text-align: center;">
-        This email was sent from GrowWise Educational Services<br>
-        If you have any questions, please contact us at ${CONTACT_INFO.email}
-      </p>
-    </div>
-  `;
-}
-
-function generateUserAssessmentConfirmationEmailText(data: AssessmentPayload) {
-  return `
-Thanks for Your Request!
-
-Your assessment request has been received.
-
-Request Details:
-Student Name: ${data.studentName}
-Grade: ${data.grade}
-Assessment Type: ${data.assessmentType}
-Mode: ${data.mode}
-Preferred Schedule: ${data.schedule}
-${data.hearAboutUs ? `How you heard about us: ${data.hearAboutUs}` : ''}
-
-What Happens Next?
-- Our team will contact you within 24 hours to confirm your assessment appointment
-- We'll send you assessment preparation materials
-- You'll receive a calendar invitation with the confirmed date and time
-- We'll send a reminder email 24 hours before your assessment
-- After the assessment, we'll provide detailed feedback and recommendations
-
-Visit our website: https://growwiseschool.org
-
-If you have any questions, please contact us at ${CONTACT_INFO.email}
-  `;
-}

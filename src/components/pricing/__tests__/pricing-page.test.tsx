@@ -3,10 +3,10 @@ import PricingPage, { generateMetadata } from '@/app/[locale]/pricing/page'
 import { PricingCalculator } from '@/components/pricing/PricingCalculator'
 import { publicPath } from '@/lib/publicPath'
 
-async function renderPage(format?: string) {
+async function renderPage(format?: string, extra: { subject?: string; band?: string } = {}) {
   const ui = await PricingPage({
     params: Promise.resolve({ locale: 'en' }),
-    searchParams: Promise.resolve(format ? { format } : {}),
+    searchParams: Promise.resolve({ ...(format ? { format } : {}), ...extra }),
   })
   return render(ui)
 }
@@ -39,6 +39,28 @@ describe('/pricing page', () => {
     expect(pressed('Format')).toBe('Live online')
     expect(screen.getByTestId('pricing-monthly')).toHaveTextContent('$349')
     expect(screen.getByText('Live online · same price in person')).toBeInTheDocument()
+  })
+
+  it('preselects subject and grade band from ?subject=&band= (email and thank-you links)', async () => {
+    await renderPage(undefined, { subject: 'english', band: 'elementary' })
+    expect(pressed('Subject')).toBe('English')
+    expect(pressed('Grade')).toBe('Elementary 3–5')
+    expect(pressed('Level')).toBe('Core')
+    expect(screen.getByRole('heading', { name: 'Your 9-month plan, paid upfront' })).toBeInTheDocument()
+  })
+
+  it('keeps ?format=online working with ?band=, and ignores unknown values', async () => {
+    await renderPage('online', { band: 'high' })
+    expect(pressed('Format')).toBe('Live online')
+    expect(pressed('Grade')).toBe('High school 9–12')
+    expect(pressed('Subject')).toBe('Math')
+  })
+
+  it('falls back to Math · Middle for unknown subject or band', async () => {
+    await renderPage(undefined, { subject: 'science', band: 'college' })
+    expect(pressed('Subject')).toBe('Math')
+    expect(pressed('Grade')).toBe('Middle 6–8')
+    expect(screen.getByTestId('pricing-monthly')).toHaveTextContent('$349')
   })
 
   it('shows the same price for every class in both formats', async () => {

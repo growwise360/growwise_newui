@@ -30,6 +30,10 @@ import { publicPath } from '@/lib/publicPath'
 export interface PricingCalculatorProps {
   locale: string
   initialFormat: ClassFormat
+  /** Preselected from ?band= (e.g. links in the assessment email). Default: middle. */
+  initialBand?: GradeBand
+  /** Preselected from ?subject=. Default: math. */
+  initialSubject?: ClassSubject
   /** Rendered between the value stack and the closing call to action (server-rendered reviews). */
   reviews?: ReactNode
 }
@@ -109,10 +113,10 @@ function oneOnOnePhrase(count: number): string {
   return `${count} one-on-one session${count === 1 ? '' : 's'}`
 }
 
-export function PricingCalculator({ locale, initialFormat, reviews }: PricingCalculatorProps) {
+export function PricingCalculator({ locale, initialFormat, initialBand = 'middle', initialSubject = 'math', reviews }: PricingCalculatorProps) {
   const [format, setFormat] = useState<ClassFormat>(initialFormat)
-  const [band, setBand] = useState<GradeBand>('middle')
-  const [subject, setSubject] = useState<ClassSubject>('math')
+  const [band, setBand] = useState<GradeBand>(initialBand)
+  const [subject, setSubject] = useState<ClassSubject>(initialSubject)
   const [chosenLevel, setChosenLevel] = useState<ClassLevel>('core')
   const [planId, setPlanId] = useState<PaymentPlanId>(DEFAULT_PAYMENT_PLAN)
 

@@ -33,6 +33,11 @@ describe('pricing link in parent emails', () => {
     if (hasText) expect(source).toContain(`pricingLinkEmailText('${campaign}')`)
   })
 
+  it('assessment route uses the confirmation email with the tuition link', () => {
+    const source = readFileSync(join(process.cwd(), 'src/app/api/assessment/route.ts'), 'utf8')
+    expect(source).toContain('renderAssessmentConfirmationEmail(')
+  })
+
   it('program request email no longer promises to send pricing later', () => {
     const source = readFileSync(join(process.cwd(), 'src/app/api/program-recommendation/route.ts'), 'utf8')
     expect(source).not.toMatch(/and current pricing within one business day/)

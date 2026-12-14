@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { PricingCalculator } from '@/components/pricing/PricingCalculator'
-import type { ClassFormat } from '@/config/class-prices'
+import type { ClassFormat, ClassSubject, GradeBand } from '@/config/class-prices'
 import { absoluteSiteUrl } from '@/lib/publicPath'
 import { getCanonicalSiteUrl } from '@/lib/seo/siteUrl'
 import { GOOGLE_REVIEWS_URL, PRICING_GOOGLE_REVIEWS } from '@/data/pricing-google-reviews'
@@ -52,13 +52,16 @@ function ParentReviews() {
 
 interface PricingPageProps {
   params: Promise<{ locale: string }>
-  searchParams: Promise<{ format?: string | string[] }>
+  searchParams: Promise<{ format?: string | string[]; subject?: string | string[]; band?: string | string[] }>
 }
 
 export default async function PricingPage({ params, searchParams }: PricingPageProps) {
   const { locale } = await params
-  const { format } = await searchParams
+  const { format, subject, band } = await searchParams
   const initialFormat: ClassFormat = format === 'online' ? 'online' : 'in-person'
+  // Unknown values are ignored (defaults: Math, Middle 6–8).
+  const initialSubject: ClassSubject | undefined = subject === 'math' || subject === 'english' ? subject : undefined
+  const initialBand: GradeBand | undefined = band === 'elementary' || band === 'middle' || band === 'high' ? band : undefined
 
   return (
     <main className="bg-[#F5F7FB] text-[#0F172A]">
@@ -72,7 +75,7 @@ export default async function PricingPage({ params, searchParams }: PricingPageP
           </p>
         </section>
 
-        <PricingCalculator locale={locale} initialFormat={initialFormat} reviews={<ParentReviews />} />
+        <PricingCalculator locale={locale} initialFormat={initialFormat} initialSubject={initialSubject} initialBand={initialBand} reviews={<ParentReviews />} />
 
         <footer className="pb-4">
           <p className="max-w-4xl text-xs leading-relaxed text-[#475569]">
