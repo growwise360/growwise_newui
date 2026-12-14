@@ -1,0 +1,140 @@
+import { fireEvent, render, screen, within } from '@testing-library/react'
+import PricingPage, { generateMetadata } from '@/app/[locale]/pricing/page'
+import { PricingCalculator } from '@/components/pricing/PricingCalculator'
+import { publicPath } from '@/lib/publicPath'
+
+async function renderPage(format?: string) {
+  const ui = await PricingPage({
+    params: Promise.resolve({ locale: 'en' }),
+    searchParams: Promise.resolve(format ? { format } : {}),
+  })
+  return render(ui)
+}
+
+function choose(group: string, option: string) {
+  fireEvent.click(within(screen.getByRole('group', { name: group })).getByRole('button', { name: option }))
+}
+
+function pressed(group: string): string {
+  const button = within(screen.getByRole('group', { name: group }))
+    .getAllByRole('button')
+    .find((b) => b.getAttribute('aria-pressed') === 'true')
+  return button?.textContent ?? ''
+}
+
+describe('/pricing page', () => {
+  it('opens on Math · Middle 6–8 · Core, in person, 9 months upfront, with the design totals', async () => {
+    await renderPage()
+    expect(pressed('Format')).toBe('In person, Dublin')
+    expect(screen.getByTestId('pricing-monthly')).toHaveTextContent('$349')
+    expect(screen.getByRole('heading', { name: 'Your 9-month plan, paid upfront' })).toBeInTheDocument()
+    expect(screen.getByTestId('stack-classes')).toHaveTextContent('36 live small-group classes')
+    expect(screen.getByTestId('total-value')).toHaveTextContent('$3,495')
+    expect(screen.getByTestId('total-pay')).toHaveTextContent('$3,141')
+    expect(screen.getByTestId('total-included')).toHaveTextContent('$354')
+  })
+
+  it('opens on Live online from ?format=online, at the same price', async () => {
+    await renderPage('online')
+    expect(pressed('Format')).toBe('Live online')
+    expect(screen.getByTestId('pricing-monthly')).toHaveTextContent('$349')
+    expect(screen.getByText('Live online · same price in person')).toBeInTheDocument()
+  })
+
+  it('shows the same price for every class in both formats', async () => {
+    await renderPage()
+    for (const format of ['In person, Dublin', 'Live online']) {
+      choose('Format', format)
+      choose('Grade', 'High school 9–12')
+      choose('Subject', 'Math')
+      choose('Level', 'Advanced')
+      expect(screen.getByTestId('pricing-monthly')).toHaveTextContent('$459')
+      choose('Subject', 'English')
+      expect(screen.getByTestId('pricing-monthly')).toHaveTextContent('$325')
+    }
+  })
+
+  it('disables Advanced for elementary and falls back to Core', async () => {
+    await renderPage()
+    choose('Level', 'Advanced')
+    choose('Grade', 'Elementary 3–5')
+    const advanced = within(screen.getByRole('group', { name: 'Level' })).getByRole('button', { name: 'Advanced' })
+    expect(advanced).toBeDisabled()
+    expect(pressed('Level')).toBe('Core')
+    expect(screen.getByText('Advanced pathways start in middle school')).toBeInTheDocument()
+    expect(screen.getByTestId('pricing-monthly')).toHaveTextContent('$295')
+    expect(screen.getByTestId('stack-classes')).toHaveTextContent('72 live small-group classes')
+  })
+
+  it('two payments: pay today is half + $99, no one-on-one sessions or waived fee', async () => {
+    await renderPage()
+    choose('Grade', 'Elementary 3–5')
+    fireEvent.click(screen.getByRole('button', { name: /^3 months in 2 payments/ }))
+    expect(screen.getByText('You pay today')).toBeInTheDocument()
+    expect(screen.getByTestId('total-pay')).toHaveTextContent('$541.50')
+    expect(screen.getByTestId('total-pay-detail')).toHaveTextContent('then $442.50 on day 45')
+    expect(screen.getByTestId('total-included')).toHaveTextContent('$0')
+    expect(screen.queryByTestId('stack-one-on-one')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('stack-fee')).not.toBeInTheDocument()
+  })
+
+  it('shows finals exam prep for high school Math only', async () => {
+    await renderPage()
+    expect(screen.queryByTestId('stack-finals')).not.toBeInTheDocument()
+    choose('Grade', 'High school 9–12')
+    expect(screen.getByTestId('stack-finals')).toHaveTextContent('For IM2 and high school math')
+    choose('Subject', 'English')
+    expect(screen.queryByTestId('stack-finals')).not.toBeInTheDocument()
+  })
+
+  it('sends the chosen class and plan to the assessment without a grade param', async () => {
+    await renderPage()
+    choose('Format', 'Live online')
+    choose('Grade', 'High school 9–12')
+    fireEvent.click(screen.getByRole('button', { name: /^6 months, pay upfront/ }))
+    const href = screen.getByRole('link', { name: 'Book a free assessment' }).getAttribute('href') ?? ''
+    const url = new URL(href, 'https://growwiseschool.org')
+    expect(url.pathname).toBe(publicPath('/book-assessment', 'en'))
+    expect(url.searchParams.get('package')).toBe('Live online · Math · High school 9–12 · Core · 6 months, pay upfront')
+    expect(url.searchParams.has('grade')).toBe(false)
+  })
+
+  it('has no trial, no discount wording and no placeholders', async () => {
+    const { container } = await renderPage('online')
+    const text = container.textContent ?? ''
+    expect(text).not.toMatch(/trial|discount|\bsav(e|es|ing|ings)\b|%\s*off|\bcredits?\b|\bbundles?\b|coupon/i)
+    expect(text).not.toMatch(/\[[A-Z +]+\]/)
+    expect(text).toContain('No refunds and no proration')
+    expect(text).toContain('Bank (ACH) payment only')
+  })
+
+  it('shows the three Google reviews about tutoring, with short names', async () => {
+    await renderPage()
+    const reviews = within(screen.getByRole('region', { name: 'What Dublin parents say' })).getAllByRole('article')
+    expect(reviews.map((r) => within(r).getByText(/\.$/, { selector: 'span' }).textContent)).toEqual(['Manushi T.', 'Manmeet B.', 'Mumtaz S.'])
+    expect(reviews[0]).toHaveTextContent('real confidence in math')
+    expect(screen.queryByText(/python|roblox/i)).not.toBeInTheDocument()
+    const google = screen.getByRole('link', { name: /Read all reviews on Google/ })
+    expect(google).toHaveAttribute('href', 'https://g.page/r/CVWpF43c1XpfEAE/review')
+    expect(google).toHaveAttribute('target', '_blank')
+    expect(google).toHaveAttribute('rel', 'noopener noreferrer')
+  })
+
+  it('renders the reviews slot between the value stack and the call to action', () => {
+    render(<PricingCalculator locale="en" initialFormat="in-person" reviews={<section aria-label="slot" />} />)
+    const regions = screen.getAllByRole('region').map((r) => r.getAttribute('aria-label') ?? r.getAttribute('aria-labelledby'))
+    expect(regions.indexOf('slot')).toBeGreaterThan(regions.indexOf('value-stack-title'))
+    expect(regions.indexOf('slot')).toBeLessThan(regions.indexOf('pricing-cta-title'))
+  })
+})
+
+describe('/pricing metadata', () => {
+  it('is indexable with a canonical URL and short title and description', async () => {
+    const meta = await generateMetadata({ params: Promise.resolve({ locale: 'en' }) })
+    expect(meta.robots).toBeUndefined()
+    expect(String(meta.alternates?.canonical)).toMatch(/^https:\/\/growwiseschool\.org\/pricing$/)
+    expect(String(meta.title).length).toBeLessThanOrEqual(60)
+    expect(String(meta.description).length).toBeLessThanOrEqual(150)
+    expect(String(meta.description)).not.toMatch(/\$/)
+  })
+})

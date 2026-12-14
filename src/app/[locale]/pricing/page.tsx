@@ -1,117 +1,85 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { Check } from 'lucide-react'
-import { ONLINE_CATALOG_CONFIG } from '@/config/online-pricing'
-import { OnlinePricingTabs } from '@/components/pricing/OnlinePricingTabs'
-import FAQSchema from '@/components/schema/FAQSchema'
-import { absoluteSiteUrl, publicPath } from '@/lib/publicPath'
-import { ONLINE_SCIENCE_ENABLED } from '@/data/online-science-courses'
+import { PricingCalculator } from '@/components/pricing/PricingCalculator'
+import type { ClassFormat } from '@/config/class-prices'
+import { absoluteSiteUrl } from '@/lib/publicPath'
 import { getCanonicalSiteUrl } from '@/lib/seo/siteUrl'
+import { GOOGLE_REVIEWS_URL, PRICING_GOOGLE_REVIEWS } from '@/data/pricing-google-reviews'
+
+const TITLE = 'Math & English Class Pricing, Grades 3–12 | GrowWise'
+const DESCRIPTION =
+  'Monthly prices for live small-group Math and English classes in Dublin, CA or online. Same price either way. Start with a free assessment.'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   const canonical = absoluteSiteUrl('/pricing', locale, getCanonicalSiteUrl())
   return {
-    title: 'Online Tutoring Pricing | GrowWise',
-    description: `Compare monthly online ${ONLINE_SCIENCE_ENABLED ? 'Math, English, Chemistry, and Physics' : 'Math and English'} plans for Grades 3–12. A teacher confirms placement and schedule before enrollment.`,
+    title: TITLE,
+    description: DESCRIPTION,
     alternates: { canonical },
-    // Noindex (GGW-54): page stays live and linked, but must not appear in search.
-    robots: { index: false, follow: true },
-    openGraph: { title: 'Online Tutoring Pricing | GrowWise', description: 'Compare online learning plans by subject and grade band.', url: canonical, type: 'website' },
+    openGraph: { title: TITLE, description: DESCRIPTION, url: canonical, type: 'website' },
   }
 }
 
-const LEARNING_STEPS: ReadonlyArray<{ name: string; detail: string }> = [
-  { name: 'Assessment', detail: 'Places your child at the right level' },
-  { name: 'Live class', detail: `${ONLINE_CATALOG_CONFIG.weeklyClassMinutes} minutes, weekly` },
-  { name: 'Gap lessons', detail: 'Made for each weak topic' },
-  { name: 'Reteach', detail: 'Missed topics taught again' },
-  { name: 'Parent dashboard', detail: 'Progress and monthly report' },
-]
-
-function Included() {
+function ParentReviews() {
+  const reviews = PRICING_GOOGLE_REVIEWS
   return (
-    <>
-      <Check aria-hidden="true" className="h-5 w-5 text-emerald-600" />
-      <span className="sr-only">Included</span>
-    </>
+    <section aria-labelledby="parent-reviews-title" className="flex flex-col gap-6 rounded-2xl border border-[#CBD5E1] bg-white p-6 shadow-sm lg:p-8">
+      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+        <h2 id="parent-reviews-title" className="text-2xl font-extrabold tracking-tight text-[#1F396D]">What Dublin parents say</h2>
+        <a
+          href={GOOGLE_REVIEWS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="shrink-0 text-sm font-semibold text-[#1F396D] underline-offset-4 transition-colors hover:text-[#B84A17] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F396D]"
+        >
+          Read all reviews on Google →<span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      </div>
+      <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-3">
+        {reviews.map((review) => (
+          <article key={review.name} className="flex flex-col justify-between gap-4 rounded-xl border border-[#CBD5E1] bg-[#F5F7FB] p-5">
+            <p className="text-sm leading-relaxed text-[#0F172A]">&ldquo;{review.quote}&rdquo;</p>
+            <div className="flex flex-col gap-0.5 border-t border-[#CBD5E1] pt-2">
+              <span className="text-sm font-bold text-[#1F396D]">{review.name}</span>
+              <span className="text-xs text-[#475569]">5-star Google review</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
   )
 }
 
-export default async function PricingPage({ params }: { params: Promise<{ locale: string }> }) {
+interface PricingPageProps {
+  params: Promise<{ locale: string }>
+  searchParams: Promise<{ format?: string | string[] }>
+}
+
+export default async function PricingPage({ params, searchParams }: PricingPageProps) {
   const { locale } = await params
-  const faqs = [...ONLINE_CATALOG_CONFIG.faqs]
+  const { format } = await searchParams
+  const initialFormat: ClassFormat = format === 'online' ? 'online' : 'in-person'
 
   return (
-    <main>
-      <FAQSchema faqs={faqs} />
-      <section className="bg-gradient-to-br from-[#F8FAFC] to-blue-50 px-4 py-14 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-6xl">
-          <p className="text-sm font-bold uppercase tracking-wide text-[#C44B0A]">Online tutoring · Grades 3–12</p>
-          <h1 className="mt-3 max-w-4xl text-4xl font-black tracking-tight text-[#1F396D] sm:text-5xl">One learning system. One monthly price per subject.</h1>
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-700">Start with an assessment. A GrowWise teacher confirms the subject, level, available schedule, and price before enrollment.</p>
-        </div>
-      </section>
+    <main className="bg-[#F5F7FB] text-[#0F172A]">
+      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6 px-5 py-6 lg:px-8 lg:py-8">
+        <section className="mx-auto flex max-w-3xl flex-col items-center gap-2.5 text-center">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#B84A17]">Pricing · Grades 3–12 · Live online or in Dublin, CA</p>
+          <h1 className="text-balance text-3xl font-extrabold leading-tight tracking-tight text-[#1F396D] lg:text-5xl">Real Classroom. Real Teaching.</h1>
+          <p className="text-balance text-lg font-bold text-[#1F396D] lg:text-2xl">Your child needs a class with an expert teacher, not a packet.</p>
+          <p className="max-w-2xl text-pretty text-base text-[#475569] lg:text-lg">
+            Live small-group classes, the Omnix360 parent portal with live progress, homework support and one-on-one time with the teacher.
+          </p>
+        </section>
 
-      <section className="px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="plan-pricing-title">
-        <div className="mx-auto max-w-6xl">
-          <h2 id="plan-pricing-title" className="text-3xl font-bold text-[#1F396D]">Choose a grade band</h2>
-          <p className="mt-2 max-w-3xl text-slate-600">Prices are per subject, per month, on a three-month term. The four-week trial is a separate one-time purchase per student and subject.</p>
-          <OnlinePricingTabs />
-        </div>
-      </section>
+        <PricingCalculator locale={locale} initialFormat={initialFormat} reviews={<ParentReviews />} />
 
-      <section className="bg-slate-50 px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="learning-system-title">
-        <div className="mx-auto max-w-6xl">
-          <h2 id="learning-system-title" className="text-2xl font-bold text-[#1F396D]">A five-step learning system</h2>
-          <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {LEARNING_STEPS.map(({ name, detail }, index) => (
-              <li key={name} className="rounded-xl border border-slate-200 bg-white p-4"><span className="text-sm font-bold text-[#C44B0A]">0{index + 1}</span><p className="mt-1 font-semibold text-[#1F396D]">{name}</p><p className="mt-1 text-sm leading-6 text-slate-600">{detail}</p></li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="included-title">
-        <div className="mx-auto max-w-6xl">
-          <h2 id="included-title" className="text-3xl font-bold text-[#1F396D]">What each plan includes</h2>
-          <div className="mt-5 space-y-3 md:hidden">
-            {[
-              ['Four-week trial', 'Class + trial report.'],
-              ['Elementary', 'Live class, gap lessons, reteach, parent dashboard, monthly progress report.'],
-              ['Middle school', 'Everything in Elementary, plus student support.'],
-              ['High school', 'Live class, gap lessons, reteach, parent dashboard, monthly assessment, student support.'],
-            ].map(([plan, includes]) => <article key={plan} className="rounded-xl border border-slate-200 bg-white p-4"><h3 className="font-bold text-[#1F396D]">{plan}</h3><p className="mt-2 text-sm leading-6 text-slate-700">{includes}</p></article>)}
-          </div>
-          <div className="mt-5 hidden overflow-x-auto rounded-xl border border-slate-200 md:block">
-            <table className="w-full border-collapse text-left text-sm">
-              <thead className="bg-slate-50 text-[#1F396D]"><tr><th scope="col" className="p-4">Plan</th><th scope="col" className="p-4">Live class</th><th scope="col" className="p-4">Gap lessons + reteach</th><th scope="col" className="p-4">Parent view</th><th scope="col" className="p-4">Reports / support</th></tr></thead>
-              <tbody className="divide-y divide-slate-200 text-slate-700">
-                <tr><th scope="row" className="p-4 font-semibold">Four-week trial</th><td className="p-4"><Included /></td><td className="p-4">Listed in trial report</td><td className="p-4">Trial report</td><td className="p-4">Trial report</td></tr>
-                <tr><th scope="row" className="p-4 font-semibold">Elementary</th><td className="p-4"><Included /></td><td className="p-4"><Included /></td><td className="p-4">Parent dashboard</td><td className="p-4">Monthly progress report</td></tr>
-                <tr><th scope="row" className="p-4 font-semibold">Middle school</th><td className="p-4"><Included /></td><td className="p-4"><Included /></td><td className="p-4">Parent dashboard</td><td className="p-4">Monthly progress report + student support</td></tr>
-                <tr><th scope="row" className="p-4 font-semibold">High school</th><td className="p-4"><Included /></td><td className="p-4"><Included /></td><td className="p-4">Parent dashboard</td><td className="p-4">Monthly assessment + student support</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-3 text-sm text-slate-600">Each weekly live class is {ONLINE_CATALOG_CONFIG.weeklyClassMinutes} minutes. Class format and confirmed schedule are shared after teacher review.</p>
-        </div>
-      </section>
-
-      <section className="px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="pricing-faq-title">
-        <div className="mx-auto max-w-4xl">
-          <h2 id="pricing-faq-title" className="text-3xl font-bold text-[#1F396D]">Pricing questions</h2>
-          <div className="mt-6 divide-y divide-slate-200 border-y border-slate-200">
-            {faqs.map(({ question, answer }) => <details key={question} className="py-5"><summary className="cursor-pointer font-bold text-[#1F396D]">{question}</summary><p className="mt-3 leading-7 text-slate-700">{answer}</p></details>)}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-[#1F396D] px-4 py-12 text-center text-white sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-bold">Find the right starting point</h2>
-        <p className="mx-auto mt-3 max-w-2xl text-blue-100">A parent completes the assessment. A teacher confirms placement, schedule, and tuition before the family decides. This page does not collect payment or complete enrollment.</p>
-        <Link href={publicPath('/book-assessment', locale)} className="mt-6 inline-flex min-h-12 items-center rounded-lg bg-[#F16112] px-6 py-3 font-bold text-white hover:bg-[#d54f0a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Request a free assessment</Link>
-      </section>
+        <footer className="pb-4">
+          <p className="max-w-4xl text-xs leading-relaxed text-[#475569]">
+            One-on-one sessions are for the enrolled student and must be used within the term. No make-up classes; students can book group homework support for the same subject instead (up to 3 a month). Bank (ACH) payment only. No refunds and no proration. Nothing renews automatically; before your term ends, we&apos;ll send you an offer to continue.
+          </p>
+        </footer>
+      </div>
     </main>
   )
 }

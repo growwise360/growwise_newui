@@ -25,10 +25,10 @@ describe('hidden online science courses', () => {
   })
 })
 
-describe('/pricing is live but noindex (GGW-54)', () => {
-  it('is left out of the sitemap and the sitemap path list', () => {
-    expect(PUBLIC_SITEMAP_PATHS).not.toContain('/pricing')
+describe('/pricing is public and indexed (prices public, 2026-12-13)', () => {
+  it('has one pages-sitemap entry and is in the sitemap path list', () => {
+    expect(PUBLIC_SITEMAP_PATHS).toContain('/pricing')
     const urls = buildPagesUrls('https://growwiseschool.org', '2026-11-06')
-    expect(urls.some(({ loc }) => loc === 'https://growwiseschool.org/pricing')).toBe(false)
+    expect(urls.filter(({ loc }) => loc === 'https://growwiseschool.org/pricing')).toHaveLength(1)
   })
 })

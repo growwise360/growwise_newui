@@ -1,11 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { ONLINE_SCIENCE_COURSES, PUBLISHED_ONLINE_SCIENCE_COURSES } from '../../src/data/online-science-courses';
 
-const bands = [
-  { label: 'Elementary', trial: '$197', core: '$327', advanced: null },
-  { label: 'Middle school', trial: '$207', core: '$347', advanced: '$397' },
-  { label: 'High school', trial: '$237', core: '$387', advanced: '$437' },
-];
 
 test.describe('Online launch regression checks', { tag: '@critical' }, () => {
   test('published online routes return 200 and unknown paths remain 404', async ({ request }) => {
@@ -67,31 +62,31 @@ test.describe('Online launch regression checks', { tag: '@critical' }, () => {
         });
       });
 
-      test('plan cards distinguish billing and never assume an actual grade', async ({ page, baseURL }) => {
-        await page.goto('/pricing');
-        for (const { label, trial, core, advanced } of bands) {
-          await page.getByRole('tab', { name: label, exact: true }).click();
-          const panel = page.getByRole('tabpanel', { name: label, exact: true });
-          const trialCard = panel.locator('article').filter({ has: page.getByRole('heading', { name: 'Four-week trial', exact: true }) });
-          await expect(trialCard).toContainText(`${trial} one-time`);
-          await expect(trialCard).not.toContainText('/ month');
-          const coreCard = panel.locator('article').filter({ has: page.getByRole('heading', { name: 'Core', exact: true }) });
-          await expect(coreCard).toContainText(`${core} / month`);
-          if (advanced) {
-            const advancedCard = panel.locator('article').filter({ has: page.getByRole('heading', { name: 'Advanced', exact: true }) });
-            await expect(advancedCard).toContainText(`${advanced} / month`);
-          }
-          for (const link of await panel.getByRole('link', { name: 'Request a free assessment', exact: true }).all()) {
-            const url = new URL((await link.getAttribute('href'))!, baseURL);
-            expect(url.searchParams.has('grade')).toBe(false);
-            expect(url.searchParams.get('package')).toContain(`${label} · `);
-          }
+      test('pricing calculator shows sheet prices and passes the class to the assessment', async ({ page, baseURL }) => {
+        await page.goto('/pricing?format=online');
+        const choose = (group: string, option: string) =>
+          page.getByRole('group', { name: group }).getByRole('button', { name: option, exact: true }).click();
+        await expect(page.getByRole('group', { name: 'Format' }).getByRole('button', { name: 'Live online' })).toHaveAttribute('aria-pressed', 'true');
+        for (const { grade, subject, level, price } of [
+          { grade: 'Elementary 3–5', subject: 'Math', level: 'Core', price: '$295' },
+          { grade: 'Middle 6–8', subject: 'Math', level: 'Advanced', price: '$359' },
+          { grade: 'High school 9–12', subject: 'English', level: 'Core', price: '$325' },
+          { grade: 'High school 9–12', subject: 'Math', level: 'Core', price: '$449' },
+        ]) {
+          await choose('Grade', grade);
+          await choose('Subject', subject);
+          await choose('Level', level);
+          await expect(page.getByTestId('pricing-monthly')).toHaveText(price);
         }
+        await page.getByRole('button', { name: /^3 months in 2 payments/ }).click();
+        await expect(page.getByTestId('total-pay')).toHaveText('$772.50');
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
-        const core = page.getByRole('tabpanel', { name: 'High school', exact: true }).locator('article').filter({ has: page.getByRole('heading', { name: 'Core', exact: true }) });
-        await core.getByRole('link', { name: 'Request a free assessment', exact: true }).click();
+        const cta = page.getByRole('link', { name: 'Book a free assessment', exact: true });
+        const url = new URL((await cta.getAttribute('href'))!, baseURL);
+        expect(url.searchParams.has('grade')).toBe(false);
+        await cta.click();
         await expect(page.getByTestId('assessment-grade-trigger')).not.toContainText(/Grade\s+\d/);
-        await expect(page.locator('#mainConcern')).toHaveValue('Package interest: High school · Core');
+        await expect(page.locator('#mainConcern')).toHaveValue('Package interest: Live online · Math · High school 9–12 · Core · 3 months in 2 payments');
       });
 
       test('an explicitly selected grade and subject still reach the assessment', async ({ page }) => {
