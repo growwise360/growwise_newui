@@ -4,10 +4,14 @@ import type { ClassFormat, ClassSubject, GradeBand } from '@/config/class-prices
 import { absoluteSiteUrl } from '@/lib/publicPath'
 import { getCanonicalSiteUrl } from '@/lib/seo/siteUrl'
 import { GOOGLE_REVIEWS_URL, PRICING_GOOGLE_REVIEWS } from '@/data/pricing-google-reviews'
+import { PriceTableSection, PricingFaqSection } from '@/components/pricing/PricingFactsSections'
+import FAQSchema from '@/components/schema/FAQSchema'
+import { generateBreadcrumbSchema } from '@/lib/seo/structuredData'
+import { PRICE_ROWS, PRICING_FAQS } from '@/lib/pricingFacts'
 
-const TITLE = 'Math & English Class Pricing, Grades 3–12 | GrowWise'
+const TITLE = 'Math & English Tuition & Prices, Grades 3–12 | GrowWise'
 const DESCRIPTION =
-  'Monthly prices for live small-group Math and English classes in Dublin, CA or online. Same price either way. Start with a free assessment.'
+  'Monthly tuition for live small-group Math and English classes in Dublin, CA or online. Same price either way. Start with a free assessment.'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
@@ -16,7 +20,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: TITLE,
     description: DESCRIPTION,
     alternates: { canonical },
-    openGraph: { title: TITLE, description: DESCRIPTION, url: canonical, type: 'website' },
+    openGraph: {
+      title: TITLE,
+      description: DESCRIPTION,
+      url: canonical,
+      type: 'website',
+      images: [{ url: `${getCanonicalSiteUrl()}/og-image.jpg`, width: 1200, height: 630, alt: 'GrowWise Math and English tuition' }],
+    },
   }
 }
 
@@ -63,12 +73,46 @@ export default async function PricingPage({ params, searchParams }: PricingPageP
   const initialSubject: ClassSubject | undefined = subject === 'math' || subject === 'english' ? subject : undefined
   const initialBand: GradeBand | undefined = band === 'elementary' || band === 'middle' || band === 'high' ? band : undefined
 
+  const site = getCanonicalSiteUrl()
+  const pricingUrl = absoluteSiteUrl('/pricing', locale, site)
+  // Service + one Offer per class and level, with the real monthly price (USD, per month).
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Live small-group Math and English classes, Grades 3–12',
+    serviceType: 'Tutoring',
+    url: pricingUrl,
+    areaServed: ['Dublin, CA', 'United States'],
+    provider: { '@type': 'EducationalOrganization', name: 'GrowWise School', url: site },
+    offers: PRICE_ROWS.flatMap((row) =>
+      (row.advanced === null || row.advanced === row.core
+        ? [{ level: '', price: row.core }]
+        : [{ level: ' · Core', price: row.core }, { level: ' · Advanced', price: row.advanced }]
+      ).map(({ level, price }) => ({
+        '@type': 'Offer',
+        name: `${row.subjectLabel} · ${row.bandLabel}${level}`,
+        url: pricingUrl,
+        priceCurrency: 'USD',
+        price,
+        priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'USD', unitText: 'MONTH' },
+      })),
+    ),
+  }
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: 'Home', url: absoluteSiteUrl('/', locale, site) },
+    { name: 'Tuition', url: pricingUrl },
+  ])
+
   return (
-    <main className="bg-[#F5F7FB] text-[#0F172A]">
+    <div className="bg-[#F5F7FB] text-[#0F172A]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <FAQSchema faqs={[...PRICING_FAQS]} />
       <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6 px-5 py-6 lg:px-8 lg:py-8">
         <section className="mx-auto flex max-w-3xl flex-col items-center gap-2.5 text-center">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#B84A17]">Pricing · Grades 3–12 · Live online or in Dublin, CA</p>
-          <h1 className="text-balance text-3xl font-extrabold leading-tight tracking-tight text-[#1F396D] lg:text-5xl">Real Classroom. Real Teaching.</h1>
+          {/* H1 carries the search terms; the big tagline below keeps the same look. */}
+          <h1 className="text-xs font-bold uppercase tracking-wider text-[#B84A17]">Math &amp; English tuition · Grades 3–12 · Live online or in Dublin, CA</h1>
+          <p className="text-balance text-3xl font-extrabold leading-tight tracking-tight text-[#1F396D] lg:text-5xl">Real Classroom. Real Teaching.</p>
           <p className="text-balance text-lg font-bold text-[#1F396D] lg:text-2xl">Your child needs a class with an expert teacher, not a packet.</p>
           <p className="max-w-2xl text-pretty text-base text-[#475569] lg:text-lg">
             Live small-group classes, the Omnix360 parent dashboard with live progress, homework support and one-on-one time with the teacher.
@@ -77,12 +121,16 @@ export default async function PricingPage({ params, searchParams }: PricingPageP
 
         <PricingCalculator locale={locale} initialFormat={initialFormat} initialSubject={initialSubject} initialBand={initialBand} reviews={<ParentReviews />} />
 
+        <PriceTableSection locale={locale} />
+
+        <PricingFaqSection />
+
         <footer className="pb-4">
           <p className="max-w-4xl text-xs leading-relaxed text-[#475569]">
             One-on-one sessions are for the enrolled student and must be used within the term. No make-up classes; students can book group homework support for the same subject instead (up to 3 a month). Bank (ACH) payment only. No refunds and no proration. Nothing renews automatically; before your term ends, we&apos;ll send you an offer to continue.
           </p>
         </footer>
       </div>
-    </main>
+    </div>
   )
 }

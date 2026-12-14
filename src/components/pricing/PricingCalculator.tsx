@@ -185,7 +185,6 @@ export function PricingCalculator({ locale, initialFormat, initialBand = 'middle
         <div className="grid grid-cols-1 items-stretch gap-3 md:grid-cols-2 lg:grid-cols-4">
           {PAYMENT_PLANS.map((option) => {
             const selected = option.id === planId
-            const included = ENROLLMENT_FEE + option.oneOnOneSessions * ONE_ON_ONE_SESSION_VALUE
             return (
               <button
                 key={option.id}
@@ -204,7 +203,7 @@ export function PricingCalculator({ locale, initialFormat, initialBand = 'middle
                 </span>
                 <span className="text-xs leading-relaxed text-[#475569]">
                   {option.paidUpfront
-                    ? `${formatUsd(ENROLLMENT_FEE)} fee waived + ${oneOnOnePhrase(option.oneOnOneSessions)} · ${formatUsd(included)} included`
+                    ? `${formatUsd(ENROLLMENT_FEE)} fee waived + ${oneOnOnePhrase(option.oneOnOneSessions)} (${formatUsd(option.oneOnOneSessions * ONE_ON_ONE_SESSION_VALUE)} value)`
                     : `Half + ${formatUsd(ENROLLMENT_FEE)} enrollment fee today, second half ${SECOND_PAYMENT_DAY} days later · no one-on-one sessions`}
                 </span>
               </button>
