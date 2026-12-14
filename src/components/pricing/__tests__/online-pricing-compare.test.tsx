@@ -118,11 +118,54 @@ describe('/pricing page structure', () => {
 
   it('does not show credits or the upfront-term discount anywhere on the page (GGW-53)', async () => {
     const { container } = await renderPage()
-    expect(screen.getByRole('heading', { level: 2, name: 'Ways to save' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Ways to save' })).toBeNull()
     expect(screen.queryByRole('heading', { name: 'Purchase credits' })).toBeNull()
     expect(screen.queryByRole('heading', { name: 'Pay the term upfront' })).toBeNull()
     expect(screen.queryByRole('heading', { name: /not yet available/i })).toBeNull()
     expect(container.textContent ?? '').not.toMatch(/purchase credits|upfront|discount/i)
+  })
+
+  it('has no savings section, bundle prices, homework add-on or discount wording, FAQ included', async () => {
+    const { container } = await renderPage()
+    const text = container.textContent ?? ''
+    expect(screen.queryByRole('heading', { name: /ways to save|subject bundles|homework help/i })).toBeNull()
+    expect(text).not.toMatch(/ways to save|discount|\bsav(e|es|ing|ings)\b|%\s*off|\bcredits?\b|\bbundles?\b|trial month|homework help/i)
+    // Former subject-bundle prices must not come back.
+    for (const price of [587, 627, 667, 697, 717, 737, 787, 987, 1027, 1067, 1117, 1317, 1357, 1397, 1447, 1487]) {
+      expect(text).not.toContain('$' + String(price))
+      expect(text).not.toContain('$' + price.toLocaleString('en-US'))
+    }
+  })
+
+  it('keeps the currency FAQ and calls the trial a four-week trial', async () => {
+    const { container } = await renderPage()
+    expect(screen.getByText('What currency are the prices in?')).toBeInTheDocument()
+    expect(screen.getByText('What happens during the four-week trial?')).toBeInTheDocument()
+    expect(container.textContent ?? '').not.toMatch(/trial month/i)
+  })
+
+  it('explains each of the five learning steps in one line', async () => {
+    await renderPage()
+    const list = screen.getByRole('heading', { level: 2, name: 'A five-step learning system' }).parentElement!.querySelector('ol')!
+    const steps = within(list).getAllByRole('listitem').map((li) => li.textContent)
+    expect(steps).toEqual([
+      '01AssessmentPlaces your child at the right level',
+      `02Live class${ONLINE_CATALOG_CONFIG.weeklyClassMinutes} minutes, weekly`,
+      '03Gap lessonsMade for each weak topic',
+      '04ReteachMissed topics taught again',
+      '05Parent dashboardProgress and monthly report',
+    ])
+  })
+
+  it('plan table uses check icons, not "Yes", and the trial row says what is included', async () => {
+    await renderPage()
+    const table = screen.getByRole('table')
+    expect(within(table).queryByText('Yes')).toBeNull()
+    expect(within(table).getAllByText('Included').length).toBeGreaterThanOrEqual(7)
+    const trialRow = within(table).getByRole('rowheader', { name: 'Four-week trial' }).closest('tr')!
+    expect(trialRow).toHaveTextContent('Trial report')
+    expect(trialRow.textContent ?? '').not.toMatch(/\bno\b|queued|paid plan/i)
+    expect(screen.getByText('Class + trial report.')).toBeInTheDocument()
   })
 
   it('keeps the bottom inquiry CTA intact', async () => {

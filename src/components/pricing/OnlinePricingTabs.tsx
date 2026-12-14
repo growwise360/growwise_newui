@@ -30,13 +30,11 @@ export function OnlinePricingTabs() {
             <RecurringPlanCard title={LANE_PACKAGE_LABELS.core} bandId={band.id} monthly={band.core} href={pricingInquiryHref(locale, band.id, LANE_PACKAGE_LABELS.core)} />
             {band.advanced ? (
               <RecurringPlanCard title={LANE_PACKAGE_LABELS.advanced} bandId={band.id} monthly={band.advanced} href={pricingInquiryHref(locale, band.id, LANE_PACKAGE_LABELS.advanced)} />
-            ) : (
-              <article className="flex flex-col rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6">
-                <h3 className="text-xl font-bold text-[#1F396D]">Advanced</h3>
-                <p className="mt-3 text-slate-700">Advanced pathways start in middle school.</p>
-              </article>
-            )}
+            ) : null}
           </div>
+          {band.advanced ? null : (
+            <p className="mt-4 text-sm text-slate-600" data-testid="advanced-pathway-note">Advanced pathways start in middle school.</p>
+          )}
           <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${band.label} subjects`}>
             {band.subjects.map((subject) => <li key={subject} className="rounded-full bg-blue-50 px-3 py-1 text-sm font-medium text-[#1F396D]">{subject}</li>)}
           </ul>
@@ -97,10 +95,13 @@ interface PlanCtaProps {
   href: string
 }
 
+/** `mt-auto` pins the button to the bottom so buttons line up across equal-height cards. */
 function PlanCta({ href }: PlanCtaProps) {
   return (
-    <Link className="mt-6 inline-flex min-h-11 items-center justify-center rounded-lg bg-[#F16112] px-4 py-2 font-bold text-white hover:bg-[#d54f0a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F396D]" href={href}>
-      Request a free assessment
-    </Link>
+    <div className="mt-auto pt-6">
+      <Link className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#F16112] px-4 py-2 font-bold text-white hover:bg-[#d54f0a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F396D]" href={href}>
+        Request a free assessment
+      </Link>
+    </div>
   )
 }

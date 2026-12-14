@@ -27,7 +27,7 @@ describe('online pricing inquiry and billing', () => {
   it.each(bands)('$label preserves band and plan without inventing a student grade', ({ label, advanced }) => {
     const panel = showBand(label)
     // Card heading → package label sent to /book-assessment.
-    const plans: Array<[string, string]> = [['Four-week trial', 'Trial month'], ['Core', 'Core'], ...(advanced ? [['Advanced', 'Advanced'] as [string, string]] : [])]
+    const plans: Array<[string, string]> = [['Four-week trial', 'Four-week trial'], ['Core', 'Core'], ...(advanced ? [['Advanced', 'Advanced'] as [string, string]] : [])]
     for (const [heading, plan] of plans) {
       const link = within(card(panel, heading)).getByRole('link', { name: 'Request a free assessment' })
       const url = new URL(link.getAttribute('href')!, 'https://growwiseschool.org')
@@ -52,6 +52,25 @@ describe('online pricing inquiry and billing', () => {
       const advancedCard = card(panel, 'Advanced')
       expect(advancedCard).toHaveTextContent(`${advanced} / month`)
       expect(advancedCard).toHaveTextContent('3 months')
+    }
+  })
+
+  it('elementary shows no empty Advanced card, only a note under the cards', () => {
+    const panel = showBand('Elementary')
+    expect(within(panel).queryByRole('heading', { name: 'Advanced' })).toBeNull()
+    expect(within(panel).getAllByRole('article')).toHaveLength(2)
+    expect(within(panel).getByTestId('advanced-pathway-note')).toHaveTextContent('Advanced pathways start in middle school.')
+  })
+
+  it.each(['Middle school', 'High school'])('%s has no advanced-pathway note', (label) => {
+    const panel = showBand(label)
+    expect(within(panel).queryByTestId('advanced-pathway-note')).toBeNull()
+  })
+
+  it.each(bands)('$label puts every card button in a bottom-pinned wrapper', ({ label }) => {
+    const panel = showBand(label)
+    for (const link of within(panel).getAllByRole('link', { name: 'Request a free assessment' })) {
+      expect(link.parentElement).toHaveClass('mt-auto')
     }
   })
 })

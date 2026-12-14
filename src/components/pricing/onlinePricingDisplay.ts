@@ -1,8 +1,8 @@
 import { ONLINE_CATALOG_CONFIG, type GradeBandId, type PlanLane } from '@/config/online-pricing'
 import { publicPath } from '@/lib/publicPath'
 
-/** Package labels sent as the `package` query param to /book-assessment (existing contract — do not rename). */
-export const TRIAL_PACKAGE_LABEL = 'Trial month'
+/** Package labels sent as the `package` query param to /book-assessment (shown to the team as "Package interest"). */
+export const TRIAL_PACKAGE_LABEL = 'Four-week trial'
 export const LANE_PACKAGE_LABELS: Record<PlanLane, string> = { core: 'Core', advanced: 'Advanced' }
 
 export interface RecurringPlan {
@@ -13,7 +13,7 @@ export interface RecurringPlan {
   termTotal: number
 }
 
-/** Exact term total for a recurring plan: monthly rate × term length (no discount, no rounding). */
+/** Exact term total for a recurring plan: monthly rate × term length, not rounded. */
 export function termTotal(monthly: number): number {
   return monthly * ONLINE_CATALOG_CONFIG.termMonths
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ONLINE_CATALOG_CONFIG, formatOnlinePrice } from '@/config/online-pricing'
+import { Check } from 'lucide-react'
+import { ONLINE_CATALOG_CONFIG } from '@/config/online-pricing'
 import { OnlinePricingTabs } from '@/components/pricing/OnlinePricingTabs'
 import FAQSchema from '@/components/schema/FAQSchema'
 import { absoluteSiteUrl, publicPath } from '@/lib/publicPath'
@@ -18,6 +19,23 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     robots: { index: false, follow: true },
     openGraph: { title: 'Online Tutoring Pricing | GrowWise', description: 'Compare online learning plans by subject and grade band.', url: canonical, type: 'website' },
   }
+}
+
+const LEARNING_STEPS: ReadonlyArray<{ name: string; detail: string }> = [
+  { name: 'Assessment', detail: 'Places your child at the right level' },
+  { name: 'Live class', detail: `${ONLINE_CATALOG_CONFIG.weeklyClassMinutes} minutes, weekly` },
+  { name: 'Gap lessons', detail: 'Made for each weak topic' },
+  { name: 'Reteach', detail: 'Missed topics taught again' },
+  { name: 'Parent dashboard', detail: 'Progress and monthly report' },
+]
+
+function Included() {
+  return (
+    <>
+      <Check aria-hidden="true" className="h-5 w-5 text-emerald-600" />
+      <span className="sr-only">Included</span>
+    </>
+  )
 }
 
 export default async function PricingPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -47,8 +65,8 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
         <div className="mx-auto max-w-6xl">
           <h2 id="learning-system-title" className="text-2xl font-bold text-[#1F396D]">A five-step learning system</h2>
           <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {['Assessment', 'Live class', 'Gap lessons', 'Reteach', 'Parent dashboard'].map((step, index) => (
-              <li key={step} className="rounded-xl border border-slate-200 bg-white p-4"><span className="text-sm font-bold text-[#C44B0A]">0{index + 1}</span><p className="mt-1 font-semibold text-[#1F396D]">{step}</p></li>
+            {LEARNING_STEPS.map(({ name, detail }, index) => (
+              <li key={name} className="rounded-xl border border-slate-200 bg-white p-4"><span className="text-sm font-bold text-[#C44B0A]">0{index + 1}</span><p className="mt-1 font-semibold text-[#1F396D]">{name}</p><p className="mt-1 text-sm leading-6 text-slate-600">{detail}</p></li>
             ))}
           </ol>
         </div>
@@ -59,7 +77,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
           <h2 id="included-title" className="text-3xl font-bold text-[#1F396D]">What each plan includes</h2>
           <div className="mt-5 space-y-3 md:hidden">
             {[
-              ['Trial', 'Live class; trial report with the gap lessons queued for a paid plan; no student support.'],
+              ['Four-week trial', 'Class + trial report.'],
               ['Elementary', 'Live class, gap lessons, reteach, parent dashboard, monthly progress report.'],
               ['Middle school', 'Everything in Elementary, plus student support.'],
               ['High school', 'Live class, gap lessons, reteach, parent dashboard, monthly assessment, student support.'],
@@ -69,24 +87,14 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
             <table className="w-full border-collapse text-left text-sm">
               <thead className="bg-slate-50 text-[#1F396D]"><tr><th scope="col" className="p-4">Plan</th><th scope="col" className="p-4">Live class</th><th scope="col" className="p-4">Gap lessons + reteach</th><th scope="col" className="p-4">Parent view</th><th scope="col" className="p-4">Reports / support</th></tr></thead>
               <tbody className="divide-y divide-slate-200 text-slate-700">
-                <tr><th scope="row" className="p-4 font-semibold">Trial</th><td className="p-4">Yes</td><td className="p-4">Queued for paid plan</td><td className="p-4">Trial report</td><td className="p-4">No student support</td></tr>
-                <tr><th scope="row" className="p-4 font-semibold">Elementary</th><td className="p-4">Yes</td><td className="p-4">Yes</td><td className="p-4">Parent dashboard</td><td className="p-4">Monthly progress report</td></tr>
-                <tr><th scope="row" className="p-4 font-semibold">Middle school</th><td className="p-4">Yes</td><td className="p-4">Yes</td><td className="p-4">Parent dashboard</td><td className="p-4">Monthly progress report + student support</td></tr>
-                <tr><th scope="row" className="p-4 font-semibold">High school</th><td className="p-4">Yes</td><td className="p-4">Yes</td><td className="p-4">Parent dashboard</td><td className="p-4">Monthly assessment + student support</td></tr>
+                <tr><th scope="row" className="p-4 font-semibold">Four-week trial</th><td className="p-4"><Included /></td><td className="p-4">Listed in trial report</td><td className="p-4">Trial report</td><td className="p-4">Trial report</td></tr>
+                <tr><th scope="row" className="p-4 font-semibold">Elementary</th><td className="p-4"><Included /></td><td className="p-4"><Included /></td><td className="p-4">Parent dashboard</td><td className="p-4">Monthly progress report</td></tr>
+                <tr><th scope="row" className="p-4 font-semibold">Middle school</th><td className="p-4"><Included /></td><td className="p-4"><Included /></td><td className="p-4">Parent dashboard</td><td className="p-4">Monthly progress report + student support</td></tr>
+                <tr><th scope="row" className="p-4 font-semibold">High school</th><td className="p-4"><Included /></td><td className="p-4"><Included /></td><td className="p-4">Parent dashboard</td><td className="p-4">Monthly assessment + student support</td></tr>
               </tbody>
             </table>
           </div>
           <p className="mt-3 text-sm text-slate-600">Each weekly live class is {ONLINE_CATALOG_CONFIG.weeklyClassMinutes} minutes. Class format and confirmed schedule are shared after teacher review.</p>
-        </div>
-      </section>
-
-      <section className="bg-blue-50 px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="savings-title">
-        <div className="mx-auto max-w-6xl">
-          <h2 id="savings-title" className="text-3xl font-bold text-[#1F396D]">Ways to save</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <article className="rounded-xl bg-white p-5"><h3 className="font-bold text-[#1F396D]">Subject bundles</h3><ul className="mt-3 space-y-2 text-sm text-slate-700">{ONLINE_CATALOG_CONFIG.bundles.map((bundle) => <li key={bundle.id}>{bundle.label}: {bundle.core ? formatOnlinePrice(bundle.core) : ''}{bundle.core && bundle.advanced ? ' Core · ' : ''}{bundle.advanced ? `${formatOnlinePrice(bundle.advanced)} Advanced` : ''} / month</li>)}</ul><p className="mt-3 text-xs text-slate-500">Each bundle covers the listed subjects for one student.</p></article>
-            <article className="rounded-xl bg-white p-5"><h3 className="font-bold text-[#1F396D]">Homework help add-on</h3><p className="mt-2 text-sm leading-6 text-slate-700">Available for high-school students; contact GrowWise to confirm its current price. Elementary and middle-school availability is still being confirmed.</p></article>
-          </div>
         </div>
       </section>
 
