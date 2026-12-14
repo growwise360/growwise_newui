@@ -166,7 +166,11 @@ test.describe('Book assessment form', { tag: '@critical' }, () => {
       }
     });
 
-    await page.waitForURL(/\/book-assessment\/thank-you\?booked=1$/, { timeout: 20000 });
+    // Booked state; the URL also carries subject + grade band for the tuition link (never parent details).
+    await page.waitForURL(/\/book-assessment\/thank-you\?.*\bbooked=1\b/, { timeout: 20000 });
+    const bookedUrl = new URL(page.url());
+    expect(Object.fromEntries(bookedUrl.searchParams)).toEqual({ subject: 'math', band: 'elementary', booked: '1' });
+    expect(bookedUrl.search).not.toMatch(/parent|example|5551234567/i);
     await expect(page.getByRole('heading', { level: 1, name: /You.re booked/i })).toBeVisible({ timeout: 20000 });
     const bookedEvents = await page.evaluate(() =>
       ((window as Window & { dataLayer?: Array<Record<string, unknown>> }).dataLayer ?? []).filter(
