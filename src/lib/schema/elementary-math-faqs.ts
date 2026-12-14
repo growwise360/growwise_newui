@@ -6,7 +6,7 @@ export const ELEMENTARY_MATH_VISIBLE_FAQS: FAQItem[] = [
   {
     question: 'What grades does the elementary math program cover?',
     answer:
-      'Grades 1–5. Students are grouped by skill level from the diagnostic assessment, not strictly by grade level. A Grade 3 student working at a Grade 2 level in fractions would start at the Grade 2 fraction entry point.',
+      'Grades 3–5. Students are grouped by skill level from the diagnostic assessment, not strictly by grade level. A Grade 3 student working at a Grade 2 level in fractions would start at the Grade 2 fraction entry point.',
   },
   {
     question: 'My child is in Grade 4 but really struggling — is it too late to fix?',
@@ -36,7 +36,7 @@ export const ELEMENTARY_MATH_VISIBLE_FAQS: FAQItem[] = [
   {
     question: 'How does the program prepare elementary students for middle school advanced math?',
     answer:
-      'Many students end up on the regular math pathway in 6th grade not because they lack ability, but because the foundation was never built in Grades 1–5. The GrowWise elementary program is designed as a readiness pipeline for the accelerated middle school track — Integrated Math 1 and the advanced pathway in DUSD, PUSD, and SRVUSD. Through the Beginner, Champ, and Pro levels, students build number sense, algebraic thinking, and problem-solving reasoning before middle school begins. Starting in 3rd or 4th grade gives your child the strongest chance of qualifying for the advanced pathway by 6th grade.',
+      'Many students end up on the regular math pathway in 6th grade not because they lack ability, but because the foundation was never built in Grades 3–5. The GrowWise elementary program is designed as a readiness pipeline for the accelerated middle school track — Integrated Math 1 and the advanced pathway in DUSD, PUSD, and SRVUSD. Through the Beginner, Champ, and Pro levels, students build number sense, algebraic thinking, and problem-solving reasoning before middle school begins. Starting in 3rd or 4th grade gives your child the strongest chance of qualifying for the advanced pathway by 6th grade.',
   },
   {
     question: 'What are the Beginner, Champ, and Pro levels?',

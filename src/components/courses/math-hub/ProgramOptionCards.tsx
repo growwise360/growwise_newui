@@ -67,7 +67,11 @@ export function ProgramOptionCards({ locale }: ProgramOptionCardsProps) {
       </div>
       <div className="mt-8 text-center">
         <p className="mx-auto mb-4 max-w-2xl text-sm leading-relaxed text-slate-600">
-          GrowWise pricing depends on grade, program fit, and format. Share a few details to receive the right options and current pricing before enrollment.
+          Monthly prices are the same online or in person and are listed on the{' '}
+          <Link href={publicPath('/pricing', locale)} className="font-semibold text-[#1F396D] underline underline-offset-2 hover:text-[#F16112]">
+            Tuition page
+          </Link>
+          .
         </p>
         <ProgramRecommendationButton sourcePage="academic-math" defaultSubject="Math" />
       </div>

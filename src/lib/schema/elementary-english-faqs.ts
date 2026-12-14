@@ -25,7 +25,7 @@ export const ELEMENTARY_ENGLISH_VISIBLE_FAQS: FAQItem[] = [
   {
     question: 'Is this aligned to California Common Core ELA?',
     answer:
-      'Yes. Curriculum scope maps to California Common Core ELA expectations for Grades 1–5. We teach the underlying skills schools assess — with extra depth where diagnostics show gaps — so school work becomes easier, not duplicated without purpose.',
+      'Yes. Curriculum scope maps to California Common Core ELA expectations for Grades 3–5. We teach the underlying skills schools assess — with extra depth where diagnostics show gaps — so school work becomes easier, not duplicated without purpose.',
   },
   {
     question: 'What does the free assessment actually do?',
