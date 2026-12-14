@@ -81,7 +81,8 @@ test.describe('Online launch regression checks', { tag: '@critical' }, () => {
         await page.getByRole('button', { name: /^3 months in 2 payments/ }).click();
         await expect(page.getByTestId('total-pay')).toHaveText('$772.50');
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
-        const cta = page.getByRole('link', { name: 'Book a free assessment', exact: true });
+        // Two identical links (the "You pay" card and the bottom call to action); use the card's.
+        const cta = page.getByRole('link', { name: 'Book a free assessment', exact: true }).first();
         const url = new URL((await cta.getAttribute('href'))!, baseURL);
         expect(url.searchParams.has('grade')).toBe(false);
         await cta.click();

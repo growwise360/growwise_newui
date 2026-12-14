@@ -1,8 +1,10 @@
 /**
  * /pricing: Omnix360 parent dashboard section, below the Value Stack.
  * The Value Stack's "Omnix360" link jumps here (#omnix360). "Omnix360" here links to the app.
- * The dashboard is drawn in code with sample data (no real student).
+ * The dashboard is drawn in code with illustrative data (student Dhrit, photo and name used with permission).
  */
+import Image from 'next/image'
+
 export const OMNIX360_URL = 'https://omnix.thegrowwise.com'
 export const OMNIX360_SECTION_ID = 'omnix360'
 
@@ -35,18 +37,29 @@ function OmnixLink({ className }: { className: string }) {
   )
 }
 
+/** Omnix360 wordmark: "Omni" orange, "x" navy, raised "360" navy, on a white tab so both colors show on the navy bar. */
+function OmnixLogo() {
+  return (
+    <span data-testid="omnix360-logo" className="inline-flex items-start rounded-md bg-white px-2 py-0.5 leading-none">
+      <span className="text-base font-semibold tracking-tight text-[#EB6B4E]">Omni</span>
+      <span className="text-base font-semibold tracking-tight text-[#1B2A5E]">x</span>
+      <span className="ml-px text-[9px] font-bold text-[#1B2A5E]">360</span>
+    </span>
+  )
+}
+
 function DashboardMockup() {
   return (
     <figure className="flex flex-col gap-2">
       <div
         role="img"
-        aria-label="Sample Omnix360 parent dashboard: attendance, weekly math mastery at 88%, teacher feedback and topic quiz scores"
+        aria-label="Omnix360 parent dashboard: attendance, weekly math mastery at 88%, teacher feedback and topic quiz scores"
         className="overflow-hidden rounded-2xl border border-[#D9E0EC] bg-[#E6EBF3] shadow-sm"
       >
         <div aria-hidden="true">
           <div className="flex items-center justify-between bg-[#1F396D] px-4 py-2.5 text-white">
             <div className="flex items-center gap-3 text-sm">
-              <span className="font-bold">Omnix360</span>
+              <OmnixLogo />
               <span className="h-4 w-px bg-white/30" />
               <span className="text-xs text-slate-200">Parent Dashboard</span>
             </div>
@@ -65,8 +78,15 @@ function DashboardMockup() {
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-[2fr_3fr]">
               <div className="flex flex-col items-center gap-2 rounded-lg bg-white p-3">
                 <span className="self-start text-xs font-semibold text-[#0F172A]">Student Overview</span>
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#DCE4F2] text-sm font-bold text-[#1F396D]">S</span>
-                <span className="text-[11px] text-[#475569]">Sample student · Grade 6</span>
+                <Image
+                  src="/images/omnix360/student-avatar.webp"
+                  alt=""
+                  width={48}
+                  height={48}
+                  data-testid="omnix360-student-photo"
+                  className="h-12 w-12 rounded-full object-cover ring-2 ring-[#DCE4F2]"
+                />
+                <span className="text-[11px] text-[#475569]">Dhrit · Grade 6</span>
                 <span className="flex w-full items-center justify-between rounded bg-[#F1F4F9] px-2 py-1 text-[10px] text-[#0F172A]">
                   Attendance: 95%
                   <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
@@ -117,7 +137,6 @@ function DashboardMockup() {
           </div>
         </div>
       </div>
-      <figcaption className="text-xs text-[#64748B]">Sample dashboard. Your child&apos;s real data appears after enrollment.</figcaption>
     </figure>
   )
 }

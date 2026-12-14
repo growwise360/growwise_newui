@@ -31,14 +31,18 @@ describe('/pricing page', () => {
     expect(screen.getByTestId('stack-classes')).toHaveTextContent('36 live small-group classes')
     expect(screen.getByTestId('total-value')).toHaveTextContent('$3,495')
     expect(screen.getByTestId('total-pay')).toHaveTextContent('$3,141')
-    expect(screen.getByTestId('total-included')).toHaveTextContent('$354')
+    expect(screen.getByTestId('total-included')).toHaveTextContent('Pay upfront: save $99 + get 3 one-on-one sessions ($255 value)')
+    expect(screen.getByTestId('total-value')).toHaveTextContent('$3,495 in value')
+    expect(screen.getByText('36 live classes + everything above')).toBeInTheDocument()
+    expect(screen.getByText('What You Get')).toBeInTheDocument()
+    expect(screen.queryByText('Value Stack')).not.toBeInTheDocument()
   })
 
   it('opens on Live online from ?format=online, at the same price', async () => {
     await renderPage('online')
     expect(pressed('Format')).toBe('Live online')
     expect(screen.getByTestId('pricing-monthly')).toHaveTextContent('$349')
-    expect(screen.getByText('Live online · same price in person')).toBeInTheDocument()
+    expect(screen.queryByText(/same price (in person|online)$/)).not.toBeInTheDocument()
   })
 
   it('preselects subject and grade band from ?subject=&band= (email and thank-you links)', async () => {
@@ -95,6 +99,10 @@ describe('/pricing page', () => {
     expect(within(section).getByRole('heading', { name: 'See where your child stands from month one' })).toBeInTheDocument()
     expect(section).toHaveTextContent('Parent Dashboard')
     expect(section).not.toHaveTextContent(/parent portal/i)
+    expect(section).not.toHaveTextContent(/sample/i)
+    expect(section).toHaveTextContent('Dhrit · Grade 6')
+    expect(within(section).getByTestId('omnix360-student-photo').getAttribute('src')).toContain('student-avatar.webp')
+    expect(within(section).getByTestId('omnix360-logo')).toHaveTextContent('Omnix360')
     const table = within(section).getByRole('table', { name: 'Most tutoring vs GrowWise + Omnix360' })
     const rows = within(table).getAllByRole('row').slice(1).map((row) => within(row).getAllByRole('cell').map((c) => c.textContent))
     expect(rows).toEqual([
@@ -130,6 +138,15 @@ describe('/pricing page', () => {
     expect(screen.getByTestId('stack-classes')).toHaveTextContent('72 live small-group classes')
   })
 
+  it.each([
+    ['3 months, pay upfront', 'Pay upfront: save $99 + get 1 one-on-one session ($85 value)'],
+    ['6 months, pay upfront', 'Pay upfront: save $99 + get 2 one-on-one sessions ($170 value)'],
+  ])('%s shows its own upfront line', async (planName, line) => {
+    await renderPage()
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${planName}`) }))
+    expect(screen.getByTestId('total-included')).toHaveTextContent(line)
+  })
+
   it('two payments: pay today is half + $99, no one-on-one sessions or waived fee', async () => {
     await renderPage()
     choose('Grade', 'Elementary 3–5')
@@ -137,7 +154,8 @@ describe('/pricing page', () => {
     expect(screen.getByText('You pay today')).toBeInTheDocument()
     expect(screen.getByTestId('total-pay')).toHaveTextContent('$541.50')
     expect(screen.getByTestId('total-pay-detail')).toHaveTextContent('then $442.50 on day 45')
-    expect(screen.getByTestId('total-included')).toHaveTextContent('$0')
+    expect(screen.queryByTestId('total-included')).not.toBeInTheDocument()
+    expect(screen.getByTestId('total-pay-detail')).toHaveTextContent('No one-on-one sessions · $99 enrollment fee')
     expect(screen.queryByTestId('stack-one-on-one')).not.toBeInTheDocument()
     expect(screen.queryByTestId('stack-fee')).not.toBeInTheDocument()
   })
@@ -156,7 +174,11 @@ describe('/pricing page', () => {
     choose('Format', 'Live online')
     choose('Grade', 'High school 9–12')
     fireEvent.click(screen.getByRole('button', { name: /^6 months, pay upfront/ }))
-    const href = screen.getByRole('link', { name: 'Book a free assessment' }).getAttribute('href') ?? ''
+    // Same link from the "You pay" card and the bottom call to action.
+    const hrefs = screen.getAllByRole('link', { name: 'Book a free assessment' }).map((a) => a.getAttribute('href') ?? '')
+    expect(hrefs).toHaveLength(2)
+    expect(new Set(hrefs).size).toBe(1)
+    const href = hrefs[0]
     const url = new URL(href, 'https://growwiseschool.org')
     expect(url.pathname).toBe(publicPath('/book-assessment', 'en'))
     expect(url.searchParams.get('package')).toBe('Live online · Math · High school 9–12 · Core · 6 months, pay upfront')
@@ -166,7 +188,9 @@ describe('/pricing page', () => {
   it('has no trial, no discount wording and no placeholders', async () => {
     const { container } = await renderPage('online')
     const text = container.textContent ?? ''
-    expect(text).not.toMatch(/trial|discount|\bsav(e|es|ing|ings)\b|%\s*off|\bcredits?\b|\bbundles?\b|coupon/i)
+    // The only "save" allowed is the waived $99 fee on upfront plans (owner's wording, 2026-12-14).
+    const withoutUpfrontLine = text.replace(/Pay upfront: save \$99 \+ get \d one-on-one sessions? \(\$\d+ value\)/g, '')
+    expect(withoutUpfrontLine).not.toMatch(/trial|discount|\bsav(e|es|ing|ings)\b|%\s*off|\bcredits?\b|\bbundles?\b|coupon/i)
     expect(text).not.toMatch(/\[[A-Z +]+\]/)
     expect(text).toContain('No refunds and no proration')
     expect(text).toContain('Bank (ACH) payment only')

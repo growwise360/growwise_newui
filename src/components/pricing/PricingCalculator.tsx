@@ -133,7 +133,6 @@ export function PricingCalculator({ locale, initialFormat, initialBand = 'middle
   const subjectLabel = CLASS_SUBJECTS.find(({ id }) => id === subject)?.label ?? ''
   const levelLabel = CLASS_LEVELS.find(({ id }) => id === level)?.label ?? ''
   const summary = `${subjectLabel} · ${bandLabel} · ${levelLabel}`
-  const otherFormat = format === 'in-person' ? 'same price online' : 'same price in person'
   const planTitle = plan.paidUpfront
     ? `Your ${plan.months}-month plan, paid upfront`
     : `Your ${plan.months}-month plan, in 2 payments`
@@ -214,14 +213,13 @@ export function PricingCalculator({ locale, initialFormat, initialBand = 'middle
         </div>
       </section>
 
-      {/* Value stack and totals */}
+      {/* What You Get: value stack and totals */}
       <section aria-labelledby="value-stack-title" className="flex flex-col gap-6 rounded-2xl bg-[#0F1E3D] p-6 text-white shadow-md lg:p-8">
         <div className="flex flex-col justify-between gap-2 border-b border-[#294378] pb-4 sm:flex-row sm:items-end">
           <div className="flex flex-col gap-1">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#F7A26B]">Value Stack</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-[#F7A26B]">What You Get</span>
             <h2 id="value-stack-title" className="text-2xl font-extrabold tracking-tight lg:text-3xl">{planTitle}</h2>
           </div>
-          <span className="text-sm text-slate-300">{formatLabel} · {otherFormat}</span>
         </div>
 
         <ul className="flex flex-col divide-y divide-[#294378]">
@@ -269,33 +267,36 @@ export function PricingCalculator({ locale, initialFormat, initialBand = 'middle
           ) : null}
         </ul>
 
-        <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-3">
-          <div className="flex flex-col justify-between gap-1 rounded-xl border border-[#294378] bg-[#172B54] p-5">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-300">Total value</span>
-            <span data-testid="total-value" className="text-3xl font-extrabold tabular-nums lg:text-4xl">{formatUsd(totals.totalValue)}</span>
-            <span className="text-xs text-slate-300">
-              {plan.paidUpfront ? 'tuition + one-on-one sessions + waived fee' : `${plan.months} × ${formatUsd(monthly)} tuition`}
+        <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2">
+          <div className="flex flex-col justify-center gap-2 rounded-xl border border-[#294378] bg-[#1C2B52] p-6 lg:p-8">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-300">You get</span>
+            <span data-testid="total-value" className="text-3xl font-extrabold tabular-nums lg:text-4xl">
+              {formatUsd(totals.totalValue)} in value
+            </span>
+            <span className="text-sm text-slate-300 lg:text-base">
+              {plan.months * schedule.classesPerMonth} live classes + everything above
             </span>
           </div>
 
-          <div className="flex flex-col justify-between gap-1 rounded-xl bg-white p-5 text-[#0F172A]">
+          <div className="flex flex-col gap-3 rounded-xl bg-white p-6 text-[#0F172A] lg:p-8">
             <span className="text-xs font-bold uppercase tracking-wider text-[#475569]">{plan.paidUpfront ? 'You pay' : 'You pay today'}</span>
-            <span data-testid="total-pay" className="text-3xl font-extrabold tabular-nums text-[#1F396D] lg:text-4xl">{formatUsd(totals.dueToday)}</span>
-            <span data-testid="total-pay-detail" className="text-xs text-[#475569]">
-              {plan.paidUpfront
-                ? `${plan.months} × ${formatUsd(monthly)}, paid once by bank (ACH)`
-                : `then ${formatUsd(totals.dueLater)} on day ${SECOND_PAYMENT_DAY}, by bank (ACH)`}
-            </span>
-          </div>
-
-          <div className="flex flex-col justify-between gap-1 rounded-xl bg-[#F7A26B] p-5 text-[#0F172A]">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#7A2E0B]">Included at no extra cost</span>
-            <span data-testid="total-included" className="text-3xl font-extrabold tabular-nums lg:text-4xl">{formatUsd(totals.includedValue)}</span>
-            <span className="text-xs text-[#7A2E0B]">
-              {plan.paidUpfront
-                ? `${formatUsd(ENROLLMENT_FEE)} fee waived + ${formatUsd(totals.oneOnOneValue)} one-on-one time`
-                : `No one-on-one sessions · ${formatUsd(ENROLLMENT_FEE)} enrollment fee`}
-            </span>
+            <span data-testid="total-pay" className="text-4xl font-extrabold tabular-nums text-[#1F396D] lg:text-5xl">{formatUsd(totals.dueToday)}</span>
+            {plan.paidUpfront ? (
+              <span data-testid="total-included" className="self-start rounded-2xl bg-[#F0A878] px-3.5 py-1.5 text-sm font-bold leading-snug text-[#0F172A]">
+                Pay upfront: save {formatUsd(ENROLLMENT_FEE)} + get {oneOnOnePhrase(plan.oneOnOneSessions)} ({formatUsd(totals.oneOnOneValue)} value)
+              </span>
+            ) : (
+              <span data-testid="total-pay-detail" className="text-sm text-[#475569]">
+                {`then ${formatUsd(totals.dueLater)} on day ${SECOND_PAYMENT_DAY}, by bank (ACH) · No one-on-one sessions · ${formatUsd(ENROLLMENT_FEE)} enrollment fee`}
+              </span>
+            )}
+            <Link
+              href={assessmentHref}
+              data-testid="total-book"
+              className="mt-2 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#B84A17] px-6 py-3.5 text-base font-bold text-white transition-colors hover:bg-[#9A3C11] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F396D]"
+            >
+              Book a free assessment
+            </Link>
           </div>
         </div>
 
