@@ -1,4 +1,3 @@
-import { SUMMER_EARLY_BIRD_WAITLIST_PATH } from '@/lib/camps/cohort-status';
 export const SITE_PROOF_LINE = 'Diagnostic-led placement · Parent-visible next steps';
 
 export type CommercialValueOffer = {
@@ -16,14 +15,15 @@ export type CommercialValueOffer = {
 export const SUMMER_EARLY_BIRD_WAITLIST_SUBJECT = 'Summer camp early-bird waitlist';
 
 export const COMMERCIAL_VALUE_ROUTES = {
-  // Homepage: the hero carries the assessment CTA, so this strip promotes the summer
-  // waitlist instead. No discount, deadline, or dates are stated until the owner confirms
-  // the 2027 early-bird offer; the CTA uses the existing contact inquiry flow.
+  // Homepage: the hero carries the assessment CTA, so this strip is the summer camp teaser.
+  // It links to the one live summer camp page (/camps/summer); that page carries the
+  // early-bird waitlist form link. No discount, deadline, or dates are stated until the
+  // owner confirms the 2027 early-bird offer.
   '/': {
     outcome: 'Summer camp early-bird waitlist: be first to hear Summer 2027 dates.',
     firstResult: "We'll email you when dates and early-bird details are confirmed",
-    actionLabel: 'Join Waitlist',
-    actionHref: SUMMER_EARLY_BIRD_WAITLIST_PATH,
+    actionLabel: 'See Summer Camps',
+    actionHref: '/camps/summer',
     proofLine: 'Math, robotics, coding & AI camps · Dublin, CA',
     assuranceLabel: 'No commitment to enroll',
   },
