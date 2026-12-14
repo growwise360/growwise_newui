@@ -14,7 +14,7 @@ export default function BookAssessmentPage() {
             eyebrow="Free assessment"
             headingLevel="p"
             title="Request a Free Math and English Assessment at GrowWise"
-            description="Request a free 40-minute GrowWise assessment for math or English, grades 3–12, in Dublin, CA or online. We'll contact you to confirm a time, and families get a clear next step before choosing tutoring or enrichment."
+            description="Book a free 40-minute GrowWise assessment for math or English, grades 3–12, in Dublin, CA or online. Pick a time online after a short form, and families get a clear next step before choosing tutoring or enrichment."
             links={[
               { href: '/academic', label: 'Explore academics' },
               { href: '/contact', label: 'Contact GrowWise' },

@@ -13,8 +13,10 @@ export type FormThankYouId = (typeof FORM_THANK_YOU_IDS)[number];
 
 export interface FormThankYouCta {
   label: string;
-  /** Site path without locale prefix, e.g. /book-assessment */
+  /** Site path without locale prefix, e.g. /book-assessment, or a full URL when `external` */
   path: string;
+  /** Full URL on another site (e.g. Cal.com). Opens in the same tab, no locale prefix. */
+  external?: boolean;
 }
 
 export interface FormThankYouContent {

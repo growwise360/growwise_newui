@@ -1,22 +1,16 @@
 {
   "book-assessment": {
-    "version": 2,
-    "metaTitle": "Assessment request received | GrowWise",
-    "metaDescription": "Thank you — we received your free assessment request. This is not a confirmed appointment yet; our team will contact you within 24 hours to confirm a time.",
-    "title": "Request received. We'll contact you to confirm a time.",
-    "kicker": "Submission completed successfully.",
+    "version": 3,
+    "metaTitle": "Pick your assessment time | GrowWise",
+    "metaDescription": "Your details are saved. Pick a time for your free 40-minute GrowWise assessment in our online booking calendar.",
+    "title": "One last step: pick your time",
+    "kicker": "Your details are saved.",
     "body": [
-      "We've received your free assessment request. This is not a confirmed appointment yet — our team will contact you within 24 hours to confirm a time that works for your family.",
-      "In the meantime, explore what your child will be working toward:"
+      "Choose a time for your free 40-minute assessment in our booking calendar. It takes about a minute.",
+      "This is not a confirmed appointment until you pick a time. Don't see a time that works? Reply to our email and we'll find one with you."
     ],
-    "highlights": [
-      { "text": "24-hour response guaranteed" },
-      { "text": "Your data is secure" },
-      { "text": "Welcome to GrowWise!" }
-    ],
-    "primaryCta": { "label": "Grades 3–12 Math Tutoring", "path": "/academic/math" },
-    "secondaryCta": { "label": "High School Math Tutoring", "path": "/academic/math/high-school" },
-    "backLink": { "label": "Back to assessment", "path": "/book-assessment" }
+    "primaryCta": { "label": "Pick my 40-minute time", "path": "https://cal.com/assessmentwithgw/assessment", "external": true },
+    "backLink": { "label": "Back to assessment page", "path": "/book-assessment" }
   },
   "enroll": {
     "version": 1,

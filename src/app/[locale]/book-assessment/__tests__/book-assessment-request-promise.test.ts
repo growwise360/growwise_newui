@@ -38,11 +38,12 @@ describe('book assessment request promise (P0-02)', () => {
     expect(homeStrip).not.toMatch(/Back to School/i);
   });
 
-  it('uses request wording for the primary CTA, with the eligibility/confirm line near it', () => {
-    expect(pageClient).toContain("const FREE_ASSESSMENT_CTA_LABEL = 'Request a free 40-minute assessment';");
+  it('uses booking wording for the primary CTA, with the pick-your-time line near it (GGW-57)', () => {
+    expect(pageClient).toContain("const FREE_ASSESSMENT_CTA_LABEL = 'Book a free 40-minute assessment';");
     expect(pageClient).toContain(
-      "\"Math & English, grades 3–12 · Dublin or online · We'll contact you to confirm\"",
+      "'Math & English, grades 3–12 · Dublin or online · Pick your time on the next step'",
     );
+    expect(pageClient).not.toContain("We'll contact you to confirm\"");
 
     const heroCta = pageClient.indexOf('{FREE_ASSESSMENT_CTA_LABEL}');
     const heroEligibility = pageClient.indexOf('{ASSESSMENT_ELIGIBILITY_LINE}', heroCta);
@@ -68,18 +69,19 @@ describe('book assessment request promise (P0-02)', () => {
     expect(pageServer).not.toMatch(SEASONAL);
   });
 
-  it('thank-you copy says the request was received and staff will confirm — not booked', () => {
+  it('default thank-you state asks the parent to pick a time and never says booked (GGW-57)', () => {
     const thankYouMeta = metadataEntry('/book-assessment/thank-you');
     const visible = [thankYou.metaTitle, thankYou.metaDescription, thankYou.title, thankYou.kicker, ...thankYou.body].join(
       ' ',
     );
 
-    expect(thankYou.title).toMatch(/request received/i);
-    expect(visible).toMatch(/contact you/i);
-    expect(visible).toMatch(/confirm a time/i);
+    expect(thankYou.title).toMatch(/pick your time/i);
+    expect(visible).toMatch(/not a confirmed appointment until you pick a time/i);
+    expect(visible).not.toMatch(/within 24 hours/i);
     for (const text of [visible, thankYouMeta]) {
       expect(text).not.toMatch(/you(?:'|’)re booked/i);
-      expect(text).not.toMatch(/\bbooking\b/i);
+      // "booking calendar" is fine; claiming the booking is done is not.
+      expect(text).not.toMatch(/booking (?:is )?confirmed/i);
       expect(text).not.toMatch(/confirm your appointment/i);
     }
   });
