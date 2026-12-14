@@ -1,4 +1,5 @@
 import type { FAQItem } from '@/components/schema/FAQSchema'
+import { OMNIX_PROGRESS_FAQ } from '@/lib/omnixProgressFaq'
 import {
   buildMiddleSchoolTrialFaqAnswer,
   buildMiddleSchoolTrialVsMonthlyFaqAnswer,
@@ -50,4 +51,5 @@ export const MIDDLE_SCHOOL_MATH_VISIBLE_FAQS: FAQItem[] = [
     question: `What is the difference between the ${formatTrialSessionFeeLabel()} trial and a class package?`,
     answer: buildMiddleSchoolTrialVsMonthlyFaqAnswer(),
   },
+  OMNIX_PROGRESS_FAQ,
 ]

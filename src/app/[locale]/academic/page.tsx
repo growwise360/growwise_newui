@@ -40,6 +40,8 @@ import {
 } from '@/components/ui/accordion';
 import { getDefaultOpenFaqValues } from '@/lib/faq-accordion';
 import { generateFAQPageSchema } from '@/lib/seo/structuredData';
+import { FaqAnswerText } from '@/components/seo/FaqAnswerText';
+import { OMNIX_PROGRESS_FAQ } from '@/lib/omnixProgressFaq';
 
 const ACADEMIC_FAQS = [
   {
@@ -62,6 +64,7 @@ const ACADEMIC_FAQS = [
     question: "Does GrowWise align with what my child is learning in school?",
     answer: "Yes. GrowWise academic programs are aligned with Dublin Unified School District (DUSD) and Pleasanton Unified School District (PUSD) standards, as well as California Common Core. Math tracks follow the same CACCS sequence students work through in school. English covers the same literary and informational text types assessed in classroom and standardised testing.",
   },
+  OMNIX_PROGRESS_FAQ,
 ];
 
 const AcademicPage: React.FC = () => {
@@ -783,7 +786,7 @@ const AcademicPage: React.FC = () => {
                       . In-person, online, and hybrid options are available.
                     </>
                   ) : (
-                    faq.answer
+                    <FaqAnswerText text={faq.answer} />
                   )}
                 </AccordionContent>
               </AccordionItem>

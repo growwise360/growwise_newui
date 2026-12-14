@@ -1,4 +1,5 @@
 import type { FAQItem } from '@/components/schema/FAQSchema'
+import { OMNIX_PROGRESS_FAQ } from '@/lib/omnixProgressFaq'
 
 /** Visible accordion FAQs on /academic/math/elementary — single source for UI + JSON-LD in layout */
 export const ELEMENTARY_MATH_VISIBLE_FAQS: FAQItem[] = [
@@ -57,4 +58,5 @@ export const ELEMENTARY_MATH_VISIBLE_FAQS: FAQItem[] = [
     answer:
       'Package pricing, including the enrollment fee, is shared in your private offer after the free assessment. The enrollment fee is waived when you pay for a package in full upfront.',
   },
+  OMNIX_PROGRESS_FAQ,
 ]

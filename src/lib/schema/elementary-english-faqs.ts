@@ -1,4 +1,5 @@
 import type { FAQItem } from '@/components/schema/FAQSchema'
+import { OMNIX_PROGRESS_FAQ } from '@/lib/omnixProgressFaq'
 
 export const ELEMENTARY_ENGLISH_VISIBLE_FAQS: FAQItem[] = [
   {
@@ -36,4 +37,5 @@ export const ELEMENTARY_ENGLISH_VISIBLE_FAQS: FAQItem[] = [
     answer:
       'Yes. GrowWise is at 4564 Dublin Blvd, Dublin, CA 94568, serving Dublin, Pleasanton, San Ramon, Livermore, and the Tri-Valley. The same program is available live online nationwide. Call (925) 456-4606 to request the free assessment.',
   },
+  OMNIX_PROGRESS_FAQ,
 ]

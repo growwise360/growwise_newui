@@ -38,6 +38,7 @@ import { MathParentGuidesSection } from '@/components/courses/MathParentGuidesSe
 import { useLocale } from 'next-intl';
 import { publicPath } from '@/lib/publicPath';
 import { siteGoogleTrustReviewCards } from '@/lib/siteGoogleTrustReviews';
+import { FaqAnswerText } from '@/components/seo/FaqAnswerText';
 
 const hsMonthlyProgram = MATH_HUB_COPY.programOptions.cards.find((c) => c.id === 'high-school');
 const hsGradeBandCard = MATH_HUB_COPY.gradeBands.cards.find((c) => c.id === 'high-school');
@@ -1156,7 +1157,7 @@ const HighSchoolMathPage: React.FC<{ learningGuides?: React.ReactNode }> = ({ le
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="px-6 pb-4 text-gray-600">
-                  {faq.answer}
+                  <FaqAnswerText text={faq.answer} />
                 </AccordionContent>
               </AccordionItem>
             ))}

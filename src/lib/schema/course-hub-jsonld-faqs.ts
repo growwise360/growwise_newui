@@ -1,5 +1,6 @@
 import type { FAQItem } from '@/components/schema/FAQSchema'
 import { CONTACT_INFO } from '@/lib/constants'
+import { OMNIX_PROGRESS_FAQ } from '@/lib/omnixProgressFaq'
 
 export const MATH_COURSE_FAQ_JSONLD: FAQItem[] = [
   {
@@ -117,6 +118,7 @@ export const ENGLISH_COURSE_VISIBLE_FAQS: FAQItem[] = [
     answer:
       'Placement is based on the assessment, not only the grade on a report card. We match the student to the right skill entry point while keeping the grade band appropriate.',
   },
+  OMNIX_PROGRESS_FAQ,
 ]
 
 export const MATH_COURSE_MERGED_FAQ_JSONLD: FAQItem[] = [

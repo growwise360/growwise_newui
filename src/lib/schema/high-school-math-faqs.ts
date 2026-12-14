@@ -1,4 +1,5 @@
 import type { FAQItem } from '@/components/schema/FAQSchema'
+import { OMNIX_PROGRESS_FAQ } from '@/lib/omnixProgressFaq'
 import {
   buildHighSchoolMonthlyVsDropInFaqAnswer,
   buildHighSchoolTrialFaqAnswer,
@@ -36,4 +37,5 @@ export const HS_MATH_VISIBLE_FAQS: FAQItem[] = [
     answer:
       'Students share their syllabus, pacing guide, portal topics, or current unit plan. After curriculum review, lessons are personalized around that school sequence — designed to stay closely aligned to what the student is learning in class.',
   },
+  OMNIX_PROGRESS_FAQ,
 ]

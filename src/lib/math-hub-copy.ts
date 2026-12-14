@@ -2,7 +2,7 @@
  * English copy for /academic/math hub and grade-band stub pages.
  * Single source for UI + JSON-LD FAQ text.
  */
-
+import { OMNIX_PROGRESS_FAQ } from '@/lib/omnixProgressFaq'
 import { MATH_COURSE_PATHS } from '@/lib/math-course-paths';
 
 export const MATH_HUB_PATH = MATH_COURSE_PATHS.hub;
@@ -312,7 +312,7 @@ export const MATH_HUB_COPY = {
       {
         question: 'What math tutoring programs does GrowWise offer in Dublin, CA?',
         answer:
-          'Four tracks at our Dublin center serve Grades 3–12. Elementary Math builds foundations for the advanced middle school pathway. Middle School Math follows DUSD, PUSD, and SRVUSD pacing, with an accelerated IM1/IM2 track. High School Math covers IM3, Algebra 2, Precalculus, and Calculus. Groups are typically 6–10 students. Current pricing is available on request before enrollment.',
+          'Four tracks at our Dublin center serve Grades 3–12. Elementary Math builds foundations for the advanced middle school pathway. Middle School Math follows DUSD, PUSD, and SRVUSD pacing, with an accelerated IM1/IM2 track. High School Math covers IM3, Algebra 2, Precalculus, and Calculus. Groups are typically 6–10 students. Monthly prices are published on the Tuition page.',
       },
       {
         question: 'Is GrowWise aligned with DUSD, PUSD, and SRVUSD math curriculum?',
@@ -350,6 +350,7 @@ export const MATH_HUB_COPY = {
         answer:
           'Both. Live online sessions are available nationwide. In-person sessions run at 4564 Dublin Blvd, Dublin, CA. Same curriculum, same group size, same instruction quality.',
       },
+      OMNIX_PROGRESS_FAQ,
       {
         question: 'How do I know which grade band is right?',
         answer:

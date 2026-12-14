@@ -24,6 +24,7 @@ import { CONTACT_INFO } from '@/lib/constants'
 import { absoluteSiteUrl, publicPath } from '@/lib/publicPath'
 import ProgramRecommendationButton from '@/components/ProgramRecommendationButton'
 import { DecemberLearningGuides } from '@/components/blogs/DecemberLearningGuides'
+import { FaqAnswerText } from '@/components/seo/FaqAnswerText'
 
 type EnglishHubPageProps = {
   locale: string
@@ -606,7 +607,7 @@ export function EnglishHubPage({ locale }: EnglishHubPageProps) {
             <SectionIntro
               eyebrow="Programs - 3, 6 or 9-month packages"
               title="Defined programs. Not open-ended tutoring."
-              body="Each program has a diagnostic, a clear curriculum scope, and a defined outcome. Current pricing is available on request before enrollment."
+              body="Each program has a diagnostic, a clear curriculum scope, and a defined outcome. Monthly prices are published on the Tuition page."
             />
             <div className="grid gap-5 lg:grid-cols-3">
               {pricingOptions.map((option) => (
@@ -698,7 +699,7 @@ export function EnglishHubPage({ locale }: EnglishHubPageProps) {
                     {faq.question}
                     <SearchCheck className="h-5 w-5 shrink-0 text-[#F16112]" aria-hidden />
                   </summary>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600">{faq.answer}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600"><FaqAnswerText text={faq.answer} /></p>
                 </details>
               ))}
             </div>
