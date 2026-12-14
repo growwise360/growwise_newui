@@ -1,4 +1,5 @@
 import type { FAQItem } from '@/components/schema/FAQSchema'
+import { OMNIX_PROGRESS_FAQ } from '@/lib/omnixProgressFaq'
 
 /** Visible accordion FAQs on /academic/math/elementary — single source for UI + JSON-LD in layout */
 export const ELEMENTARY_MATH_VISIBLE_FAQS: FAQItem[] = [
@@ -40,12 +41,12 @@ export const ELEMENTARY_MATH_VISIBLE_FAQS: FAQItem[] = [
   {
     question: 'What are the Beginner, Champ, and Pro levels?',
     answer:
-      'They are the three curriculum levels within GrowWise Elementary Math. Beginner is for students who are below grade level and catching up. Champ is for students at grade level building consistency. Pro is for students already ahead who want to accelerate further. The free 30-minute assessment determines which level your child starts at — parents do not choose.',
+      'They are the three curriculum levels within GrowWise Elementary Math. Beginner is for students who are below grade level and catching up. Champ is for students at grade level building consistency. Pro is for students already ahead who want to accelerate further. The free 40-minute assessment determines which level your child starts at — parents do not choose.',
   },
   {
     question: 'How does a student move from one level to the next?',
     answer:
-      'Every 3 months, students take a GrowWise Mastery Assessment. Students who score 90% or above advance to the next level. Students who score below 90% continue at their current level and keep building. There is no penalty for staying — the 90% threshold ensures students are genuinely ready before moving forward, not just ready on paper.',
+      'Students move to the next level when their teacher sees they have mastered the current one. Until then, they keep building at their current level. There is no penalty for staying — the goal is that students are genuinely ready before moving forward, not just ready on paper.',
   },
   {
     question: 'What is the paid trial session?',
@@ -53,8 +54,9 @@ export const ELEMENTARY_MATH_VISIBLE_FAQS: FAQItem[] = [
       'A single 60-minute instructional session where your child works with a GrowWise instructor on real grade-level problems. At the end we give you a debrief on what we found and which program fits. Current session and program pricing is shared before enrollment.',
   },
   {
-    question: 'Is there a registration fee?',
+    question: 'Is there an enrollment fee?',
     answer:
-      'No registration fee through July 2026. After that a one-time registration fee applies. Enroll before July 2026 to lock in fee-free enrollment.',
+      'Package pricing, including the enrollment fee, is shared in your private offer after the free assessment. The enrollment fee is waived when you pay for a package in full upfront.',
   },
+  OMNIX_PROGRESS_FAQ,
 ]

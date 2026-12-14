@@ -3,11 +3,10 @@
 import { CheckCircle, Sparkles, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-/** Retained for internal pricing configuration and checkout mapping. */
+/** Program tier shape: name and schedule only. Prices go only in private offers (GGW-53). */
 export type MathProgramPricingTier = {
   readonly name: string;
   readonly schedule: string;
-  readonly price: string;
   readonly subtitle?: string;
   readonly bestFor?: string;
   readonly featured?: boolean;

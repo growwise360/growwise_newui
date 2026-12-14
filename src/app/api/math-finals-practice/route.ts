@@ -9,6 +9,7 @@ import { sendEmail, type EmailAttachment, type SendEmailResult } from '@/lib/ema
 import { splitFullName, syncHubSpotLeadIfConfigured } from '@/lib/hubspot/submitForm'
 import { isMathFinalsPracticeInterest, MATH_FINALS_INTEREST_LABELS, type MathFinalsPracticeInterest } from '@/data/math-finals-practice-interest'
 import { MATH_FINALS_PRACTICE_SUBJECTS, type MathFinalsPracticeSubject } from '@/data/math-finals-practice-subjects'
+import { pricingLinkEmailHtml, pricingLinkEmailText } from '@/lib/emailPricingLink'
 
 export const maxDuration = 60
 
@@ -304,11 +305,12 @@ export async function POST(request: Request) {
         <p><strong>Your request:</strong> ${escapeHtml(interestLabel)}</p>
         ${agendaLineHtml}
         <p>${followUpHtml}</p>
+        ${pricingLinkEmailHtml('math_finals_confirmation')}
         <p>If you have questions in the meantime, contact us at ${escapeHtml(CONTACT_INFO.email)} or ${escapeHtml(CONTACT_INFO.phone)}.</p>
         <p>— GrowWise</p>
       </div>
     `
-    const userText = `Hi ${pName},\n\nThank you for reaching out about math finals support at GrowWise.\n\nYour request: ${interestLabel}\n\n${agendaLinePlain}${userFollowUpParagraphPlain(interest)}\n\nQuestions: ${CONTACT_INFO.email} or ${CONTACT_INFO.phone}.\n\n— GrowWise`
+    const userText = `Hi ${pName},\n\nThank you for reaching out about math finals support at GrowWise.\n\nYour request: ${interestLabel}\n\n${agendaLinePlain}${userFollowUpParagraphPlain(interest)}\n\n${pricingLinkEmailText('math_finals_confirmation')}\n\nQuestions: ${CONTACT_INFO.email} or ${CONTACT_INFO.phone}.\n\n— GrowWise`
 
     const brevoReady = isBrevoTransactionalReady()
 

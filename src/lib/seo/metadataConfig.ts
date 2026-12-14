@@ -422,7 +422,7 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
   '/book-assessment': {
     title: 'Free Math & English Assessment Dublin CA | GrowWise',
     description:
-      'Find the exact Math or English gap in 30 minutes and leave with a written next-step plan. Free for Grades 3–12 in Dublin, CA or live online.',
+      'Find the exact Math or English gap in 40 minutes and leave with a written next-step plan. Free for Grades 3–12 in Dublin, CA or live online.',
     keywords:
       'free academic assessment Dublin CA, math assessment, English assessment, Grades 3-12 assessment, math English evaluation, diagnostic learning plan',
     path: '/book-assessment',
@@ -439,9 +439,9 @@ export const metadataConfig: Record<string, PageMetadataConfig> = {
 
   // Thank-you: runtime `generateMetadata` uses `buildFormThankYouMetadata` + `src/data/form-thank-you/en.json` (noindex).
   '/book-assessment/thank-you': {
-    title: 'Assessment request received | GrowWise',
+    title: 'Pick your assessment time | GrowWise',
     description:
-      'Thank you — we received your free assessment request. This is not a confirmed appointment yet; our team will contact you within 24 hours to confirm a time.',
+      'Your details are saved. Pick a time for your free 40-minute GrowWise assessment in our online booking calendar.',
     keywords: 'GrowWise, assessment, thank you, confirmation',
     path: '/book-assessment/thank-you',
   },

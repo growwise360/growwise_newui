@@ -155,14 +155,14 @@ export function MiddleSchoolTutoringPage({ locale = 'en' }: MiddleSchoolTutoring
             How GrowWise identifies your child&apos;s gaps
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-gray-600">
-            We do not start with a placement test — we start with a pattern finder. The free 30-minute
+            We do not start with a placement test — we start with a pattern finder. The free 40-minute
             assessment surfaces the specific skill behind the struggle: a missed fraction concept from 5th grade,
             a fluency gap that slows reading comprehension, or a vocabulary gap that makes essay prompts
             confusing. That finding drives the program — not a generic grade-level syllabus.
           </p>
           <div className="mt-8 grid gap-5 sm:grid-cols-3">
             {[
-              { step: '1', label: 'Free 30-min assessment', body: 'Instructor-led session that finds the skill gap behind the visible struggle.' },
+              { step: '1', label: 'Free 40-min assessment', body: 'Instructor-led session that finds the skill gap behind the visible struggle.' },
               { step: '2', label: 'Parent debrief', body: 'We explain what we found, which program fits, and what the first 30 days will address.' },
               { step: '3', label: 'Structured small-group program', body: 'Groups of up to 8 students. DUSD-aligned, monthly progress reports, live sessions.' },
             ].map(({ step, label, body }) => (
@@ -208,7 +208,7 @@ export function MiddleSchoolTutoringPage({ locale = 'en' }: MiddleSchoolTutoring
             Request a free middle school assessment
           </h2>
           <p className="mt-3 text-base text-white/90">
-            30 minutes. In-person in Dublin, CA or online. We identify the gap and explain what to do about it —
+            40 minutes. In-person in Dublin, CA or online. We identify the gap and explain what to do about it —
             at no cost.
           </p>
           <Link

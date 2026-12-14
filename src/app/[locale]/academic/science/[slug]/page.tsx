@@ -68,7 +68,7 @@ export default async function OnlineScienceCoursePage({ params }: { params: Prom
         </section>
         <div className="mt-8 flex flex-wrap gap-4">
           <Link href={publicPath('/book-assessment', locale)} className="inline-flex min-h-12 items-center rounded-lg bg-[#F16112] px-5 py-3 font-bold text-white hover:bg-[#d54f0a]">Request a free assessment</Link>
-          <Link href={publicPath('/pricing', locale)} className="inline-flex min-h-12 items-center rounded-lg border border-[#1F396D] px-5 py-3 font-bold text-[#1F396D]">View pricing</Link>
+          <Link href={`${publicPath('/pricing', locale)}?format=online`} className="inline-flex min-h-12 items-center rounded-lg border border-[#1F396D] px-5 py-3 font-bold text-[#1F396D]">View pricing</Link>
         </div>
       </article>
     </main>

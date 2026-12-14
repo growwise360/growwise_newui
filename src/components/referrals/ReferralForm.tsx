@@ -58,17 +58,17 @@ export function ReferralForm() {
         <p className="mt-2 font-mono text-lg font-bold text-[#1F396D]">{state.referralId}</p>
         {state.creditDueDate && (
           <p className="mt-3 text-sm font-semibold text-slate-700">
-            Expected credit-review date: {new Date(state.creditDueDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}
+            Enrollment check date: {new Date(state.creditDueDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}
           </p>
         )}
         <p className="mt-4 text-sm leading-6 text-slate-600">
-          Credit is applied after the referred family completes a minimum three-month commitment. Credit applies once per family, not per student.
+          When the family you referred enrolls and their first payment clears, your child gets one free one-hour one-on-one session. One session per referred family, not per student.
         </p>
         <div className="mx-auto mt-5 max-w-lg rounded-xl border border-amber-200 bg-amber-50 p-4 text-left text-sm leading-6 text-amber-950">
           We sent a confirmation to <strong>{state.confirmationEmail}</strong>. If it does not arrive within a few minutes, check Spam, Junk, or Promotions and mark the message as “Not spam.”
         </div>
         <p className="mt-5 text-sm leading-6 text-slate-600">
-          Referring another family? Submit a separate form so each family receives its own referral ID and credit schedule.
+          Referring another family? Submit a separate form so each family receives its own referral ID.
         </p>
         <button type="button" onClick={() => setState({ status: 'idle' })} className="mt-6 font-semibold text-[#1F396D] underline underline-offset-4">
           Refer another family
@@ -139,7 +139,7 @@ export function ReferralForm() {
         </label>
 
         <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950">
-          Credit is applied after the referred family completes a minimum three-month commitment and remains active and in good standing. Credit applies once per family, not per student. Credits have no cash value and cannot exceed the referring family’s invoice balance.
+          When the family you referred enrolls and their first payment clears, your child gets one free one-hour one-on-one session. One session per referred family, not per student. The session has no cash value.
         </div>
 
         {state.status === 'error' && <p className="rounded-xl bg-red-50 p-4 text-sm font-medium text-red-800" role="alert">{state.message}</p>}

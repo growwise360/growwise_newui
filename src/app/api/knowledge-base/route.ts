@@ -78,7 +78,7 @@ const KNOWLEDGE_BASE: KnowledgeBaseEntry[] = [
   {
     category: 'services',
     key: 'assessments',
-    value: 'FREE 30-minute assessment for Grades 3–12 programs (optional $49 60-minute Full Diagnostic)',
+    value: 'FREE 40-minute assessment for Grades 3–12 programs (optional $49 60-minute Full Diagnostic)',
   },
   {
     category: 'services',

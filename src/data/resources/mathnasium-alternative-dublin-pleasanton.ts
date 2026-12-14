@@ -28,12 +28,12 @@ export const MATHNASIUM_ALTERNATIVE_DUBLIN_PLEASANTON_FAQS: readonly ResourceArt
   {
     question: 'Is there a Mathnasium alternative in Pleasanton or Dublin that follows school curriculum?',
     answer:
-      'Yes. GrowWise School in Dublin is designed around school alignment: if your child\'s class is on a specific Integrated Math or Course 1/Course 2 unit this week, that is what the session covers. Middle and high school classes are small groups, typically 6–10 students. Monthly tuition is $289 for elementary (Grades 3–5) and middle school math and $295 for advanced middle school math. Request a free assessment at growwiseschool.org/book-assessment or call (925) 456-4606.',
+      'Yes. GrowWise School in Dublin is designed around school alignment: if your child\'s class is on a specific Integrated Math or Course 1/Course 2 unit this week, that is what the session covers. Middle and high school classes are small groups, typically 6–10 students. Classes are 3, 6 or 9-month packages, with pricing shared after the free assessment. Request a free assessment at growwiseschool.org/book-assessment or call (925) 456-4606.',
   },
   {
     question: 'How much does GrowWise cost compared to Mathnasium?',
     answer:
-      'GrowWise is $289/month for Grades 3–5 and middle school math and $295/month for advanced middle school math. Publicly listed rates for Mathnasium centers typically range from about $250 to $400 per month depending on location and plan — verify current rates with the specific center. The practical difference is what the tuition buys: GrowWise sessions follow your child\'s school curriculum with a teacher leading the full session.',
+      'GrowWise classes are 3, 6 or 9-month packages, and pricing is shared in a private offer after the free assessment. Publicly listed rates for Mathnasium centers typically range from about $250 to $400 per month depending on location and plan — verify current rates with the specific center. The practical difference is what the tuition buys: GrowWise sessions follow your child\'s school curriculum with a teacher leading the full session.',
   },
 ] as const
 

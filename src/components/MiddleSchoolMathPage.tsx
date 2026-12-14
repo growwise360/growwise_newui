@@ -531,7 +531,7 @@ const MiddleSchoolMathPage: React.FC = () => {
             </span>
           </div>
           <p className="mt-6 text-white/50 text-xs">
-            No registration fee through July 2026. No long-term contract. Monthly enrollment — cancel anytime.
+            Classes run in 3, 6 or 9-month packages. Pricing is shared after the free assessment.
           </p>
         </div>
       </section>

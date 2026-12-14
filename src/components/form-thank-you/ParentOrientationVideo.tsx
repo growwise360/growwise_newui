@@ -118,7 +118,7 @@ export function ParentOrientationVideo({
                   <ArrowRight className="h-4 w-4" aria-hidden />
                 </button>
                 <p className="mt-2 text-xs font-medium text-slate-500">
-                  Free 30-minute assessment · Written next-step plan · No pressure
+                  Free 40-minute assessment · Written next-step plan · No pressure
                 </p>
               </div>
             ) : null}

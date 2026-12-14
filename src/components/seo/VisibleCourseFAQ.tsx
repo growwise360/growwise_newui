@@ -1,6 +1,7 @@
 'use client'
 
 import { HelpCircle } from 'lucide-react'
+import { FaqAnswerText } from '@/components/seo/FaqAnswerText'
 import type { FAQItem } from '@/components/schema/FAQSchema'
 
 type VisibleCourseFAQProps = {
@@ -35,7 +36,7 @@ export function VisibleCourseFAQ({
                 </div>
                 <h3 className="font-semibold text-gray-900 text-lg">{faq.question}</h3>
               </div>
-              <p className="text-gray-600 leading-relaxed pl-11">{faq.answer}</p>
+              <p className="text-gray-600 leading-relaxed pl-11"><FaqAnswerText text={faq.answer} /></p>
             </article>
           ))}
         </div>

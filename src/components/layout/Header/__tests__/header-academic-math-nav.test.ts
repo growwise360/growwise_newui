@@ -16,11 +16,12 @@ function getAcademicDropdownItems() {
 describe('header academic math nested menu', () => {
   const academicItems = getAcademicDropdownItems();
 
-  it('lists Math, English, SAT, and Request Assessment at Academic level (no Courses wrapper)', () => {
+  it('lists Math, English, SAT, Live online classes, and Book Free Assessment at Academic level (no Courses wrapper)', () => {
     expect(academicItems.map((item) => item.key)).toEqual([
       'math',
       'english',
       'satPrep',
+      'liveOnline',
       'bookAssessment',
     ]);
     expect(academicItems.some((item) => item.key === 'courses')).toBe(false);
@@ -79,6 +80,7 @@ describe('header academic math nested menu', () => {
       'math',
       'english',
       'satPrep',
+      'liveOnline',
       'bookAssessment',
     ]);
     const apiMath = apiItems.find((item) => item.key === 'math');

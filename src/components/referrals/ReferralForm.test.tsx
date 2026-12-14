@@ -11,8 +11,9 @@ describe('ReferralForm', () => {
     expect(screen.getByLabelText('New student’s name *')).toBeRequired()
     expect(screen.getByLabelText('New student’s start date *')).toBeRequired()
     expect(screen.getByText('For two or more families, submit one form per family.')).toBeInTheDocument()
-    expect(screen.getByText(/minimum three-month commitment/)).toBeInTheDocument()
-    expect(screen.getByText(/Credit applies once per family, not per student/)).toBeInTheDocument()
+    expect(screen.getByText(/one free one-hour one-on-one session/)).toBeInTheDocument()
+    expect(screen.getByText(/One session per referred family, not per student/)).toBeInTheDocument()
+    expect(screen.queryByText(/credit|three-month commitment/i)).toBeNull()
   })
 
   test('shows the confirmation email and spam-folder guidance after submission', async () => {

@@ -161,6 +161,9 @@ export default function SummerCampPage() {
   const [showStickyCta, setShowStickyCta] = useState(false);
   const [enrollmentPanelInView, setEnrollmentPanelInView] = useState(false);
   const [guideModalOpen, setGuideModalOpen] = useState(false);
+  /** The lead modal serves two forms: the 2026 camp guide, and the Summer 2027 early-bird waitlist. */
+  const [leadMode, setLeadMode] = useState<'guide' | 'waitlist'>('guide');
+  const [waitlistSubmitted, setWaitlistSubmitted] = useState(false);
   const guideModalUserDismissedRef = useRef(false);
   /** Set synchronously before `setGuideModalOpen(true)` so Radix never sees `onOpenChange(false)` with a null timestamp. */
   const guideModalOpenedAtRef = useRef<number | null>(null);
@@ -169,7 +172,8 @@ export default function SummerCampPage() {
   const faqSentinelRef = useRef<HTMLDivElement>(null);
   /**
    * Summer 2026 ended (America/Los_Angeles): page shows "Summer 2027 — coming soon", the booking
-   * panel hides 2026 weeks/prices, and CTAs go to the early-bird waitlist contact form.
+   * panel hides 2026 weeks/prices, and CTAs open the early-bird waitlist modal (the contact
+   * form link stays as the no-JS fallback).
    */
   const seasonEnded = useMemo(() => isSummerCamp2026Past(), []);
   const nextDatesHref = publicPath(SUMMER_EARLY_BIRD_WAITLIST_PATH, locale);
@@ -179,9 +183,23 @@ export default function SummerCampPage() {
 
   const openGuideModal = useCallback(() => {
     guideModalUserDismissedRef.current = false;
+    setLeadMode('guide');
     markGuideModalOpenIntent();
     setGuideModalOpen(true);
   }, [markGuideModalOpenIntent]);
+
+  /** "Join Early-Bird Waitlist" buttons: open the waitlist modal; the link href is the no-JS fallback. */
+  const openWaitlistModal = useCallback(
+    (e?: React.MouseEvent<HTMLAnchorElement>) => {
+      e?.preventDefault();
+      guideModalUserDismissedRef.current = false;
+      setLeadMode('waitlist');
+      setWaitlistSubmitted(false);
+      markGuideModalOpenIntent();
+      setGuideModalOpen(true);
+    },
+    [markGuideModalOpenIntent],
+  );
 
   /** Guide modal: after LCP — 8s timer or scroll past 25%, if not dismissed/submitted. */
   useEffect(() => {
@@ -248,7 +266,7 @@ export default function SummerCampPage() {
       if (Date.now() - openedAt < GUIDE_MODAL_SPURIOUS_CLOSE_MS) return;
       guideModalUserDismissedRef.current = true;
       try {
-        if (window.localStorage.getItem(SUMMERCAMP_SUBMITTED_KEY) !== 'true') {
+        if (leadMode === 'guide' && window.localStorage.getItem(SUMMERCAMP_SUBMITTED_KEY) !== 'true') {
           window.localStorage.setItem(SUMMERCAMP_POPUP_DISMISSED_KEY, 'true');
         }
       } catch {
@@ -257,7 +275,7 @@ export default function SummerCampPage() {
       guideModalOpenedAtRef.current = null;
     }
     setGuideModalOpen(open);
-  }, []);
+  }, [leadMode]);
 
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -309,6 +327,7 @@ export default function SummerCampPage() {
     setSummerCampErrorKind(null);
     setSummerCampErrorDetail(null);
     try {
+      const isWaitlist = leadMode === 'waitlist';
       const res = await fetch('/api/summer-camp-summercamp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -318,6 +337,7 @@ export default function SummerCampPage() {
           campInterest: summerCampInterest,
           email: emailTrim,
           locale,
+          ...(isWaitlist ? { mode: 'waitlist', phone: phoneTrim } : {}),
         }),
       });
       const raw = await res.text();
@@ -353,6 +373,21 @@ export default function SummerCampPage() {
         } else {
           setSummerCampErrorDetail(apiError);
         }
+        return;
+      }
+      if (isWaitlist) {
+        trackGenerateLead('summer_waitlist', {
+          form_name: 'summer_2027_waitlist',
+          camp_interest: summerCampInterest,
+          grade: summerCampChildGrade,
+        });
+        setWaitlistSubmitted(true);
+        setSummerCampChildGrade('');
+        setSummerCampInterest('');
+        setSummerCampEmail('');
+        setSummerCampParentName('');
+        setSummerCampPhone('');
+        setSummerCampStatus('idle');
         return;
       }
       try {
@@ -585,6 +620,7 @@ export default function SummerCampPage() {
       const h = window.location.hash;
       if (h === '#lead-capture' || h === '#summercamp') {
         guideModalUserDismissedRef.current = false;
+        setLeadMode('guide');
         markGuideModalOpenIntent();
         setGuideModalOpen(true);
       }
@@ -656,6 +692,7 @@ export default function SummerCampPage() {
             <div className="mt-4 flex w-full max-w-2xl flex-col gap-2.5 sm:mt-5 sm:flex-row sm:items-stretch sm:gap-3 md:gap-4">
               <Link
                 href={seasonEnded ? nextDatesHref : '#slots-section'}
+                onClick={seasonEnded ? openWaitlistModal : undefined}
                 className="inline-flex min-h-[44px] w-full min-w-0 flex-1 items-center justify-center rounded-lg bg-[#1F396D] px-4 py-3 text-center text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#183056] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F396D] focus-visible:ring-offset-2 sm:min-h-[48px] sm:px-6 sm:py-3 sm:text-base"
               >
                 {seasonEnded ? SC_ENDED.nextDatesCta : SUMMER_CAMP_HERO_EN.primaryCta}
@@ -840,6 +877,7 @@ export default function SummerCampPage() {
                         olympiadTierConfigs={olympiadTierConfigs}
                         seasonEnded={seasonEnded}
                         nextDatesHref={nextDatesHref}
+                        onNextDatesClick={openWaitlistModal}
                       />
                     ) : (
                       <div className="min-[769px]:hidden">
@@ -925,6 +963,7 @@ export default function SummerCampPage() {
               {seasonEnded ? (
                 <Link
                   href={nextDatesHref}
+                  onClick={openWaitlistModal}
                   className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#1F396D] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#183056] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F396D] focus-visible:ring-offset-2 md:text-base"
                 >
                   {SC_ENDED.nextDatesCta}
@@ -1050,13 +1089,27 @@ export default function SummerCampPage() {
       <SummerCampGuideLeadDialog
         open={guideModalOpen}
         onOpenChange={handleGuideModalOpenChange}
-        copy={{
-          guideModalTitle: SC.guideModalTitle,
-          guideModalSubtitle: SC.guideModalSubtitle,
-          parentNameLabel: SC.parentNameLabel,
-          parentNamePlaceholder: SC.parentNamePlaceholder,
-          guideSubmitCta: SC.guideSubmitCta,
-        }}
+        copy={
+          leadMode === 'waitlist'
+            ? {
+                guideModalTitle: SC_ENDED.waitlistModalTitle,
+                guideModalSubtitle: SC_ENDED.waitlistModalSubtitle,
+                parentNameLabel: SC.parentNameLabel,
+                parentNamePlaceholder: SC.parentNamePlaceholder,
+                guideSubmitCta: SC_ENDED.waitlistSubmitCta,
+                successTitle: SC_ENDED.waitlistSuccessTitle,
+                successBody: SC_ENDED.waitlistSuccessBody,
+                successCloseCta: SC_ENDED.waitlistSuccessClose,
+              }
+            : {
+                guideModalTitle: SC.guideModalTitle,
+                guideModalSubtitle: SC.guideModalSubtitle,
+                parentNameLabel: SC.parentNameLabel,
+                parentNamePlaceholder: SC.parentNamePlaceholder,
+                guideSubmitCta: SC.guideSubmitCta,
+              }
+        }
+        submitted={leadMode === 'waitlist' && waitlistSubmitted}
         formAriaLabel={t('guideForm.ariaLabel')}
         summerCampSelectClassName={summerCampSelectClass}
         parentName={summerCampParentName}
@@ -1097,6 +1150,7 @@ export default function SummerCampPage() {
             {seasonEnded ? (
               <Link
                 href={nextDatesHref}
+                onClick={openWaitlistModal}
                 className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#1F396D] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#183056] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F396D] focus-visible:ring-offset-2 sm:w-auto md:text-base"
               >
                 {SC_ENDED.stickyCta}

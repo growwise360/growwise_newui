@@ -10,7 +10,7 @@ import { CONTACT_INFO } from '@/lib/constants'
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   const metadata = generateMetadataFromPath('/book-assessment', locale)
-  return metadata || { title: 'Request Readiness Assessment | GrowWise', description: 'Request your free 30-minute GrowWise readiness assessment' }
+  return metadata || { title: 'Request Readiness Assessment | GrowWise', description: 'Request your free 40-minute GrowWise readiness assessment' }
 }
 
 export default async function BookAssessmentLayout({
@@ -30,7 +30,7 @@ export default async function BookAssessmentLayout({
     '@id': absoluteSiteUrl('/book-assessment#service', locale, baseUrl),
     name: 'GrowWise Readiness Assessment',
     description:
-      "Request a free 30-minute GrowWise readiness assessment in Dublin, CA. We identify your child's skill gap and provide a brief written next-step plan with no enrollment pressure.",
+      "Request a free 40-minute GrowWise readiness assessment in Dublin, CA. We identify your child's skill gap and provide a brief written next-step plan with no enrollment pressure.",
     serviceType: 'Academic Readiness Assessment',
     provider: {
       '@type': 'EducationalOrganization',
@@ -55,12 +55,12 @@ export default async function BookAssessmentLayout({
     offers: [
       {
         '@type': 'Offer',
-        name: 'Free 30-Minute Assessment',
+        name: 'Free 40-Minute Assessment',
         price: '0',
         priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
         url: pageUrl,
-        description: 'Free 30-minute readiness assessment for Grades 3–12 with a brief written next-step plan',
+        description: 'Free 40-minute readiness assessment for Grades 3–12 with a brief written next-step plan',
       },
       {
         '@type': 'Offer',

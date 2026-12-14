@@ -277,7 +277,7 @@ test.describe('Done page', { tag: '@nightly' }, () => {
     await expect(page.getByRole('link', { name: /Book Free 1:1 Plan Preparation/i })).toBeVisible();
     await expect(page.getByRole('link', { name: /Book Free 1:1 Plan Preparation/i }).first()).toHaveAttribute(
       'href',
-      'https://calendly.com/connect-thegrowwise/new-meeting',
+      'https://cal.com/assessmentwithgw/15min',
     );
   });
 

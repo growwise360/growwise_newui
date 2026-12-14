@@ -8,8 +8,8 @@ import { getCanonicalSiteUrl } from '@/lib/seo/siteUrl'
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   return {
-    title: 'Refer a Family | GrowWise Referral Credit',
-    description: 'Refer a new family to GrowWise and submit the information needed to track your referral credit.',
+    title: 'Refer a Family | GrowWise Referral Reward',
+    description: 'Refer a new family to GrowWise. When they enroll, your child gets one free one-hour one-on-one session.',
     alternates: { canonical: absoluteSiteUrl('/referral', locale, getCanonicalSiteUrl()) },
   }
 }
@@ -22,7 +22,7 @@ export default function ReferralPage() {
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-orange-300">GrowWise family referrals</p>
           <h1 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">Help another student grow</h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-slate-100">
-            Introduce a family to GrowWise. Credit is applied after the referred family completes a minimum three-month commitment and remains eligible. Credit applies once per family, not per student.
+            Introduce a family to GrowWise. When the family you referred enrolls and their first payment clears, your child gets one free one-hour one-on-one session. One session per referred family, not per student.
           </p>
         </div>
       </section>
@@ -34,7 +34,7 @@ export default function ReferralPage() {
             {[
               { icon: UserPlus, title: 'Submit the referral', text: 'Enter your account email and the new family’s enrollment email.' },
               { icon: ShieldCheck, title: 'We match enrollment', text: 'GrowWise matches the referred email after the new student enrolls.' },
-              { icon: Gift, title: 'Credit review', text: 'After the family completes three months, we verify eligibility and apply one approved credit for that family.' },
+              { icon: Gift, title: 'Free session', text: 'Once their first payment clears, we confirm the referral and help you book your child’s free one-hour session.' },
             ].map(({ icon: Icon, title, text }, index) => (
               <div key={title} className="flex gap-4 rounded-2xl bg-white p-5 shadow-sm">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F16112]/10 text-[#F16112]">

@@ -13,7 +13,7 @@ export function HomeCampsStrip() {
     <section className="home-camps-strip home-camps-strip-top" aria-label="Free academic assessment">
       <div className="home-camps-strip-left">
         <span className="home-camps-badge">Free</span>
-        <span>30-Minute Math &amp; English Assessment · Grades 3–12</span>
+        <span>40-Minute Math &amp; English Assessment · Grades 3–12</span>
       </div>
       <div className="home-camps-strip-right">
         <Link

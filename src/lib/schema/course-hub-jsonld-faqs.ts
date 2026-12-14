@@ -1,5 +1,6 @@
 import type { FAQItem } from '@/components/schema/FAQSchema'
 import { CONTACT_INFO } from '@/lib/constants'
+import { OMNIX_PROGRESS_FAQ } from '@/lib/omnixProgressFaq'
 
 export const MATH_COURSE_FAQ_JSONLD: FAQItem[] = [
   {
@@ -42,7 +43,7 @@ export const MATH_COURSE_VISIBLE_FAQS: FAQItem[] = [
   {
     question: 'How do I know which math course is right for my child?',
     answer:
-      "We offer a free 30-minute placement assessment to evaluate your child's current math level and identify strengths and areas for improvement. Our education experts will recommend the perfect math program based on the assessment results, your child's grade level, and learning goals.",
+      "We offer a free 40-minute placement assessment to evaluate your child's current math level and identify strengths and areas for improvement. Our education experts will recommend the perfect math program based on the assessment results, your child's grade level, and learning goals.",
   },
   {
     question: 'Are your math courses aligned with school curriculum?',
@@ -80,7 +81,7 @@ export const ENGLISH_COURSE_VISIBLE_FAQS: FAQItem[] = [
   {
     question: 'Do I have to commit to 3 months upfront?',
     answer:
-      'English Mastery and Essay Writing Focus use a 3-month program structure. That gives enough time to assess, teach the primary gap, build consistent habits, and verify progress. Young Authors is a separate fixed 12-session cohort.',
+      'Yes. English Mastery and Essay Writing Focus run in 3, 6 or 9-month packages, and the shortest is 3 months. That gives enough time to assess, teach the primary gap, build consistent habits, and verify progress. Young Authors is a separate fixed 12-session cohort.',
   },
   {
     question: 'Is Young Authors the same as English Mastery?',
@@ -117,6 +118,7 @@ export const ENGLISH_COURSE_VISIBLE_FAQS: FAQItem[] = [
     answer:
       'Placement is based on the assessment, not only the grade on a report card. We match the student to the right skill entry point while keeping the grade band appropriate.',
   },
+  OMNIX_PROGRESS_FAQ,
 ]
 
 export const MATH_COURSE_MERGED_FAQ_JSONLD: FAQItem[] = [
@@ -143,7 +145,7 @@ export const BOOK_ASSESSMENT_FAQ_JSONLD: FAQItem[] = [
   {
     question: 'How long does a GrowWise assessment take?',
     answer:
-      'The free assessment takes about 30 minutes and is available for students in Grades 3–12. The separate 60-minute Full Diagnostic is a deeper review with gap analysis, mistake-pattern review, and a comprehensive written learning plan.',
+      'The free assessment takes about 40 minutes and is available for students in Grades 3–12. The separate 60-minute Full Diagnostic is a deeper review with gap analysis, mistake-pattern review, and a comprehensive written learning plan.',
   },
   {
     question: 'What subjects does the GrowWise assessment cover?',

@@ -27,10 +27,10 @@ export const ELEMENTARY_ENGLISH_COPY = {
     trustChips: [
       'Groups of 6–10 at the same skill profile',
       '4564 Dublin Blvd, Dublin, CA · live online nationwide',
-      '2 sessions/week · 60 min · 3-month blocks',
+      '2 sessions/week · 60 min · 3, 6 or 9-month packages',
       'Aligned to California Common Core ELA',
     ],
-    primaryCta: 'Request free 30-min assessment',
+    primaryCta: 'Request free 40-min assessment',
     secondaryCta: 'Take the free self-check',
     microCopy:
       'No charge. No commitment. Assessment places your child in the right level before the first paid session.',
@@ -136,13 +136,13 @@ export const ELEMENTARY_ENGLISH_COPY = {
     eyebrow: 'GrowWise mastery track',
     heading: 'Beginner, Champ, and Pro — diagnostic places your child',
     intro:
-      'Three levels based on skill profile, not grade alone. Every three months we reassess all four pillars; students advance only at 90% or above — never early.',
+      'Three levels based on skill profile, not grade alone. Your child moves up when their teacher sees they are ready across all four pillars.',
     levels: [
       { name: 'Beginner', description: 'Below grade level on one or more pillars — closing foundational gaps in fluency, words, sentences, and short writing.' },
       { name: 'Champ', description: 'At grade level — building consistency so strong days become the norm across all four pillars.' },
       { name: 'Pro', description: 'Above grade level — accelerating with richer texts, advanced vocabulary, and structured multi-paragraph writing.' },
     ],
-    rule: '90% across all four pillars · 3-month assessment · no student advances early',
+    rule: 'Placed by the free assessment · moves up when ready across all four pillars',
   },
   curriculum: {
     eyebrow: 'Curriculum scope',
@@ -186,10 +186,10 @@ export const ELEMENTARY_ENGLISH_COPY = {
   },
   program: {
     sectionLabel: 'Program details',
-    heading: 'Elementary English — structured 3-month program',
+    heading: 'Elementary English: structured 3, 6 or 9-month packages',
     includes: [
       'Free assessment before session 1 — places Beginner, Champ, or Pro',
-      '2 sessions per week · 60 minutes each · 24 sessions per 3-month block',
+      '2 sessions per week · 60 minutes each · 8 sessions a month',
       'Groups of 6–10 students at the same skill profile (not necessarily the same grade)',
       'All four pillars every session — reading fluency, vocabulary, grammar, writing',
       'Monthly parent progress report',
@@ -200,7 +200,7 @@ export const ELEMENTARY_ENGLISH_COPY = {
       'Measurable gains on the pillar gaps identified at diagnostic',
       'Stronger fluency and comprehension on grade-appropriate texts',
       'More confident sentence and paragraph writing with clearer structure',
-      'Clear next-step plan after each 3-month assessment',
+      'A clear next-step plan from your child\'s teacher',
     ],
     footerMicro:
       'No long-term contract · Diagnostic-first placement · Current pricing shared before enrollment',

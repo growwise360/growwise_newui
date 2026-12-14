@@ -25,7 +25,13 @@
     "stickyCta": "Join Early-Bird Waitlist",
     "teaserBadge": "Summer 2027 · Coming soon",
     "academicTeaserFooter": "Grades 1–10 · 2027 dates coming soon",
-    "hsSummerIntensiveTeaserFooter": "Grades 8–12 · Max 8 per class · 2027 dates coming soon"
+    "hsSummerIntensiveTeaserFooter": "Grades 8–12 · Max 8 per class · 2027 dates coming soon",
+    "waitlistModalTitle": "Join the Summer 2027 waitlist",
+    "waitlistModalSubtitle": "We'll email you when Summer 2027 dates and early-bird details are confirmed. No commitment to enroll.",
+    "waitlistSubmitCta": "Join the Waitlist →",
+    "waitlistSuccessTitle": "You're on the list.",
+    "waitlistSuccessBody": "We'll email you when Summer 2027 dates are confirmed. Check your inbox for a confirmation.",
+    "waitlistSuccessClose": "Back to summer camps"
   },
   "conversion": {
     "programGroupsHeading": "Start with one track",

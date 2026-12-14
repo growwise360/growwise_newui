@@ -1,10 +1,12 @@
 import { NextResponse } from 'next/server';
 import { validatePhoneSimple } from '@/lib/phoneValidation';
+import { renderAssessmentConfirmationEmail } from '@/lib/assessmentConfirmationEmail';
 import { sendEmail, type SendEmailResult } from '@/lib/email';
 import { CONTACT_INFO } from '@/lib/constants';
 import {
   isBrevoTransactionalReady,
   sendBrevoTransactionalEmail,
+  upsertAssessmentLeadInBrevo,
 } from '@/lib/brevo';
 import { splitFullName, syncHubSpotLeadIfConfigured } from '@/lib/hubspot/submitForm';
 import { clientIpFrom, isAllowed } from '@/lib/chatRateLimit';
@@ -215,9 +217,34 @@ export async function POST(request: Request) {
       timestamp: new Date().toISOString(),
     };
 
-    const emailResult = await sendAssessmentEmails(assessmentData);
+    // Save the lead in Brevo (CRM) first, so an email problem cannot lose it (GGW-55).
+    const { firstname: brevoFirst, lastname: brevoLast } = splitFullName(assessmentData.parentName);
+    const brevoLead = await upsertAssessmentLeadInBrevo({
+      email: assessmentData.email,
+      firstName: brevoFirst,
+      lastName: brevoLast,
+      phone: assessmentData.phone,
+      grade: assessmentData.grade,
+      subjectInterest: assessmentData.subjects.join(', '),
+      assessmentType: assessmentData.assessmentType,
+      utmSource: assessmentData.utm_source,
+      utmMedium: assessmentData.utm_medium,
+      utmCampaign: assessmentData.utm_campaign,
+      submittedAtIso: assessmentData.timestamp,
+    });
+    const crmWarning =
+      brevoLead.success || brevoLead.skipped
+        ? ''
+        : `Brevo save FAILED (${brevoLead.error ?? 'unknown error'}). Add this parent to the Assessment Bookings list by hand.`;
 
-    if (emailResult.success) {
+    const emailResult = await sendAssessmentEmails({ ...assessmentData, crmWarning });
+
+    // The lead is kept if either Brevo saved it or the team email went out. Only when
+    // both fail does the parent see an error (and a retry cannot create a duplicate).
+    if (!emailResult.success && brevoLead.success) {
+      console.error('[assessment] email failed but lead saved in Brevo:', emailResult.error);
+    }
+    if (emailResult.success || brevoLead.success) {
       void sendFormSms({
         phone: assessmentData.phone,
         sms_consent: Boolean(sms_consent),
@@ -293,7 +320,7 @@ export async function POST(request: Request) {
         success: true,
         message:
           'Assessment request received. We will contact you within 24 hours to confirm a time.',
-        emailIds: emailResult.emailIds,
+        emailIds: emailResult.success ? emailResult.emailIds : undefined,
       };
       if (process.env.NODE_ENV === 'development') {
         payload.emailDebug = {
@@ -319,6 +346,8 @@ export async function POST(request: Request) {
 }
 
 interface AssessmentPayload {
+  /** Set when the Brevo lead save failed: shown at the top of the team email. */
+  crmWarning?: string;
   parentName: string;
   email: string;
   countryCode: string;
@@ -414,9 +443,17 @@ async function sendUserAssessmentConfirmationEmail(
 ): Promise<{ success: boolean; emailId?: string; error?: string }> {
   const result = await deliverAssessmentEmail({
     to: assessmentData.email,
-    subject: 'Thank you for requesting an assessment with GrowWise!',
-    html: generateUserAssessmentConfirmationEmailHTML(assessmentData),
-    text: generateUserAssessmentConfirmationEmailText(assessmentData),
+    ...renderAssessmentConfirmationEmail({
+      studentName: assessmentData.studentName,
+      grade: assessmentData.grade,
+      subject: assessmentData.subjects[0] ?? '',
+      assessmentType: assessmentData.assessmentType,
+      mode: assessmentData.mode,
+      schedule: assessmentData.schedule,
+      hearAboutUs: assessmentData.hearAboutUs,
+      // Sent on form submit, before the parent picks a time on Cal.com.
+      booked: false,
+    }),
   });
   if (result.success) {
     console.log('[assessment] user confirmation sent', { messageId: result.messageId });
@@ -436,6 +473,7 @@ function generateBusinessAssessmentEmailHTML(data: AssessmentPayload) {
   return `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
       <h2 style="color: #1F396D;">New Assessment Request</h2>
+      ${data.crmWarning ? `<p style="background:#fdecea;color:#8a1c1c;padding:12px;border-radius:6px;"><strong>${escapeHtml(data.crmWarning)}</strong></p>` : ''}
       
       <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
         <h3 style="color: #F16112; margin-top: 0;">Parent/Guardian Information</h3>
@@ -463,8 +501,8 @@ function generateBusinessAssessmentEmailHTML(data: AssessmentPayload) {
       <div style="margin-top: 30px; padding: 20px; background-color: #fff3cd; border-radius: 8px; border-left: 4px solid #ffc107;">
         <h3 style="color: #1F396D; margin-top: 0;">Next Steps</h3>
         <ul>
-          <li>Contact the parent within 24 hours to confirm the assessment</li>
-          <li>Schedule the assessment based on preferred time</li>
+          <li>Free assessment: the parent was shown the Cal.com calendar. If no booking shows in Cal.com, contact them within 24 hours</li>
+          <li>$49 Full Diagnostic: contact the parent within 24 hours to set a time and payment</li>
           <li>Send assessment preparation materials</li>
           <li>Add to calendar and student management system</li>
           <li>Send reminder email 24 hours before assessment</li>
@@ -482,7 +520,7 @@ function generateBusinessAssessmentEmailHTML(data: AssessmentPayload) {
 function generateBusinessAssessmentEmailText(data: AssessmentPayload) {
   return `
 New Assessment Request
-
+${data.crmWarning ? `\n!! ${data.crmWarning}\n` : ''}
 Parent/Guardian Information:
 Name: ${data.parentName}
 Email: ${data.email}
@@ -501,81 +539,11 @@ How they heard about us: ${data.hearAboutUs || '—'}
 ${data.notes ? `Notes: ${data.notes}` : ''}
 
 Next Steps:
-- Contact the parent within 24 hours to confirm the assessment
-- Schedule the assessment based on preferred time
+- Free assessment: the parent was shown the Cal.com calendar. If no booking shows in Cal.com, contact them within 24 hours
+- $49 Full Diagnostic: contact the parent within 24 hours to set a time and payment
 - Send assessment preparation materials
 - Add to calendar and student management system
 - Send reminder email 24 hours before assessment
   `;
 }
 
-function generateUserAssessmentConfirmationEmailHTML(data: AssessmentPayload) {
-  return `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-      <div style="text-align: center; margin-bottom: 30px;">
-        <h1 style="color: #1F396D; margin: 0;">Thanks for Your Request!</h1>
-        <p style="color: #F16112; font-size: 18px; margin: 10px 0;">Your assessment request has been received</p>
-      </div>
-      
-      <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
-        <h3 style="color: #1F396D; margin-top: 0;">Request Details</h3>
-        <p><strong>Student Name:</strong> ${escapeHtml(data.studentName)}</p>
-        <p><strong>Grade:</strong> ${escapeHtml(data.grade)}</p>
-        <p><strong>Assessment Type:</strong> ${escapeHtml(data.assessmentType)}</p>
-        <p><strong>Mode:</strong> ${escapeHtml(data.mode)}</p>
-        <p><strong>Preferred Schedule:</strong> ${escapeHtml(data.schedule)}</p>
-        ${data.hearAboutUs ? `<p><strong>How you heard about us:</strong> ${escapeHtml(data.hearAboutUs)}</p>` : ''}
-      </div>
-
-      <div style="background-color: #fff; padding: 20px; border-radius: 8px; border-left: 4px solid #F16112; margin: 20px 0;">
-        <h3 style="color: #1F396D; margin-top: 0;">What Happens Next?</h3>
-        <ul>
-          <li>Our team will contact you within 24 hours to confirm your assessment appointment</li>
-          <li>We'll send you assessment preparation materials</li>
-          <li>You'll receive a calendar invitation with the confirmed date and time</li>
-          <li>We'll send a reminder email 24 hours before your assessment</li>
-          <li>After the assessment, we'll provide detailed feedback and recommendations</li>
-        </ul>
-      </div>
-
-      <div style="text-align: center; margin: 30px 0;">
-        <a href="https://growwiseschool.org" style="background-color: #1F396D; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">
-          Visit Our Website
-        </a>
-      </div>
-
-      <hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">
-      <p style="color: #666; font-size: 12px; text-align: center;">
-        This email was sent from GrowWise Educational Services<br>
-        If you have any questions, please contact us at ${CONTACT_INFO.email}
-      </p>
-    </div>
-  `;
-}
-
-function generateUserAssessmentConfirmationEmailText(data: AssessmentPayload) {
-  return `
-Thanks for Your Request!
-
-Your assessment request has been received.
-
-Request Details:
-Student Name: ${data.studentName}
-Grade: ${data.grade}
-Assessment Type: ${data.assessmentType}
-Mode: ${data.mode}
-Preferred Schedule: ${data.schedule}
-${data.hearAboutUs ? `How you heard about us: ${data.hearAboutUs}` : ''}
-
-What Happens Next?
-- Our team will contact you within 24 hours to confirm your assessment appointment
-- We'll send you assessment preparation materials
-- You'll receive a calendar invitation with the confirmed date and time
-- We'll send a reminder email 24 hours before your assessment
-- After the assessment, we'll provide detailed feedback and recommendations
-
-Visit our website: https://growwiseschool.org
-
-If you have any questions, please contact us at ${CONTACT_INFO.email}
-  `;
-}

@@ -38,6 +38,7 @@ import { MathParentGuidesSection } from '@/components/courses/MathParentGuidesSe
 import { useLocale } from 'next-intl';
 import { publicPath } from '@/lib/publicPath';
 import { siteGoogleTrustReviewCards } from '@/lib/siteGoogleTrustReviews';
+import { FaqAnswerText } from '@/components/seo/FaqAnswerText';
 
 const hsMonthlyProgram = MATH_HUB_COPY.programOptions.cards.find((c) => c.id === 'high-school');
 const hsGradeBandCard = MATH_HUB_COPY.gradeBands.cards.find((c) => c.id === 'high-school');
@@ -200,7 +201,7 @@ const HighSchoolMathPage: React.FC<{ learningGuides?: React.ReactNode }> = ({ le
       iconColor: 'text-[#1F396D]',
       hoverBorder: 'border-[#1F396D]/30',
       duration: '150-minute weekly small group or custom 1-on-1 schedule',
-      campDuration: 'Minimum 3-month enrollment',
+      campDuration: '3, 6 or 9-month packages',
       sessions: '150 minutes',
       topics: [
         'Linear equations & inequalities',
@@ -236,7 +237,7 @@ const HighSchoolMathPage: React.FC<{ learningGuides?: React.ReactNode }> = ({ le
       iconColor: 'text-[#F16112]',
       hoverBorder: 'border-[#F16112]/30',
       duration: '150-minute weekly small group or custom 1-on-1 schedule',
-      campDuration: 'Minimum 3-month enrollment',
+      campDuration: '3, 6 or 9-month packages',
       sessions: '150 minutes',
       topics: [
         'Polynomial functions',
@@ -268,7 +269,7 @@ const HighSchoolMathPage: React.FC<{ learningGuides?: React.ReactNode }> = ({ le
       iconColor: 'text-[#1F396D]',
       hoverBorder: 'border-[#1F396D]/30',
       duration: '150-minute weekly small group or custom 1-on-1 schedule',
-      campDuration: 'Minimum 3-month enrollment',
+      campDuration: '3, 6 or 9-month packages',
       sessions: '150 minutes',
       topics: [
         'Advanced polynomial functions',
@@ -300,7 +301,7 @@ const HighSchoolMathPage: React.FC<{ learningGuides?: React.ReactNode }> = ({ le
       iconColor: 'text-[#F16112]',
       hoverBorder: 'border-[#F16112]/30',
       duration: '150-minute weekly small group or custom 1-on-1 schedule',
-      campDuration: 'Minimum 3-month enrollment',
+      campDuration: '3, 6 or 9-month packages',
       sessions: '150 minutes',
       topics: [
         'Advanced functions & composition',
@@ -332,7 +333,7 @@ const HighSchoolMathPage: React.FC<{ learningGuides?: React.ReactNode }> = ({ le
       iconColor: 'text-[#1F396D]',
       hoverBorder: 'border-[#1F396D]/30',
       duration: '150-minute weekly small group or custom 1-on-1 schedule',
-      campDuration: 'Minimum 3-month enrollment',
+      campDuration: '3, 6 or 9-month packages',
       sessions: '150 minutes',
       topics: [
         'AP Precalculus curriculum',
@@ -364,7 +365,7 @@ const HighSchoolMathPage: React.FC<{ learningGuides?: React.ReactNode }> = ({ le
       iconColor: 'text-[#F16112]',
       hoverBorder: 'border-[#F16112]/30',
       duration: '150-minute weekly small group or custom 1-on-1 schedule',
-      campDuration: 'Minimum 3-month enrollment',
+      campDuration: '3, 6 or 9-month packages',
       sessions: '150 minutes',
       topics: [
         'Limits & continuity',
@@ -1156,7 +1157,7 @@ const HighSchoolMathPage: React.FC<{ learningGuides?: React.ReactNode }> = ({ le
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="px-6 pb-4 text-gray-600">
-                  {faq.answer}
+                  <FaqAnswerText text={faq.answer} />
                 </AccordionContent>
               </AccordionItem>
             ))}

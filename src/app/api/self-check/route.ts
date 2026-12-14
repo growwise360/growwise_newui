@@ -4,6 +4,8 @@ import { clip, exceedsMax, FIELD_MAX, isValidEmailShape } from '@/lib/inputLimit
 import { honeypotTriggered, isOriginAllowed } from '@/lib/requestGuard';
 import { clientIpFrom, isAllowed } from '@/lib/chatRateLimit';
 import { splitFullName, syncHubSpotLeadIfConfigured } from '@/lib/hubspot/submitForm';
+import { upsertWebsiteLeadInBrevo } from '@/lib/brevo';
+import { pricingLinkEmailHtml } from '@/lib/emailPricingLink';
 
 export const maxDuration = 30;
 
@@ -96,6 +98,17 @@ export async function POST(request: Request) {
       exceedsMax(studentName, FIELD_MAX.name)
     ) {
       return NextResponse.json({ success: false, error: 'One or more fields are too long.' }, { status: 400 });
+    }
+
+    const brevoLead = await upsertWebsiteLeadInBrevo({
+      source: 'self_check',
+      email: parentEmail,
+      fullName: parentName,
+      grade: String(grade),
+      subjectInterest: subject,
+    });
+    if (!brevoLead.success && !brevoLead.skipped) {
+      console.error('[self-check] Brevo lead save failed:', brevoLead.error);
     }
 
     const sessionToken = crypto.randomUUID();
@@ -245,6 +258,7 @@ export async function POST(request: Request) {
                 <tr><td style="padding:6px 0;color:#666">Quiz link</td><td style="padding:6px 0"><a href="${wpData.login_url}" style="color:#F16112">${wpData.login_url}</a></td></tr>
             </table>
         </div>
+        ${pricingLinkEmailHtml('self_check_report')}
     </div>
 </body>
 </html>

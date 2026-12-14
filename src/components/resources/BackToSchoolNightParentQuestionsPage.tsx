@@ -142,7 +142,7 @@ export function BackToSchoolNightParentQuestionsPage() {
       </p>
 
       <p>
-        A free 30-minute GrowWise assessment shows the exact skill gap, not just a general concern. It identifies the
+        A free 40-minute GrowWise assessment shows the exact skill gap, not just a general concern. It identifies the
         specific prerequisite that is missing and provides a starting point for structured gap-closing support —
         aligned to your child&apos;s school curriculum.
       </p>

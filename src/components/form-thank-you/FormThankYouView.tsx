@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { CheckCircle, Clock, Shield, ThumbsUp } from 'lucide-react';
-import type { FormThankYouContent } from '@/data/form-thank-you/types';
+import type { FormThankYouContent, FormThankYouCta } from '@/data/form-thank-you/types';
 import { publicPath } from '@/lib/publicPath';
 
 const HIGHLIGHT_ICONS = [Clock, Shield, ThumbsUp] as const;
@@ -12,13 +12,27 @@ type Props = {
   locale: string;
   /** Optional form-specific trust or next-step content shown before CTAs. */
   afterHighlights?: ReactNode;
+  /** Optional secondary content shown after the CTAs (e.g. the tuition link), so it never outranks the main step. */
+  afterCtas?: ReactNode;
 };
 
 /**
  * Centered thank-you content driven by JSON; CTA hrefs are locale-prefixed via publicPath.
  */
-export function FormThankYouView({ content, locale, afterHighlights }: Props) {
+export function FormThankYouView({ content, locale, afterHighlights, afterCtas }: Props) {
   const p = (path: string) => publicPath(path, locale);
+  const primaryClass =
+    'inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#F16112] px-7 py-3.5 text-center text-sm font-semibold text-white transition-colors hover:bg-[#d3540f] md:text-base';
+  const renderPrimary = (cta: FormThankYouCta) =>
+    cta.external ? (
+      <a href={cta.path} className={primaryClass} data-testid="form-thank-you-primary">
+        {cta.label}
+      </a>
+    ) : (
+      <Link href={p(cta.path)} className={primaryClass} data-testid="form-thank-you-primary">
+        {cta.label}
+      </Link>
+    );
   return (
     <div
       className="min-h-screen bg-gradient-to-b from-slate-50 to-white font-sans"
@@ -61,12 +75,7 @@ export function FormThankYouView({ content, locale, afterHighlights }: Props) {
         )}
         {afterHighlights}
         <div className="mt-10 flex flex-col gap-3 sm:mx-auto sm:max-w-md">
-          <Link
-            href={p(content.primaryCta.path)}
-            className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#F16112] px-7 py-3.5 text-center text-sm font-semibold text-white transition-colors hover:bg-[#d3540f] md:text-base"
-          >
-            {content.primaryCta.label}
-          </Link>
+          {renderPrimary(content.primaryCta)}
           {content.secondaryCta && (
             <Link
               href={p(content.secondaryCta.path)}
@@ -76,6 +85,7 @@ export function FormThankYouView({ content, locale, afterHighlights }: Props) {
             </Link>
           )}
         </div>
+        {afterCtas}
         <p className="mt-10 text-center">
           <Link
             href={p(content.backLink.path)}

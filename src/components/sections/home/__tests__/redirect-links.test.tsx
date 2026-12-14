@@ -172,7 +172,7 @@ describe('HomeHero conversion links', () => {
   it('assessment and self-check CTAs use the correct routes', () => {
     render(<HomeHero />);
     expect(
-      screen.getByRole('link', { name: /Request a free 30-minute assessment/i }),
+      screen.getByRole('link', { name: /Request a free 40-minute assessment/i }),
     ).toHaveAttribute('href', publicPath('/book-assessment', locale));
     expect(
       screen.getByRole('link', { name: /Take the 5-Minute Academic Self-Check/i }),
@@ -194,7 +194,7 @@ describe('HomeHero conversion links', () => {
 
     const text = container.textContent ?? '';
     const service = text.indexOf('Math & English tutoring for grades 3–12');
-    const assessment = text.indexOf('Start with a free 30-minute assessment and a written next-step plan.');
+    const assessment = text.indexOf('Start with a free 40-minute assessment and a written next-step plan.');
     const outcome = text.indexOf('Find the learning gap.');
     expect(service).toBeGreaterThanOrEqual(0);
     expect(assessment).toBeGreaterThan(service);

@@ -8,6 +8,7 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { getDefaultOpenFaqValues } from '@/lib/faq-accordion'
 import { HelpCircle } from 'lucide-react'
+import { FaqAnswerText } from '@/components/seo/FaqAnswerText'
 import { StructuredDataScript } from './StructuredDataScript'
 import { generateFAQPageSchema } from '@/lib/seo/structuredData'
 
@@ -74,7 +75,7 @@ export function CourseFAQ({
                 </div>
               </AccordionTrigger>
               <AccordionContent className="px-6 pb-4 text-gray-600">
-                {faq.answer}
+                <FaqAnswerText text={faq.answer} />
               </AccordionContent>
             </AccordionItem>
           ))}

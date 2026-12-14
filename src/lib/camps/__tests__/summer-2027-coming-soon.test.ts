@@ -40,11 +40,11 @@ describe('Summer 2027 coming-soon copy', () => {
     }
   });
 
-  it('summer page and homepage strip share one waitlist link', () => {
+  it('summer page keeps the waitlist link; homepage strip goes to the summer camp page', () => {
     expect(SUMMER_EARLY_BIRD_WAITLIST_PATH).toBe(
       '/contact?program=summer-programs&subject=summer-early-bird-waitlist#contact-form',
     );
-    expect(COMMERCIAL_VALUE_ROUTES['/'].actionHref).toBe(SUMMER_EARLY_BIRD_WAITLIST_PATH);
+    expect(COMMERCIAL_VALUE_ROUTES['/'].actionHref).toBe('/camps/summer');
   });
 });
 
