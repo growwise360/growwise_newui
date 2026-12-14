@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { CalendarDays, CheckCircle2, ShieldCheck } from 'lucide-react'
+import { OMNIX360_SECTION_ID, Omnix360Section } from '@/components/pricing/Omnix360Section'
 import {
   CLASS_FORMATS,
   CLASS_LEVELS,
@@ -84,7 +85,7 @@ function IncludedPill() {
 }
 
 interface StackRowProps {
-  title: string
+  title: ReactNode
   detail: string
   value: ReactNode
   testId?: string
@@ -234,8 +235,19 @@ export function PricingCalculator({ locale, initialFormat, initialBand = 'middle
             <StackRow testId="stack-finals" title="Finals exam prep" detail="For IM2 and high school math" value={<IncludedPill />} />
           ) : null}
           <StackRow
-            title="Omnix360 parent portal"
-            detail="Access in your first month; see exactly where your child stands, with live progress and quiz results any time."
+            testId="stack-omnix360"
+            title={
+              <>
+                <a
+                  href={`#${OMNIX360_SECTION_ID}`}
+                  className="underline decoration-[#F7A26B] decoration-2 underline-offset-4 transition-colors hover:text-[#F7A26B]"
+                >
+                  Omnix360
+                </a>{' '}
+                parent dashboard
+              </>
+            }
+            detail="Every topic mastered and every gap, updated continuously."
             value={<IncludedPill />}
           />
           <StackRow title="Quizzes on each topic" detail="Every topic checked before moving on." value={<IncludedPill />} />
@@ -292,6 +304,8 @@ export function PricingCalculator({ locale, initialFormat, initialBand = 'middle
           <p className="text-sm font-medium text-slate-100">Within your first month, you&apos;ll see exactly where your child stands in Omnix360.</p>
         </div>
       </section>
+
+      <Omnix360Section />
 
       {reviews}
 

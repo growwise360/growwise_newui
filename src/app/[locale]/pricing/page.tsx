@@ -71,7 +71,7 @@ export default async function PricingPage({ params, searchParams }: PricingPageP
           <h1 className="text-balance text-3xl font-extrabold leading-tight tracking-tight text-[#1F396D] lg:text-5xl">Real Classroom. Real Teaching.</h1>
           <p className="text-balance text-lg font-bold text-[#1F396D] lg:text-2xl">Your child needs a class with an expert teacher, not a packet.</p>
           <p className="max-w-2xl text-pretty text-base text-[#475569] lg:text-lg">
-            Live small-group classes, the Omnix360 parent portal with live progress, homework support and one-on-one time with the teacher.
+            Live small-group classes, the Omnix360 parent dashboard with live progress, homework support and one-on-one time with the teacher.
           </p>
         </section>
 

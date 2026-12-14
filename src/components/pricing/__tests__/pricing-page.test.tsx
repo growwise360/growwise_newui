@@ -63,6 +63,48 @@ describe('/pricing page', () => {
     expect(screen.getByTestId('pricing-monthly')).toHaveTextContent('$349')
   })
 
+  it('lists the Omnix360 parent dashboard as included', async () => {
+    await renderPage()
+    const row = screen.getByTestId('stack-omnix360')
+    expect(row).toHaveTextContent('Omnix360 parent dashboard')
+    expect(row).toHaveTextContent('Every topic mastered and every gap, updated continuously.')
+    expect(row).toHaveTextContent('Included')
+    expect(screen.queryByText(/parent portal/)).not.toBeInTheDocument()
+  })
+
+  it('Omnix360 in the Value Stack jumps to the Omnix360 section below it', async () => {
+    await renderPage()
+    const jump = within(screen.getByTestId('stack-omnix360')).getByRole('link', { name: 'Omnix360' })
+    expect(jump).toHaveAttribute('href', '#omnix360')
+    const section = screen.getByTestId('omnix360-section')
+    expect(section).toHaveAttribute('id', 'omnix360')
+    const stack = screen.getByRole('heading', { name: 'Your 9-month plan, paid upfront' })
+    expect(stack.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
+  it('Omnix360 section: links to the app, compares four points, uses "Parent Dashboard"', async () => {
+    await renderPage()
+    const section = screen.getByTestId('omnix360-section')
+    const appLinks = within(section).getAllByRole('link', { name: 'Omnix360' })
+    expect(appLinks.length).toBeGreaterThan(0)
+    for (const link of appLinks) {
+      expect(link).toHaveAttribute('href', 'https://omnix.thegrowwise.com')
+      expect(link).toHaveAttribute('target', '_blank')
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+    }
+    expect(within(section).getByRole('heading', { name: 'See where your child stands from month one' })).toBeInTheDocument()
+    expect(section).toHaveTextContent('Parent Dashboard')
+    expect(section).not.toHaveTextContent(/parent portal/i)
+    const table = within(section).getByRole('table', { name: 'Most tutoring vs GrowWise + Omnix360' })
+    const rows = within(table).getAllByRole('row').slice(1).map((row) => within(row).getAllByRole('cell').map((c) => c.textContent))
+    expect(rows).toEqual([
+      ['Vague "doing fine" updates months later', 'Live progress and quiz results any time'],
+      ['Packets or rotating tutors', 'Real teacher leading a small group of 6–8'],
+      ['Missed topics quietly pile up', 'AI spots weak topics; teacher fixes them'],
+      ['Guessing if sessions are working', 'Clear topic-by-topic mastery tracking'],
+    ])
+  })
+
   it('shows the same price for every class in both formats', async () => {
     await renderPage()
     for (const format of ['In person, Dublin', 'Live online']) {
