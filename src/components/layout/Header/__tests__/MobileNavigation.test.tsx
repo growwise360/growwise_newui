@@ -63,3 +63,22 @@ describe('MobileNavigation Ask Growy triggers', () => {
     expect(screen.getAllByRole('button', { name: 'Open chat' })).toHaveLength(2);
   });
 });
+
+describe('MobileNavigation menu and orange button', () => {
+  it('shows Tuition and the Book Free Assessment button when open', () => {
+    render(
+      <MobileNavigation
+        {...defaultProps}
+        menuItems={[
+          { key: 'contact', label: 'Contact', href: '/contact', type: 'simple', variant: 'orange' },
+          { key: 'tuition', label: 'Tuition', href: '/pricing', type: 'simple', variant: 'orange' },
+        ]}
+        mobileMenuOpen
+      />,
+    );
+
+    expect(screen.getByRole('link', { name: 'Tuition' })).toHaveAttribute('href', '/en/pricing');
+    expect(screen.getByRole('link', { name: 'Book Free Assessment' })).toHaveAttribute('href', '/en/book-assessment');
+    expect(screen.queryByText('Request Assessment')).not.toBeInTheDocument();
+  });
+});

@@ -8,9 +8,14 @@ test.describe('Navigation and layout', { tag: '@critical' }, () => {
     // Header is visible
     await expect(page.getByRole('banner')).toBeVisible({ timeout: 15000 });
 
-    // Request Assessment CTA in header has correct href (P0-02: the form sends a request, staff confirm)
-    const requestAssessmentLink = page.getByRole('banner').getByRole('link', { name: /request assessment/i }).first();
-    await expect(requestAssessmentLink).toHaveAttribute('href', localePath('/book-assessment'));
+    // Book Free Assessment CTA in header has correct href (P0-02: the form sends a request, staff confirm)
+    const assessmentLink = page.getByRole('banner').getByRole('link', { name: /book free assessment/i }).first();
+    await expect(assessmentLink).toHaveAttribute('href', localePath('/book-assessment'));
+    await expect(page.getByRole('banner').getByText(/request assessment/i)).toHaveCount(0);
+
+    // Tuition opens /pricing; the logo opens the homepage
+    await expect(page.getByRole('banner').getByRole('link', { name: 'Tuition', exact: true }).first()).toHaveAttribute('href', localePath('/pricing'));
+    await expect(page.getByRole('banner').getByRole('link', { name: 'GrowWise home' })).toHaveAttribute('href', localePath('/'));
 
     // Cart icon link points to cart page
     const cartLink = page.getByRole('link', { name: /shopping cart/i }).first();

@@ -16,7 +16,7 @@ export function ChatbotTrigger({ onClick, variant = 'header' }: ChatbotTriggerPr
   return (
     <div
       className={cn(
-        'rounded-full bg-gradient-to-r from-[#1F396D] to-[#F16112] p-[1.5px] shadow-sm',
+        'rounded-full border-[1.5px] border-[#1F396D]',
         isCompact && 'shrink-0',
       )}
     >
