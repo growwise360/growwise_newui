@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { CONTACT_INFO } from '@/lib/constants'
 import { isBrevoTransactionalReady, sendBrevoTransactionalEmail, upsertWebsiteLeadInBrevo } from '@/lib/brevo'
+import { pricingLinkEmailHtml, pricingLinkEmailText } from '@/lib/emailPricingLink'
 import { sendEmail, type SendEmailResult } from '@/lib/email'
 import { clientIpFrom, isAllowed } from '@/lib/chatRateLimit'
 import { clip, exceedsMax, FIELD_MAX, isValidEmailShape } from '@/lib/inputLimits'
@@ -119,8 +120,8 @@ export async function POST(request: NextRequest) {
     void deliver({
       to: email,
       subject: 'We received your GrowWise information request',
-      text: `Thanks for telling us what your child needs. We’ll email relevant Grade ${grade} ${subject} program details and current pricing within one business day.`,
-      html: `<div style="font-family:Arial,sans-serif;max-width:620px"><h2 style="color:#1F396D">Your GrowWise information request is in</h2><p>Thanks for telling us what your child needs.</p><p>We’ll email relevant Grade ${safe.grade} ${safe.subject} program details and current pricing within one business day.</p><p>There is no commitment. You can also reply to this email with questions.</p></div>`,
+      text: `Thanks for telling us what your child needs. We’ll email relevant Grade ${grade} ${subject} program details within one business day.\n\n${pricingLinkEmailText('program_request_confirmation')}`,
+      html: `<div style="font-family:Arial,sans-serif;max-width:620px"><h2 style="color:#1F396D">Your GrowWise information request is in</h2><p>Thanks for telling us what your child needs.</p><p>We’ll email relevant Grade ${safe.grade} ${safe.subject} program details within one business day.</p>${pricingLinkEmailHtml('program_request_confirmation')}<p>There is no commitment. You can also reply to this email with questions.</p></div>`,
       replyTo: CONTACT_INFO.email,
     }).catch((confirmationError) => {
       console.error('[program-recommendation] confirmation failed', confirmationError)

@@ -5,6 +5,7 @@ import { honeypotTriggered, isOriginAllowed } from '@/lib/requestGuard';
 import { clientIpFrom, isAllowed } from '@/lib/chatRateLimit';
 import { splitFullName, syncHubSpotLeadIfConfigured } from '@/lib/hubspot/submitForm';
 import { upsertWebsiteLeadInBrevo } from '@/lib/brevo';
+import { pricingLinkEmailHtml } from '@/lib/emailPricingLink';
 
 export const maxDuration = 30;
 
@@ -257,6 +258,7 @@ export async function POST(request: Request) {
                 <tr><td style="padding:6px 0;color:#666">Quiz link</td><td style="padding:6px 0"><a href="${wpData.login_url}" style="color:#F16112">${wpData.login_url}</a></td></tr>
             </table>
         </div>
+        ${pricingLinkEmailHtml('self_check_report')}
     </div>
 </body>
 </html>
