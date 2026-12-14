@@ -381,6 +381,7 @@ export function SlotsPanel({
   olympiadTierConfigs,
   seasonEnded = false,
   nextDatesHref,
+  onNextDatesClick,
 }: {
   program: Program;
   programs: readonly Program[];
@@ -391,6 +392,8 @@ export function SlotsPanel({
   seasonEnded?: boolean;
   /** Existing contact page for "Get next summer's dates" (required to show the banner link). */
   nextDatesHref?: string;
+  /** Opens the waitlist modal; the link href stays as the no-JS fallback. */
+  onNextDatesClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }) {
   const t = useTranslations('summerCamp');
   const locale = useLocale();
@@ -688,6 +691,7 @@ export function SlotsPanel({
           {nextDatesHref ? (
             <Link
               href={nextDatesHref}
+              onClick={onNextDatesClick}
               className="mt-1 inline-block rounded-sm font-semibold text-[#1F396D] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F396D] focus-visible:ring-offset-2"
             >
               {SC_ENDED.panelBannerLink}

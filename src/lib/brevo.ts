@@ -5,6 +5,7 @@
  * BREVO_LIST_MATH_FINALS (numeric list id — high school math finals practice form; triggers automations).
  * BREVO_LIST_BULLETIN (numeric list id — GrowWise Bulletin newsletter signup at /bulletin).
  * BREVO_LIST_ASSESSMENT (numeric list id — /book-assessment leads, "Assessment Bookings" #8).
+ * BREVO_LIST_SUMMER_WAITLIST (numeric list id — /camps/summer early-bird waitlist, "Summer 2027 Waitlist" #38).
  */
 
 import type { EmailAttachment, SendEmailResult } from '@/lib/email';
@@ -495,7 +496,7 @@ export interface AssessmentLeadBrevoInput {
 
 export interface AssessmentLeadBrevoResult {
   success: boolean;
-  /** True when BREVO_API_KEY or BREVO_LIST_ASSESSMENT is not set: nothing was attempted. */
+  /** True when BREVO_API_KEY or the list env var is not set: nothing was attempted. */
   skipped?: boolean;
   error?: string;
 }
@@ -513,33 +514,17 @@ export interface AssessmentLeadBrevoResult {
 export async function upsertAssessmentLeadInBrevo(
   lead: AssessmentLeadBrevoInput,
 ): Promise<AssessmentLeadBrevoResult> {
-  const apiKey = getBrevoApiKey();
-  const listIdRaw = process.env.BREVO_LIST_ASSESSMENT?.trim();
-  if (!apiKey || !listIdRaw) {
-    console.warn('[brevo] BREVO_API_KEY or BREVO_LIST_ASSESSMENT not set; skipping assessment lead save.');
-    return { success: false, skipped: true, error: 'Brevo assessment list not configured' };
-  }
-  const listId = Number.parseInt(listIdRaw, 10);
-  if (!Number.isFinite(listId)) {
-    console.warn('[brevo] BREVO_LIST_ASSESSMENT must be a numeric list id.');
-    return { success: false, error: 'Invalid BREVO_LIST_ASSESSMENT' };
-  }
-  const listIds = filterAutomationListIds([listId]);
-
-  const email = lead.email.trim().toLowerCase();
-  if (!email) return { success: false, error: 'No email' };
-
   const nameOnly: Record<string, string> = {};
   if (lead.firstName) nameOnly.FIRSTNAME = lead.firstName;
   if (lead.lastName) nameOnly.LASTNAME = lead.lastName;
 
-  const full: Record<string, string> = {
+  const attributes: Record<string, string> = {
     ...nameOnly,
     SOURCE: 'book_assessment',
     BOOKED: 'no',
     SUBMITTED_AT: lead.submittedAtIso,
   };
-  const optional: Array<[string, string]> = [
+  addNonEmptyAttributes(attributes, [
     ['PHONE', lead.phone],
     ['GRADE', lead.grade],
     ['SUBJECT_INTEREST', lead.subjectInterest],
@@ -547,11 +532,94 @@ export async function upsertAssessmentLeadInBrevo(
     ['UTM_SOURCE', lead.utmSource],
     ['UTM_MEDIUM', lead.utmMedium],
     ['UTM_CAMPAIGN', lead.utmCampaign],
-  ];
-  for (const [key, value] of optional) {
+  ]);
+
+  return upsertLeadOnBrevoList({
+    listEnvVar: 'BREVO_LIST_ASSESSMENT',
+    label: 'Assessment lead',
+    email: lead.email,
+    nameOnly,
+    attributes,
+  });
+}
+
+export interface SummerWaitlistLeadBrevoInput {
+  email: string;
+  firstName: string;
+  lastName: string;
+  phone: string;
+  grade: string;
+  campInterest: string;
+  submittedAtIso: string;
+}
+
+/**
+ * POST /v3/contacts — save a /camps/summer early-bird waitlist parent on
+ * BREVO_LIST_SUMMER_WAITLIST ("Summer 2027 Waitlist"). Runs before any email.
+ * Uses the same Text attributes as assessment leads (GRADE, SUBJECT_INTEREST, SOURCE, ...).
+ */
+export async function upsertSummerWaitlistLeadInBrevo(
+  lead: SummerWaitlistLeadBrevoInput,
+): Promise<AssessmentLeadBrevoResult> {
+  const nameOnly: Record<string, string> = {};
+  if (lead.firstName) nameOnly.FIRSTNAME = lead.firstName;
+  if (lead.lastName) nameOnly.LASTNAME = lead.lastName;
+
+  const attributes: Record<string, string> = {
+    ...nameOnly,
+    SOURCE: 'summer_2027_waitlist',
+    SUBMITTED_AT: lead.submittedAtIso,
+  };
+  addNonEmptyAttributes(attributes, [
+    ['PHONE', lead.phone],
+    ['GRADE', lead.grade],
+    ['SUBJECT_INTEREST', lead.campInterest],
+  ]);
+
+  return upsertLeadOnBrevoList({
+    listEnvVar: 'BREVO_LIST_SUMMER_WAITLIST',
+    label: 'Summer waitlist lead',
+    email: lead.email,
+    nameOnly,
+    attributes,
+  });
+}
+
+function addNonEmptyAttributes(target: Record<string, string>, pairs: Array<[string, string]>): void {
+  for (const [key, value] of pairs) {
     const v = value.trim();
-    if (v) full[key] = v;
+    if (v) target[key] = v;
   }
+}
+
+/**
+ * Shared upsert: contact + attributes on the list named by `listEnvVar`.
+ * Skips (skipped: true) when the API key or list env var is missing. On a 400 (most likely an
+ * attribute not created in Brevo yet) it saves again with name only, so the lead still lands.
+ */
+async function upsertLeadOnBrevoList(input: {
+  listEnvVar: string;
+  label: string;
+  email: string;
+  nameOnly: Record<string, string>;
+  attributes: Record<string, string>;
+}): Promise<AssessmentLeadBrevoResult> {
+  const { listEnvVar, label } = input;
+  const apiKey = getBrevoApiKey();
+  const listIdRaw = process.env[listEnvVar]?.trim();
+  if (!apiKey || !listIdRaw) {
+    console.warn(`[brevo] BREVO_API_KEY or ${listEnvVar} not set; skipping ${label} save.`);
+    return { success: false, skipped: true, error: `Brevo list not configured (${listEnvVar})` };
+  }
+  const listId = Number.parseInt(listIdRaw, 10);
+  if (!Number.isFinite(listId)) {
+    console.warn(`[brevo] ${listEnvVar} must be a numeric list id.`);
+    return { success: false, error: `Invalid ${listEnvVar}` };
+  }
+  const listIds = filterAutomationListIds([listId]);
+
+  const email = input.email.trim().toLowerCase();
+  if (!email) return { success: false, error: 'No email' };
 
   const post = async (attributes: Record<string, string>) => {
     const res = await fetchWithTimeout(
@@ -583,23 +651,22 @@ export async function upsertAssessmentLeadInBrevo(
   };
 
   try {
-    const first = await post(full);
+    const first = await post(input.attributes);
     if (first.ok) return { success: true };
 
-    // Most likely a contact attribute that has not been created in Brevo yet.
     if (first.status === 400) {
-      console.warn('[brevo] Assessment lead save rejected, retrying with name only:', first.message);
-      const retry = await post(nameOnly);
+      console.warn(`[brevo] ${label} save rejected, retrying with name only:`, first.message);
+      const retry = await post(input.nameOnly);
       if (retry.ok) return { success: true, error: `Saved without details: ${first.message}` };
-      console.warn('[brevo] Assessment lead retry failed:', retry.message);
+      console.warn(`[brevo] ${label} retry failed:`, retry.message);
       return { success: false, error: retry.message };
     }
 
-    console.warn('[brevo] Assessment lead save failed:', first.message);
+    console.warn(`[brevo] ${label} save failed:`, first.message);
     return { success: false, error: first.message };
   } catch (err) {
-    const error = err instanceof Error ? err.message : 'Assessment lead Brevo save failed';
-    console.warn('[brevo] Assessment lead save error:', error);
+    const error = err instanceof Error ? err.message : `${label} Brevo save failed`;
+    console.warn(`[brevo] ${label} save error:`, error);
     return { success: false, error };
   }
 }

@@ -8,6 +8,7 @@ type LeadSource =
   | 'enroll_academic'
   | 'referral'
   | 'summer_camp_guide'
+  | 'summer_waitlist'
   | 'math_finals_practice'
 
 export function pushDataLayer(payload: Record<string, unknown>): void {

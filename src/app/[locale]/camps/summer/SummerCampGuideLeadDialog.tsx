@@ -24,6 +24,10 @@ export type GuideLeadCopy = {
   parentNameLabel: string;
   parentNamePlaceholder: string;
   guideSubmitCta: string;
+  /** Shown in place of the form after a successful submit (waitlist mode). */
+  successTitle?: string;
+  successBody?: string;
+  successCloseCta?: string;
 };
 
 export type SummerCampErrorKind = 'invalid_form' | 'invalid_email' | 'server' | null;
@@ -48,6 +52,7 @@ export function SummerCampGuideLeadDialog({
   onChildGradeChange,
   onCampInterestChange,
   onSubmit,
+  submitted = false,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -68,8 +73,33 @@ export function SummerCampGuideLeadDialog({
   onChildGradeChange: (v: SummerCampGrade | '') => void;
   onCampInterestChange: (v: SummerCampInterest | '') => void;
   onSubmit: (e: React.FormEvent) => void;
+  /** When true and copy.successTitle is set, the form is replaced by the success message. */
+  submitted?: boolean;
 }) {
   const t = useTranslations('summerCamp');
+  const showSuccess = submitted && Boolean(copy.successTitle);
+
+  if (showSuccess) {
+    return (
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent id="lead-capture" className="sm:max-w-lg" data-testid="summer-lead-success">
+          <DialogHeader>
+            <DialogTitle className="font-heading text-xl text-slate-900">{copy.successTitle}</DialogTitle>
+            {copy.successBody ? (
+              <DialogDescription className="text-slate-600">{copy.successBody}</DialogDescription>
+            ) : null}
+          </DialogHeader>
+          <Button
+            type="button"
+            onClick={() => onOpenChange(false)}
+            className="mt-2 h-12 w-full text-base font-bold bg-[#1F396D] text-white hover:bg-[#183056]"
+          >
+            {copy.successCloseCta ?? 'Close'}
+          </Button>
+        </DialogContent>
+      </Dialog>
+    );
+  }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
