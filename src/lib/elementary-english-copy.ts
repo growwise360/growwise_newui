@@ -203,7 +203,7 @@ export const ELEMENTARY_ENGLISH_COPY = {
       'A clear next-step plan from your child\'s teacher',
     ],
     footerMicro:
-      'No long-term contract · Diagnostic-first placement · Current pricing shared before enrollment',
+      'No long-term contract · Diagnostic-first placement · Monthly prices on the Tuition page',
   },
   faq: {
     title: 'Elementary English tutoring FAQs',

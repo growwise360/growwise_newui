@@ -7,7 +7,7 @@ function pathPattern(suffix: string): RegExp {
 }
 
 test.describe('High school math (canonical page)', { tag: '@critical' }, () => {
-  test('/academic/math/high-school hides monthly pricing and keeps trust proof', async ({ page }) => {
+  test('/academic/math/high-school points to the Tuition page for prices and keeps trust proof', async ({ page }) => {
     await page.goto(localePath('/academic/math/high-school'), { waitUntil: 'domcontentloaded' });
 
     await expect(
@@ -17,7 +17,7 @@ test.describe('High school math (canonical page)', { tag: '@critical' }, () => {
       }),
     ).toBeVisible();
 
-    await expect(page.getByText('150 minutes per week · 3, 6 or 9-month packages · Pricing shared after the free assessment').first()).toBeVisible();
+    await expect(page.getByText('150 minutes per week · 3, 6 or 9-month packages · Monthly prices on the Tuition page').first()).toBeVisible();
     await expect(page.getByRole('heading', { name: 'High School Math Program: 3, 6 or 9-month packages' }).first()).toBeVisible();
     await expect(page.getByText('From $369/month', { exact: true })).toHaveCount(0);
     await expect(page.getByText('$369/mo', { exact: true })).toHaveCount(0);

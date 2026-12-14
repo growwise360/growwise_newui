@@ -4,16 +4,16 @@ describe('MATH_HUB_COPY pricing', () => {
   it('grade-band cards use current monthly from-prices', () => {
     const lines = MATH_HUB_COPY.gradeBands.cards.map((c) => c.packageLine);
     expect(lines).toEqual([
-      'Grade 1–2 Math · 75 minutes per week · Current pricing available on request',
-      '150 minutes per week · 3, 6 or 9-month packages · Pricing shared after the free assessment',
-      '150 minutes per week · 3, 6 or 9-month packages · Pricing shared after the free assessment',
+      '2 × 60 min/week · 3, 6 or 9-month packages · Monthly prices on the Tuition page',
+      '150 minutes per week · 3, 6 or 9-month packages · Monthly prices on the Tuition page',
+      '150 minutes per week · 3, 6 or 9-month packages · Monthly prices on the Tuition page',
     ]);
 
     const entrySchedules = MATH_HUB_COPY.programOptions.cards.map(
       (c) => c.options[0]?.schedule,
     );
     expect(entrySchedules).toEqual([
-      '75 minutes per week',
+      '2 × 60 min/week',
       '150 minutes per week',
       '150 min/week',
     ]);
@@ -31,11 +31,10 @@ describe('MATH_HUB_COPY pricing', () => {
       (c) => c.id === 'elementary',
     );
     expect(elementary?.options.map((o) => o.name)).toEqual([
-      'Grade 1&2 Math',
       'Grade 3-5 Math',
       'Math + Coding',
     ]);
-    expect(elementary?.options[2]?.bestFor).toBe('Scratch or Roblox');
+    expect(elementary?.options[1]?.bestFor).toBe('Scratch or Roblox');
 
     const middle = MATH_HUB_COPY.programOptions.cards.find(
       (c) => c.id === 'middle-school',

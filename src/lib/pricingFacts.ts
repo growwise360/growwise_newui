@@ -69,6 +69,13 @@ function priceSummary(): string {
   }).join('. ')
 }
 
+/** "Grades 3–5 $295; Grades 6–8 $349 (Core) or $359 (Advanced); …" for one subject. */
+export function subjectPriceSummary(subject: ClassSubject): string {
+  return PRICE_ROWS.filter((row) => row.subject === subject)
+    .map((row) => `${gradesOf(row)} ${priceText(row)}`)
+    .join('; ')
+}
+
 const upfrontPlans = PAYMENT_PLANS.filter((plan) => plan.paidUpfront)
 const splitPlan = PAYMENT_PLANS.find((plan) => !plan.paidUpfront)
 

@@ -84,7 +84,7 @@ export const MATH_HUB_COPY = {
       {
         id: 'elementary',
         path: MATH_COURSE_PATHS.elementary,
-        gradeTag: 'Grades 1–5',
+        gradeTag: 'Grades 3–5',
         heading: 'Elementary math',
         tagline: 'Number sense, fractions, and reasoning — before the gaps compound.',
         description:
@@ -97,7 +97,7 @@ export const MATH_HUB_COPY = {
           'Word problem structure',
           'Intro geometry',
         ],
-        packageLine: 'Grade 1–2 Math · 75 minutes per week · Current pricing available on request',
+        packageLine: '2 × 60 min/week · 3, 6 or 9-month packages · Monthly prices on the Tuition page',
         ctaLabel: 'See elementary programs',
         imageSrc: '/assets/courses/math-band-elementary.webp',
         imageAlt:
@@ -119,7 +119,7 @@ export const MATH_HUB_COPY = {
           'Proportional reasoning',
           'Linear functions',
         ],
-        packageLine: '150 minutes per week · 3, 6 or 9-month packages · Pricing shared after the free assessment',
+        packageLine: '150 minutes per week · 3, 6 or 9-month packages · Monthly prices on the Tuition page',
         ctaLabel: 'See middle school programs',
         imageSrc: '/assets/courses/math-band-middle-school.webp',
         imageAlt:
@@ -142,7 +142,7 @@ export const MATH_HUB_COPY = {
           'AP Precalculus',
           'Calculus',
         ],
-        packageLine: '150 minutes per week · 3, 6 or 9-month packages · Pricing shared after the free assessment',
+        packageLine: '150 minutes per week · 3, 6 or 9-month packages · Monthly prices on the Tuition page',
         ctaLabel: 'See high school programs',
         imageSrc: '/assets/courses/math-band-high-school.webp',
         imageAlt:
@@ -234,11 +234,10 @@ export const MATH_HUB_COPY = {
         id: 'elementary',
         path: MATH_COURSE_PATHS.elementary,
         heading: 'Elementary math',
-        gradeRange: 'Grades 1–5',
+        gradeRange: 'Grades 3–5',
         tracks: 'Beginner · Champ · Pro',
         ctaLabel: 'See full program',
         options: [
-          { name: 'Grade 1&2 Math', schedule: '75 minutes per week' },
           { name: 'Grade 3-5 Math', schedule: '2 × 60 min/week' },
           {
             name: 'Math + Coding',
@@ -298,7 +297,7 @@ export const MATH_HUB_COPY = {
   trust: {
     metrics: [
       { value: '6–10', label: 'students per group' },
-      { value: 'Gr 1–12', label: 'full range covered' },
+      { value: 'Gr 3–12', label: 'full range covered' },
       { value: 'Free', label: 'first assessment' },
       { value: 'Monthly', label: 'Cohorts start monthly' },
     ] as const,
@@ -390,15 +389,15 @@ export const MATH_GRADE_BAND_STUBS: Record<MathGradeBandId, MathGradeBandStubCop
     id: 'elementary',
     path: MATH_COURSE_PATHS.elementary,
     breadcrumbLabel: 'Elementary Math',
-    h1: 'Elementary math programs — Grades 1–5',
+    h1: 'Elementary math programs — Grades 3–5',
     intro:
       'Number sense, fractions, and reasoning — before the gaps compound.',
     body: 'Most elementary math struggles trace back to one unaddressed concept from 6–12 months ago. We find it before it becomes a pattern. Live online small groups with a defined curriculum in 3, 6 or 9-month packages.',
     coursesIncluded: MATH_HUB_COPY.gradeBands.cards[0].coursesIncluded,
-    packageLine: 'Grade 1–2 Math · 75 minutes per week · Current pricing available on request',
-    schemaCourseName: 'Elementary Math Program — Grades 1–5',
+    packageLine: '2 × 60 min/week · 3, 6 or 9-month packages · Monthly prices on the Tuition page',
+    schemaCourseName: 'Elementary Math Program — Grades 3–5',
     schemaDescription:
-      'Structured math program for Grades 1–5. Covers number sense, fractions, operations, and word problem reasoning. Live online small groups.',
+      'Structured math program for Grades 3–5. Covers number sense, fractions, operations, and word problem reasoning. Live online small groups.',
   },
   'middle-school': {
     id: 'middle-school',
@@ -408,7 +407,7 @@ export const MATH_GRADE_BAND_STUBS: Record<MathGradeBandId, MathGradeBandStubCop
     intro: 'Pre-Algebra, IM1, IM2 — including accelerated curriculum tracks.',
     body: 'The jump into Integrated Math catches many students off guard. We close the gaps before they compound across the year. Programs align with Common Core and local IM sequences.',
     coursesIncluded: MATH_HUB_COPY.gradeBands.cards[1].coursesIncluded,
-    packageLine: '150 minutes per week · 3, 6 or 9-month packages · Pricing shared after the free assessment',
+    packageLine: '150 minutes per week · 3, 6 or 9-month packages · Monthly prices on the Tuition page',
     schemaCourseName: 'Middle School Math Program — Grades 6–8',
     schemaDescription:
       'Structured math program for Grades 6–8. Covers Pre-Algebra, Integrated Math 1, and Integrated Math 2. Live online small groups.',
@@ -421,7 +420,7 @@ export const MATH_GRADE_BAND_STUBS: Record<MathGradeBandId, MathGradeBandStubCop
     intro: 'Algebra 1 through Calculus — course-specific, not general review.',
     body: 'High school math moves at pace. Our programs are built around the course your child is actually in — not a broad review of everything.',
     coursesIncluded: MATH_HUB_COPY.gradeBands.cards[2].coursesIncluded,
-    packageLine: '150 minutes per week · 3, 6 or 9-month packages · Pricing shared after the free assessment',
+    packageLine: '150 minutes per week · 3, 6 or 9-month packages · Monthly prices on the Tuition page',
     schemaCourseName: 'High School Math Program — Grades 9–12',
     schemaDescription:
       'Structured math program for Grades 9–12. Covers Algebra 1, Algebra 2, Advanced Algebra 2, Precalculus, AP Precalculus, and Calculus. Live online small groups.',
@@ -437,11 +436,11 @@ export const MATH_HUB_METADATA = {
       'math tutoring online, online math program grades 3–12, elementary math tutoring, middle school math help, IM1 tutoring, high school math tutoring, AP calculus tutoring online, math small group online, structured math program, math tutoring small group',
   },
   '/academic/math/elementary': {
-    title: 'Elementary Math Tutoring Online — Grades 1–5 | GrowWise',
+    title: 'Elementary Math Tutoring Online — Grades 3–5 | GrowWise',
     description:
-      'Elementary math program for Grades 1–5, in 3, 6 or 9-month packages. Number sense, fractions, operations, and word problems. Live online small groups. Request a free assessment.',
+      'Elementary math program for Grades 3–5, in 3, 6 or 9-month packages. Number sense, fractions, operations, and word problems. Live online small groups. Request a free assessment.',
     keywords:
-      'elementary math tutoring online, grades 1-5 math program, number sense tutoring, fractions tutoring online',
+      'elementary math tutoring online, grades 3-5 math program, number sense tutoring, fractions tutoring online',
   },
   '/academic/math/middle-school': {
     title: 'Middle School Math Tutoring — Grades 6–8 | GrowWise',

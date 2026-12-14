@@ -637,7 +637,11 @@ export function EnglishHubPage({ locale }: EnglishHubPageProps) {
               ))}
             </div>
             <p className="mx-auto mt-5 max-w-3xl text-center text-xs leading-relaxed text-slate-500">
-              GrowWise pricing depends on grade, program fit, and format. Submit a short program-fit request to receive current options and pricing before enrollment, or call {CONTACT_INFO.phone}.
+              Monthly prices are the same online or in person and are listed on the{' '}
+              <Link href={publicPath('/pricing', locale)} className="font-semibold text-[#1F396D] underline underline-offset-2 hover:text-[#F16112]">
+                Tuition page
+              </Link>
+              . Questions? Call {CONTACT_INFO.phone}.
             </p>
           </div>
         </section>

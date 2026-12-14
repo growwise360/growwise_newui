@@ -1,6 +1,8 @@
 import type { FAQItem } from '@/components/schema/FAQSchema'
 import { CONTACT_INFO } from '@/lib/constants'
 import { OMNIX_PROGRESS_FAQ } from '@/lib/omnixProgressFaq'
+import { ENROLLMENT_FEE, formatUsd } from '@/config/class-prices'
+import { HIGHEST_MONTHLY, LOWEST_MONTHLY, subjectPriceSummary } from '@/lib/pricingFacts'
 
 export const MATH_COURSE_FAQ_JSONLD: FAQItem[] = [
   {
@@ -57,7 +59,7 @@ export const MATH_COURSE_VISIBLE_FAQS: FAQItem[] = [
   },
   {
     question: 'How much does math tutoring cost at GrowWise?',
-    answer: `GrowWise pricing depends on the student’s grade, recommended program, class format, and schedule. Families receive current options and pricing after a short program-fit request or free assessment. Contact us at ${CONTACT_INFO.phone} or ${CONTACT_INFO.email} for help.`,
+    answer: `Live small-group math classes have a monthly price, the same online or in person in Dublin, CA: ${subjectPriceSummary('math')} a month. There is a one-time ${formatUsd(ENROLLMENT_FEE)} enrollment fee, waived when a term is paid upfront. All prices are on the Tuition page at growwiseschool.org/pricing. Questions? Call ${CONTACT_INFO.phone} or email ${CONTACT_INFO.email}.`,
   },
   {
     question: 'Do you offer online or in-person math tutoring?',
@@ -76,7 +78,7 @@ export const ENGLISH_COURSE_VISIBLE_FAQS: FAQItem[] = [
   {
     question: 'What English and writing programs does GrowWise offer in Dublin, CA?',
     answer:
-      'GrowWise offers English Mastery for Grades 3–12, an Essay Writing focus track, and Young Authors, a creative writing cohort for Grades 3–5. Programs run in small groups and focus on reading comprehension, writing clarity, and school assignments. Families receive current options and pricing after a short program-fit request or free assessment.',
+      'GrowWise offers English Mastery for Grades 3–12, an Essay Writing focus track, and Young Authors, a creative writing cohort for Grades 3–5. Programs run in small groups and focus on reading comprehension, writing clarity, and school assignments. Monthly prices are published at growwiseschool.org/pricing, the same online or in person.',
   },
   {
     question: 'Do I have to commit to 3 months upfront?',
@@ -155,12 +157,12 @@ export const BOOK_ASSESSMENT_FAQ_JSONLD: FAQItem[] = [
   {
     question: 'How do I enroll my child at GrowWise School in Dublin, CA?',
     answer:
-      'Enrollment starts with a free assessment at our Dublin Blvd location: we identify where your child is, provide a brief next-step plan, and explain whether GrowWise is the right fit. Programs run in defined cycles, and current pricing is shared with the recommended program before enrollment. Book at growwiseschool.org/book-assessment or call (925) 456-4606.',
+      'Enrollment starts with a free assessment at our Dublin Blvd location: we identify where your child is, provide a brief next-step plan, and explain whether GrowWise is the right fit. Programs run in defined cycles, and monthly prices are published at growwiseschool.org/pricing. Book at growwiseschool.org/book-assessment or call (925) 456-4606.',
   },
   {
     question: 'How much does GrowWise cost compared to other tutoring centers?',
     answer:
-      'GrowWise pricing depends on grade, course level, instructional format, and the recommended program. Families receive current options and pricing after a short program-fit request or free assessment. GrowWise sessions are teacher-led and follow the student’s school curriculum week by week.',
+      `Live small-group Math and English classes are ${formatUsd(LOWEST_MONTHLY)} to ${formatUsd(HIGHEST_MONTHLY)} a month, depending on subject, grade and level, and the price is the same online or in person. All prices are published at growwiseschool.org/pricing. GrowWise sessions are teacher-led and follow the student’s school curriculum week by week.`,
   },
 ]
 

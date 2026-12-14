@@ -363,7 +363,10 @@ export default function ElementaryEnglishPage() {
           <div className="mt-8 flex items-center justify-center gap-2 text-white/70 text-sm">
             <Phone className="h-4 w-4" aria-hidden />
             <span>
-              {CONTACT_INFO.phone} · No long-term contract · Current pricing shared before enrollment
+              {CONTACT_INFO.phone} · No long-term contract ·{' '}
+              <Link href={publicPath('/pricing', locale)} className="underline underline-offset-2 hover:text-white">
+                Monthly prices on the Tuition page
+              </Link>
             </span>
           </div>
         </div>

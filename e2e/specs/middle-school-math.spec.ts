@@ -42,7 +42,7 @@ test.describe('Middle school math page', { tag: '@critical' }, () => {
     await expect(page.getByText('From $289/month', { exact: true })).toHaveCount(0);
     await expect(page.getByText('$289/mo', { exact: true })).toHaveCount(0);
     await expect(page.getByText('$295/mo', { exact: true })).toHaveCount(0);
-    await expect(page.getByText(/relevant program details and current pricing/i).first()).toBeVisible();
+    await expect(page.getByText(/relevant program details—no commitment\. Monthly prices are on the Tuition page\./i).first()).toBeVisible();
     await expect(page.getByText('$45', { exact: true }).first()).toBeVisible();
     await expect(page.getByRole('link', { name: 'Book a trial session — $45' }).first()).toBeVisible();
     await expect(page.getByText('Trial session — Grades 6–8')).toBeVisible();
