@@ -28,6 +28,7 @@ import { cn } from '@/lib/utils';
 import { validatePhoneWithCountryCode, getPhonePlaceholder, getCallingCode, DIAL_CODE_TO_ISO2 } from '@/lib/phoneValidation';
 import { getRecaptchaToken } from '@/lib/recaptcha';
 import { publicPath } from '@/lib/publicPath';
+import { tuitionQueryFor } from '@/lib/tuitionLink';
 import {
   trackAssessmentFormStarted,
   trackAssessmentFormSubmitted,
@@ -36,6 +37,7 @@ import {
   trackAssessmentOptionSelected,
   trackAssessmentSubmitFailed,
   trackAssessmentValidationError,
+  trackBookingConfirmed,
   trackGenerateLead,
 } from '@/lib/analytics/gtmEvents';
 import { captureUtmFromSearchParams, getStoredUtm, getStoredUtmNotesLine } from '@/lib/analytics/utm';
@@ -44,6 +46,7 @@ import PartnerTrustStrip from '@/components/shared/PartnerTrustStrip';
 import PartnerReferralCard from '@/components/shared/PartnerReferralCard';
 import { useChatbot } from '@/contexts/ChatbotContext';
 import { SITE_PROOF_LINE } from '@/lib/siteProof';
+import CalInlineBooking from '@/components/book-assessment/CalInlineBooking';
 
 const partnerConfig = {
   velp: {
@@ -115,12 +118,14 @@ const NEIGHBORHOODS: Record<string, { name: string; headline: string }> = {
 const DEFAULT_ASSESSMENT_HEADLINE =
   'Advanced Math & English Readiness Assessment for Grades 3–12.';
 
-const DEFAULT_ASSESSMENT_TYPE = 'Free 30-Minute Assessment';
+const DEFAULT_ASSESSMENT_TYPE = 'Free 40-Minute Assessment';
 const FULL_DIAGNOSTIC_TYPE = 'Full Diagnostic';
-// The form sends a request; staff confirm the time. Do not use "booked/confirmed" copy here.
-const FREE_ASSESSMENT_CTA_LABEL = 'Request a free 30-minute assessment';
+// Free assessment: the form saves the lead, then the parent picks a time in the
+// inline Cal.com calendar (GGW-57). Only call it booked after Cal.com confirms.
+// The $49 Full Diagnostic stays a request: staff confirm time and payment.
+const FREE_ASSESSMENT_CTA_LABEL = 'Book a free 40-minute assessment';
 const ASSESSMENT_ELIGIBILITY_LINE =
-  "Math & English, grades 3–12 · Dublin or online · We'll contact you to confirm";
+  'Math & English, grades 3–12 · Dublin or online · Pick your time on the next step';
 const VALID_ASSESSMENT_SUBJECTS = ['Math', 'English', ...ONLINE_SCIENCE_SUBJECTS, 'Both', 'SAT/PSAT', 'ACT', 'Coding / AI / Game Development', 'Robotics'];
 const VALID_ASSESSMENT_GRADES = Array.from({ length: 10 }, (_, i) => `Grade ${i + 3}`);
 
@@ -143,12 +148,6 @@ const ASSESSMENT_PROCESS_STEPS = [
   },
 ] as const;
 
-const ASSESSMENT_CALENDLY_URL =
-  process.env.NEXT_PUBLIC_ASSESSMENT_CALENDLY_URL ||
-  'https://calendly.com/connect-thegrowwise/new-meeting';
-const CALENDLY_NEIGHBORHOOD_PARAM =
-  process.env.NEXT_PUBLIC_CALENDLY_NEIGHBORHOOD_PARAM || 'a1';
-
 export default function BookAssessmentPageClient() {
   const locale = useLocale();
   const router = useRouter();
@@ -165,16 +164,6 @@ export default function BookAssessmentPageClient() {
     name: 'Dublin',
     headline: DEFAULT_ASSESSMENT_HEADLINE,
   };
-  const calendlyUrl = useMemo(() => {
-    const url = new URL(ASSESSMENT_CALENDLY_URL);
-    if (communitySlug) {
-      url.searchParams.set('utm_source', 'door-hanger');
-      url.searchParams.set('utm_medium', 'physical-drop');
-      url.searchParams.set('utm_campaign', communitySlug);
-      url.searchParams.set(CALENDLY_NEIGHBORHOOD_PARAM, neighborhood.name);
-    }
-    return url.toString();
-  }, [communitySlug, neighborhood.name]);
   const [scrollY, setScrollY] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
@@ -186,6 +175,14 @@ export default function BookAssessmentPageClient() {
   const [hasTrackedFormView, setHasTrackedFormView] = useState(false);
   const [isExploreCoursesModalOpen, setIsExploreCoursesModalOpen] = useState(false);
   const [showGrowyIntakePrompt, setShowGrowyIntakePrompt] = useState(false);
+  // Set after a successful free-assessment submit: the form card shows the calendar.
+  const [bookingDetails, setBookingDetails] = useState<{
+    parentName: string;
+    email: string;
+    grade: string;
+    subjectInterest: string;
+    assessmentType: string;
+  } | null>(null);
   const hasLoggedAssessmentPageView = useRef(false);
   const hasTrackedGrowyPromptView = useRef(false);
 
@@ -218,6 +215,16 @@ export default function BookAssessmentPageClient() {
   );
 
   const [formData, setFormData] = useState<FormData>(initialFormData);
+  /** Thank-you URL with subject + grade band only (no personal details), for its tuition link. */
+  const thankYouHref = useCallback(
+    (extra: Record<string, string>): string => {
+      const params = tuitionQueryFor(formData.subjectInterest, formData.grade);
+      Object.entries(extra).forEach(([key, value]) => params.set(key, value));
+      const query = params.toString();
+      return `${publicPath('/book-assessment/thank-you', locale)}${query ? `?${query}` : ''}`;
+    },
+    [formData.subjectInterest, formData.grade, locale],
+  );
   const isFullDiagnosticSelected = formData.assessmentType === FULL_DIAGNOSTIC_TYPE;
 
   useEffect(() => {
@@ -506,7 +513,23 @@ export default function BookAssessmentPageClient() {
           assessment_price: assessmentData.assessmentType === FULL_DIAGNOSTIC_TYPE ? 49 : 0,
           currency: 'USD',
         });
-        router.replace(publicPath('/book-assessment/thank-you', locale));
+        if (assessmentData.assessmentType === FULL_DIAGNOSTIC_TYPE) {
+          // Paid diagnostic is arranged by staff, so no calendar here.
+          router.replace(thankYouHref({ type: 'diagnostic' }));
+          return;
+        }
+        setBookingDetails({
+          parentName: formData.parentName.trim(),
+          email: formData.email.trim(),
+          grade: assessmentData.grade,
+          subjectInterest: formData.subjectInterest,
+          assessmentType: assessmentData.assessmentType,
+        });
+        window.setTimeout(() => {
+          document
+            .getElementById('assessment-booking-form')
+            ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 50);
         return;
       } else {
         const message = result.error || 'Failed to submit assessment booking';
@@ -525,8 +548,8 @@ export default function BookAssessmentPageClient() {
     formData,
     agreeToCommunications,
     validateForm,
+    thankYouHref,
     router,
-    locale,
     neighborhood.name,
     communitySlug,
   ]);
@@ -660,7 +683,7 @@ export default function BookAssessmentPageClient() {
           role="status"
           aria-label="Assessment availability"
         >
-          Free 30-Minute Assessments · Grades 3–12 · In Person or Online
+          Free 40-Minute Assessments · Grades 3–12 · In Person or Online
         </div>
         <div className="relative isolate min-h-[24rem] overflow-hidden bg-[#1F396D] md:min-h-[26rem]" aria-labelledby="book-assessment-hero-h1">
           <div className="absolute inset-0">
@@ -683,13 +706,13 @@ export default function BookAssessmentPageClient() {
           </div>
           <div className="relative z-10 mx-auto max-w-6xl px-5 py-10 md:px-12 md:py-12 lg:py-14">
             <p className="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#FED7AA]">
-              Free · 30 minutes · Grades 3–12
+              Free · 40 minutes · Grades 3–12
             </p>
             <h1
               id="book-assessment-hero-h1"
               className="font-heading mt-6 max-w-3xl text-3xl font-black leading-tight text-white md:text-5xl"
             >
-              Free 30-Minute Assessment
+              Free 40-Minute Assessment
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/90 md:text-lg">
               Find the exact gap. Leave with a brief written next-step plan. No cost, no pressure.
@@ -803,7 +826,7 @@ export default function BookAssessmentPageClient() {
             </div>
           </details>
 
-          {showGrowyIntakePrompt ? (
+          {showGrowyIntakePrompt && !bookingDetails ? (
             <div className="mt-5 rounded-2xl border border-[#F16112]/25 bg-[#FFF7ED] p-4 shadow-sm sm:flex sm:items-center sm:justify-between sm:gap-4">
               <div className="flex items-start gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F16112] text-white">
@@ -834,9 +857,26 @@ export default function BookAssessmentPageClient() {
               </div>
             </div>
           ) : null}
-          <div id="assessment-booking-form" suppressHydrationWarning>
+          <div id="assessment-booking-form" className="scroll-mt-44" suppressHydrationWarning>
             <Card className="bg-white/95 backdrop-blur-xl border-2 border-white/60 shadow-2xl rounded-xl md:rounded-3xl overflow-hidden" suppressHydrationWarning>
               <CardContent className="p-4 sm:p-6 md:p-8" suppressHydrationWarning>
+                  {bookingDetails ? (
+                    <CalInlineBooking
+                      parentName={bookingDetails.parentName}
+                      email={bookingDetails.email}
+                      grade={bookingDetails.grade}
+                      subjectInterest={bookingDetails.subjectInterest}
+                      bookLaterHref={thankYouHref({})}
+                      onBooked={() => {
+                        trackBookingConfirmed({
+                          assessment_type: bookingDetails.assessmentType,
+                          grade: bookingDetails.grade,
+                          subject_interest: bookingDetails.subjectInterest,
+                        });
+                        router.replace(thankYouHref({ booked: '1' }));
+                      }}
+                    />
+                  ) : (
                   <form id="parent-enrollment-form" onSubmit={handleSubmit} aria-busy={!hasMounted} suppressHydrationWarning noValidate>
                     <fieldset disabled={!hasMounted} aria-label="Assessment request details" className="min-w-0 space-y-5 border-0 p-0 md:space-y-6">
                     <div className="rounded-2xl border border-[#F16112]/20 bg-[#FFF7ED] px-4 py-3">
@@ -848,7 +888,7 @@ export default function BookAssessmentPageClient() {
                           <p className="mt-1 text-sm font-bold text-[#1F396D] sm:text-base">
                             {isFullDiagnosticSelected
                               ? '60-Minute Full Diagnostic · $49'
-                              : 'Free 30-Minute Assessment'}
+                              : 'Free 40-Minute Assessment'}
                           </p>
                           <p id="selectedAssessmentType-help" className="mt-1 text-xs leading-relaxed text-slate-600">
                             {isFullDiagnosticSelected
@@ -1129,7 +1169,7 @@ export default function BookAssessmentPageClient() {
                       <p className="mt-3 text-center text-xs text-slate-500">
                         {isFullDiagnosticSelected
                           ? '24-hour response · SSL secure · Scheduling and payment confirmed by our team'
-                          : '24-hour response · SSL secure · No credit card'}
+                          : 'SSL secure · No credit card · Takes about a minute'}
                       </p>
                       {errorMessage && (
                         <div className="mt-4 p-4 bg-red-50 border-2 border-red-200 rounded-xl">
@@ -1142,6 +1182,7 @@ export default function BookAssessmentPageClient() {
                     </div>
                     </fieldset>
                   </form>
+                  )}
               </CardContent>
             </Card>
           </div>

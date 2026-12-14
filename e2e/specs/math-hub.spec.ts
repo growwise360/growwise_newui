@@ -33,7 +33,7 @@ test.describe('Math hub (grade-band router)', { tag: '@critical' }, () => {
     const packages = page.locator('#packages').first();
     await expect(packages.getByRole('heading', { name: 'Elementary math' })).toBeVisible();
     await expect(packages.getByText('Beginner · Champ · Pro')).toBeVisible();
-    await expect(page.getByText(/Grade 1–2 Math · 75 minutes per week · Current pricing available on request/).first()).toBeVisible();
+    await expect(page.getByText(/2 × 60 min\/week · 3, 6 or 9-month packages · Monthly prices on the Tuition page/).first()).toBeVisible();
     await expect(packages.getByText('$169/mo')).toHaveCount(0);
     await expect(packages.getByText('$376/mo')).toHaveCount(0);
     await expect(packages.getByRole('link', { name: 'See full program' }).first()).toHaveAttribute(

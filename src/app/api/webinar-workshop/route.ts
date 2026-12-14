@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { CONTACT_INFO } from '@/lib/constants';
 import { sendEmail } from '@/lib/email';
+import { upsertWebsiteLeadInBrevo } from '@/lib/brevo';
+import { pricingLinkEmailHtml, pricingLinkEmailText } from '@/lib/emailPricingLink';
 import { splitFullName, syncHubSpotLeadIfConfigured } from '@/lib/hubspot/submitForm';
 
 export interface WebinarWorkshopFormData {
@@ -88,6 +90,17 @@ export async function POST(request: Request) {
 
     console.log('Workshop/Webinar registration:', { ...payload, email: payload.email });
 
+    const brevoLead = await upsertWebsiteLeadInBrevo({
+      source: payload.eventType,
+      email: payload.email,
+      fullName: payload.parentName,
+      phone: payload.phone,
+      grade: payload.grade,
+    });
+    if (!brevoLead.success && !brevoLead.skipped) {
+      console.error('[webinar-workshop] Brevo lead save failed:', brevoLead.error);
+    }
+
     const eventLabel = payload.eventTitle ?? `${payload.eventType === 'workshop' ? 'Workshop' : 'Webinar'}`;
     const eventDetail =
       [payload.eventDate, payload.eventTime].filter(Boolean).length > 0
@@ -105,10 +118,11 @@ export async function POST(request: Request) {
         <strong>Student:</strong> ${escapeHtml(payload.studentName)} (Grade ${escapeHtml(payload.grade)})<br>
         <strong>School district:</strong> ${escapeHtml(payload.schoolDistrict)}</p>
         <p>We will confirm your spot shortly. If you have any questions, contact us at ${CONTACT_INFO.email}.</p>
+        ${pricingLinkEmailHtml('workshop_confirmation')}
         <p>— GrowWise Educational Services</p>
       </div>
     `;
-    const userText = `Hi ${payload.parentName},\n\nThank you for registering for ${eventLabel}${eventDetail}.\n\nRegistrant: ${payload.parentName}\nStudent: ${payload.studentName} (Grade ${payload.grade})\nSchool district: ${payload.schoolDistrict}\n\nWe will confirm your spot shortly. Contact us at ${CONTACT_INFO.email} with any questions.\n\n— GrowWise Educational Services`;
+    const userText = `Hi ${payload.parentName},\n\nThank you for registering for ${eventLabel}${eventDetail}.\n\nRegistrant: ${payload.parentName}\nStudent: ${payload.studentName} (Grade ${payload.grade})\nSchool district: ${payload.schoolDistrict}\n\nWe will confirm your spot shortly. Contact us at ${CONTACT_INFO.email} with any questions.\n\n${pricingLinkEmailText('workshop_confirmation')}\n\n— GrowWise Educational Services`;
 
     const userResult = await sendEmail({
       to: payload.email,

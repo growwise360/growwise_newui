@@ -109,7 +109,7 @@ const JTBD_SITUATIONS: JTBDSituation[] = [
   {
     label: 'Practice of what?',
     heading: '"Teacher says they need more practice but I don\'t know of what"',
-    body: '"More practice" applied to the wrong concept produces frustration, not progress. The free 30-minute assessment identifies exactly which concept needs work and whether Beginner or Champ is the right starting point.',
+    body: '"More practice" applied to the wrong concept produces frustration, not progress. The free 40-minute assessment identifies exactly which concept needs work and whether Beginner or Champ is the right starting point.',
     cta: 'assessment',
     ctaLabel: 'Request free assessment',
     levelTag: 'Beginner or Champ · assessment decides',
@@ -284,7 +284,7 @@ const ElementaryMathPage: React.FC = () => {
             </span>
           </h1>
           <p className="max-w-2xl mx-auto text-lg text-gray-600 mb-4 leading-relaxed">
-            By the time a parent notices the problem — grades slipping, homework battles, "I hate math" — the real blocker is usually something from 6 to 18 months ago that never fully landed. Our programs start with a free 30-minute assessment that identifies where reasoning breaks down, not where the current worksheet is hard.
+            By the time a parent notices the problem — grades slipping, homework battles, "I hate math" — the real blocker is usually something from 6 to 18 months ago that never fully landed. Our programs start with a free 40-minute assessment that identifies where reasoning breaks down, not where the current worksheet is hard.
           </p>
           {/* Change 1 — level line */}
           <p className="max-w-xl mx-auto text-sm text-gray-500 mb-8">
@@ -364,7 +364,7 @@ const ElementaryMathPage: React.FC = () => {
             A structured progression — not open-ended tutoring.
           </h2>
           <p className="text-gray-600 leading-relaxed mb-10 max-w-2xl">
-            Most tutoring programs run indefinitely with no defined milestones. GrowWise Elementary works differently. Every student is placed in one of three levels based on their assessment. Every 3 months, they are re-assessed. Advance to the next level only happens at 90% or above — not before.
+            Most tutoring programs run indefinitely with no defined milestones. GrowWise Elementary works differently. Every student is placed in one of three levels based on their assessment, and moves up when their teacher sees they're ready.
           </p>
 
           {/* Stepper — 3 level boxes + assessment checkpoints */}
@@ -380,7 +380,7 @@ const ElementaryMathPage: React.FC = () => {
             <div className="flex flex-col md:flex-row items-center justify-center gap-1 px-2 py-3 md:py-0 shrink-0">
               <div className="flex flex-col items-center gap-1">
                 <ArrowRight className="h-5 w-5 text-gray-400 hidden md:block" aria-hidden />
-                <span className="text-[10px] font-semibold text-gray-500 text-center bg-gray-100 rounded-full px-2 py-0.5 whitespace-nowrap">3-month assessment · 90% to advance</span>
+                <span className="text-[10px] font-semibold text-gray-500 text-center bg-gray-100 rounded-full px-2 py-0.5 whitespace-nowrap">Moves up when ready</span>
                 <ArrowRight className="h-5 w-5 text-gray-400 hidden md:block" aria-hidden />
               </div>
             </div>
@@ -396,7 +396,7 @@ const ElementaryMathPage: React.FC = () => {
             <div className="flex flex-col md:flex-row items-center justify-center gap-1 px-2 py-3 md:py-0 shrink-0">
               <div className="flex flex-col items-center gap-1">
                 <ArrowRight className="h-5 w-5 text-gray-400 hidden md:block" aria-hidden />
-                <span className="text-[10px] font-semibold text-gray-500 text-center bg-gray-100 rounded-full px-2 py-0.5 whitespace-nowrap">3-month assessment · 90% to advance</span>
+                <span className="text-[10px] font-semibold text-gray-500 text-center bg-gray-100 rounded-full px-2 py-0.5 whitespace-nowrap">Moves up when ready</span>
                 <ArrowRight className="h-5 w-5 text-gray-400 hidden md:block" aria-hidden />
               </div>
             </div>
@@ -410,16 +410,16 @@ const ElementaryMathPage: React.FC = () => {
           </div>
 
           <p className="text-gray-600 mb-3 leading-relaxed">
-            Students who score below 90% stay at their current level and continue building — no rushing, no skipping steps.
+            Students keep building at their current level until they're ready — no rushing, no skipping steps.
           </p>
           <p className="font-semibold text-gray-800 mb-6">
-            The assessment is free, takes 30 minutes, and places your child in the right level before the first paid session.
+            The assessment is free, takes 40 minutes, and places your child in the right level before the first paid session.
           </p>
           <Link
             href={publicPath('/book-assessment', locale)}
             className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#F16112] to-[#F1894F] px-7 py-3 text-sm font-semibold text-white shadow hover:shadow-md transition-shadow"
           >
-            Request free 30-minute assessment
+            Request free 40-minute assessment
             <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>
@@ -539,7 +539,7 @@ const ElementaryMathPage: React.FC = () => {
 
       <MathProgramDetailsSection
         sectionLabel="Program details"
-        heading="Elementary Math Foundation — 3-Month Program"
+        heading="Elementary Math Foundation: 3, 6 or 9-month packages"
         includes={PROGRAM_INCLUDES}
         outcomes={PROGRAM_OUTCOMES}
         onBookAssessment={openAssessment}
@@ -638,9 +638,9 @@ const ElementaryMathPage: React.FC = () => {
       <section className="bg-gradient-to-br from-[#1F396D] to-[#29335C] py-16 lg:py-24 text-white text-center">
         <div className="max-w-2xl mx-auto px-4 lg:px-8">
           <Brain className="h-10 w-10 text-[#F1894F] mx-auto mb-5" aria-hidden />
-          <h2 className="text-2xl lg:text-3xl font-bold mb-4">Start with a free 30-minute assessment.</h2>
+          <h2 className="text-2xl lg:text-3xl font-bold mb-4">Start with a free 40-minute assessment.</h2>
           <p className="text-white/80 mb-8 leading-relaxed">
-            The free 30-minute assessment does three things: identifies your child's specific gap, places them in the right level (Beginner, Champ, or Pro), and maps out what month one of their program will focus on. No charge. No commitment. Results you can act on immediately.
+            The free 40-minute assessment does three things: identifies your child's specific gap, places them in the right level (Beginner, Champ, or Pro), and maps out what month one of their program will focus on. No charge. No commitment. Results you can act on immediately.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link href={publicPath('/book-assessment', locale)} className="inline-flex items-center rounded-full bg-gradient-to-r from-[#F16112] to-[#F1894F] px-8 py-4 text-base font-semibold text-white shadow-lg transition-shadow hover:shadow-xl">

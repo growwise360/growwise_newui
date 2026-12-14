@@ -1,6 +1,6 @@
 export const MIDDLE_SCHOOL_MATH_PROGRAM_DETAILS = {
   sectionLabel: 'Program details',
-  heading: 'Middle School Math — 3-Month Program',
+  heading: 'Middle School Math Program: 3, 6 or 9-month packages',
 } as const;
 
 export const MIDDLE_SCHOOL_PROGRAM_INCLUDES = [

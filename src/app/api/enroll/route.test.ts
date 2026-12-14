@@ -5,7 +5,7 @@ import path from 'node:path'
 
 import { POST } from '@/app/api/enroll/route'
 import { __resetForTests } from '@/lib/chatRateLimit'
-import { sendBrevoTransactionalEmail } from '@/lib/brevo'
+import { sendBrevoTransactionalEmail, upsertWebsiteLeadInBrevo } from '@/lib/brevo'
 import { syncHubSpotLeadIfConfigured } from '@/lib/hubspot/submitForm'
 import thankYou from '@/data/form-thank-you/en.json'
 
@@ -22,6 +22,7 @@ import thankYou from '@/data/form-thank-you/en.json'
 jest.mock('@/lib/brevo', () => ({
   isBrevoTransactionalReady: jest.fn(() => true),
   sendBrevoTransactionalEmail: jest.fn(async () => ({ success: true, messageId: 'test-message' })),
+  upsertWebsiteLeadInBrevo: jest.fn(async () => ({ success: true })),
 }))
 jest.mock('@/lib/hubspot/submitForm', () => ({
   splitFullName: (name: string) => {
@@ -34,6 +35,7 @@ jest.mock('@/lib/twilioSms', () => ({ sendFormSms: jest.fn(async () => undefined
 jest.mock('@/lib/email', () => ({ sendEmail: jest.fn(async () => ({ success: true, messageId: 'smtp' })) }))
 
 const mockedSendEmail = sendBrevoTransactionalEmail as jest.MockedFunction<typeof sendBrevoTransactionalEmail>
+const mockedBrevoLead = upsertWebsiteLeadInBrevo as jest.MockedFunction<typeof upsertWebsiteLeadInBrevo>
 const mockedHubSpot = syncHubSpotLeadIfConfigured as jest.MockedFunction<typeof syncHubSpotLeadIfConfigured>
 
 /** Test fixture only — never a production lead. */
@@ -119,6 +121,32 @@ describe('enrollment inquiry API (P1-10)', () => {
       expect(body).toContain('not enrolled yet')
       expect(body).not.toMatch(/thank you for enrolling|welcome package|learning account/i)
     }
+  })
+})
+
+describe('enrollment inquiry lead in Brevo', () => {
+  beforeEach(() => {
+    __resetForTests()
+    jest.clearAllMocks()
+  })
+
+  it('saves the inquiry with SOURCE enroll (all-leads list #8), name, phone and subject', async () => {
+    const response = await POST(enrollRequest(INQUIRY_FIXTURE))
+    expect(response.status).toBe(200)
+    expect(mockedBrevoLead).toHaveBeenCalledWith({
+      source: 'enroll',
+      email: 'test.parent@example.com',
+      fullName: 'Test Parent',
+      phone: '(925) 555-0142',
+      subjectInterest: 'English',
+    })
+  })
+
+  it('still answers the parent when the Brevo save fails', async () => {
+    mockedBrevoLead.mockResolvedValueOnce({ success: false, error: 'Brevo down' })
+    const response = await POST(enrollRequest(INQUIRY_FIXTURE))
+    expect(response.status).toBe(200)
+    expect(mockedSendEmail).toHaveBeenCalled()
   })
 })
 

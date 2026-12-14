@@ -47,13 +47,19 @@ const out=path.resolve(process.env.BLOG_AUDIT_OUTPUT || path.join(require('node:
   await expect(page.getByRole('checkbox')).not.toBeChecked();
   const submit=page.getByTestId('assessment-submit');
   await submit.scrollIntoViewIfNeeded();await submit.click();
+  // Free assessment: the form is replaced by the inline Cal.com booking step (no redirect yet).
+  await expect(page.getByTestId('assessment-booking-step')).toBeVisible();
+  await expect(page).toHaveURL(/\/book-assessment(?:\?.*)?$/);
+  await page.screenshot({path:out+'/mobile-conversion-booking-step.png',fullPage:true});
+  // "I'll book later" goes to the thank-you page in its pick-your-time state.
+  await page.getByRole('link',{name:/book later/i}).click();
   await expect(page).toHaveURL(/\/book-assessment\/thank-you(?:\?.*)?$/);
-  await expect(page.getByRole('heading',{level:1,name:/request received|thank you/i})).toBeVisible();
+  await expect(page.getByRole('heading',{level:1,name:/pick your time/i})).toBeVisible();
   expect(payload.subjects).toEqual(['English']);expect(payload.grade).toBe('Grade 10');
   const lead=await page.evaluate(()=>(window.dataLayer||[]).find(e=>e.event==='generate_lead'&&e.lead_source==='book_assessment'));
   expect(lead.assessment_price).toBe(0);expect(lead.value).toBeUndefined();
   await page.screenshot({path:out+'/mobile-conversion-confirmation.png',fullPage:true});
-  const result={passed:true,viewport:390,journey:'New essay-writing article -> English hub -> selected Grade 10 -> English assessment -> mocked submit -> request confirmation',subject:payload.subjects,grade:payload.grade,assessmentType:payload.assessmentType,consentFields:Object.fromEntries(Object.entries(payload).filter(([k])=>/consent|sms|communication/i.test(k))),allPostsMocked:true,externalBrowserRequestsBlocked:true};
+  const result={passed:true,viewport:390,journey:'New essay-writing article -> English hub -> selected Grade 10 -> English assessment -> mocked submit -> inline booking step -> book later -> thank-you',subject:payload.subjects,grade:payload.grade,assessmentType:payload.assessmentType,consentFields:Object.fromEntries(Object.entries(payload).filter(([k])=>/consent|sms|communication/i.test(k))),allPostsMocked:true,externalBrowserRequestsBlocked:true};
   result.analytics={blogCtaEvents:blogCta.length,ctaType:blogCta[0].cta_type,freeAssessmentPrice:lead.assessment_price,noFixed49LeadValue:lead.value===undefined};
   await page.goto(base+'/book-assessment?subject=Math&grade=Grade+11',{waitUntil:'networkidle'});
   await expect(page.getByTestId('assessment-submit')).toHaveCount(1);

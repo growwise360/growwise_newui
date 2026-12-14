@@ -33,7 +33,7 @@ export function MathTrialSection({
             </div>
             <div className="shrink-0 text-left sm:text-right">
               <p className="text-3xl font-bold text-[#1F396D]">$45</p>
-              <p className="mt-0.5 text-xs font-semibold text-green-600">Fee fully waived when you enroll within 7 days.</p>
+              <p className="mt-0.5 text-xs font-semibold text-green-600">One session. No commitment to enroll.</p>
             </div>
           </div>
 
@@ -60,7 +60,7 @@ export function MathTrialSection({
               <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
             <Link href={publicPath('/book-assessment', locale)} className="inline-flex items-center justify-center px-4 py-3 text-sm font-medium text-[#1F396D] underline underline-offset-4 transition-colors hover:text-[#F16112]">
-              Or start with the free 30-min assessment first
+              Or start with the free 40-min assessment first
             </Link>
           </div>
           <p className="mt-4 text-xs text-gray-400">{config.footnote}</p>

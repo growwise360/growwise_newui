@@ -35,11 +35,18 @@ describe('public academic pricing removal', () => {
     expect(source).not.toMatch(/\bprice\s*:/)
   })
 
-  it('keeps an indexable explanation of how families receive pricing', () => {
-    const englishHub = fs.readFileSync(path.join(root, 'src/components/courses/EnglishHubPage.tsx'), 'utf8')
-    const mathHub = fs.readFileSync(path.join(root, 'src/components/courses/math-hub/ProgramOptionCards.tsx'), 'utf8')
-    expect(englishHub).toContain('current options and pricing before enrollment')
-    expect(mathHub).toContain('current pricing before enrollment')
+  // Prices are public on /pricing now: academic pages point there instead of promising to send prices.
+  it.each(publicRenderers.filter((file) => !file.includes('SATPage')))('%s does not promise to send pricing later', (file) => {
+    const source = fs.readFileSync(path.join(root, file), 'utf8')
+    expect(source).not.toMatch(/current (options and )?pricing|pricing shared|pricing depends/i)
+  })
+
+  it('math and English hubs link to the Tuition page', () => {
+    for (const file of ['src/components/courses/EnglishHubPage.tsx', 'src/components/courses/math-hub/ProgramOptionCards.tsx']) {
+      const source = fs.readFileSync(path.join(root, file), 'utf8')
+      expect(source).toContain("publicPath('/pricing', locale)")
+      expect(source).toContain('Tuition page')
+    }
   })
 
   it('retains the explicitly approved $45 trial-session price and booking path', () => {

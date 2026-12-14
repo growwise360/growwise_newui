@@ -28,8 +28,8 @@ export const ELEMENTARY_TRIAL: MathTrialBandConfig = {
     'Parent debrief at the end — what we found, what we would focus on, which program fits',
     'No pressure, no obligation',
   ],
-  feeNote: `The ${TRIAL_FEE} is not a deposit. It is a session fee — for a real session, with a real instructor, producing a real result. If you enroll within 7 days, it is credited in full toward your first month.`,
-  footnote: 'Trial fee applies to Grades 1–8. Fee waived upon enrollment within 7 days of trial session.',
+  feeNote: `This is a real instructional session, not a demo. The ${TRIAL_FEE} covers this one session.`,
+  footnote: 'Trial fee applies to Grades 1–5.',
   enrollPath: '/enroll-academic',
 }
 
@@ -46,8 +46,8 @@ export const MIDDLE_SCHOOL_TRIAL: MathTrialBandConfig = {
     'Determines which track and course level fits: standard or accelerated',
     'Parent debrief: what the trial showed, which program type fits, what month one would focus on',
   ],
-  feeNote: `This is a real instructional session — not a demo. The ${TRIAL_FEE} is credited toward your first month if you enroll within 7 days.`,
-  footnote: 'Trial fee applies to Grades 6–8. Fee waived upon enrollment within 7 days.',
+  feeNote: `This is a real instructional session, not a demo. The ${TRIAL_FEE} covers this one session.`,
+  footnote: 'Trial fee applies to Grades 6–8.',
   enrollPath: '/enroll-academic',
 }
 
@@ -55,16 +55,16 @@ export const HIGH_SCHOOL_TRIAL: MathTrialBandConfig = {
   gradeLabel: 'Grades 9–12',
   durationLabel: 'One session · 90 minutes',
   sessionTitle: 'Trial session — Grades 9–12',
-  introHeading: 'Try one session before choosing a monthly program.',
+  introHeading: 'Try one session before choosing a package.',
   introBody:
-    `High school math support is course-specific. A ${TRIAL_FEE} trial session is designed to show how we align to your student's current class — syllabus, unit, and test schedule — separate from monthly enrollment or per-session drop-in catalog options below.`,
+    `High school math support is course-specific. A ${TRIAL_FEE} trial session is designed to show how we align to your student's current class — syllabus, unit, and test schedule — separate from class packages or per-session drop-in catalog options below.`,
   bullets: [
     'Instructor works through problems aligned to the student\'s current high school course',
     'Identifies whether the gap is in the current unit, a prior course, or a prerequisite skill',
-    'Parent debrief on course fit, monthly program type, and what the first month would focus on',
+    'Parent debrief on course fit, program type, and what the first weeks would focus on',
     'No pressure, no obligation',
   ],
-  feeNote: `The ${TRIAL_FEE} is a session fee for a real instructional session — not a demo. If you enroll in a monthly program within 7 days, it is credited toward your first month.`,
-  footnote: 'Trial fee applies to Grades 9–12. Fee waived upon enrollment within 7 days.',
+  feeNote: `This is a real instructional session, not a demo. The ${TRIAL_FEE} covers this one session.`,
+  footnote: 'Trial fee applies to Grades 9–12.',
   enrollPath: '/enroll-academic',
 }

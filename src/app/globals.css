@@ -261,7 +261,7 @@ body {
   .header-address { @apply text-white/90 text-xs hidden lg:block; }
 
   .header-mainrow { @apply flex items-center justify-between h-20 min-w-0 gap-3 lg:h-24 xl:h-28 2xl:h-32; }
-  .header-logo-wrap { @apply flex-none flex flex-col items-start w-[150px] sm:w-[180px] lg:ml-2 lg:w-[160px] xl:ml-4 xl:w-[190px] 2xl:ml-8 2xl:w-[250px] overflow-visible; }
+  .header-logo-wrap { @apply flex-none flex flex-col items-start w-[150px] sm:w-[180px] lg:ml-2 lg:w-[160px] xl:ml-4 xl:w-[190px] 2xl:ml-8 2xl:w-[175px] overflow-visible; }
   .header-logo { @apply h-11 w-full object-contain object-left sm:h-12 lg:h-16 xl:h-20 2xl:h-[88px]; }
 
   @media (max-width: 1023px) {
@@ -1601,7 +1601,8 @@ body:has(.home-camps-strip-top) .header-root {
   margin: 0 auto;
 }
 
-.home-faq-h2 {
+/* Scoped so it beats the later white `.home-section-h2` rule (same specificity, later wins). */
+.home-section-faq .home-faq-h2 {
   text-align: center;
   color: #0a1628;
   margin-bottom: 32px;

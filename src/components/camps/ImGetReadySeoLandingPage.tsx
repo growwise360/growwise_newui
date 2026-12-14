@@ -6,7 +6,6 @@ import { HelpCircle } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { ImGetReadyComparisonTable } from '@/components/camps/im-get-ready/ImGetReadyComparisonTable';
 import { ImGetReadySectionContainer } from '@/components/camps/im-get-ready/ImGetReadySectionContainer';
-import { ImGetReadyThankYouBenefitBanner } from '@/components/camps/im-get-ready/ImGetReadyThankYouBenefitBanner';
 import { ImGetReadyLandingNav } from '@/components/camps/im-get-ready/ImGetReadyLandingNav';
 import { AcademicSeoParentGuidesBlock } from '@/components/camps/AcademicSeoParentGuidesBlock';
 import {
@@ -168,17 +167,6 @@ export function ImGetReadySeoLandingPage({ locale }: ImGetReadySeoLandingPagePro
             </div>
           </div>
         </ImGetReadySectionContainer>
-
-        {/* "$120 savings" thank-you offer: hidden with camp prices (camp-price-visibility.ts). */}
-        {SHOW_CAMP_PRICES ? (
-          <ImGetReadyThankYouBenefitBanner
-            title={copy.thankYouBenefit.title}
-            copy={copy.thankYouBenefit.copy}
-            note={copy.thankYouBenefit.importantNote}
-            ctaHref={contactHref}
-            ctaLabel={copy.thankYouBenefit.ctaLabel}
-          />
-        ) : null}
 
         <ImGetReadySectionContainer className={cn('bg-slate-50/80', IM_GET_READY_SECTION_STACK)}>
           <div className="mx-auto max-w-[1100px]">

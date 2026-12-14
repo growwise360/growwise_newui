@@ -6,6 +6,7 @@ import {
   addSummerCampSummercampContactToBrevoList,
   isBrevoTransactionalReady,
   sendBrevoTransactionalEmail,
+  upsertSummerWaitlistLeadInBrevo,
 } from '@/lib/brevo';
 import { sendEmail, type EmailAttachment, type SendEmailResult } from '@/lib/email';
 import { splitFullName, syncHubSpotLeadIfConfigured } from '@/lib/hubspot/submitForm';
@@ -152,6 +153,157 @@ async function sendCampTransactionalWithFallback(opts: {
   });
 }
 
+/**
+ * Summer 2027 early-bird waitlist (`mode: 'waitlist'`): no 2026 brochure, dates or prices.
+ * Saves the parent on BREVO_LIST_SUMMER_WAITLIST first, then a short confirmation email to the
+ * parent and a team notification. Success when either the Brevo save or the parent email worked.
+ */
+async function handleSummerWaitlist(lead: {
+  email: string;
+  parentName: string;
+  phone: string;
+  gradeLabel: string;
+  interestLabel: string;
+  locale: string;
+  timestamp: string;
+  ip: string | undefined;
+  referer: string;
+}): Promise<NextResponse> {
+  const { firstname, lastname } = splitFullName(lead.parentName || 'Summer waitlist lead');
+
+  const brevoLead = await upsertSummerWaitlistLeadInBrevo({
+    email: lead.email,
+    firstName: firstname,
+    lastName: lastname,
+    phone: lead.phone,
+    grade: lead.gradeLabel,
+    campInterest: lead.interestLabel,
+    submittedAtIso: lead.timestamp,
+  });
+  const crmWarning =
+    !brevoLead.success && !brevoLead.skipped
+      ? `Brevo save FAILED (${brevoLead.error ?? 'unknown error'}). Add this parent to the Summer 2027 Waitlist list by hand.`
+      : undefined;
+
+  const firstName = firstNameFromParentName(lead.parentName);
+  const userHtml = `
+      <div style="font-family: Arial, Helvetica, sans-serif; max-width: 600px; margin: 0 auto; color: #1e293b; line-height: 1.6;">
+        <p style="margin: 0 0 16px;">Hi ${escapeHtml(firstName)},</p>
+        <p style="margin: 0 0 16px;">You're on the GrowWise Summer 2027 early-bird waitlist.</p>
+        <p style="margin: 0 0 16px;">We'll email you as soon as Summer 2027 camp dates and early-bird details are confirmed. There's no commitment to enroll.</p>
+        <p style="margin: 0 0 4px;">• Interest: ${escapeHtml(lead.interestLabel)}</p>
+        <p style="margin: 0 0 24px;">• Grade: ${escapeHtml(lead.gradeLabel)}</p>
+        <p style="margin: 0 0 24px;">Questions in the meantime? Reply to this email or <a href="${escapeHtml(WHATSAPP_HELP_URL)}" style="color: #1F396D;">message us on WhatsApp</a>.</p>
+        <p style="margin: 0;">GrowWise Team<br />${escapeHtml(CONTACT_INFO.city)}</p>
+      </div>
+    `;
+  const userText = [
+    `Hi ${firstName},`,
+    '',
+    "You're on the GrowWise Summer 2027 early-bird waitlist.",
+    '',
+    "We'll email you as soon as Summer 2027 camp dates and early-bird details are confirmed. There's no commitment to enroll.",
+    '',
+    `• Interest: ${lead.interestLabel}`,
+    `• Grade: ${lead.gradeLabel}`,
+    '',
+    `Questions in the meantime? Reply to this email or WhatsApp: ${WHATSAPP_HELP_URL}`,
+    '',
+    'GrowWise Team',
+    CONTACT_INFO.city,
+  ].join('\n');
+
+  const userResult = await sendCampTransactionalWithFallback({
+    to: lead.email,
+    subject: "You're on the GrowWise Summer 2027 waitlist",
+    html: userHtml,
+    text: userText,
+  });
+  if (!userResult.success) {
+    console.error('[summer-waitlist] Parent email failed:', userResult.error);
+  }
+
+  const businessHtml = `
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+        <h2 style="color: #1F396D;">New Summer 2027 waitlist signup</h2>
+        ${crmWarning ? `<p style="color: #b91c1c; font-weight: bold;">${escapeHtml(crmWarning)}</p>` : ''}
+        ${userResult.success ? '' : '<p style="color: #b91c1c; font-weight: bold;">The parent confirmation email could not be sent.</p>'}
+        <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+          <p><strong>Email:</strong> ${escapeHtml(lead.email)}</p>
+          ${lead.parentName ? `<p><strong>Parent name:</strong> ${escapeHtml(lead.parentName)}</p>` : ''}
+          ${lead.phone ? `<p><strong>Phone:</strong> ${escapeHtml(lead.phone)}</p>` : ''}
+          <p><strong>Camp interest:</strong> ${escapeHtml(lead.interestLabel)}</p>
+          <p><strong>Child grade:</strong> ${escapeHtml(lead.gradeLabel)}</p>
+          ${lead.locale ? `<p><strong>Locale:</strong> ${escapeHtml(lead.locale)}</p>` : ''}
+          <p><strong>Submitted:</strong> ${escapeHtml(lead.timestamp)}</p>
+          ${lead.ip ? `<p><strong>IP:</strong> ${escapeHtml(lead.ip)}</p>` : ''}
+        </div>
+      </div>
+    `;
+  const businessText = [
+    'New Summer 2027 waitlist signup',
+    crmWarning && `!! ${crmWarning}`,
+    !userResult.success && '!! The parent confirmation email could not be sent.',
+    `Email: ${lead.email}`,
+    lead.parentName && `Parent name: ${lead.parentName}`,
+    lead.phone && `Phone: ${lead.phone}`,
+    `Camp interest: ${lead.interestLabel}`,
+    `Child grade: ${lead.gradeLabel}`,
+    lead.locale && `Locale: ${lead.locale}`,
+    `Submitted: ${lead.timestamp}`,
+    lead.ip && `IP: ${lead.ip}`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  const businessResult = await sendCampTransactionalWithFallback({
+    to: CONTACT_INFO.businessEmail,
+    subject: `Summer 2027 waitlist – ${lead.email}`,
+    html: businessHtml,
+    text: businessText,
+  });
+  if (!businessResult.success) {
+    console.warn('[summer-waitlist] Team notification failed:', businessResult.error);
+  }
+
+  if (!userResult.success && !brevoLead.success) {
+    return NextResponse.json(
+      {
+        success: false,
+        error: `We could not add you to the waitlist. Please try again in a few minutes or contact ${CONTACT_INFO.email}.`,
+      },
+      { status: 503 }
+    );
+  }
+
+  await syncHubSpotLeadIfConfigured(
+    [
+      { name: 'firstname', value: firstname },
+      { name: 'lastname', value: lastname },
+      { name: 'email', value: lead.email },
+      ...(lead.phone ? [{ name: 'phone', value: lead.phone }] : []),
+      {
+        name: 'message',
+        value: [
+          `Camp interest: ${lead.interestLabel}`,
+          `Child grade: ${lead.gradeLabel}`,
+          lead.locale ? `Locale: ${lead.locale}` : '',
+          'Source: summer-2027-waitlist',
+        ]
+          .filter(Boolean)
+          .join('\n'),
+      },
+    ],
+    { pageUri: lead.referer, pageName: 'Summer 2027 waitlist' },
+    'summer-camp-waitlist',
+  );
+
+  return NextResponse.json({
+    success: true,
+    message: "You're on the waitlist. We'll email you when Summer 2027 dates are confirmed.",
+  });
+}
+
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
   try {
@@ -169,6 +321,8 @@ export async function POST(request: Request) {
     const childGrade = typeof body.childGrade === 'string' ? body.childGrade.trim() : '';
     const campInterest = typeof body.campInterest === 'string' ? body.campInterest.trim() : '';
     const locale = typeof body.locale === 'string' ? body.locale.trim().slice(0, 10) : '';
+    const isWaitlist = body.mode === 'waitlist';
+    const phoneRaw = typeof body.phone === 'string' ? body.phone.trim().slice(0, 40) : '';
 
     const gradeOk = (SUMMERCAMP_GRADES as readonly string[]).includes(childGrade);
     const interestOk = INTEREST_KEYS.includes(campInterest as InterestKey);
@@ -185,6 +339,21 @@ export async function POST(request: Request) {
     const interestLabel = INTEREST_LABELS[campInterest as InterestKey];
     const timestamp = new Date().toISOString();
     const ip = request.headers.get('x-forwarded-for') ?? request.headers.get('x-real-ip') ?? undefined;
+
+    if (isWaitlist) {
+      console.log('[summer-waitlist] Signup:', { email, childGrade, campInterest, locale: locale || 'unknown', timestamp });
+      return await handleSummerWaitlist({
+        email,
+        parentName: parentNameRaw,
+        phone: phoneRaw,
+        gradeLabel,
+        interestLabel,
+        locale,
+        timestamp,
+        ip,
+        referer: request.headers.get('referer') ?? '',
+      });
+    }
 
     console.log('[summer-camp-guide] Lead:', {
       email,

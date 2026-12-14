@@ -40,6 +40,8 @@ import {
 } from '@/components/ui/accordion';
 import { getDefaultOpenFaqValues } from '@/lib/faq-accordion';
 import { generateFAQPageSchema } from '@/lib/seo/structuredData';
+import { FaqAnswerText } from '@/components/seo/FaqAnswerText';
+import { OMNIX_PROGRESS_FAQ } from '@/lib/omnixProgressFaq';
 
 const ACADEMIC_FAQS = [
   {
@@ -51,8 +53,8 @@ const ACADEMIC_FAQS = [
     answer: "If a single homework session regularly runs longer than 20 to 30 minutes with parental help, the child is likely missing an underlying concept — not just effort. GrowWise small-group sessions with a maximum of 8 students and one-on-one formats are designed to close that gap so homework becomes something the student can manage independently.",
   },
   {
-    question: "My daughter is in first grade and struggling with reading — can GrowWise help?",
-    answer: "Yes. GrowWise English programs start from Grade 1. For early readers, the program focuses on reading comprehension fundamentals — identifying the main idea, understanding what they have read, drawing inferences, and building vocabulary through literary and informational texts. If you're unsure whether the struggle is fluency or comprehension, see our parent guide on reading fluency vs. comprehension. In-person, online, and hybrid options are available.",
+    question: "My child is in elementary school and struggling with reading — can GrowWise help?",
+    answer: "Yes. GrowWise English programs start at Grade 3. For early readers, the program focuses on reading comprehension fundamentals — identifying the main idea, understanding what they have read, drawing inferences, and building vocabulary through literary and informational texts. If you're unsure whether the struggle is fluency or comprehension, see our parent guide on reading fluency vs. comprehension. In-person, online, and hybrid options are available.",
   },
   {
     question: "My child struggles with writing assignments at school — is that something tutoring addresses?",
@@ -62,6 +64,7 @@ const ACADEMIC_FAQS = [
     question: "Does GrowWise align with what my child is learning in school?",
     answer: "Yes. GrowWise academic programs are aligned with Dublin Unified School District (DUSD) and Pleasanton Unified School District (PUSD) standards, as well as California Common Core. Math tracks follow the same CACCS sequence students work through in school. English covers the same literary and informational text types assessed in classroom and standardised testing.",
   },
+  OMNIX_PROGRESS_FAQ,
 ];
 
 const AcademicPage: React.FC = () => {
@@ -234,7 +237,7 @@ const AcademicPage: React.FC = () => {
   ];
 
   const pricingOptions = [
-    { id: 1, title: 'Program Fit Before Pricing', description: 'Share your child’s grade and subject to receive the best-fit options and current pricing.', icon: '🎯', color: 'bg-white', borderColor: 'border-[#F16112]/30' },
+    { id: 1, title: 'Public Monthly Prices', description: 'Every monthly price is on the Tuition page, the same online or in person.', icon: '🎯', color: 'bg-white', borderColor: 'border-[#F16112]/30' },
     { id: 2, title: 'Study your way', description: 'Choose from online, in-person, or hybrid classes to fit your schedule.', icon: '📚', color: 'bg-[#F16112]', textColor: 'text-white' },
     { id: 3, title: 'Personalized Assistance', description: 'Receive dedicated support and personalized help to reach your goals.', icon: '🎯', color: 'bg-white', borderColor: 'border-[#F16112]/30' }
   ];
@@ -549,7 +552,7 @@ const AcademicPage: React.FC = () => {
                 <Card className="bg-gradient-to-r from-gray-50 to-gray-100 border border-gray-200">
                   <CardContent className="p-8 text-center">
                     <h3 className="text-2xl font-bold text-gray-900 mb-4">Find the Right Academic Program</h3>
-                    <p className="text-gray-600 text-lg mb-6">Tell us your child&apos;s grade, subject, and main goal. We&apos;ll recommend the best-fit option and send current pricing within one business day.</p>
+                    <p className="text-gray-600 text-lg mb-6">Tell us your child&apos;s grade, subject, and main goal. We&apos;ll recommend the best-fit option within one business day. Monthly prices are on the{' '}<Link href={publicPath('/pricing', locale)} className="font-semibold text-[#1F396D] underline underline-offset-2 hover:text-[#F16112]">Tuition page</Link>.</p>
                     <Button 
                       onClick={() => setIsAssessmentModalOpen(true)}
                       className="bg-gradient-to-r from-[#1F396D] to-[#F16112] hover:from-[#29335C] hover:to-[#F1894F] text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
@@ -768,9 +771,9 @@ const AcademicPage: React.FC = () => {
                 </AccordionTrigger>
                 <AccordionContent className="px-6 pb-4 text-gray-600">
                   {faq.question ===
-                  'My daughter is in first grade and struggling with reading — can GrowWise help?' ? (
+                  'My child is in elementary school and struggling with reading — can GrowWise help?' ? (
                     <>
-                      Yes. GrowWise English programs start from Grade 1. For early readers, the program focuses on
+                      Yes. GrowWise English programs start at Grade 3. For early readers, the program focuses on
                       reading comprehension fundamentals — identifying the main idea, understanding what they have read,
                       drawing inferences, and building vocabulary through literary and informational texts. If
                       you&apos;re unsure whether the struggle is fluency or comprehension, see our{' '}
@@ -783,7 +786,7 @@ const AcademicPage: React.FC = () => {
                       . In-person, online, and hybrid options are available.
                     </>
                   ) : (
-                    faq.answer
+                    <FaqAnswerText text={faq.answer} />
                   )}
                 </AccordionContent>
               </AccordionItem>

@@ -36,7 +36,7 @@ describe('CommercialValueProofSlot', () => {
     );
   });
 
-  it('promotes the summer early-bird waitlist on the homepage without inventing an offer', () => {
+  it('teases summer camps on the homepage and links to the summer camp page without inventing an offer', () => {
     mockUsePathname.mockReturnValue('/');
     render(<CommercialValueProofSlot />);
 
@@ -46,10 +46,8 @@ describe('CommercialValueProofSlot', () => {
     expect(slot).toHaveTextContent('No commitment to enroll');
     // No discount, deadline, or code until the owner confirms the 2027 early-bird offer.
     expect(slot.textContent).not.toMatch(/%|\$|GWSUMMER|April|deadline|off\b/i);
-    expect(screen.getByRole('link', { name: 'Join Waitlist' })).toHaveAttribute(
-      'href',
-      '/contact?program=summer-programs&subject=summer-early-bird-waitlist#contact-form',
-    );
+    expect(screen.getByRole('link', { name: 'See Summer Camps' })).toHaveAttribute('href', '/camps/summer');
+    expect(screen.queryByRole('link', { name: /join waitlist/i })).toBeNull();
   });
 
   it('does not render on excluded student article routes', () => {

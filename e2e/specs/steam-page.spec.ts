@@ -9,8 +9,8 @@ test.describe('STEAM landing page', { tag: '@nightly' }, () => {
       page.getByRole('heading', { name: 'Our STEAM Programs', exact: true }),
     ).toBeVisible();
 
-    // Primary header CTA is "Request Assessment" (header/banner, not footer or sidebar)
-    const headerCta = page.getByRole('banner').getByRole('link', { name: /Request Assessment/i }).first();
+    // Primary header CTA is "Book Free Assessment" (header/banner, not footer or sidebar)
+    const headerCta = page.getByRole('banner').getByRole('link', { name: /Book Free Assessment/i }).first();
     await expect(headerCta).toBeVisible();
     await expect(headerCta).toHaveAttribute('href', /\/book-assessment$/);
   });

@@ -92,11 +92,6 @@ export type ImGetReadyImDetailCopy = {
     readonly continuationLabel?: string;
     readonly items?: readonly string[];
   };
-  readonly thankYouBenefit: {
-    readonly title: string;
-    readonly copy: string;
-    readonly eligibilityNote: string;
-  };
   readonly faq: readonly AcademicSeoFaqItem[];
   readonly finalCta: {
     readonly headline: string;
@@ -167,12 +162,6 @@ export type ImGetReadySeoLandingCopy = {
     readonly copy: string;
     readonly subheading: string;
     readonly items: readonly string[];
-  };
-  readonly thankYouBenefit: {
-    readonly title: string;
-    readonly copy: string;
-    readonly importantNote: string;
-    readonly ctaLabel: string;
   };
   readonly comparison: {
     readonly title: string;

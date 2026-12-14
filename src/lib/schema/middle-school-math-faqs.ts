@@ -1,4 +1,5 @@
 import type { FAQItem } from '@/components/schema/FAQSchema'
+import { OMNIX_PROGRESS_FAQ } from '@/lib/omnixProgressFaq'
 import {
   buildMiddleSchoolTrialFaqAnswer,
   buildMiddleSchoolTrialVsMonthlyFaqAnswer,
@@ -25,16 +26,16 @@ export const MIDDLE_SCHOOL_MATH_VISIBLE_FAQS: FAQItem[] = [
   {
     question: 'How does a student advance from one course to the next?',
     answer:
-      'At school, placement tests and grade-level progression decide whether a student moves from Course 1 to 2, into Course 3 or IM1, and along the accelerated sequence. In GrowWise programs, we align to that school placement and build mastery in the course they are in. Every 3 months, enrolled students take the GrowWise Mastery Assessment; scoring 90% or above means advancing within your GrowWise program at the next course level — staying longer is always fine when more building is needed.',
+      'At school, placement tests and grade-level progression decide whether a student moves from Course 1 to 2, into Course 3 or IM1, and along the accelerated sequence. In GrowWise programs, we align to that school placement and build mastery in the course they are in. Students move to the next course level within their GrowWise program when their teacher sees they are ready — staying longer is always fine when more building is needed.',
   },
   {
     question: 'What is the paid trial session?',
     answer: buildMiddleSchoolTrialFaqAnswer(),
   },
   {
-    question: 'Is there a registration fee?',
+    question: 'Is there an enrollment fee?',
     answer:
-      'No registration fee through July 2026. Enroll before then to lock in fee-free enrollment.',
+      'Package pricing, including the enrollment fee, is shared in your private offer after the free assessment. The enrollment fee is waived when you pay for a package in full upfront.',
   },
   {
     question: 'How does GrowWise support students on the Integrated Math pathway?',
@@ -47,7 +48,8 @@ export const MIDDLE_SCHOOL_MATH_VISIBLE_FAQS: FAQItem[] = [
       'Students share their syllabus, pacing guide, portal topics, or current unit plan. After curriculum review, lessons are personalized around that school sequence — designed to stay closely aligned (95% school-aligned after review) to what the student is learning in class.',
   },
   {
-    question: `What is the difference between the ${formatTrialSessionFeeLabel()} trial and monthly enrollment?`,
+    question: `What is the difference between the ${formatTrialSessionFeeLabel()} trial and a class package?`,
     answer: buildMiddleSchoolTrialVsMonthlyFaqAnswer(),
   },
+  OMNIX_PROGRESS_FAQ,
 ]

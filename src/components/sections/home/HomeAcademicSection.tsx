@@ -62,13 +62,9 @@ export function HomeAcademicSection() {
     <section className="home-section-academic">
       <div className="home-section-inner">
         <p className="home-section-pre home-pre-blue">Which sounds familiar?</p>
+        {/* One sentence in the DOM; "of these" is only shown from 769px (matches .home-academic-copy breakpoint). */}
         <h2 className="home-section-h2">
-          <span className="home-academic-copy home-academic-copy--desktop">
-            Which of these sounds like your child?
-          </span>
-          <span className="home-academic-copy home-academic-copy--mobile">
-            Which sounds like your child?
-          </span>
+          Which<span className="hidden min-[769px]:inline"> of these</span> sounds like your child?
         </h2>
         <p className="home-section-sub">
           Four patterns we see every week — and close with a clear plan.
@@ -86,10 +82,14 @@ export function HomeAcademicSection() {
                 ✦
               </div>
               <h3 className="home-card-title">
-                <span className="home-academic-copy home-academic-copy--desktop">{track.title}</span>
-                <span className="home-academic-copy home-academic-copy--mobile">
-                  {'mobileTitle' in track ? track.mobileTitle : track.title}
-                </span>
+                {'mobileTitle' in track ? (
+                  <>
+                    <span className="home-academic-copy home-academic-copy--desktop">{track.title}</span>
+                    <span className="home-academic-copy home-academic-copy--mobile">{track.mobileTitle}</span>
+                  </>
+                ) : (
+                  track.title
+                )}
               </h3>
               <p className="home-card-desc">
                 <span className="home-academic-copy home-academic-copy--desktop">{track.description}</span>

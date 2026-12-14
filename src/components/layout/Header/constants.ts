@@ -9,7 +9,8 @@ import {
   UserCheck,
   Calendar,
   CalendarDays,
-  Download
+  Download,
+  Monitor
 } from 'lucide-react';
 import { VariantStyles, type MenuItem } from './types';
 import { CONTACT_INFO } from '@/lib/constants';
@@ -69,7 +70,8 @@ export const ICON_MAP = {
   BookMarked,
   UserCheck,
   Calendar,
-  Download
+  Download,
+  Monitor
 } as const;
 
 // Variant-based styles
@@ -117,20 +119,6 @@ export const ROUTE_PATH_PATTERNS_HIDE_CART: readonly string[] = [];
 /** Fallback menu when backend header/menu is unavailable. Mirrors public/api/mock/en/header.json menuItems. */
 export const FALLBACK_MENU_ITEMS: MenuItem[] = [
   {
-    key: 'home',
-    label: 'Home',
-    href: '/',
-    type: 'simple',
-    variant: 'blue',
-  },
-  {
-    key: 'online-tutoring',
-    label: 'Online Tutoring',
-    href: '/online-tutoring',
-    type: 'simple',
-    variant: 'orange',
-  },
-  {
     key: 'academic',
     label: 'Academic',
     href: '/academic',
@@ -175,8 +163,16 @@ export const FALLBACK_MENU_ITEMS: MenuItem[] = [
           gradient: 'from-[#29335C] to-[#F16112]',
         },
         {
+          key: 'liveOnline',
+          title: 'Live online classes',
+          description: 'Live small-group Math and English classes online, Grades 3–12.',
+          icon: 'Monitor',
+          href: '/online-tutoring',
+          gradient: 'from-[#1F396D] to-[#29335C]',
+        },
+        {
           key: 'bookAssessment',
-          title: 'Request Assessment',
+          title: 'Book Free Assessment',
           description: 'Schedule academic evaluation and get insights',
           icon: 'BookMarked',
           href: '/book-assessment',
@@ -313,6 +309,13 @@ export const FALLBACK_MENU_ITEMS: MenuItem[] = [
     key: 'contact',
     label: 'Contact',
     href: '/contact',
+    type: 'simple',
+    variant: 'orange',
+  },
+  {
+    key: 'tuition',
+    label: 'Tuition',
+    href: '/pricing',
     type: 'simple',
     variant: 'orange',
   },

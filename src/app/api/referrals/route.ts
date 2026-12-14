@@ -55,11 +55,11 @@ async function sendReferralConfirmation(input: {
     `We received your referral for ${input.referredParentName}.`,
     `Referral ID: ${input.referralId}`,
     `New student start date: ${input.newStudentStartDate}`,
-    ...(input.creditDueDate ? [`Expected three-month commitment completion: ${input.creditDueDate}`] : []),
+    ...(input.creditDueDate ? [`Enrollment check date: ${input.creditDueDate}`] : []),
     '',
-    'Credit is applied after the referred family completes a minimum three-month commitment and remains active and in good standing. Credit applies once per family, not per student.',
+    'When the family you referred enrolls and their first payment clears, your child gets one free one-hour one-on-one session. One session per referred family, not per student.',
     '',
-    'We will verify eligibility before applying the credit.',
+    'We will confirm the enrollment and then help you book the session.',
     '',
     'GrowWise School',
   ].join('\n')
@@ -79,12 +79,12 @@ async function sendReferralConfirmation(input: {
                 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f7f9fc;border:1px solid #dce3ee;border-radius:12px">
                   <tr><td style="padding:16px 18px;border-bottom:1px solid #dce3ee;font-size:14px;color:#526174">Referral ID</td><td style="padding:16px 18px;border-bottom:1px solid #dce3ee;text-align:right;font-size:14px;font-weight:700;color:#1F396D">${escapeHtml(input.referralId)}</td></tr>
                   <tr><td style="padding:16px 18px${input.creditDueDate ? ';border-bottom:1px solid #dce3ee' : ''};font-size:14px;color:#526174">New student start date</td><td style="padding:16px 18px${input.creditDueDate ? ';border-bottom:1px solid #dce3ee' : ''};text-align:right;font-size:14px;font-weight:700">${escapeHtml(input.newStudentStartDate)}</td></tr>
-                  ${input.creditDueDate ? `<tr><td style="padding:16px 18px;font-size:14px;color:#526174">Expected credit review</td><td style="padding:16px 18px;text-align:right;font-size:14px;font-weight:700">${escapeHtml(input.creditDueDate)}</td></tr>` : ''}
+                  ${input.creditDueDate ? `<tr><td style="padding:16px 18px;font-size:14px;color:#526174">Enrollment check</td><td style="padding:16px 18px;text-align:right;font-size:14px;font-weight:700">${escapeHtml(input.creditDueDate)}</td></tr>` : ''}
                 </table>
               </td></tr>
               <tr><td style="padding:0 32px 30px;font-size:14px;line-height:1.65;color:#526174">
-                <p>Credit is applied after the referred family completes a minimum three-month commitment and remains active and in good standing. Credit applies once per family, not per student.</p>
-                <p>We will verify eligibility before applying the credit. Please keep this email for your records.</p>
+                <p>When the family you referred enrolls and their first payment clears, your child gets one free one-hour one-on-one session. One session per referred family, not per student.</p>
+                <p>We will confirm the enrollment and then help you book the session. Please keep this email for your records.</p>
                 <p style="margin-top:24px;color:#172033">Warmly,<br><strong>The GrowWise Team</strong></p>
               </td></tr>
             </table>

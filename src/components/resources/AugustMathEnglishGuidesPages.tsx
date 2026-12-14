@@ -307,8 +307,8 @@ export function KumonVsMathnasiumVsPrivateTutorDublinCAPage() {
       </p>
 
       <p>
-        Ask whether the program reassesses earlier material at regular intervals. GrowWise schedules quarterly knowledge
-        retention assessments to confirm that skills learned in previous sessions are still solid — and to catch any
+        Ask whether the program reassesses earlier material at regular intervals. GrowWise teachers regularly revisit
+        earlier material to confirm that skills learned in previous sessions are still solid — and to catch any
         re-emerging gaps before they affect the next unit.
       </p>
 
@@ -358,7 +358,7 @@ export function KumonVsMathnasiumVsPrivateTutorDublinCAPage() {
             <tr className="bg-gray-50">
               <td className="border border-gray-300 px-3 py-2 font-medium">Retention tracking</td>
               <td className="border border-gray-300 px-3 py-2">Reassess earlier material at regular intervals</td>
-              <td className="border border-gray-300 px-3 py-2">Quarterly knowledge retention assessments</td>
+              <td className="border border-gray-300 px-3 py-2">Regular review of earlier material</td>
             </tr>
             <tr>
               <td className="border border-gray-300 px-3 py-2 font-medium">Progress reporting</td>

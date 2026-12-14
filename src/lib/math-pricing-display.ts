@@ -7,43 +7,12 @@ export function formatTrialSessionFeeLabel(): string {
   return `$${MATH_TRIAL_SESSION_FEE_USD}`;
 }
 
-/** Parse first dollar amount from strings like "$189/mo" or "From $189/month". */
-export function parseMonthlyUsdFromLabel(label: string): number | null {
-  const match = label.match(/\$(\d+)/);
-  if (!match) return null;
-  return Number.parseInt(match[1], 10);
-}
-
 export function getMathHubProgramCard(bandId: MathGradeBandId) {
   return MATH_HUB_COPY.programOptions.cards.find((card) => card.id === bandId);
 }
 
 export function getMathHubGradeBandCard(bandId: MathGradeBandId) {
   return MATH_HUB_COPY.gradeBands.cards.find((card) => card.id === bandId);
-}
-
-/** Lowest monthly program tier (first option) for a grade band. */
-export function getMathHubMinMonthlyUsd(bandId: MathGradeBandId): number {
-  const card = getMathHubProgramCard(bandId);
-  const firstPrice = card?.options[0]?.price;
-  const parsed = firstPrice ? parseMonthlyUsdFromLabel(firstPrice) : null;
-  if (parsed == null) {
-    throw new Error(`Missing monthly price for math band: ${bandId}`);
-  }
-  return parsed;
-}
-
-export function formatFromMonthlyPhrase(bandId: MathGradeBandId): string {
-  return `from $${getMathHubMinMonthlyUsd(bandId)}/month`;
-}
-
-export function formatUsdPerMonth(amount: number): string {
-  return `$${amount}/mo`;
-}
-
-/** Schema.org offer price string (no currency symbol). */
-export function getMathHubSchemaOfferPrice(bandId: MathGradeBandId): string {
-  return String(getMathHubMinMonthlyUsd(bandId));
 }
 
 export function buildMiddleSchoolMetaDescription(): string {
@@ -64,14 +33,14 @@ export function buildHighSchoolTrialFaqAnswer(): string {
 
 export function buildMiddleSchoolTrialFaqAnswer(): string {
   const trial = formatTrialSessionFeeLabel();
-  return `A single 90-minute instructional session where your child works with a GrowWise instructor on real course-level problems. At the end, we give you a debrief on what we found, which track fits, and which course level to start at. The ${trial} fee is fully waived if you enroll within 7 days.`;
+  return `A single 90-minute, ${trial} instructional session where your child works with a GrowWise instructor on real course-level problems. At the end, we give you a debrief on what we found, which track fits, and which course level to start at.`;
 }
 
 export function buildMiddleSchoolTrialVsMonthlyFaqAnswer(): string {
   const trial = formatTrialSessionFeeLabel();
-  return `The ${trial} trial is a single 90-minute instructional session to try GrowWise before committing. Monthly programs are structured enrollments with a fixed curriculum scope, live small groups, and ongoing progress. The trial fee is waived if you enroll within 7 days.`;
+  return `The ${trial} trial is a single 90-minute instructional session to try GrowWise before committing. Class packages run 3, 6 or 9 months and are structured enrollments with a fixed curriculum scope, live small groups, and ongoing progress.`;
 }
 
 export function buildHighSchoolMonthlyVsDropInFaqAnswer(): string {
-  return 'Monthly high school math programs are structured enrollments with a defined course focus, weekly small-group instruction, curriculum alignment, and parent progress updates. Drop-in help is less structured and is better for one-off questions than long-term course improvement.';
+  return 'High school math packages run 3, 6 or 9 months and are structured enrollments with a defined course focus, weekly small-group instruction, curriculum alignment, and parent progress updates. Drop-in help is less structured and is better for one-off questions than long-term course improvement.';
 }

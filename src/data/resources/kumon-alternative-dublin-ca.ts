@@ -32,7 +32,7 @@ export const KUMON_ALTERNATIVE_DUBLIN_CA_FAQS: readonly ResourceArticleFaq[] = [
   {
     question: 'How much does GrowWise cost compared to Kumon?',
     answer:
-      'GrowWise monthly tuition is $289 for Grades 3–5 and middle school math, $295 for advanced middle school math, and from $369 for high school; Grade 1–2 starts at $169/month for one subject. Publicly listed Kumon rates in California typically range from about $140 to $250 per subject per month — verify current rates directly with your local center. Middle and high school GrowWise sessions run 150 minutes weekly and are teacher-led throughout, which is the main difference the tuition covers.',
+      'GrowWise classes are 3, 6 or 9-month packages, and pricing is shared in a private offer after the free assessment. Publicly listed Kumon rates in California typically range from about $140 to $250 per subject per month — verify current rates directly with your local center. Middle and high school GrowWise sessions run 150 minutes weekly and are teacher-led throughout, which is the main difference the tuition covers.',
   },
 ] as const
 

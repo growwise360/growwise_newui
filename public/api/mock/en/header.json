@@ -15,20 +15,6 @@
   },
   "menuItems": [
     {
-      "key": "home",
-      "label": "Home",
-      "href": "/",
-      "type": "simple",
-      "variant": "blue"
-    },
-    {
-      "key": "online-tutoring",
-      "label": "Online Tutoring",
-      "href": "/online-tutoring",
-      "type": "simple",
-      "variant": "orange"
-    },
-    {
       "key": "academic",
       "label": "Academic",
       "href": "/academic",
@@ -105,8 +91,16 @@
             "gradient": "from-[#29335C] to-[#F16112]"
           },
           {
+            "key": "liveOnline",
+            "title": "Live online classes",
+            "description": "Live small-group Math and English classes online, Grades 3–12.",
+            "icon": "Monitor",
+            "href": "/online-tutoring",
+            "gradient": "from-[#1F396D] to-[#29335C]"
+          },
+          {
             "key": "bookAssessment",
-            "title": "Request Assessment",
+            "title": "Book Free Assessment",
             "description": "Schedule academic evaluation and get insights",
             "icon": "BookMarked",
             "href": "/book-assessment",
@@ -247,6 +241,13 @@
       "variant": "orange"
     },
     {
+      "key": "tuition",
+      "label": "Tuition",
+      "href": "/pricing",
+      "type": "simple",
+      "variant": "orange"
+    },
+    {
       "key": "enroll",
       "label": "Enroll Now",
       "href": "/enroll",
@@ -317,7 +318,7 @@
       },
       {
         "key": "bookAssessment",
-        "title": "Request Assessment",
+        "title": "Book Free Assessment",
         "description": "Schedule academic evaluation and get insights",
         "icon": "BookMarked",
         "href": "/book-assessment",

@@ -1,11 +1,13 @@
 import { NextResponse } from 'next/server';
 import { getBackendBaseUrlForProxy } from '@/lib/config';
 import { validatePhoneSimple } from '@/lib/phoneValidation';
+import { pricingLinkEmailHtml, pricingLinkEmailText } from '@/lib/emailPricingLink';
 import { sendEmail, type SendEmailResult } from '@/lib/email';
 import { CONTACT_INFO } from '@/lib/constants';
 import {
   isBrevoTransactionalReady,
   sendBrevoTransactionalEmail,
+  upsertWebsiteLeadInBrevo,
 } from '@/lib/brevo';
 import { splitFullName, syncHubSpotLeadIfConfigured } from '@/lib/hubspot/submitForm';
 import { clientIpFrom, isAllowed } from '@/lib/chatRateLimit';
@@ -225,6 +227,18 @@ export async function POST(request: Request) {
       timestamp: new Date().toISOString(),
       ip: clientIpFrom(request),
     };
+
+    // Save the lead in Brevo first so an email problem cannot lose it.
+    const brevoLead = await upsertWebsiteLeadInBrevo({
+      source: 'enroll',
+      email: enrollmentData.email,
+      fullName: enrollmentData.fullName,
+      phone: enrollmentData.mobile,
+      subjectInterest: [enrollmentData.course, enrollmentData.bootcamp].filter((v) => v && v !== 'None').join(', '),
+    });
+    if (!brevoLead.success && !brevoLead.skipped) {
+      console.error('[enroll] Brevo lead save failed:', brevoLead.error);
+    }
 
     const emailResult = await sendEnrollmentEmails(enrollmentData);
 
@@ -524,6 +538,8 @@ function generateUserConfirmationEmailHTML(data: EnrollmentPayload) {
         </ul>
       </div>
 
+${pricingLinkEmailHtml('enroll_inquiry_confirmation')}
+
       <div style="text-align: center; margin: 30px 0;">
         <a href="https://growwiseschool.org" style="background-color: #1F396D; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">
           Visit Our Website
@@ -562,6 +578,8 @@ What Happens Next?
 - We'll answer your questions and recommend a starting point
 - If helpful, we'll schedule a placement assessment
 - Enrollment is confirmed only after you choose a program with us
+
+${pricingLinkEmailText('enroll_inquiry_confirmation')}
 
 Visit our website: https://growwiseschool.org
 

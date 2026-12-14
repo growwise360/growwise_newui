@@ -72,9 +72,10 @@ describe('im-get-ready-seo-landing-copy', () => {
     }
   });
 
-  it('includes comparison, thank-you benefit, and how-it-works sections', () => {
+  it('includes comparison and how-it-works sections, with no savings offer (GGW-53)', () => {
     expect(copy.comparison.getReadyColumn.rows.length).toBeGreaterThanOrEqual(5);
-    expect(copy.thankYouBenefit.copy).toContain('$120');
+    expect(copy).not.toHaveProperty('thankYouBenefit');
+    expect(JSON.stringify(copy)).not.toMatch(/\$120|thank-you benefit/i);
     expect(copy.howItWorks.steps).toHaveLength(4);
   });
 

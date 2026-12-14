@@ -7,7 +7,6 @@ export function mapHubOptionsToPricingTiers(
   return options.map((option) => ({
     name: option.name,
     schedule: option.schedule,
-    price: option.price,
     subtitle: option.subtitle,
     bestFor: option.bestFor,
     featured: option.featured,

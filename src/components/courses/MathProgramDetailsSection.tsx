@@ -3,11 +3,10 @@
 import { CheckCircle, Sparkles, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-/** Retained for internal pricing configuration and checkout mapping. */
+/** Program tier shape: name and schedule only. Prices go only in private offers (GGW-53). */
 export type MathProgramPricingTier = {
   readonly name: string;
   readonly schedule: string;
-  readonly price: string;
   readonly subtitle?: string;
   readonly bestFor?: string;
   readonly featured?: boolean;
@@ -63,7 +62,7 @@ export function MathProgramDetailsSection({
             <div className="rounded-xl border border-[#F16112]/20 bg-orange-50 p-5">
               <p className="text-2xl font-bold text-[#1F396D] mb-2">Get more program information</p>
               <p className="text-sm leading-relaxed text-gray-600 mb-4">
-                Tell us your child&apos;s grade and subject. We&apos;ll send relevant program details and current pricing—no commitment.
+                Tell us your child&apos;s grade and subject. We&apos;ll send relevant program details—no commitment. Monthly prices are on the Tuition page.
               </p>
               <div className="mb-4 flex items-center gap-1.5">
                 <span className="inline-flex items-center gap-1 rounded-full border border-green-200 bg-green-100 px-2.5 py-1 text-xs font-semibold text-green-700">

@@ -1,4 +1,5 @@
 import type { FAQItem } from '@/components/schema/FAQSchema'
+import { OMNIX_PROGRESS_FAQ } from '@/lib/omnixProgressFaq'
 
 export const ELEMENTARY_ENGLISH_VISIBLE_FAQS: FAQItem[] = [
   {
@@ -17,14 +18,14 @@ export const ELEMENTARY_ENGLISH_VISIBLE_FAQS: FAQItem[] = [
       'No. Grades 4–5 gaps are often fixable in a structured 3-month block once the root pillar is identified. The diagnostic shows where to start; Beginner level closes foundational gaps before middle school ELA demands increase.',
   },
   {
-    question: 'How does the 90% threshold work across four pillars?',
+    question: 'How does my child move up a level?',
     answer:
-      'Every three months students take a GrowWise mastery check on reading fluency, vocabulary, grammar, and writing. They advance only at 90% or above on all four — not one pillar alone. Below 90%, they stay at the current level and keep building.',
+      'Students move up when their teacher sees they are ready on all four pillars — reading fluency, vocabulary, grammar, and writing — not one pillar alone. Until then, they stay at the current level and keep building.',
   },
   {
     question: 'Is this aligned to California Common Core ELA?',
     answer:
-      'Yes. Curriculum scope maps to California Common Core ELA expectations for Grades 1–5. We teach the underlying skills schools assess — with extra depth where diagnostics show gaps — so school work becomes easier, not duplicated without purpose.',
+      'Yes. Curriculum scope maps to California Common Core ELA expectations for Grades 3–5. We teach the underlying skills schools assess — with extra depth where diagnostics show gaps — so school work becomes easier, not duplicated without purpose.',
   },
   {
     question: 'What does the free assessment actually do?',
@@ -36,4 +37,5 @@ export const ELEMENTARY_ENGLISH_VISIBLE_FAQS: FAQItem[] = [
     answer:
       'Yes. GrowWise is at 4564 Dublin Blvd, Dublin, CA 94568, serving Dublin, Pleasanton, San Ramon, Livermore, and the Tri-Valley. The same program is available live online nationwide. Call (925) 456-4606 to request the free assessment.',
   },
+  OMNIX_PROGRESS_FAQ,
 ]

@@ -1,4 +1,13 @@
-import { minimumCommitmentCompletionDate } from '@/lib/referrals'
+/**
+ * GGW-53: the referral reward (one free one-hour session for the referring
+ * family's child) is due once the referred family enrolls, so the staff task
+ * falls on the start/enrollment date at 17:00 UTC. Field names keep "credit"
+ * so existing Brevo attributes and the enrollment webhook keep working.
+ */
+function referralSessionCheckDate(date: Date): Date {
+  if (Number.isNaN(date.getTime())) throw new Error('Invalid enrollment date')
+  return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate(), 17, 0, 0))
+}
 
 const BREVO_API_BASE = 'https://api.brevo.com/v3'
 const REFERRAL_DEAL_PREFIX = 'GrowWise referral'
@@ -140,7 +149,7 @@ export async function createBrevoReferralDeal(
     REFERRED_EMAIL: input.referred.email,
     SUBMITTED_DATE: input.submittedAt.slice(0, 10),
     START_DATE: input.newStudentStartDate.toISOString().slice(0, 10),
-    CREDIT_DUE_DATE: minimumCommitmentCompletionDate(input.newStudentStartDate).toISOString().slice(0, 10),
+    CREDIT_DUE_DATE: referralSessionCheckDate(input.newStudentStartDate).toISOString().slice(0, 10),
   })
   const deal = await brevoRequest<{ id: string }>('/crm/deals', {
     method: 'POST',
@@ -162,12 +171,12 @@ export async function createBrevoReferralDeal(
     return { ok: true, data: { dealId: deal.data.id, duplicate: false, reminderCreated: false } }
   }
 
-  const due = minimumCommitmentCompletionDate(input.newStudentStartDate)
+  const due = referralSessionCheckDate(input.newStudentStartDate)
   const task = await brevoRequest<{ id: string }>('/crm/tasks', {
     method: 'POST',
     body: JSON.stringify({
       date: due.toISOString(),
-      name: `Verify and apply GrowWise referral credit (${due.toISOString().slice(0, 10)})`,
+      name: `Verify and book GrowWise referral session (${due.toISOString().slice(0, 10)})`,
       taskTypeId,
       dealsIds: [deal.data.id],
       contactsIds: [referredResult.data],
@@ -177,14 +186,14 @@ export async function createBrevoReferralDeal(
         `Referred family: ${input.referred.fullName} (${input.referred.email})`,
         `New student: ${input.referred.studentName}`,
         `Reported start date: ${input.newStudentStartDate.toISOString().slice(0, 10)}`,
-        `Minimum three-month commitment completed: ${due.toISOString().slice(0, 10)}`,
-        'Before applying credit, verify the start date, three completed months, active enrollment, successful payments, and that no credit was already applied for this referred family.',
+        `Check enrollment on: ${due.toISOString().slice(0, 10)}`,
+        'Reward: one free one-hour one-on-one session for the referring family\'s child. Before booking it, verify the referred family enrolled, their first payment cleared, and no session was already given for this referred family.',
       ].join('\n'),
       reminder: { value: 1, unit: 'days', types: ['email', 'push'] },
     }),
   })
   if (!task.ok) {
-    console.error('[referral] Deal created but credit reminder task failed', {
+    console.error('[referral] Deal created but session reminder task failed', {
       dealId: deal.data.id,
       error: task.error,
       status: task.status,
@@ -243,7 +252,7 @@ export async function markBrevoReferralEnrolled(input: {
   )
   if (!deal) return { ok: false, error: 'No referral deal found for this enrollment', status: 404 }
 
-  const due = minimumCommitmentCompletionDate(input.enrollmentDate)
+  const due = referralSessionCheckDate(input.enrollmentDate)
   const optionalAttributes = configuredAttributes({
     ENROLLMENT_DATE: input.enrollmentDate.toISOString().slice(0, 10),
     CREDIT_DUE_DATE: due.toISOString().slice(0, 10),
@@ -258,17 +267,16 @@ export async function markBrevoReferralEnrolled(input: {
 
   const taskPayload = {
       date: due.toISOString(),
-      name: `Verify and apply GrowWise referral credit (${due.toISOString().slice(0, 10)})`,
+      name: `Verify and book GrowWise referral session (${due.toISOString().slice(0, 10)})`,
       taskTypeId,
       dealsIds: [deal.id],
       contactsIds: [contact.data.id],
       notes: [
         `Referred family: ${input.referredEmail}`,
         `Enrollment date: ${input.enrollmentDate.toISOString().slice(0, 10)}`,
-        `Minimum three-month commitment completed: ${due.toISOString().slice(0, 10)}`,
+        `Session due: ${due.toISOString().slice(0, 10)}`,
         input.enrollmentId ? `Enrollment ID: ${input.enrollmentId}` : '',
-        input.creditAmount !== undefined ? `Expected credit: $${input.creditAmount.toFixed(2)}` : '',
-        'Before applying credit, verify three completed months, active enrollment, successful payments, and that no credit was already applied for this referred family.',
+        'Reward: one free one-hour one-on-one session for the referring family\'s child. Before booking it, verify the referred family enrolled, their first payment cleared, and no session was already given for this referred family.',
       ].filter(Boolean).join('\n'),
       reminder: { value: 1, unit: 'days', types: ['email', 'push'] },
   }

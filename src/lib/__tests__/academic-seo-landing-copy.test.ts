@@ -19,10 +19,12 @@ describe('academic-seo-landing-copy', () => {
     },
   );
 
-  it.each(['algebra', 'geometry'] as const)('%s includes thank-you benefit copy for AEO', (pageId) => {
+  // GGW-53: no other credits, so the "$120 savings" continuation offer is gone.
+  it.each(['algebra', 'geometry'] as const)('%s keeps the cost FAQ with no savings offer', (pageId) => {
     const copy = getAcademicSeoLandingCopy(pageId);
-    expect(copy.thankYouBenefit?.copy).toContain('$120');
-    expect(copy.faq.some((item) => item.question.toLowerCase().includes('thank-you'))).toBe(true);
+    expect(copy).not.toHaveProperty('thankYouBenefit');
+    expect(copy.faq.some((item) => item.question.toLowerCase().includes('thank-you'))).toBe(false);
     expect(copy.faq.some((item) => item.question.toLowerCase().includes('how much'))).toBe(true);
+    expect(JSON.stringify(copy)).not.toMatch(/\$120/);
   });
 });

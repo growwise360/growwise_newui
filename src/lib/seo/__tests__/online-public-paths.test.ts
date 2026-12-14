@@ -5,7 +5,6 @@ import { buildPagesUrls } from '@/lib/seo/sitemapData'
 
 const onlinePaths = [
   '/online-tutoring',
-  '/pricing',
   ...PUBLISHED_ONLINE_SCIENCE_COURSES.map(({ slug }) => `/academic/science/${slug}`),
 ]
 const hiddenSciencePaths = ONLINE_SCIENCE_COURSES.filter((course) => !PUBLISHED_ONLINE_SCIENCE_COURSES.some(({ slug }) => slug === course.slug)).map(({ slug }) => `/academic/science/${slug}`)
@@ -23,5 +22,13 @@ describe('hidden online science courses', () => {
     expect(PUBLIC_SITEMAP_PATHS).not.toContain(path)
     const urls = buildPagesUrls('https://growwiseschool.org', '2026-11-06')
     expect(urls.some(({ loc }) => loc === `https://growwiseschool.org${path}`)).toBe(false)
+  })
+})
+
+describe('/pricing is public and indexed (prices public, 2026-12-13)', () => {
+  it('has one pages-sitemap entry and is in the sitemap path list', () => {
+    expect(PUBLIC_SITEMAP_PATHS).toContain('/pricing')
+    const urls = buildPagesUrls('https://growwiseschool.org', '2026-11-06')
+    expect(urls.filter(({ loc }) => loc === 'https://growwiseschool.org/pricing')).toHaveLength(1)
   })
 })

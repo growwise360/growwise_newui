@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { ImGetReadyDetailSection } from '@/components/camps/im-get-ready/ImGetReadyDetailSection';
 import { ImGetReadyComparisonTable } from '@/components/camps/im-get-ready/ImGetReadyComparisonTable';
 import { ImGetReadySectionContainer } from '@/components/camps/im-get-ready/ImGetReadySectionContainer';
-import { ImGetReadyThankYouBenefitBanner } from '@/components/camps/im-get-ready/ImGetReadyThankYouBenefitBanner';
 import { ImGetReadyLandingNav } from '@/components/camps/im-get-ready/ImGetReadyLandingNav';
 import { AcademicSeoParentGuidesBlock } from '@/components/camps/AcademicSeoParentGuidesBlock';
 import {
@@ -135,15 +134,6 @@ export function ImTrackGetReadySeoLandingPage({ locale, copy }: ImTrackGetReadyS
             </p>
           </div>
         </section>
-
-        {/* "$120 savings" thank-you offer: hidden with camp prices (camp-price-visibility.ts). */}
-        {SHOW_CAMP_PRICES ? (
-          <ImGetReadyThankYouBenefitBanner
-            title={copy.detail.thankYouBenefit.title}
-            copy={copy.detail.thankYouBenefit.copy}
-            note={copy.detail.thankYouBenefit.eligibilityNote}
-          />
-        ) : null}
 
         <ImGetReadySectionContainer className={cn('bg-white', IM_GET_READY_SECTION_STACK)}>
           <div className={cn('mx-auto max-w-[720px]', IM_GET_READY_BLOCK_STACK)}>

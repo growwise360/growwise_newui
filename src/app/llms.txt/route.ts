@@ -1,14 +1,18 @@
 /** Plain-text crawl hints for LLMs — fixed host URLs per product spec. */
 
 import decemberBlogs from '@/data/december-blog-manifest.json'
+import { llmsTuitionLines } from '@/lib/pricingFacts'
 
 const BODY = `# GrowWise School
 
 > Grades 3–12 tutoring and STEAM enrichment in Dublin, CA. Math, English, coding, AI, robotics, SAT & ACT prep, and summer camps for Grades 3–12 in the Tri-Valley.
 
 ## Online Learning
-- [Online tutoring and subject packages](https://growwiseschool.org/online-tutoring) — live small-group English-language classes; class times, placement, and USD tuition are confirmed by a teacher after a parent/guardian inquiry. Published cohort times depend on confirmed instructor capacity and are shown in Pacific Time.
+- [Online tutoring and subject packages](https://growwiseschool.org/online-tutoring) — live small-group English-language classes; class times and placement are confirmed by a teacher after a parent/guardian inquiry. Published cohort times depend on confirmed instructor capacity and are shown in Pacific Time. Tuition is public: see Tuition below.
 - Online offerings are being introduced while the Dublin center remains open through February 4, 2027. The planned online-only transition date is February 5, 2027.
+
+## Tuition
+${llmsTuitionLines('https://growwiseschool.org').join('\n')}
 
 ## Programs
 - [Request a Free Math & English Assessment](https://growwiseschool.org/book-assessment)
@@ -50,9 +54,9 @@ const BODY = `# GrowWise School
 - Live instruction: programs are teacher-led, available online nationwide, and in person at the Dublin, California campus.
 
 ## Assessment
-- The free assessment is approximately 30 minutes for Grades 3–12, available online or in person.
+- The free assessment is approximately 40 minutes for Grades 3–12, available online or in person.
 - Families receive the identified gap and a brief next-step plan without a commitment to enroll.
-- A separate 60-minute Full Diagnostic may be available when a deeper written analysis is needed; current terms are confirmed by the GrowWise team.
+- A separate 60-minute Full Diagnostic ($49) is available when a deeper written analysis is needed.
 - Assessment page: https://growwiseschool.org/book-assessment
 
 ## High-Value Parent Guides

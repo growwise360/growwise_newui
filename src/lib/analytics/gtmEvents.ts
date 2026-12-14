@@ -8,6 +8,7 @@ type LeadSource =
   | 'enroll_academic'
   | 'referral'
   | 'summer_camp_guide'
+  | 'summer_waitlist'
   | 'math_finals_practice'
 
 export function pushDataLayer(payload: Record<string, unknown>): void {
@@ -121,6 +122,24 @@ export function trackGenerateLead(
     lead_source: leadSource,
     page_path: typeof window !== 'undefined' ? window.location.pathname : '',
     page_location: typeof window !== 'undefined' ? window.location.href : '',
+    ...params,
+  })
+}
+
+/**
+ * Parent finished booking the free assessment in the inline Cal.com calendar (GGW-57).
+ * Send only the event name and safe labels: never the Cal.com payload, which
+ * carries the parent's name and email.
+ */
+export function trackBookingConfirmed(params: {
+  assessment_type: string
+  grade?: string
+  subject_interest?: string
+}): void {
+  pushDataLayer({
+    event: 'booking_confirmed',
+    booking_tool: 'cal_com',
+    page_path: typeof window !== 'undefined' ? window.location.pathname : '',
     ...params,
   })
 }

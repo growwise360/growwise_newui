@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { HelpCircle } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { ImGetReadyThankYouBenefitBanner } from '@/components/camps/im-get-ready/ImGetReadyThankYouBenefitBanner';
 import { AcademicSeoParentGuidesBlock } from '@/components/camps/AcademicSeoParentGuidesBlock';
 import { ACADEMIC_SUMMER_BANNER_SRC } from '@/components/camps/AcademicProgramsHero';
 import { SectionContainer } from '@/components/camps/SectionContainer';
@@ -254,16 +253,6 @@ export function AcademicSeoLandingPage({ pageId, locale }: AcademicSeoLandingPag
           ) : null}
           {heroContent}
         </section>
-
-        {copy.thankYouBenefit ? (
-          <ImGetReadyThankYouBenefitBanner
-            title={copy.thankYouBenefit.title}
-            copy={copy.thankYouBenefit.copy}
-            note={copy.thankYouBenefit.importantNote}
-            ctaHref={contactHref}
-            ctaLabel={copy.thankYouBenefit.ctaLabel}
-          />
-        ) : null}
 
         <SectionContainer className="bg-white">
           <div
