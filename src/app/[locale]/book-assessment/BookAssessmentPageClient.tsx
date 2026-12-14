@@ -28,6 +28,7 @@ import { cn } from '@/lib/utils';
 import { validatePhoneWithCountryCode, getPhonePlaceholder, getCallingCode, DIAL_CODE_TO_ISO2 } from '@/lib/phoneValidation';
 import { getRecaptchaToken } from '@/lib/recaptcha';
 import { publicPath } from '@/lib/publicPath';
+import { tuitionQueryFor } from '@/lib/tuitionLink';
 import {
   trackAssessmentFormStarted,
   trackAssessmentFormSubmitted,
@@ -214,6 +215,16 @@ export default function BookAssessmentPageClient() {
   );
 
   const [formData, setFormData] = useState<FormData>(initialFormData);
+  /** Thank-you URL with subject + grade band only (no personal details), for its tuition link. */
+  const thankYouHref = useCallback(
+    (extra: Record<string, string>): string => {
+      const params = tuitionQueryFor(formData.subjectInterest, formData.grade);
+      Object.entries(extra).forEach(([key, value]) => params.set(key, value));
+      const query = params.toString();
+      return `${publicPath('/book-assessment/thank-you', locale)}${query ? `?${query}` : ''}`;
+    },
+    [formData.subjectInterest, formData.grade, locale],
+  );
   const isFullDiagnosticSelected = formData.assessmentType === FULL_DIAGNOSTIC_TYPE;
 
   useEffect(() => {
@@ -504,7 +515,7 @@ export default function BookAssessmentPageClient() {
         });
         if (assessmentData.assessmentType === FULL_DIAGNOSTIC_TYPE) {
           // Paid diagnostic is arranged by staff, so no calendar here.
-          router.replace(`${publicPath('/book-assessment/thank-you', locale)}?type=diagnostic`);
+          router.replace(thankYouHref({ type: 'diagnostic' }));
           return;
         }
         setBookingDetails({
@@ -537,8 +548,8 @@ export default function BookAssessmentPageClient() {
     formData,
     agreeToCommunications,
     validateForm,
+    thankYouHref,
     router,
-    locale,
     neighborhood.name,
     communitySlug,
   ]);
@@ -855,14 +866,14 @@ export default function BookAssessmentPageClient() {
                       email={bookingDetails.email}
                       grade={bookingDetails.grade}
                       subjectInterest={bookingDetails.subjectInterest}
-                      bookLaterHref={publicPath('/book-assessment/thank-you', locale)}
+                      bookLaterHref={thankYouHref({})}
                       onBooked={() => {
                         trackBookingConfirmed({
                           assessment_type: bookingDetails.assessmentType,
                           grade: bookingDetails.grade,
                           subject_interest: bookingDetails.subjectInterest,
                         });
-                        router.replace(`${publicPath('/book-assessment/thank-you', locale)}?booked=1`);
+                        router.replace(thankYouHref({ booked: '1' }));
                       }}
                     />
                   ) : (

@@ -45,6 +45,7 @@ export function buildBulletinWelcomeEmail(siteUrl: string): BulletinWelcomeEmail
   const sampleUrl = appendBulletinUtm(`${base}${CARELESS_MATH_MISTAKES_PATH}`, 'sample_article')
   const contactUrl = appendBulletinUtm(`${base}/contact`, 'contact_anshika')
   const bulletinUrl = appendBulletinUtm(`${base}${BULLETIN_PATH}`, 'bulletin_page')
+  const pricingUrl = appendBulletinUtm(`${base}/pricing`, 'class_prices')
 
   const subject = 'Welcome to the GrowWise Bulletin'
 
@@ -62,6 +63,7 @@ export function buildBulletinWelcomeEmail(siteUrl: string): BulletinWelcomeEmail
       </p>
       <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 24px 0;" />
       <p style="margin: 0 0 16px;">Want a live conversation about your child? <a href="${escapeHtml(contactUrl)}" style="color: #F16112; font-weight: bold;">Contact Anshika →</a></p>
+      <p style="margin: 0 0 16px;">Math and English classes, Grades 3–12, same price in person or online: <a href="${escapeHtml(pricingUrl)}" style="color: #1F396D; font-weight: bold;">See class prices →</a></p>
       <p style="margin: 0 0 8px;">See you in your inbox,</p>
       <p style="margin: 0;">
         ${escapeHtml(FOUNDER_COPY.name)}<br />
@@ -85,6 +87,8 @@ export function buildBulletinWelcomeEmail(siteUrl: string): BulletinWelcomeEmail
     sampleUrl,
     '',
     `Contact Anshika: ${contactUrl}`,
+    '',
+    `See class prices (Math and English, Grades 3–12, same price in person or online): ${pricingUrl}`,
     '',
     'See you in your inbox,',
     FOUNDER_COPY.name,

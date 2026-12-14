@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { CONTACT_INFO } from '@/lib/constants';
-import { isBrevoTransactionalReady, sendBrevoTransactionalEmail } from '@/lib/brevo';
+import { isBrevoTransactionalReady, sendBrevoTransactionalEmail, upsertWebsiteLeadInBrevo } from '@/lib/brevo';
 import { sendEmail, type SendEmailResult } from '@/lib/email';
 import { clientIpFrom, isAllowed } from '@/lib/chatRateLimit';
 import { clip, exceedsMax, FIELD_MAX, isValidEmailShape } from '@/lib/inputLimits';
@@ -87,6 +87,18 @@ export async function POST(request: Request) {
 
     if (!isValidEmailShape(email)) {
       return NextResponse.json({ success: false, error: 'Please enter a valid email.' }, { status: 400 });
+    }
+
+    // Summer source, so this lead goes to the summer list (BREVO_LIST_SUMMER_WAITLIST), not #8.
+    const brevoLead = await upsertWebsiteLeadInBrevo({
+      source: 'summer_math_enroll',
+      email,
+      fullName: parentName,
+      grade,
+      subjectInterest: subject,
+    });
+    if (!brevoLead.success && !brevoLead.skipped) {
+      console.error('[summer-math-enroll] Brevo lead save failed:', brevoLead.error);
     }
 
     const ip = clientIpFrom(request);

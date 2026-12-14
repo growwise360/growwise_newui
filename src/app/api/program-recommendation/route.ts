@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { CONTACT_INFO } from '@/lib/constants'
-import { isBrevoTransactionalReady, sendBrevoTransactionalEmail } from '@/lib/brevo'
+import { isBrevoTransactionalReady, sendBrevoTransactionalEmail, upsertWebsiteLeadInBrevo } from '@/lib/brevo'
+import { pricingLinkEmailHtml, pricingLinkEmailText } from '@/lib/emailPricingLink'
 import { sendEmail, type SendEmailResult } from '@/lib/email'
 import { clientIpFrom, isAllowed } from '@/lib/chatRateLimit'
 import { clip, exceedsMax, FIELD_MAX, isValidEmailShape } from '@/lib/inputLimits'
@@ -71,7 +72,17 @@ export async function POST(request: NextRequest) {
 
     const safe = { email: escapeHtml(email), phone: escapeHtml(phone), parentName: escapeHtml(parentName), grade: escapeHtml(grade), subject: escapeHtml(subject), sourcePage: escapeHtml(sourcePage), landingUrl: escapeHtml(landingUrl) }
     const adminText = `New program information request\n\nParent: ${parentName}\nEmail: ${email}\nPhone: ${phone}\nGrade: ${grade}\nSubject: ${subject}\nSource: ${sourcePage}\nPage: ${landingUrl}`
-    let crmCaptured = false
+    // Brevo first (summer source pages go to the summer list); HubSpot below as well.
+    const brevoLead = await upsertWebsiteLeadInBrevo({
+      source: `program_recommendation:${sourcePage}`,
+      email,
+      fullName: parentName,
+      phone,
+      grade,
+      subjectInterest: subject,
+    })
+    if (!brevoLead.success && !brevoLead.skipped) console.error('[program-recommendation] Brevo lead save failed:', brevoLead.error)
+    let crmCaptured = brevoLead.success
     if (isHubSpotFormsConfigured()) {
       const hubspot = await submitHubSpotForm([
         { name: 'firstname', value: parentName },
@@ -81,7 +92,7 @@ export async function POST(request: NextRequest) {
         { name: 'message', value: `${adminText}\nLocale: ${locale || 'unknown'}` },
       ],
       { pageUri: landingUrl, pageName: `Program information — ${sourcePage}` })
-      crmCaptured = hubspot.ok
+      crmCaptured = crmCaptured || hubspot.ok
       if (!hubspot.ok) console.error('[program-recommendation] HubSpot capture failed', hubspot.message, hubspot.status ?? '')
     }
 
@@ -109,8 +120,8 @@ export async function POST(request: NextRequest) {
     void deliver({
       to: email,
       subject: 'We received your GrowWise information request',
-      text: `Thanks for telling us what your child needs. We’ll email relevant Grade ${grade} ${subject} program details and current pricing within one business day.`,
-      html: `<div style="font-family:Arial,sans-serif;max-width:620px"><h2 style="color:#1F396D">Your GrowWise information request is in</h2><p>Thanks for telling us what your child needs.</p><p>We’ll email relevant Grade ${safe.grade} ${safe.subject} program details and current pricing within one business day.</p><p>There is no commitment. You can also reply to this email with questions.</p></div>`,
+      text: `Thanks for telling us what your child needs. We’ll email relevant Grade ${grade} ${subject} program details within one business day.\n\n${pricingLinkEmailText('program_request_confirmation')}`,
+      html: `<div style="font-family:Arial,sans-serif;max-width:620px"><h2 style="color:#1F396D">Your GrowWise information request is in</h2><p>Thanks for telling us what your child needs.</p><p>We’ll email relevant Grade ${safe.grade} ${safe.subject} program details within one business day.</p>${pricingLinkEmailHtml('program_request_confirmation')}<p>There is no commitment. You can also reply to this email with questions.</p></div>`,
       replyTo: CONTACT_INFO.email,
     }).catch((confirmationError) => {
       console.error('[program-recommendation] confirmation failed', confirmationError)

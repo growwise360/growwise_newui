@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { ContactFormData } from '@/components/chatbot/ContactForm';
 import { CONTACT_INFO } from '@/lib/constants';
-import { isBrevoTransactionalReady, sendBrevoTransactionalEmail } from '@/lib/brevo';
+import { isBrevoTransactionalReady, sendBrevoTransactionalEmail, upsertWebsiteLeadInBrevo } from '@/lib/brevo';
 import { sendEmail, type SendEmailResult } from '@/lib/email';
 import { validatePhoneSimple } from '@/lib/phoneValidation';
 import { splitFullName, syncHubSpotLeadIfConfigured } from '@/lib/hubspot/submitForm';
@@ -176,6 +176,17 @@ export async function POST(request: Request) {
       timestamp: new Date().toISOString(),
       ip: clientIpFrom(request),
     };
+
+    // Save the lead in Brevo first so an email problem cannot lose it (summer sources → summer list).
+    const brevoLead = await upsertWebsiteLeadInBrevo({
+      source: contactData.source,
+      email: contactData.email,
+      fullName: contactData.name,
+      phone: contactData.phone,
+    });
+    if (!brevoLead.success && !brevoLead.skipped) {
+      console.error('[contact] Brevo lead save failed:', brevoLead.error);
+    }
 
     const emailResult = await sendContactEmail(contactData);
 

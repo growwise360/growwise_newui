@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { CONTACT_INFO } from '@/lib/constants';
-import { isBrevoTransactionalReady, sendBrevoTransactionalEmail } from '@/lib/brevo';
+import { isBrevoTransactionalReady, sendBrevoTransactionalEmail, upsertWebsiteLeadInBrevo } from '@/lib/brevo';
 import { sendEmail, type SendEmailResult } from '@/lib/email';
 import { clientIpFrom, isAllowed } from '@/lib/chatRateLimit';
 import { clip, exceedsMax, FIELD_MAX, isAcceptableLeadEmail } from '@/lib/inputLimits';
@@ -180,6 +180,11 @@ export async function POST(request: NextRequest) {
 
     const ip = clientIpFrom(request);
     const referer = request.headers.get('referer') ?? pageUri;
+
+    const brevoLead = await upsertWebsiteLeadInBrevo({ source: 'chatbot-email', email });
+    if (!brevoLead.success && !brevoLead.skipped) {
+      console.error('[chat/email-lead] Brevo lead save failed:', brevoLead.error);
+    }
 
     const emailResult = await sendGrowyEmailLeadNotification({
       email,

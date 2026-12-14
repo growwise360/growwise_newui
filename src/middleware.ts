@@ -126,8 +126,6 @@ const KNOWN_PUBLIC_PATHS = new Set([
   ...PUBLIC_SITEMAP_PATHS,
   // Live noindex pages that are intentionally excluded from the sitemap but
   // must remain reachable via internal links (not being here = hard 404).
-  // /pricing: noindex since in-person prices go only via private offer links (GGW-54).
-  '/pricing',
   '/resources/downloads',
   '/camps/winter',
   '/camps/winter/calendar',

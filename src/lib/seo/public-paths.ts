@@ -16,6 +16,7 @@ const CORE_PAGE_PATHS = [
   '/enroll-academic',
   '/book-assessment',
   '/online-tutoring',
+  '/pricing',
   '/readinesschecklist',
   '/self-check',
   '/math-finals-practice-session',
